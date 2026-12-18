@@ -20,7 +20,7 @@ header{display: block;width: 0px;height: 100%;position: fixed;background-color: 
 header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
 header label input[type="checkbox"]{margin-right: 5px;}
 label:hover{cursor:pointer;background-color: #333333;}
-.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 30px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 80px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
 /* ログ部分 */
 dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
 dl::after{display: block;content: "";clear: both;}
@@ -43,7 +43,7 @@ dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;
 </head>
 <body>
 <div class="wrapper">
-<div class="tab-checkboxes" style="margin:10px 0;padding:8px;border:1px solid #555555;color:#cacaca;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="tab_0" checked onchange="ToggleTab()">[info]</label></div>
+<div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="tab_0" checked onchange="ToggleTab()">[info]</label></div>
 
 			<img src="img/mizunoonna.png" width="80%">
 <h2 id="day1">【市ヶ谷組】水の女</h2>

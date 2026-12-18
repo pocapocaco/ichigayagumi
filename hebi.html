@@ -9,11 +9,7 @@
 <div class="wrapper">
 <div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label></div>
 
-<input type="checkbox" id="chk_secret" style="display:none;" name="secret" value="secret">
-<label for="chk_secret" class="lbl_secret">秘話非表示</label>
-<input type="checkbox" id="chk_zatsudan" style="display:none;" name="zatsudan" value="zatsudan">
-			<img src="img/hebi.jpg" width="80%">
-<label for="chk_zatsudan" class="lbl_zatsudan">雑談非表示</label>
+<img src="img/hebi.jpg" width="80%">
 <h2 id="day1">蛇の恋</h2>
 <dl style="color: #b2b2b2;" class="main pc_0"><dt>KP</dt><dd>CoC「蛇(なだ)の恋」<br>『話をしよう』<br>誰かがそう言った。<br><br>【概要】<br>気付けば、あなたと彼は見慣れぬ場所で湯に浸かっていた。なにやら、普段の彼とは様子が違う。<br>想定時間：ボイセ2時間、テキセ6時間<br>プレイ人数：1名(+KPC)<br>推奨技能：なし<br>後遺症・ロスト可能性なし </dd></dl>
 <dl style="color: #b2b2b2;" class="zatsudan"><dt>KP</dt><dd>よいしょ。また突発のように始まる </dd></dl>
@@ -1130,14 +1126,14 @@ body{
 	position: relative;
 }
 a{
-	color: #666666;
+	color: #9ecbff;
 }
 a:hover{
-	color: #CD0000;
+	color: #ff8a8a;
 }
 h1{
 	font-size: 16px;
-	color: #666666;
+	color: #cacaca;
 	margin: 0px;
 	padding: 5px;
 }
@@ -1145,7 +1141,7 @@ header{
 	width: 100%;
 	height: 60px;
 	position: fixed;
-	background-color: #FFFFFF;
+	background-color: #262626;
 	border-bottom: 1px solid #444444;
 	z-index: 2;
 	top: 0;
@@ -1165,15 +1161,15 @@ header{
 	text-decoration: none;
 	display: inline-block;
 	padding: 0 5px;
-	background-color: #EFEFEF
+	background-color: #262626
 }
 .date a:hover{
-	background-color: #FFFFFF;
-	color: #666666;
+	background-color: #262626;
+	color: #cacaca;
 }
 h2{
 	font-size: 18px;
-	color: #666666;
+	color: #cacaca;
 	margin: 5px;
 	padding: 50px 0 0 0;
 	border-bottom: 1px solid #444444;
@@ -1182,11 +1178,12 @@ h2{
 	display: block;
 	width: calc(100% - 30px);
 	max-width: 1100px;
-	padding: 30px 15px;
+	padding: 80px 15px 30px;
 	margin: 30px AUTO;
 	overflow: hidden;
 	position: relative;
-	background-color: #FFFFFF;
+	background-color: #1a1919;
+	color: #cacaca;
 }
 /* 表示切り替えボタン */
 .lbl_secret{
@@ -1195,8 +1192,8 @@ h2{
 	text-align: center;
 	padding: 0;
 	border: 2px solid #CD0000;
-	background-color: #FFFFFF;
-	color: #CD0000;
+	background-color: #262626;
+	color: #ff8a8a;
 	border-radius: 15px;
 	position: fixed;
 	top: 10px;
@@ -1209,8 +1206,8 @@ h2{
 	text-align: center;
 	padding: 0;
 	border: 2px solid #666666;
-	background-color: #FFFFFF;
-	color: #666666;
+	background-color: #262626;
+	color: #cacaca;
 	border-radius: 15px;
 	position: fixed;
 	top: 10px;
@@ -1220,25 +1217,25 @@ h2{
 
 .lbl_secret:hover{
 	border: 2px solid #CD0000;
-	background-color: #CD0000;
+	background-color: #ff8a8a;
 	color: #FFFFFF;
 	cursor: pointer;
 }
 .lbl_zatsudan:hover{
 	border: 2px solid #666666;
-	background-color: #666666;
+	background-color: #cacaca;
 	color: #FFFFFF;
 	cursor: pointer;
 }
 
 #chk_secret:checked ~ .lbl_secret{
 	border: 2px solid #CD0000;
-	background-color: #CD0000;
+	background-color: #ff8a8a;
 	color: #FFFFFF;
 }
 #chk_zatsudan:checked ~ .lbl_zatsudan{
 	border: 2px solid #666666;
-	background-color: #666666;
+	background-color: #cacaca;
 	color: #FFFFFF;
 }
 #chk_secret:checked ~ .secret{
@@ -1284,20 +1281,20 @@ dd{
 	display: block;
 	width: 95%;
 	margin: 0 0 0 AUTO;
-	background:#f7f7f7;
-	border-left: 1px solid #CCCCCC;
+	background:#232323;
+	border-left: 1px solid #555555;
 }
 .other{
-	background-color:#fff7ef;
-	border-left: 1px solid #CCCCCC;
+	background-color:#2a241c;
+	border-left: 1px solid #555555;
 }
 .secret{
 	display: block;
-	border-left: 3px solid #CCCCCC;
+	border-left: 3px solid #555555;
 }
 .group{
-	background:#f9f9f9;
-	border-left: 1px solid #CCCCCC;
+	background:#202020;
+	border-left: 1px solid #555555;
 }
 
 @media (max-width:480px){
@@ -1328,14 +1325,14 @@ dd{
 	footer{
 		position: fixed;
 		display: block;
-		background-color: #FFFFFF;
+		background-color: #262626;
 		height: 35px;
 		width: 100%;
 		bottom: 0;
 		left: 0;
 		right: 0;
 		z-index: 3;
-		border-top: 1px solid #EFEFEF;
+		border-top: 1px solid #444444;
 	}
 	.lbl_secret{
 		top: AUTO;

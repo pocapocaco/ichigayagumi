@@ -9,11 +9,7 @@
 <div class="wrapper">
 <div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="secret" checked onchange="ToggleTab()">[秘匿]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="sub" checked onchange="ToggleTab()">[サブ]</label></div>
 
-<input type="checkbox" id="chk_secret" style="display:none;" name="secret" value="secret">
-<label for="chk_secret" class="lbl_secret">秘話非表示</label>
-<input type="checkbox" id="chk_zatsudan" style="display:none;" name="zatsudan" value="zatsudan">
-<label for="chk_zatsudan" class="lbl_zatsudan">雑談非表示</label>
-			<img src="img/haika.png" width="80%">
+<img src="img/haika.png" width="80%">
 <h2 id="day1">廃家</h2>
 <dl style="color: #94d197;" class="sub pc_0"><dt>柳 慶泰</dt><dd>10d100 (10D100) ＞ 392[9,48,57,7,28,73,68,31,39,32] ＞ 392</dd></dl>
 <dl style="color: #94d197;" class="sub pc_0"><dt>柳 慶泰</dt><dd>めっちゃいいのでは？ </dd></dl>
@@ -25785,14 +25781,14 @@ body{
 	position: relative;
 }
 a{
-	color: #666666;
+	color: #9ecbff;
 }
 a:hover{
-	color: #CD0000;
+	color: #ff8a8a;
 }
 h1{
 	font-size: 16px;
-	color: #666666;
+	color: #cacaca;
 	margin: 0px;
 	padding: 5px;
 }
@@ -25800,7 +25796,7 @@ header{
 	width: 100%;
 	height: 60px;
 	position: fixed;
-	background-color: #FFFFFF;
+	background-color: #262626;
 	border-bottom: 1px solid #444444;
 	z-index: 2;
 	top: 0;
@@ -25820,15 +25816,15 @@ header{
 	text-decoration: none;
 	display: inline-block;
 	padding: 0 5px;
-	background-color: #EFEFEF
+	background-color: #262626
 }
 .date a:hover{
-	background-color: #FFFFFF;
-	color: #666666;
+	background-color: #262626;
+	color: #cacaca;
 }
 h2{
 	font-size: 18px;
-	color: #666666;
+	color: #cacaca;
 	margin: 5px;
 	padding: 50px 0 0 0;
 	border-bottom: 1px solid #444444;
@@ -25837,11 +25833,12 @@ h2{
 	display: block;
 	width: calc(100% - 30px);
 	max-width: 1100px;
-	padding: 30px 15px;
+	padding: 80px 15px 30px;
 	margin: 30px AUTO;
 	overflow: hidden;
 	position: relative;
-	background-color: #FFFFFF;
+	background-color: #1a1919;
+	color: #cacaca;
 }
 /* 表示切り替えボタン */
 .lbl_secret{
@@ -25850,8 +25847,8 @@ h2{
 	text-align: center;
 	padding: 0;
 	border: 2px solid #CD0000;
-	background-color: #FFFFFF;
-	color: #CD0000;
+	background-color: #262626;
+	color: #ff8a8a;
 	border-radius: 15px;
 	position: fixed;
 	top: 10px;
@@ -25864,8 +25861,8 @@ h2{
 	text-align: center;
 	padding: 0;
 	border: 2px solid #666666;
-	background-color: #FFFFFF;
-	color: #666666;
+	background-color: #262626;
+	color: #cacaca;
 	border-radius: 15px;
 	position: fixed;
 	top: 10px;
@@ -25875,25 +25872,25 @@ h2{
 
 .lbl_secret:hover{
 	border: 2px solid #CD0000;
-	background-color: #CD0000;
+	background-color: #ff8a8a;
 	color: #FFFFFF;
 	cursor: pointer;
 }
 .lbl_zatsudan:hover{
 	border: 2px solid #666666;
-	background-color: #666666;
+	background-color: #cacaca;
 	color: #FFFFFF;
 	cursor: pointer;
 }
 
 #chk_secret:checked ~ .lbl_secret{
 	border: 2px solid #CD0000;
-	background-color: #CD0000;
+	background-color: #ff8a8a;
 	color: #FFFFFF;
 }
 #chk_zatsudan:checked ~ .lbl_zatsudan{
 	border: 2px solid #666666;
-	background-color: #666666;
+	background-color: #cacaca;
 	color: #FFFFFF;
 }
 #chk_secret:checked ~ .secret{
@@ -25939,20 +25936,20 @@ dd{
 	display: block;
 	width: 95%;
 	margin: 0 0 0 AUTO;
-	background:#f7f7f7;
-	border-left: 1px solid #CCCCCC;
+	background:#232323;
+	border-left: 1px solid #555555;
 }
 .other{
-	background-color:#fff7ef;
-	border-left: 1px solid #CCCCCC;
+	background-color:#2a241c;
+	border-left: 1px solid #555555;
 }
 .secret{
 	display: block;
-	border-left: 3px solid #CCCCCC;
+	border-left: 3px solid #555555;
 }
 .group{
-	background:#f9f9f9;
-	border-left: 1px solid #CCCCCC;
+	background:#202020;
+	border-left: 1px solid #555555;
 }
 
 @media (max-width:480px){
@@ -25983,14 +25980,14 @@ dd{
 	footer{
 		position: fixed;
 		display: block;
-		background-color: #FFFFFF;
+		background-color: #262626;
 		height: 35px;
 		width: 100%;
 		bottom: 0;
 		left: 0;
 		right: 0;
 		z-index: 3;
-		border-top: 1px solid #EFEFEF;
+		border-top: 1px solid #444444;
 	}
 	.lbl_secret{
 		top: AUTO;
@@ -26008,13 +26005,13 @@ dd{
 </style>
 <style>
 .undefined{undefined}
-.pc_0{background-color:#ffeee4;border-color:#dfb196;}
-.pc_2{background-color:#eaffff;border-color:#15b3b3;}
-.pc_3{background-color:#f0ffe1;border-color:#d0e2be;}
-.pc_4{background-color:#dbe4ff;border-color:#113dc1;}
-.pc_5{background-color:#ffe1de;border-color:#e37f96;}
-.pc_6{background-color:#fffde8;border-color:#ffec02;}
-.pc_8{background-color:#eedeff;border-color:#632aa1;}
+.pc_0{background-color:#342319;border-color:#dfb196;}
+.pc_2{background-color:#193434;border-color:#15b3b3;}
+.pc_3{background-color:#263419;border-color:#d0e2be;}
+.pc_4{background-color:#192034;border-color:#113dc1;}
+.pc_5{background-color:#341b19;border-color:#e37f96;}
+.pc_6{background-color:#343119;border-color:#ffec02;}
+.pc_8{background-color:#261934;border-color:#632aa1;}
 
 </style>
 <script>

@@ -1,0 +1,6783 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>捨て玲子</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+
+		/* [雑談] タブ */
+		.t0 {
+            background-color: #131212;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+            background-color: #080808;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [成長] タブ */
+		.t2 {
+			background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [情報] タブ */
+		.t3 {
+            background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* 発言者：KP */
+		.p0 { color: #888888; }
+		.p0 .diceroll { background-color: #888888; }
+
+		/* 発言者：ぽか */
+		.p1 { color: #888888; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：柁原 侑司 */
+		.p2 { color: #888888; }
+		.p2 .diceroll { background-color: #888888; }
+
+		/* 発言者：柁原 侑司 */
+		.p3 { color: #6774be; }
+		.p3 .diceroll { background-color: #6774be; }
+
+		/* 発言者：玲子 */
+		.p4 { color: #00bcd4; }
+		.p4 .diceroll { background-color: #00bcd4; }
+
+		/* 発言者：system */
+		.p5 { color: #888888; }
+		.p5 .diceroll { background-color: #888888; }
+
+		/* 発言者：店主 */
+		.p6 { color: #888888; }
+		.p6 .diceroll { background-color: #888888; }
+
+		/* 発言者：ニクトティヤクトの幼体 */
+		.p7 { color: #888888; }
+		.p7 .diceroll { background-color: #888888; }
+		
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>捨て玲子</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="80"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t2" value="t2" onclick="ShowHide(this)" checked>[成長]</label></td>
+		<td nowrap><label><input type="checkbox" id="t3" value="t3" onclick="ShowHide(this)" checked>[情報]</label></td>
+		</tr>
+	</table>
+	<img src="img/sutekpc.png" width="80%">
+
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			叔父さん！！！ちいさいよ！！！！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ちいさいね…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			肩に乗せるぞ！？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			かわいいｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			叔父さんがちいちゃくなるしなりお
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			肩乗り柁原…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいい<br>
+			反対側に市ヶ谷さんも乗せたい
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			いっそここまでミニマムになるならマスコット的であり。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うん　ガリバー
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			玲子おっきいね！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこがんばって二人を元に戻すね
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			玲子ががんばるしなりお！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			がんばる！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			応援！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			今日がんばってもらうのは柁原さんですが
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ミニ柁原がみまもる。<br>
+			が、がんばる…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			がんばって（主にイライラをがまんすることを
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			やっぱり苛々だよねそうだよね……<br>
+			シナリオの殺意がめちゃくちゃ高いとかじゃないって思ってるんだ……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこが出てイライラしない柁原はレア<br>
+			このタイトルで殺意しなりおのはずがないだろ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原と玲子がゆえにがんばらないといけないことになるシナリオ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いや……うーん　そこまであれでもないんだけど
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そこまであれでもない　よかった
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			タピれとかは言われないから　そこまででもないけど
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			…………よかった<br>
+			AVにも出演させられない
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			寝間着も交換させられない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			安心
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			安心。<br>
+			だからまあ、市ヶ谷さんだとぬるいなあっておもう<br>
+			なんにも困らないから……
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			市ヶ谷さんのハードル
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			市ヶ谷さんなんでもそつなくやるもん
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			困らせるシナリオじゃないような気がしますが。はい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			※しなりおが求めるムーブを　という意味で
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			しなりおが求めるムーブができたほうが一般的によろしいんだと思いますが　はい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まずねえ、今日はおしごとない日です　そんで、朝です<br>
+			新宿歩いてください
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はい………仕事はしてないがな。しのぎがな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			『お、捨てKPCだ。可哀想に…』<br>
+			　<br>
+			はじめさせていただきます。ぱっぱらー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			ぱっぱらー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			【導入】<br>
+			早朝です。新宿にビジネスマンがあふれだす2〜3時間前。
+		</p>
+		<p class="player p2">
+			<b>柁原 侑司</b>
+			朝帰りの嬢が出てくる時間
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			6時とかそのくらいだなあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			早朝ラーメンをキめてる時間
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｗｗｗｗｗ　朝ラーをキメた　今日はなんですか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			豚骨
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			替え玉は
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			2玉
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			朝からよう食うなかわいいね<br>
+			満ちた胃袋を連れてあなたは新宿を歩いている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ブラブラと、しのぎを終えた朝だな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			帰ってクソして寝るか　くらいですかね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう、飯も食ったしヤルことは終わった。<br>
+			女抱いて帰った朝とかでもいい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			道に人の姿はまばら。<br>
+			飲食店のスタッフが、前夜に出た大量のゴミを雑居ビルから運んでいる。<br>
+			普段は車なんて通れない新宿の通りを、<br>
+			ゴミ収集車があなたとすれ違うように走っていった。<br>
+			そんな風景をいくらか歩いて<br>
+			あ、車で帰るから歩いてる先は駐車場を目指してるな？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どっちでもいいぜ。歩きでも。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			どっちがいい？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			んー、どっちでもいいのか。徒歩にしよう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあ徒歩。どっちでも大丈夫。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			家から徒歩圏内だ。新宿の大通りは車のほうが面倒。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そしたら繁華街のはずれ、もうそろそろ住宅のほうが目立ち始めるあたりで<br>
+			あなたの視線の先から<br>
+			カラスが　ばさりと飛び立ち     ”それ”　の頭に降り立った。<br>
+			　<br>
+			数多積まれたゴミ袋の上にドンと転がっている人影。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			それ………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まるで打ち捨てられたかのようにゴミと半ば一体化しているのは、<br>
+			ひどく見覚えのある長い黒髪の長身の女である。<br>
+			朝の光に照らされ、投げ出されている肌は陶器のようだ。<br>
+			静かに目を閉じ、大きくはだけられた白シャツ一枚。<br>
+			なかなかに不思議な光景である。<br>
+			手足はどうやら後ろにまわっており、どうにも格好は不自然だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			彼シャツでぶちころがされている
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			彼シャツで
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			PL向けの1行のせつめい<br>
+			うん。でっっっかいシャツいちまいしかきてないようにみえる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんな場所に死体か……？と、思ったが。状況がおかしすぎるだろ。しかも、見覚えがある、黒髪。<br>
+			「………………。」ゴミ箱に近寄り、中を覗き込む。<br>
+			顔は見えるか？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			みえた。れーこです。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぱっと見、怪我をしていたり、死んでいるようには見えない、でいいか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			様子をしげしげと見るのならば、両手は後ろ手に麻縄で縛られており、<br>
+			靴も履いていない足の足首には縄の跡がくっきりと残っているのがわかる。<br>
+			死んでるかどうかは　どうだろな？<br>
+			生傷はみえないし、無いようにおもう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」BGMとミスマッチな不穏な状況だが。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だいじょうぶ　すぐにマッチするから<br>
+			シナリオがBGMに追いつくから
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			とりあえず、息があるか確認をして、玲子の頬を軽く叩く。<br>
+			「おい、玲子。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぺちち
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「………………」<br>
+			「…………あれ」<br>
+			ぽやや、と寝ぼけたような顔で目をうっすらあけた。<br>
+			「あれえ……？　かじはらさんだ　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「何があったか覚えてねぇのか。とりあえず、そこから出ろよ。立てるか？」<br>
+			手首の麻縄、ほどけるかね。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ゴミのつまった集積箱の中でもぞりと動いて、縛られてることに気付いた<br>
+			「とって……」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			とれる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なら、解く。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「なん、なんで？　　………………」　手首さすさす
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			シャツ一枚……、下着が見える状態か？　つーか冬かね（画面に雪ふってるし）
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……ありがとう……」<br>
+			彼シャツだから生足がみえている
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ゴミ箱の中に、捨てられた服とか入ってねーかな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			中を見てもふつーのゴミばっかりですね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			布とか。クソ……車で来りゃよかった。彼シャツなんて聞いてねー。<br>
+			今、12月とかなら柁原も流石にジャケットくらいは羽織ってるんで、それを脱いで玲子にかぶせる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……ここ、どこ？」　　ってキョロキョロしてたらあったかくなった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「新宿だ……、つーかなんだ。家を出た記憶すらねーのか？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			！！！！！　びっくりまーくいつつぶんくらいびっくりした<br>
+			もぞもぞ。着る。肩幅がいっぱい余った。<br>
+			「えっとね……　覚えてるのは、バイトの帰りに家に向かって歩いてた」<br>
+			指をひとつおる<br>
+			「それから、なんかぶつって……電源きれたみたいなかんじになって」<br>
+			「目あけたら、やたら脂ぎったお金持ちそうなおじさんが<br>
+			　鼻息荒くしてわたしの服を脱がしにかかってきたから」<br>
+			「蹴った」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………………。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……蹴って、それで……逃げようって思って……」<br>
+			「すごい高そうなおうちの中で玄関探して……」　くびをかしげる<br>
+			「気付いたら叔父さんがいた」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………風俗に売られたのか。<br>
+			舎弟のひとりかふたりつけて見張らせとくかね。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「どれも繋がらなくて、あんまり覚えてない……」<br>
+			ジャケットを自分でぱかーってひらいて、白いシャツをみおろす。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「まぁいい、」強姦された記憶もねーらしいし。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「こんなおっきなシャツも知らないし」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「とりあえず、タク拾って帰るぞ。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			彼女がそんな呑気なことを言って、見覚えのない白いシャツを<br>
+			指でいじっていたときのことだ。<br>
+			　<br>
+			――――ゴロリ。<br>
+			　<br>
+			なにか重い物が落ちる音。<br>
+			目の前の光景は果たして現実のものなのだろうか。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			帰らせて貰えないことわかってた（わかってた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			あなたの目の前で、母神玲子の首が<br>
+			まるでサッカーボールのように落ちる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「　あれ　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ぁ”？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			SANC1/1d4+1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			転がり落ちた玲子の首を見下ろす。真顔で。<br>
+			CCB&lt;=86 【SAN値チェック】 (1D100&lt;=86) ＞ 78 ＞ 成功
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 86 → 85
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			転がり落ちた首と目があう。<br>
+			ただ、長い黒髪が顔にまとわりついていて、見にくそうだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			血が吹き出しているわけでもない？　切り口とか…どうなってんだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「なにこれ」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたの隣に立っていた玲子の身体が、ぐらりと揺れ<br>
+			うず高くつまれたゴミ袋の山にどさりと倒れた。<br>
+			なにもない。　首、もちあげてみる？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」喋れるのかよ。玲子の頭を拾い上げている間に、次は身体が倒れた。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「わわわわわわわ」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			首はなんなく拾える。　ひどく軽い、と思うだろう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			首の切り口確かめる。<br>
+			軽い。頭はもっと重いはずだ…が
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			首に切り口はなかった。　あるのは太くて深いくぼみだ。<br>
+			まるで首の上にこれが乗っていたかのような。<br>
+			それによく見ると、肌はまるで素焼きの粘土のような質感をしているとわかる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………………」また何かに巻き込まれたらしい。すぐに察する。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			顔の温度が　冬空の下転がっていたから　というよりも不自然に冷たく<br>
+			彼女の目が、精巧に作られた人形の目<br>
+			――ドールアイであることに気がつけるだろう。<br>
+			あなたは彼女が何某かの理由によって<br>
+			「動く人形」になってしまったことを確信する。（SANC0/1d2）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=85 【SAN値チェック】 (1D100&lt;=85) ＞ 37 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「なに、ねえ、柁原さん　これどうなってるの」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			身体にも触れてみるが、頭と同じ感触でいいかな。<br>
+			「……知るかよ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			うん。全部おなじかんじ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「テメェは人形の身体に入れられてるらしいんだが。」<br>
+			こうなってくると、人格が本物の玲子かすら疑わしい。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「人形！？」<br>
+			「あっ　だから」<br>
+			「……………」　だまった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「寒さを感じねぇ、とかか？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ｳｳﾝ　さむいし、おなかへった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「感覚はあんのかよ。………じゃあなんだ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……………………………」　聞き耳どうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 11 ＞ スペシャル
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			成功すんじゃねえよ（ひどいいいぐさ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんでだよ………
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おっぱいかたかった　って聞こえた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………………　身体、触ってみて硬かったか？感触。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			言われてみればそう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			言われてみれば、わらう。<br>
+			気づけｗ　さすがに人肌か人形かくらいわかれ。ラブドールなみのシリコンってわけではない。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「手も足もうごかなくなっちゃった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「お前の身体は、どこだ。………高そうな家の場所は分からねぇんだよな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……うん。わかんない。玄関見つけられてなかったとおもう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			頭を地面に一旦おいて、身体を立てて、頭のっけられるか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はい。あなたがそれを試みようとすると、首の断面に何かが書いてある。<br>
+			カタカナで　『シグマドール』と、刻印されていました。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			シグマドール………………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			頭はのっけられます。すっぽりはまる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			しばらく目ぱちぱちぱちしている。　「あ、うごいた」　手わきわき
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「首落ちねぇように気をつけろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……人形……………」<br>
+			「はあい。下向かないようにする。向くときはおさえる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スマホとりだして、シグマドールで検索いけるか…？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いけます<br>
+			図書館に成功するとでる追加情報もある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【図書館】 (1D100&lt;=83) ＞ 4 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			えらか？？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜〜〜……
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【図書館】 (1D100&lt;=83) ＞ 35 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			成長してら<br>
+			【シグマドールについて】<br>
+			シグマドールとは男性人形作家「シグマ」によって作られた<br>
+			人形のシリーズである。<br>
+			一部でカルト的人気を誇っており、一時期は製作を中止していたが<br>
+			ココ5年ほどでまた作品が世に出回り始めた。<br>
+			【シグマドールについて追加情報】<br>
+			人形作家シグマの妻が5年前に亡くなっており、<br>
+			同時期にどこかへ引っ越したようだ。（詳しい場所は書かれていない）<br>
+			ここ５年で出たシグマドールは非常に色気があり、<br>
+			本当に生きている人間と遜色ないような素晴らしい出来栄えだと評判だ。<br>
+			『アンティークショップイオタ』という店で取り扱っているらしいと<br>
+			ファンの間で噂されている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ため息を付きながら、アンティークショップイオタについても調べたい。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			すまほのぞいてる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			検索すると、すんなりお店の住所がでます。<br>
+			ドール販売もしているようだが、アンティーク品も売っているようで<br>
+			ブログに購入したものをUPしているような記事もある。（特に情報はないが）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子を連れて行くべきか悩ましいが……、連れて行くシナリオなんだよなきっと。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「わたし、売られたのかな？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ドール屋なんだろ。本物の人間の身体は売らねーんじゃね？」知らねーが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			置いてくって言われたら、やだって言う<br>
+			「…………」胸元叩いて、こんこん。みたいな音するのに　むぅって顔してる<br>
+			「でもアブラギッシュおじさんに売ったのはそのお店なんじゃないのかな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………とりあえず、俺は身体を探しにいくが。お前は、その身体壊れたら大変な事になるから、家で大人しくしてろ。」と、とりあえず言うは言う。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……………」　口とんがらした　うーん　「……わかった」<br>
+			「……え、でも、わたしの身体がどっかにあるんなら……　……」<br>
+			「わたしがいないとだめじゃない？」<br>
+			「じぶんのだし……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……身体をぶんどって、戻ってくるつもりなんだが。」<br>
+			「一旦家には戻れ。服を着ろ。どのみち早朝だし、店開いてねーだろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			それには頷く。　お尻さむい。<br>
+			「……人形ってごはんたべれるのかな……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「知るか。食ってみればいいだろ。」<br>
+			タク拾って玲子の家に送り届けよう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぶろろーーーん<br>
+			タクシーのうんちゃんはまるで玲子が人形だということに気付きません。<br>
+			そのくらい、人間そっくり。だし、表情もかわる。口もひらく。<br>
+			れーこはタクシーのシートに座ってようやく<br>
+			ジャケットのにおいすんすん嗅いで　ふにゃあってわらった<br>
+			玲子のおうちはいつもどおりです。<br>
+			着替えもできるし、ごはんも食べれるんだな……すごいにんぎょうだから……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子家戻して、俺はそのままタクシーで自宅へ車取りに戻ろうとするのだが………、シナリオ的に玲子居たほうがいいのなら、玲子が行く！！！って力強く……、言ってくれ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			着替えてるときれーこは　「えっ」って言いました
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんだ……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ちからづよくｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ちからづよく…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			これはさすがにれーこは言わないけど　下がつるつるだったみたいです
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんにもない！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			穴もない……？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			排泄ができない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			たべたごはんは亜空間へゆく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			飯は……亜空間へと。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			トイレにいくことはない。……そう、アイドルのように！<br>
+			ってしなりよにかいてある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			アイドル化するのかぁー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこ置いてってもなんとかなるんちゃうかって今かんこは<br>
+			かんがえてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お。PLはどっちでも良いぞ。やりやすいように。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			お　置いてってもいいぞってかいてあった<br>
+			いいぞ＾＾
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原は置いていくのが安全って思っているから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うんうん　大丈夫
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子が家で待ってられるなら、柁原は玲子を一旦置いていく。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「連れてってくれない……？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「その身体で、どこまで動けるのか分からんだろ。」<br>
+			「一度襲われたんだろ……、また襲われた時、その身体は動くのか？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「で、でも、げんきだよ！？」　しゅっしゅっ<br>
+			CCB&lt;=82 すぶり (1D100&lt;=82) ＞ 91 ＞ 失敗<br>
+			だめだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			えん<br>
+			「……これもってく」　日本刀ぎゅってした
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………本調子じゃねーな？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「だって軽いんだもん……足も手も……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「その軽い身体で、日本刀ブン回せんのか？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「………………」うぐぐ<br>
+			CCB&lt;=95 日本刀 (1D100&lt;=95) ＞ 17 ＞ スペシャル<br>
+			日本刀だとげんきがでるこ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「できる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜、せっかくのタイマンなんだから玲子つれていけよって思うPLと、すげー嫌な顔する柁原の乖離。<br>
+			心の戦い………柁原を、ねじ伏せろ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……わたしの身体、どっかにあったとして<br>
+			　変なかっこしてたらはずかしいし……」<br>
+			置いてってもシナリオはこわれない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			変な格好………
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ほんとは私がしなくちゃだめでしょ？　じぶんのことだもん……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			糞デカため息をついた。（柁原をねじ伏せる<br>
+			「……車とってくるから、それまで大人しく飯でも食ってろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			！！！！！　ヤッター！　ぽかちゃんすき！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうして今日も、柁原の憂鬱が、はじまるのだ。（PLの声
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			叔父さんのゆううつの　はじまり　はじまり〜（ナレ<br>
+			「　うん！　」　げんきなおへんじ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			元気な返事を聞いて、更に憂鬱になる柁原
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			かわいいね<br>
+			誕生日なのに憂鬱
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			煙草を一本吸ってから、待たせてあるタクシーへ戻り自宅へ戻る。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			誕生日だったわ（忘れてた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこはごはん食べながらぼんやりカレンダー見て<br>
+			「2日も経ってる」　ってぼそっと言った。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			2日……！？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			バイト先にすっぽかしてごめんなさいの電話したりした<br>
+			れーこの言ってた　バイトの帰り道……　が、二日前ですね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			2日……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			スマホとかお財布とかないから、あれだな、卓上時計の日付（デジタル）見て<br>
+			あれ？？？？ってなったな<br>
+			叔父さんのたんじょうびだ〜（ぽわ）ともおもった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子………　呑気だな……。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			のんきだね……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			家に戻れば、諸々シャワー浴びて身支度した後BMWで戻ってくる。<br>
+			多分店の開店時間前くらいに到着できるような時間に。<br>
+			玲子は、勿論後部座席に押し込む。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おしこまれなくなってちゃんと乗るもん……スン……<br>
+			日本刀は抱えてでてきた。<br>
+			車が動き出すまえ、後ろから「ねえねえ叔父さん」って呼んで
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			後部座席でも、シートベルトつけろって今日は言う。首転がったら困るんで。<br>
+			「……ぁ”？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「あげる」　はいこれ。って<br>
+			運転席と助手席の間から腕を入れて煙草ひとはこ<br>
+			コウペンちゃんのシールがついてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………あ”？」　なんでだって顔だが、煙草なら普通に受け取る。<br>
+			シール……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「たぶん今日おたんじょうび」　手のなかからなくなったら、そう言って
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………あ”？」　もう、あ”？しか出てこねー。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			すべすべのシートにちゃんと座ってシートベルトした<br>
+			いつもとおなじでは＜　あ゛？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			誕生日という言葉に馴染みがなさすぎる。<br>
+			「………よう覚えてんな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「教えてもらったことは覚えてるよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			アンティークショップとやらに向かって、車を走らせている。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ぶろろーーん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			覚えてるったって、生まれた日を覚えてて何になるんだと柁原は思うが……。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「たんじょうび、お祝いしたことないって言ったら<br>
+			　2月に学校の子たちがしてくれるって」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………そうか。良かったじゃねぇか。」お祝いってするもんなんだな、くらいに馴染みがない。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「なんか嘘ついてる気もしちゃうんだけど、　……たのしみ。」　へへ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ふん、楽しいなら何も問題ねーだろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「たのしいといいなあ」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			アンティークショップはそんなに遠くない。30分くらいで着く。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう、店開いてるか確認しに出る。<br>
+			車は近くの駐車場へとめた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			雑居ビルの半地下に店を構えており、うっかりすると見過ごしてしまいそうだ。<br>
+			『OPEN』の木札がかかっている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			開いてんなら、気軽に入ろう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			そのうしろにそそくさついていく
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			からんからーん。　ドアを押すとアンティーク屋らしい細工が鳴る。<br>
+			中には店頭に飾るためのキャラクターの置物や、<br>
+			園芸用の古い飾りなどが飾られており、更に進んで行くと<br>
+			古書や食器、懐かしのおもちゃなどが並べられている。<br>
+			奥の棚にはリアルめのドールが多数飾られているのがわかるだろう。<br>
+			手のひらサイズのものから、子供サイズのものまで様々で、<br>
+			リアルな顔つきのものもあり、壮観だ。<br>
+			レジには一人、男が座っており、<br>
+			あなたがたを見ると「いらっしゃいませ」と僅かに顔を上げる。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			よう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………聞きたい事があるんだが、シグマドールってのは、これか？」<br>
+			と、ドールの棚へ視線を。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b>店主</b>
+			アダルトグッツ店ではない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ラブではない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b>店主</b>
+			「……！？　い、いえ！<br>
+			　そちらにあるドールはシグマさんの作品ではないですね」<br>
+			なんか完全にそっちの人が来たぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「取り扱いがあるんじゃねーのか。」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「シグマさんのはもう予約で2年待ちの状態なので……<br>
+			　今はもう新規は受け付けていないんですよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			店主がなぜか慌ててるのが、自分の顔のせいだとは思ってない。やましいことでもあるのかと思った柁原。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			かわいいな　自分の顔の怖さわかって
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……へぇ。そんなに。」玲子の体をもう一度みやる。<br>
+			「なぁ、こいつに見覚えはねーか？」　と店主へ。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「……見覚え　？　　　………？？？？？　え、　ええええええ　」<br>
+			「　な？！？！？！　　なんで？！？　」<br>
+			「ひぃ、ひいぃぃいっ！なんで人形が動いているんだ！どうして！」<br>
+			レジの中で背後の壁に張り付き、わなわな。顔が青くなってくる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「こいつは、シグマドールらしいな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			なんだこのひと　って顔しながら、叔父さんの横で口とんがらしてる
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「そ、そうだ　いやそんなわけない」　「ドールが動くはずないだろ」<br>
+			「なんで、なんで昨日売った人形が歩いてるんだ！？」<br>
+			「ひぇ、　ひえぇぇ　」泡でも吹きそう<br>
+			カウンターの内側でへよへよ……と半腰
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「だろ。魂が、ドールにぶっ込まれたみてーだよな。」この玲子がほんもんなら、だが。<br>
+			「で、誰に売ったんだ？」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			コワイ<br>
+			「う、うちの常連さんだよ、◯◯製薬の会長さんで<br>
+			　1年半前から、黒髪ロングでJKドールがほしいって予約をしていて……」<br>
+			「……で、シグマさんからその要望にぴったりの入荷があったから、<br>
+			　昨日お渡ししたんだ……」<br>
+			「いやでも僕が売ったのはドールだ、人間じゃない」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「◯◯製薬の会長さん」<br>
+			「おかねもちそうだった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「へぇ2年待ちなのに、ラッキーだったなぁ。」ぶっ殺すぞ。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「シグマさんは予約に沿って作品を作らないんだ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「その会長と、シグマサンとやらの連絡先と住所教えてくれよ。」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「…………おきゃくさまの個人情報は……ちょっと……」<br>
+			「シグマさんのはイイデスヨ」<br>
+			ソロ〜〜リ、動いてレジ横のメモにかきかき<br>
+			「こ、ここがシグマさんのアトリエ兼自宅ですよ……」ぷるぷる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「コイツの魂を人間の身体に戻さねーと、死体があがるんでな。」<br>
+			「個人情報とか言ってる場合じゃねーんだわ。」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「電話は引いてらっしゃらないから、行くしかないですけど」<br>
+			「ヒィィィッッッ」<br>
+			「僕ナニモワルクナイんですって！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「フン、死体が上がれば次は警察がくるかもな。」<br>
+			シグマの住所がかかれたメモを受け取る。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「そ、そんなあ………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			会長の住所は、ここでブン取れる感じのものではない、とPLは思っていいのかな。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			ぶんどるひつようがないものです
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だよなだよな。おっけー。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			たのしいから　って理由で脅すのは良い
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			楽しいから
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			ヤメてくださいよお！！！！！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			無駄（情報がでない）に、店主に睨みきかせてから店をでよう。<br>
+			「………邪魔したな。シグマだけで解決すりゃ、もう来ねーよ。」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「……ひ　ひぇ……」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「変態おじさんの住所もらってもね」<br>
+			だって穴ないんだもん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「その変態野郎が二度と手ぇ出してこれねーようにしたほうが良いんじゃねーか。」<br>
+			穴はしらんが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「黒髪ロングのJKなんていっぱいいるし」<br>
+			「思いっきり蹴ったからもう私は狙わないよ　タブン　」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			お店を出ようとすると、店主からたよりなーい声がかかる
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「あ……でも、あんたら…………<br>
+			　シグマさんちに行くなら気をつけて……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………　気をつける？　何にだ。罠でもあんのか。」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「最近、あの山にハイキングに行った人が行方不明になってるらしくて」<br>
+			「クマだって報道されてるが違うんじゃって地元のオバちゃんは言っててね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			山。そうか、住所が山の中なんだな。<br>
+			「………そうか。」禄でもねー事をしてるんだろ。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			そう。住所、めっちゃ山。とおい。4時間くらいかかる。<br>
+			「その時、隣に居たよっぼよぼのバアちゃんが　言ったんだ」 <br>
+			「あすこには人を喰う木があるって」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「人を喰う木？」
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			「いやあ、子供が山にはいらんようにってよくある話だとは思うんですけど」 <br>
+			「まあ、人が消えてるのは確かっぽいんで……」<br>
+			「…………おニイさんなら心配いらなそーですけど……」<br>
+			「いちおう………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……どうも。情報は有り難く頂いとくよ。」役に立ったなら後で礼くらいはする。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			やくにたつかなあ……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			からんからーん。店の外。<br>
+			手元のメモには<br>
+			人形作家「シグマエータ」という本名と<br>
+			郊外にある住所と道順が書かれている。<br>
+			近くまでは車やバスで向かうことが出来るが、<br>
+			途中からは森の中の脇道を徒歩で行くことになりそうだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			……玲子、どんな格好できてる。<br>
+			ミニスカで来てたりはせんよな……？？？？？？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			冬だからずぼんだなあ<br>
+			さむい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ドールの身体を見せるような格好ではない。動きやすい。<br>
+			駐車場に戻って、早速シグマの住所へ向かう。4時間だしな……、コンビニかどっかで食料の調達は玲子にさせる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おかいもの　する……<br>
+			柁原さん　目星
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			99だもんなあ<br>
+			れーこがなんか左腕をかばってるような、ぎこちなさを感じた。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………腕、どうした。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「　！？　」　びくう<br>
+			めがおよぐ　するう〜〜っ<br>
+			「……………………」<br>
+			「うごかなくなった……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「見せてみろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			はい、とも、差し出せない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			動かなく……　腕ひっつかもう。駐車場に向かってる途中だよな。<br>
+			気になる模様みたいなのが浮かんでるわけではない。<br>
+			時間制限的な。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			右腕は動いてる。<br>
+			ダウンジャケットぬいで、てろんって垂れてる左腕の服まくっても<br>
+			そういうものはない。<br>
+			でも、肩から下がてろーんってしてる<br>
+			ぶらんぶらん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「急がねーと、固まってくるのかもな。」で、最終的に完全なドールとなるのか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………かもしれない」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じゃ、車ぶっ飛ばす。食料は調達して車の中で昼飯。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			運転ふっていいよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 47 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おしい<br>
+			れーこいるからかやっぱりどこか安全運転だ<br>
+			あ、SANｃあったわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=85 【SAN値チェック】 (1D100&lt;=85) ＞ 69 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぜろだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			KPCは「もしかしてこのまま物言わぬ人形になってしまうのではないか」<br>
+			と不安をこぼす。<br>
+			その言葉はいやに真実味を帯びており、探索者とKPCは嫌な予感がよぎる。<br>
+			早く何とかしなければ……。（SANC0/1d2）<br>
+			<br>
+			だってさ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやな………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			アンティークショップを出て、山へ向かう。<br>
+			郊外の山に到着する頃には夕方だ。<br>
+			山道を車で上がっていくと、店主のメモに<br>
+			「此処から先は徒歩」という目印が但し書きされた脇道が見えてくる。<br>
+			広い砂利の駐車場に停まっている車は1台だけ。<br>
+			ひどく型の古いベンツだ。ベンツに情報はない。かんこの趣味だ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ<br>
+			車をおり、脇道を歩く。<br>
+			「……歩けるか。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			日本刀もっていこうか悩んでた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺は持っていく。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「左腕だけだもん　平気」<br>
+			じゃあ私ももっていく。片手で上手に振れる気なんてしないけど。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			一歩脇道へはいれば、夕方というのに夜のように暗い森が目の前に広がる。<br>
+			さわさわと森の中を通り抜ける風は生暖かい。<br>
+			さくり、さくり、草を踏み進む。<br>
+			進めば進むほど<br>
+			森に入れば入るほどに<br>
+			この森全体に見つめられているかのような……<br>
+			この木の一本一本にまるで目があるかのような、違和感を覚える。<br>
+			POW10との対抗ロールを2回
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 86 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 81 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			RESB(16-10） (1d100&lt;=80) ＞ 19 ＞ 成功<br>
+			RESB(16-10） (1d100&lt;=80) ＞ 70 ＞ 成功<br>
+			つよなんだよなあおれたち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だなぁ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんだか目眩のようなものを感じたような気がする。<br>
+			誰かが、何かが、自分に悪意を向けているような感覚が肌を撫でる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………木のおばけ、いるのかな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「見てるだけの奴なら、問題はねぇよ」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「そだね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			サクサクと山を登っていく。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			森を進むと、建物が見えてくる。蔦が絡んでいるかなり古い屋敷だ。<br>
+			人が住んでいるのかも怪しい雰囲気ではあるが、<br>
+			２階の一部の部屋にはぼんやりと明かりが見える。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ふぅん、……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「最寄りのコンビニまで一時間くらいかかりそう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原は速攻で勝手に家の中入ろうとするが、PLがとめようか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			いいよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			家の周囲に特になにもなさそうだな。チャイム的なものはある？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			庭のようなものはあるけど草ぼうぼう。<br>
+			手入れはされていない。<br>
+			チャイムあるよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			これ、ヤクザで来ない人いっぱいいるシナリオだと思うんでな、チャイムならさせよう。（柁原はドアを蹴る）
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｗｗｗｗｗｗｗｗ<br>
+			ビーーーーーーーッ　という古めかしい音が響くが、誰も出てこない<br>
+			（さあどうぞ）という顔をするKP
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			よし、扉を蹴って、開ける。<br>
+			CCB&lt;=83 【キック】……やっとくか。 (1D100&lt;=83) ＞ 78 ＞ 成功<br>
+			ガンっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ヤクザで来ない人いっぱいいるシナリオ　っていうか<br>
+			ヤクザじゃないひとのほうがいっぱい来ますね
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そうですよね＾＾＾＾
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			がちゃん！　って音を立てて鍵はこわれた。あく。<br>
+			すると<br>
+			結構な邸宅であることが伺える大きな玄関ホールがあなたを迎える。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			悪びれもなく部屋に上がり込む。玄関、何があるだろう。意外に広いな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			破壊としか言いようの無い音が響いたにも関わらず人の気配はなく、<br>
+			ここは電気すらついていない。<br>
+			窓から差し込む薄明かりがなくなったら真っ暗になりそうだ。<br>
+			長い廊下にはひんやりとした空気が漂っている。<br>
+			一階を歩けば、中庭をぐるりと囲む形で部屋が作られており、<br>
+			かなり広い作りであることがわかる。<br>
+			もちろん、2階への階段もあった。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>KP</b>
+			一階の探索可能箇所は　アトリエ・中庭<br>
+			二階もある
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1階ぐるっと見ていこう。先にアトリエから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			アトリエ<br>
+			その扉の先は人形を作るための工房が広がっていた。<br>
+			様々な工具や作業のためのものが雑多に置かれているのがわかるだろう。<br>
+			中には製作途中のドールも置かれており、<br>
+			ずらりと並ぶ等身大の人形はやや不気味だ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>KP</b>
+			【アトリエ探索箇所】大量の人形・製作机
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			大量の人形を、ガン見していく。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ガン見草なんだよな<br>
+			じろじろ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			メンチを切る…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			等身大の非常に精巧な人形たちが並んでいる。<br>
+			顔や髪はまだ整えられいないようで、素体の状態。<br>
+			つるりとした顔面はかなり不気味だ。<br>
+			不思議とどれも白シャツを着せられており、両手両足を縛られている。<br>
+			そうやって見ていくと、人形が並べられている辺りの近くの床に<br>
+			赤黒く掠れた魔法陣のようなものが描かれているのに気づく。<br>
+			近くには内蔵をえぐられ、腐り落ちたニワトリや動物の死骸が積まれている。<br>
+			なにかしらの悍ましい儀式の跡であることはあなたの目には明白だろう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			分かっていたが………ため息。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこはちょろちょろうしろをついてきています
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「いかにもってかんじ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			白シャツは玲子が着せられてたものと同じ？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おんなしにみえる！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			魔法陣について、オカルトか神話技能でなにか分かったりする？<br>
+			玲子はなんで捨てられたんだ……。失敗作なんか？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			みんな彼シャツきてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			彼シャツ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			んー魔法陣なあ　いまPCもPLも思ってるだろう事以上のことはわからんかなあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			了解！<br>
+			では製作机をみる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ここでわたし作られたのかな」<br>
+			「多分そうだよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだなぁ……」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「で、出荷されて、あの店主さんに売られた」<br>
+			「アブラギッシュ変態おじさんに」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			死んだ妻を蘇らせようとして、色々実験させてんかな。…と柁原は思ってる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこはしゃがんで人形つついてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「買われたのに、捨てられたのか？　お前……」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「蹴ったからだ　きっと。」<br>
+			「もしかしたら電源みたいなのがあって……あるの？　わかんないけど」<br>
+			「もっと大人しい子がよかったんじゃないかな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………………かもな。」金持ちだしな。高くてもいらねーもんは捨てるのか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「それはそれで……なんかちょっと　はらたってきた」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はは。イイ女　じゃなかったのかね。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			いい女はとおい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			製作机をガサガサ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			作業のための大きな机だ。布切れや材料が雑にぶちまけられている。<br>
+			そこにはたくさんの紙が散らばっている。<br>
+			必要なものをリストアップしたメモには、<br>
+			茶色のドールアイが２個必要であることや、長い黒髪　という文字が見える。<br>
+			めぼせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 9 ＞ スペシャル
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			デスクの上に置きっぱなしになっている一冊のノートのようなものに目がとまる<br>
+			『魂の束縛』という儀式に関して書かれていた。<br>
+			それは魂を用意した特別な容器に閉じ込める方法を記述したものであり、<br>
+			魂を抜き去ることで肉体をコントロールしたり殺したり出来るようだ。<br>
+			中には悍ましい儀式の手順や必要なものが書かれており、<br>
+			みているだけで気持ち悪くなってくる。<br>
+			（SANC0/1）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=85 【SAN値チェック】 (1D100&lt;=85) ＞ 9 ＞ スペシャル
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			見慣れてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			よくあるやつ、って思っている…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			儀式の手順は、さっき見た床の様子がまさにそれであった。<br>
+			【魂の束縛について】<br>
+			魂が囚われた場合、肉体は一日ごとに少しずつ死に近づき、<br>
+			魂は魂を封じた特別な容器に定着していく。<br>
+			封じた魂は蓋を開ける、容器を壊すなどすると解放され、肉体へ戻る。<br>
+			魂の抜かれた肉体は一時的に仮死状態となるが、<br>
+			その腐敗や老化を防ぐことは出来ない。<br>
+			そうやって製作机を見ていると、<br>
+			ふと机の下に跳ね上げ扉があるのに気づく。<br>
+			よく使われていたのかホコリ等は積もっていない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「容器を壊す？」　容器ってのは、ドールのことか？それとも別に何かあるのか。<br>
+			ああ、よくある扉だ。地下か？と思いながら開けよう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこは　なーに　って顔で叔父さんを見てる<br>
+			ぱかー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぱかー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			作業机の足元にあった跳ね上げ扉をひらく。<br>
+			よく使っていたようで、ホコリが舞い上がったりなどはしなかった。<br>
+			真っ暗で何も見えない。はしごだけが見える。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……ここで待ってる」　はしごおりれなさそうっておもった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子に頷き、おりていく。<br>
+			何も言わなくても、何かあれば玲子は大声で俺を呼ぶと思ってる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたは暗闇の中へと降りていく。<br>
+			まず気付くのは異臭。重たく淀んだ空気がこもっている。<br>
+			目が暗闇に慣れてきたとしても、なにか山のようなものがある<br>
+			としかわからない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			血の匂いかね。異臭。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			腐ったにおいだね<br>
+			血臭も少しはするかな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			真っ暗で何も見えないという感じか？　明かりをつける必要があるなら、スマホのライトつけるが。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぱっ<br>
+			光源を向ければ、そこには明らかに人間の骨が大量に積まれていた。<br>
+			ミイラがズタズタに引き裂かれたようなもの<br>
+			もうただの骨だけになっているもの<br>
+			……まるで、ゴミ捨て場だ。<br>
+			さらに奥へ進むと、ボロボロになったカバンや衣服<br>
+			様々な人の荷物が打ち捨てられている。<br>
+			中を見ても、個人を特定できるようなものは残っていないようだ。<br>
+			めぼせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 98 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あのう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はは<br>
+			玲子の身体がねーかは探そうとするな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あるのは骨や乾いた人間ばかりでフレッシュなかんじのはない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			フレッシュさはない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			人間ジャーキーみたいになってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じゃ、死体の山だなーと思って、戻ろうか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うんうん<br>
+			あ、もっかいめぼしていいよ　さっきのとはちがう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 77 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこのリュックみつけた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			リュック……、　はぁ拾い上げる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はぁってなんだよ拾ってくれよ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			わたしのおさいふ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			荷物だけ見つかってもなぁという、　はぁ　まあ干からびてねーならいい。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			荷物があるということは期待していいっておもおうよ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			では、1階に戻ってリュックを玲子にわたす。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「あ。　　……ありがとう　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ここにいたのは確実、とは思った。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			片腕ぶらーんさしながらも、んしょ、って背中にしょった<br>
+			「こんな山の中にまで連れて来られた覚えないのになあ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「だいたい、そんなもんだ」いつも都合悪い部分は記憶を消される。<br>
+			中庭にいこう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			てこてこ　ついてく
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			トイレいってくるー！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			中庭へ続くガラス張りの扉をあなたはひらく。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			あ　じゃあわたしも〜〜〜
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ただいまー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ただいまー
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			おかえりー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			中庭に植えられた木々がさわめき、<br>
+			頭上には、夕日に赤くそまった空が見える。<br>
+			中央には大きな木が植えられているが<br>
+			その樹木の周囲にだけ、他の草木が生えていない。<br>
+			その樹木の周囲だけが荒廃した砂地になっており<br>
+			まるで周りの栄養分を吸い上げて成長しているかのよう。<br>
+			青々と生い茂る様子は、なかなか不気味だ。<br>
+			そうして見ていると、<br>
+			木の太い枝に大量に何かがぶら下がっているのがわかる。<br>
+			風に揺られてギシギシと枝をきしませながら揺れているのは、<br>
+			<br>
+			　　　　　　　　　　人間だ。<br>
+			　<br>
+			十数人もの人間が腰に縄をかけられ太い枝に吊り下げられている。<br>
+			しかもほとんどの身体は干からびており、ミイラ化している。<br>
+			（SAN 1/1d5）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=85 【SAN値チェック】 (1D100&lt;=85) ＞ 87 ＞ 失敗<br>
+			1d5 (1D5) ＞ 2
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 85 → 83
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1D100&lt;=88 正気度ロール わたしもしよ（気分 (1D100&lt;=88) ＞ 96 ＞ 失敗<br>
+			だすじゃん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			人為的に人が吊り下げられているってことだよな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1d5 (1D5) ＞ 5<br>
+			だすじゃん
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 玲子 ] SAN : 88 → 83
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			でたなぁ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			そう。＜人為的<br>
+			CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 68 ＞ 成功<br>
+			だよねえ<br>
+			変なのひいてもめんどくさいしなあ<br>
+			ああ、じゃあこっちにしよう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたのすぐうしろ、玲子のほうから　音がした。<br>
+			日本刀が、地面に落ちる音だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			発狂よりも玲子はいやがっている
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			振り向く、玲子へと。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			樹を見上げて、目が揺れ　不自然に両腕が垂れているのがわかる。<br>
+			「……ぁ、　　……　」<br>
+			視線がゆっくりと地面の刀におちていって、しゃがむけれど　握れない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子の日本刀を、柁原が持ち上げる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			段階が進んだ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			しゃがんだまんま見上げた。<br>
+			　ごめんなさい、って言いそうになった口を真一文字にする。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			中庭から出る情報はこれくらいか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ううんぜんぜん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まだ出る。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			木にたくさん人間ぶらさがってんねんぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子には特に何も言わずに、ミイラをたしかめにいく。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			………………　ちょっと距離があく。<br>
+			叔父さんが木の真下に着く頃くらいに、走ってった。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			樹木へと近づけば、ぶら下がってるものものらがより克明に見える。<br>
+			サラリーマン、子供、女、男、さまざまだ。<br>
+			めぼせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 74 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			荒縄で縛り上げられ、木から吊るされたひとつの身体。<br>
+			その顔、服、だらりと伸びた目立つ黒髪。<br>
+			私服姿の玲子が吊るされている。<br>
+			ぐったりとしているが、それはまだミイラ化していない。<br>
+			どうにかしてロープを切ったり、梯子を持ってきたり、木に登ったり<br>
+			などなどの方法をすれば降ろせそうだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			技能は必要？刀でロープきるとか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			んとねえ、届かない<br>
+			技能はいらない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			高いんだな。梯子なぁ。登攀をためしてもいいが。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いいよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=45 【登攀】 (1D100&lt;=45) ＞ 22 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			たかいとこにいる<br>
+			えらだな<br>
+			柁原はきのぼりができる<br>
+			え　日本刀咥えていくんですか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			咥えてはいかんな……。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			紐、歯で噛んだりはしない<br>
+			　おいていく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一応、パンツにベルトつけてて、そこに固定はできる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そっか………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子のは置いていく。<br>
+			縄切るのに必要だと思うからなぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			よじよじ、上から縄が斬れる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんでそっか・・・が残念そうなのか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ただ単純に、下げ緒を噛む柁原さんを期待しただけだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗ<br>
+			枝に足引っ掛けて、ある程度高い位置まで登れば縄を斬った。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ざしゅ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子に登ってもらったほうが良かったと思っている。<br>
+			が、むりなんだよなぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			両腕うごかんからな<br>
+			どしゃ。　おちた。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1d6 (1D6) ＞ 4
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まー下で受け止めろとは言う。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			わらった<br>
+			うけとめ、め！？<br>
+			……こ、こい……！　って顔で　じゃあ下から見てた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			絨毯になってもらうくらいはする。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 5 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんか、毛布的なもんとか持ってきてもろて。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ほんきじゃん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えら…
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ばっちりうけとめた<br>
+			ノーダメージよこんなん<br>
+			「できた！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			自分の身体に責任をもった<br>
+			「よし」おりよう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			せめてもの<br>
+			「おもたい！」<br>
+			じぶんだよ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じぶんだな
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ばっちし受け止めたとはいえ意識のない自分におしつぶされて<br>
+			足がわたわたしている。<br>
+			「あーん」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子を拾おう…。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「大きくていいことなんてないよ……」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたが拾い上げた玲子（肉）は、身体は冷たく、顔は青白い。<br>
+			しかし僅かに息をしており、心臓も動いている。<br>
+			しかし何をしても反応がなく、<br>
+			まるで魂が抜かれてしまったかのような状態であることがわかるだろう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………しんでる？」<br>
+			1D100&lt;=83 正気度ロール (1D100&lt;=83) ＞ 90 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「生きてるな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1d2 (1D2) ＞ 1
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 玲子 ] SAN : 83 → 82
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しゃーねー、玲子背負う。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「いきてる」<br>
+			「…………………」<br>
+			おぶられる自分を見てる　　いいなあ　っておもった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんでや
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おんぶ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			室内に移動させて、温かい部屋に置こう…。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			どこもひんやりとはしているが、外よりは断然あったかい。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			アトリエのすみっこに置こう。<br>
+			まじまじ見てる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな。隅っこに。布とかあったらかけとく。<br>
+			中庭これくらいかね。2階にいくか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「寝てるみたい」　うん。行くならついてく<br>
+			わたしの日本刀もおいてっていいよ　わたしのとこに
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうな。置いていくか。隠すようにしながら。<br>
+			「急ぐぞ。」　2階へ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			しゅしゅしゅ<br>
+			階段をのぼっていく。<br>
+			寝室と書斎があるようだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			寝室からいこう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ベッドと書き物机があるだけの非常にシンプルな部屋だ。<br>
+			めぼせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 58 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			机の引き出しが僅かにあいている。<br>
+			というのも、そこに分厚い手帳が挟まっているからだ。<br>
+			中を開いてみるとどうやら日記らしいということがわかる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			読む。日記…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			【日記】<br>
+			妻が５年前に病で死んだ。<br>
+			私の作品作りを支えてくれた彼女を失った悲しみが癒えることはない。<br>
+			泣きくれる私に、深い森の囁きが……中庭の木の言葉が聞こえてくる。<br>
+			どうやら私に力を貸してくれるらしい。<br>
+			<br>
+			彼らの願いである「成熟」が成し遂げられれば、<br>
+			私に妻の魂を返してくれるという。<br>
+			彼らが成熟するためには、干からびた人間の肉が必要だ。<br>
+			私はそれを手に入れなければならない。方法を探さなければならない。<br>
+			<br>
+			（中略）<br>
+			<br>
+			この屋敷には前の持ち主の趣味で不思議な本がたくさん置いてある。<br>
+			魂を抜き去るための「魂の束縛」なる方法を発見した。<br>
+			なるほど、私の技術と合わせれば、魂を封じることなど容易い。<br>
+			彼らが成熟するまでの５年間、私は人形を作り続けよう。<br>
+			妻との幸せな日々のために。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」死を受け入れられねぇ奴ってのは、多い。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ちょうどうでもいいんだけど　このシナリオ作者<br>
+			〜〜なる方法を　の『なる』を全部『ならぬ』って書いてて……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あの木が成熟すれば、どうなるのかねぇ。<br>
+			「他のミイラも切り落としていくべきか？…いや、時間がねぇな。」<br>
+			こっちはこっちで、急いでんだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			あーなるほど。<br>
+			古い言い回し。っぽく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「帰ってから通報しておくよ」<br>
+			「警察のひとがおろしてくれるよきっと」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			そうそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………………………」サツかぁ　玲子がすんなら口ださねぇ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「………………」　　　<br>
+			「ちゃんと匿名ですって言うよ」　そうじゃない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「おう」<br>
+			そうじゃねーな
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			寝室はあとはふかふかのでかベッドがあるだけだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ベッドは特になにもない、でいいかね。<br>
+			はい。<br>
+			「本があるらしい、一応見に行く。」書斎へいこう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			てこてこ<br>
+			中に入ると、本棚がずらりと両側に並んでおり、<br>
+			窓際には机が置かれている。<br>
+			そこにはランプが置かれており、<br>
+			机に突っ伏している男性を優しく照らしている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おるんかい。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			外から光が漏れていたのはこの部屋だとわかる。<br>
+			白髪交じりの初老の男性だ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			熟睡……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			めぼせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			大人しく本を見よう。<br>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 42 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			男性が突っ伏している腕や顔の下に<br>
+			ひらいたままの本があるように思う。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			よしよし、覗き込む。<br>
+			取れんのか？　つーか、このまま拘束するか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			本の上につっぷしてるからみえない<br>
+			本を取ろうとする　拘束する　なんでも
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じゃあ、中庭から麻縄もってきて拘束するか。このまま殺してもいいが（柁原は）PLは話しが聞けるだろうと思ってる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ではあなたは荒縄を持って男を拘束しようと、触れた。<br>
+			その瞬間に違和感には気付くだろう。<br>
+			身体は硬直しており、動かない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”？」冷てーのか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うん。死んでいる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			男の状態を先に見れるか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			死体ごときのSANｃは省略するとして　見れるよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			死体ごとき
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			衣服は整っており、誰かに殺害されたようにも見えない。<br>
+			ペンを持っており、彼の突っ伏した机の上の、メモからデスクへ向けて<br>
+			黒い線が伸びている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			表情は、穏やか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			くるしそう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			メモを見よう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたは男をどかし、机の上を確認する。<br>
+			彼の下にあった本は革張りのかなり分厚いもので、<br>
+			見開いたまま置かれているページの左側には、<br>
+			挿絵として大きな木の影から現れた悪魔が人を食らう様子が描かれている。<br>
+			<br>
+			メモはその本の翻訳のように思う。<br>
+			男性は、どうやらその挿絵の悪魔について調べていたようだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど翻訳。英語技能はいらないと。優しい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			【翻訳されたメモ】<br>
+			ニクトティヤクトについて<br>
+			彼らは火を嫌い、暗き時間と場所を好む。<br>
+			おおよそ５年で成熟し、干からびるまで吊るされた人間の肉だけで育つ。<br>
+			彼らは木立の一部となり精神を結合して、物事を共有する。<br>
+			また、催眠によって迷い込んだ者を惑わせる。<br>
+			<br>
+			あなたは、怪しい書物から<br>
+			「ニクトティヤクト」なる存在について知ってしまった。<br>
+			<br>
+			（SANC 0/1d2）《クトゥルフ神話技能+2%》<br>
+			何語ってかいてないんだよねえ　ラテン語じゃない？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【SAN値チェック】 (1D100&lt;=83) ＞ 93 ＞ 失敗<br>
+			1d2 (1D2) ＞ 2
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 83 → 81
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			またいらんことを知ってしまった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ため息…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			部屋は明かりがついたまま、他に目につくものはない。 <br>
+			妻に先立たれた人形作家が、既に事切れていたというだけだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……そのひとがシグマさんだよねきっと」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだと思うが……」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「しんじゃってる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			机の本は、これだけか？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「生きてたら私を戻してくれたのかなあ」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そんだけ　この部屋もこんだけ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「余計なモンに手ぇだして結局殺されてんじゃねーか。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ただの心臓発作かもよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………そうだったらいいがな。」５年で成熟するらしいが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ただなぁ…<br>
+			日記が「妻が５年前に病で死んだ。」「５年間、私は人形を作り続けよう。」って、最近の日記じゃねーのかと思うが。<br>
+			妻なくなってんの5年前だしなぁ。最近、知ったみたいな書き方が分からん。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そこたぶん作者の視点漏れなきがしますね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しかしあの地下やらミイラみると、最近だけじゃねーだろって気がする。<br>
+			視点漏れ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			【シグマドールについて】<br>
+			シグマドールとは人形作家「シグマ」によって作られた人形のシリーズである。<br>
+			一部でカルト的人気を誇っており、一時期は製作を中止していたが、ココ5年ほどでまた作品が世に出回り始めた。<br>
+			とか見るとたぶん、5年前からやってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だよなぁ。<br>
+			たぶん、日記の書き方がおかしいんだろうな。<br>
+			妻が５年前に病で死んだ。　→　最近死んだばかり。<br>
+			なのかなー。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			たぶんそう、それ、その一文いらないんだとおもう<br>
+			5年前の日付
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だね。了解！<br>
+			この家、他に見れるところはないのかな。　
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ない！<br>
+			どこでもみてまわれるけど情報はない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			無かった……。　
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おだいどことか見ると、たべものはいってるよ<br>
+			腐ってない<br>
+			外に出てる食パンもカビてない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「封じた魂は蓋を開ける、容器を壊すなどすると解放され、肉体へ戻る……らしいが、　容器ってのがなぁ。その身体の事言ってんのかが判断できねぇ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おめめぱちぱち<br>
+			「……でも、わたし、玲子だよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「だよなぁ。」<br>
+			「身体壊して戻れるほど単純とも思えねーから。」<br>
+			食べ物は買ってきたんでいらんな……。他にいくところ……。<br>
+			「容器とやらを探すか、他の方法を見つけるか…」<br>
+			蓋ってなんだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………でもわたし、魂の束縛ってやつ、されてるんだよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「多分な。」知らんが、そうだろうな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ふた……」<br>
+			「ふた、どっかについてるのかな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子の蓋……。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			玲子の蓋　草
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			草<br>
+			玲子の蓋がぱかっとあいて、魂ふぁ〜〜〜〜ってなったら面白いことになるが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「着替えたときはなんにもなかったとおもうんだけど………」<br>
+			そう……なんにも……………<br>
+			「せなかみる？」<br>
+			「めくる？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………………」馬鹿か、とは思うが。見るかぁ……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ぴょんぴょんしてリュックと上着はぬいだ<br>
+			腕は相変わらずだらーーーーんとしている
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			背中めくるか………　馬鹿かよと思いながら。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「めくっていいよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぺらっ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			せなかむけた。　ぺろーん　なんにもない。白い。火傷痕もない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			つるっつる　だな
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			つるっつるだ　　「あった？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			蓋あったらびっくりする。<br>
+			「ないな」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ないかあ」<br>
+			「………………………」部屋の床に落ちてる上着とリュックを見てる<br>
+			「……着せて……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「束縛すんなら、解放する方法もあるんだろうけどよ。」本棚何もねーんだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ねーんだわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			上着を着せてやる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			よいちょよいちょ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			解決されてねーのは、木と、ニクトティヤクトだが。<br>
+			「ニクトティヤクトってのがあの木なら、焼いとくか。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……まあ、ボスっぽいかんじはするよね　あの木」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「原因がアレならな。魂の束縛とやらは別な気もするが。」<br>
+			どの道あの木は放置できねーし、焼くか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そしたらそうだなあ　ん〜<br>
+			目星絶対成功するからなあ<br>
+			ただのフレーバーダイスだしなあ〜<br>
+			追跡とかにしようか　のびしろがある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			伸びしろ…<br>
+			CCB&lt;=17 【追跡】 (1D100&lt;=17) ＞ 41 ＞ 失敗<br>
+			むりだろ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いいのいいの　灯油はみつかる。ストーブ用かな。<br>
+			でも、隣にちょこちょこついてきていた玲子の様子がまたおかしくなった。<br>
+			かくん、ってなって　壁に斜めによりかかってる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……叔父さん……　みぎあし、曲がらなくなった　と　おもう」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			炎の精の召喚ができてしまう柁原だが、炎と、フォーマルハウト星が地平線の上に出ている夜じゃないと無理。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			状況が揃うかクソがーーーってやつな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……そうか。焼こうぜ。」　灯油を持ち、中庭へ向かう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			フォーマルハウト星ってなんだよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			ぴょっこぴょっこ　びっこひきながらついてく。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			おほしさまのなまえじゃないの？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			それはそうだろうが。どれだよ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			どれかだよ　かしこいひとはわかる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			中庭へ移動して、灯油を根と幹に撒き散らした。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			天文学技能とかあれば分かるのかね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			離れたところで見てよう。<br>
+			この足じゃあ、火ぼわーってなったら逃げられない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			びっちゃびっちゃ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			みなみのうお座のα星…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうだね、いるとおもうよ天文学
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			もうほぼ夜だ。周囲は暗い。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			先に玄関に、玲子（本体）おいとこ。<br>
+			で、煙草に火つけたあと、やや離れたところから放り投げる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			さわさわと樹木の葉が擦れるおと。<br>
+			それを揺らす風が、灯油の匂いを巻き上げる。<br>
+			そして<br>
+			放たれたちいさな火が、地面を這った。<br>
+			枯れた人間もろとも炎にあぶられていくそれが見える。<br>
+			火の手がまわれば、中庭を囲む壁がうっすらと赤色を帯び<br>
+			ごう、と空気が渦巻く音が聞こえる。<br>
+			が、燃え落ちるには時間がかかるだろう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「あんなおっきなものが燃えると、けっこう熱いね」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたは気がつく。<br>
+			そう話しかけている玲子の顔から、表情が消えていることに。<br>
+			マネキンが声を発し、あなたについてきているような気色悪さを帯びる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「叔父さん、どしたの？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「どうしたの、はテメェだ」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「………」　ちいさく頭が傾いた　が、表情は変わらない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ……、催眠にかかっている可能性も考える必要があるんだよなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「わたし、このまま歩けなくなっちゃうのかな……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうかもなぁ。このまま何もしねーと。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……だよねえ」<br>
+			「それは、……やだな」<br>
+			「ふた、ないけど」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「無かったな。」轟々と燃え上がる炎をみあげている。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………」わたしは俯いた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			お屋敷の情報はほぼぜんぶ<br>
+			地下の目星はいらんやつです
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			このまま木は、焼かれて終るだけ？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			そのうち燃え落ちるとおもうけど、たぶん朝くらいまではかかるんじゃないか<br>
+			玲子に変化は訪れない。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そんなにかかるんか。<br>
+			他の場所にいくべきかー
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			人間何人もくくりつけられるでっかい木だ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			人間はこんな温度じゃ焼けづらいだろうな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			だろうな<br>
+			樹木も乾いてるわけじゃないし。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			他に行く場所、あるか？　◯◯製薬会長か？　いらんのだろ…。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			人間ちゅうちゅう吸ってる木だもん　げんきよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			ここから帰ったらどんなにしろシナリオエンドです
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子を割れってことか……？<br>
+			ほかは、催眠がかかっている可能性。<br>
+			できること、なぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おめめぱちぱちぱち……　は、まだかろうじてするな<br>
+			おにんぎょさんのおめめぱちぱち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			目と、黒髪　は……蓋　いやぁ。蓋か？　これを蓋っていっていいのか微妙。<br>
+			しかし、シナリオに容器がなければ、封じられてる場所はドールしかでてないんだよなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おめめぱちぱち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えぐれって言ってくる……<br>
+			蓋って思っていいのかの判断材料が特に無い。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ゆってないよお！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			妻の写真、なかったなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			どうするのかなあ　って　KPC玲子は見ている<br>
+			ないねえ　妻は動機でしかない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			必要なものに、茶色のドールアイが２個、長い黒髪って、妻がそういう見た目なんだと思ってたんだよなぁ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこの立ち絵拡大してごらん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			茶色か？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			茶色だよ<br>
+			あれは玲子人形つくる用のメモだなあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ？　玲子用なのか。他のドールは違う。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			転がってた他のいっぱいのおにんぎょさんはみんな頭つるつるだったね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			妻に似せるために、全て茶色のドールアイと黒髪でやっていくんだと思ってた。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			俺？　俺出るんすか？<br>
+			シグマさんの作品はきまぐれで、<br>
+			オーダーがあったものを作るってわけじゃないんです<br>
+			シグマさんが作りたいものを作って、それに合う予約があれば売る<br>
+			そんなかんじですよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			うん。なので、全て妻（の要素）似なのかと。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			男性ドールも人気めっちゃあるんですよね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうなんか……。
+		</p>
+		<p class="player p6">
+			<b>店主</b>
+			こないだなんか褐色タトゥーのいかついメンズでしたよ<br>
+			その前は〜〜すっごい痩せた、今回の女の子みたいな黒髪の男<br>
+			いやあ、毎回作風違うのにどれもまるで生きているかのようで<br>
+			すごいですよねえ〜〜〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まぁ、妻の魂蘇らせるだけなら、妻似にする必要はないな。そういう、妻ばかり追いかけてる系の変態かと思っていたが違うと。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うん　変態ではあるかもしれんが。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			変態は変態だった………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			人形作家なんてみんな変態だとおもってる（暴論）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやな（暴論
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			1/1ドールだぞ　きがくるっとる（みどりまるさんになんてことを
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんてことを………<br>
+			なら後はこの家でできるのは、容器をどうこうするしかない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			穴あけるか……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おめめぱちぱち<br>
+			※べつに目を抉れとは言っていない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わらう<br>
+			はぁ……ため息をつく。　どうやら、催眠にかかっているわけではないらしいということを、メタで把握した。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			どうする？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「玲子、やっぱりその身体が容器だと考えて試すしかねーな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………ウン。　いいよ　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			その身体は痛覚があるんだよなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			さむい、とかは言ってた<br>
+			「大丈夫」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			PLはね、目をえぐるの大好物ですよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「叔父さんなら、だめでもべつに」　「とか、言うと怒られそう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………フン」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			叔父さんは玲子の目ぐじゅってしない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「どこを、どうされてぇ？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「えっ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「テメェの身体だろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「そう言われると……」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			かじはらも好きだが、玲子のは別に…っと思っている。やってもいい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「……………まようなあ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			このコミカルなタイトルで、えっちなことさせられると思いませんでした＾＾＾＾
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「おかあさんと、おなじがいい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おかあさん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			玲子の母、どこを刺したとか具体的にあったっけ。なんか考えた気もする。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「刃、いたんじゃうかな」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			かんこはおぼえてるぞ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだな……。硬ぇーよな。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			随分前に考えたよな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			すんごくゆっくり、傷が最小限になるように、胸（心臓）刺した
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そうだったなぁ<br>
+			柁原も、どこ刺したとか覚えてねーだろうな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			それ、10歳はじーーーーーーーってみてた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「糞ガキ、　母親が嫌ぇだったろ。なんで同じがいい。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……あのひと、微笑ってたから」<br>
+			「しあわせそうにみえた」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「テメェは今、不幸か？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ううん」<br>
+			首がぶんぶんてする　表情はないけど。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「なら、何故幸せにみえたっつー死に方を求める。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「羨ましいなっておもったから」<br>
+			「おかあさんは不幸だったの？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……俺ぁ、あの親を”殺す”為に刺した。的確に。<br>
+			だがよ、俺は今テメェを殺す気で穴開ける気はねぇ。それは分かってるだろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……ウン」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「確実に殺す箇所を、何故今、刺されてぇ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「でもこのままだったら、喋れもしなくなったら」<br>
+			「そのまんまな気がして」<br>
+			「……それなら、ころされるほうがいい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			もし、この糞ガキを殺すなら、あんな楽に死ねる殺し方するだろうかと考えて、しねぇだろうなと思う。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			しねえのかよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……保険か？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ほけん？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「万が一判断ミスってた時の為に、楽な殺され方をしてーと。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ん………　　ちょっとちがう」<br>
+			「2回目がもしないんなら、最初から悔いがないほうがいい」<br>
+			「あと、………指ちょっとずつとか、ヤダ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			喉を鳴らし、嘲笑った。「ヤクザじゃねーんだから、指つめる必要もねーだろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「指なら殺すとは違う　死なない。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺されてぇというのなら、まず自分で自分を抉ってみりゃいいと思うが、思うだけだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			もう左足しかうごかないのよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			始末をつけるなら、片足だってヤれるだろうに。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			投身自殺もちょっとむりかな……のぼれないかな……柵を……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……そうか。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「でもなんでもいいよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			甘ぇが、それでいい。そういう風に生きろと思う。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「指ちょっとずつ以外なら」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			日本刀を鞘から抜き取り、玲子の前に立つ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			はい。と言わんばかりにすわって目を閉じた。<br>
+			膝立ちかな　うん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			甘ぇな…。コイツはそれでいいが、その隣に立たされる自分が嫌になる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			タピるよかマシだろ？！？！<br>
+			AVに出るよりかもマシなはずだ！<br>
+			妙なファンもつかない！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			唇を片方上げたまま、煙草を咥えた。火ぃつけて、煙を吸って。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			は〜〜〜〜〜〜〜〜〜スケベだな〜〜〜〜〜〜〜〜<br>
+			オニーーーーーサーーーーーーーーン
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			動かない獲物なら、両手も必要ねぇ。刀を握る右手を持ち上げて、鋒を心臓へと向けた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			ﾝﾝﾝﾝﾝﾝﾝﾝﾝ<br>
+			柁原侑司ーーーーーーーーーーーーー（推
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			悔いがないほうがいいと言いながら、死を考えている愚かな餓鬼の心臓を、……その、思考を、一度、ぶっ刺して、グチャクチャに溶かしてしまいてぇ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			ﾝﾝｯ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			と、人形の左胸を、軽く、突いた。　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			描写ふくめ好きにしていいよ……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			数寸、突き刺した後にぐちゃりと抉る。母親にはしなかった事だ。<br>
+			穴をこじ開けるように、刃を回転させた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			肉に突き入れる感覚も、吹き出す血もない。<br>
+			ぎちりという人体にはありえない音を立てて刃はめりこみ<br>
+			捻られた場所から、全身に罅が入ったのが見えるだろう。<br>
+			次の瞬間、　　　ガシャン、と音を立てて玲子の身体は砕け、崩れた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			はぁ〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ということで区切り良いので夜休憩！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			おう！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			へっへっへ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			えっちシナリオなんて聞いてない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			えっちやろ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			タイトル〜〜〜〜！！？？？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこ　これすきです
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			って思ったな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			わりとまともでしょう？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			真っ当過ぎてびびってる。<br>
+			タイトルなんでこれにした。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ただのギャグシとおもっただろ！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			思うわな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だから部屋もこんなですよ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			かわいそうに。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいそうに……<br>
+			これなら柁原でも大丈夫だなって
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			くとぅるふ、すぐそういうことする〜〜〜
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			むしろ市ヶ谷さんだとびみょうだなって
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			若は若で、おいしいけども。ちょっとなぁ、あいつ今メンタルがチリだから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこ殺さすのはちょっとな　かわいそうだなって
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			せやな。<br>
+			殺すなら、まじで、殺したいってなったときに本番させてやりたいな。地獄だが。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぽかならもっとHappyにこれをやれるPCが<br>
+			オニーサンといるんじゃなかろうかとおもう
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			せやな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だよな〜〜〜〜〜〜〜〜〜<br>
+			せやよな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			だなぁ〜
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だからまあ　叔父さんが来て正解なのだよ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そやな……それはそう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			んっふっふ<br>
+			ヤクザで来られるしなりおですよ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			若は今、メンタルがだいぶ駄目です。やさしくしないと壊れちゃう。<br>
+			ヤクザでこれるなぁ<br>
+			楽しいから、誰かつれていこーって思う。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あのおとこはほんとやべーので
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			四郎とか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うんうんうんうん
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			やべー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だろおおお？？？？<br>
+			明日から、牧がHO4ちゃんにひろってもらいます<br>
+			そしたらつぎは、HO4ちゃんをチーフがひろって
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			これ、ソプHO1でアイツつれてってもいいな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			さいごはチーフをHO3がひろいます
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ほぉ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこ庭師班そんな予定になるといいなって<br>
+			さいごいがいは決定してる
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			庭師にはあいそう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			にあうよ　わりと受け皿ひろくとれるシナリオとおもう
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ソプHO1は、とみんぐさんがやってなかったら誘ってみよう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あ<br>
+			ごめん、もうやっちゃった
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			あ　お？　そうか。<br>
+			じゃーむりだな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かいまほで……
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			なるほど。<br>
+			田辺とやるのに軽くて良さげって思った。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			田辺めっちゃふつうにわあいってぶっこわすきがした<br>
+			漣せんせいどうすっかな<br>
+			田辺ぶっこわしていいよって言われたら　どうするのかな<br>
+			かんこいいえがおになっちゃった
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			うん。自陣HO1の場合は、そのわーいで殺されるくらいがちょうどいいねん。強いから。<br>
+			ばどま………は、どうかな。ふふふ。楽しそうではある。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あ、でもばどまもあれだ　あ〜<br>
+			来年、鬼魔女てんち3人でわいわい幽霊拾おう　っていってる
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			やる予定がある？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			もう茶番よ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			あーでも予定入ってるなら駄目だな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うむ　すまない　妄想ばかりが<br>
+			オニーサン　加賀さんあたりのーまーくです
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			他の良いシナリオをさがそう。<br>
+			了解ｗ<br>
+			柁原と若なら、わんちゃん。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			アブラギッシュなおじさんにはあはあされるの？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			もしくは、都市伝説課
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			叔父さん？？？？<br>
+			はあはあされるの？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はぁはぁはされないんで、別の方法で・・・
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はあはあされてください
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			それはむりがあるな…<br>
+			都市伝説課はハァハァされていいやつ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			都市伝説課でおゆき
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			メンタルが神代並に薄っぺらいのつくった。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいもんな後輩ちゃん<br>
+			かみしろくん〜〜〜〜〜〜〜<br>
+			にあう〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			よわよわシートをつくったからね。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			やっぱ四郎だな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			四郎だな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			四郎よ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			年末年始あたり、狙おう四郎を。<br>
+			拳銃でな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			狙ってほしい　そしてログをくれ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			撃ってもらおう。<br>
+			ね。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			こぶしでもいいぞ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			HO3だから…拳銃まだびびってるから。<br>
+			誘ってみる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわゆ<br>
+			はあ〜（いいえがおになる
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			いいえがお〜〜〜
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			それじゃあよる　21時？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はい！<br>
+			21時に〜
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はい！じゃあそれで<br>
+			また〜
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ありがとー！またのちほど！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ﾉﾉ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			もどり！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ただいま<br>
+			じゃあいそいそと再会しよう
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はーい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いまさ、玲子（肉）のほうは玄関にあるんだっけ？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			うん。玄関の内側にある。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いまここは中庭　OK
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			OK。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			砕け散った身体の内側は空洞だったようだ。<br>
+			崩れた身体の上から頭が落ち<br>
+			もとより表情のなかった顔が、土の上に転がる。<br>
+			ふわりと、その崩れた破片と頭へ<br>
+			まとわりつくような青白い光が湧きはじめる。<br>
+			それは何かを探すように地面を履いながら、ひとかたまりに集まってゆき<br>
+			ゆっくりと地面を這う。<br>
+			のろり、ずるり。伸縮しながら移動していくさまは、まるで巨大なナメクジだ。<br>
+			屋内へと繋がる扉の下の方にはりついてる<br>
+			うご……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			這う光についていく。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ちょっとずつちょっとずつちいさくなってる<br>
+			しばらくすると、扉の前からなくなった。<br>
+			扉あける？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			開ける…。玲子の身体は、扉の内側にあるんだが、そこにあるまま、動かない？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ん？　いま中庭→屋内の扉のつもりだったよ<br>
+			玲子の身体は玄関の前なんだよね？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。まだそこだな。開ける。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あけるとちょっと先に青白いの、いる。<br>
+			ずるずる廊下が薄く光ってて、ちょっとちいさくなった気もする。<br>
+			でも玄関に向かってるっぽい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ついていく。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			人の足よりだいぶゆっくりな速度で、それは玄関にたどり着き<br>
+			青白い顔と、眠ったように閉じたまぶたの身体をつつむようにまとわりついた。<br>
+			ゆっくりゆっくりその光は薄くなっていく。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「………………ん、」　唸った。<br>
+			瞼も唇もバリバリかっていうくらいひっついてて、あけづらい。<br>
+			「………ぅわあ！　」　　ばっ<br>
+			1D100&lt;=82 正気度ロール (1D100&lt;=82) ＞ 90 ＞ 失敗<br>
+			1d4+1 (1D4+1) ＞ 4[4]+1 ＞ 5<br>
+			出すじゃん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……どうした、急に」
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 玲子 ] SAN : 82 → 77
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 82 ＞ 失敗<br>
+			えらだな<br>
+			「　っは、　　あ　　ぁ、　　ぁ　」<br>
+			目がこれ以上ないくらいにひらいて、　でも、叔父さんがみえたし<br>
+			声がきこえた<br>
+			急に吸い込んだ空気に噎せて咳き込む。<br>
+			ちょっと震えてる　「……死んだかとおもった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………………」何言ってんだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「一瞬……なんかお迎えみたいな真っ白いのが来た」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」白いの？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			自分のえりぐり引っ張って中を見る。<br>
+			「あ、手うごいた」<br>
+			わきわき
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			乳はやわらけーか？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			両手で自分の首もちあげようとした　とれない<br>
+			おっぱいは……　さすがに……見られてたらしない…かなぁ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			見られてたらしないｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			右足の動作チェック　よいよい。うごく。<br>
+			ふらふら立ち上がる。<br>
+			CCB&lt;=88 こぶし (1D100&lt;=88) ＞ 14 ＞ スペシャル<br>
+			よし<br>
+			「戻った、　もどった？？？　さっきのわたしどうなった？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……割れたな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「そっか」　　「……たぶん、もとどおりだとおもう」<br>
+			「背中すっごい痛いけど」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうかよ…………」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………ありがと！」<br>
+			ばんざい！伸び。のびる。　うううーーーー！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「何に対する礼だ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「元に戻そうとしてくれた」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………生きてるからな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			しゅっってしゃがんで日本刀のバッグ持つ。<br>
+			チャックあけて中身確認。あるある。<br>
+			「明日でいいやってしてたら、今頃動けなくなってそう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだろうな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「わたしの身体、まだいきててよかった」<br>
+			「戻る場所なくなってたら、どうなってたんだろう」<br>
+			「……やだな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「あのまま、人形になって終わりだろうよ。」知らんが、そんな感じがする。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「いつか壊れるまで、ずっと死ねないまんま……？」<br>
+			「こわい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「さあな、人形のまま意識があんのか、魂とやらまで停止すんのか、分からんな。」<br>
+			「………まあ、普通に考えりゃ」<br>
+			「生きている間、魂なんてのは、肉体とセットだろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……ふつうはね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……肉体が死んだら、この世にいられねぇんじゃねーか。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「そっか」<br>
+			「……そうだと、いいなあ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ああ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あそこにぶら下がってたひとみんな、どこかで人形になってて<br>
+			なんにも言えないまま誰かの家にいるのかもって思ったら怖くなってた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「世界の理を歪めちまうモンなんてのは考えてもしかたねーよ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「…………うん……」　襟ひっぱってまた服の中見てる<br>
+			さすさす。左胸をなでた。<br>
+			「帰る……？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「あぁ、帰るぜ。ここに用はねーよな。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「わたしはなんにもないよ」<br>
+			「リュック、あるし　日本刀、あるし」<br>
+			「……お風呂は家までがまんする」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう、と頷いて　帰ろう。ぁ”ー………　指紋がべったべたに残ってんなぁ。<br>
+			家ごと燃やすか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			わあ<br>
+			いいよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			死体にも指紋ついてるんで、警察なんてのは人智の及ぶ範囲でしか捜査しねーしよ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			てつだう！（放火を）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			家に灯油を撒いて、放火しよう。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			びっちゃびっちゃ　なるほど……証拠隠滅……って顔しながら
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			火を放り投げる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			おといれ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一応、山火事にならねーかだけ軽く確認はして
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			いってら！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			証拠隠滅して帰ろう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			お散歩から帰ってきてつめたいおみずくいーーってしたら<br>
+			ぽんぽんしんだ<br>
+			じごうじとく
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			よちよち。<br>
+			あっためて
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			いいかんじにごうごう<br>
+			ずらかるぜ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おうよ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			屋敷から出て、ほっそいみちに入るか〜ってあたりで<br>
+			背後から　　ドオン！！！！　　ってどでかい破裂音が聞こえた。<br>
+			屋敷の一部がふっとんだ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「な、なんかあったのかな……」<br>
+			びっくりしたあ　って顔でふりかえった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			火事にならねーなら別に良い。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたたちは火の手が拡がる屋敷を後にする。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……粉々に吹っ飛んじまえ」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「あれの他にもろくでもない本ありそうだもんね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「だろうな。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			時刻は既に夜。中庭の火柱が明るかったのも<br>
+			車を停めた道へ戻ろうと獣道へ足を踏み入れれば届かない。<br>
+			<br>
+			強い風がふき、あなたたちは思わず目を閉じた。<br>
+			　
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			車ぶっとばして、適当にまたコンビニでも寄って帰る。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			次に目を開けると、森は様変わりし、<br>
+			周りを完全に森に囲まれているのに気付く。<br>
+			山道へ続いていた帰り道も、屋敷へ戻る道も見えなくなっている。<br>
+			はっは<br>
+			すんなり帰れると　おもうなよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぁ”？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			前後、どちらを見ても同じ細道が延々と続いているように見える。<br>
+			ガサリと何かが動くような音がして<br>
+			そちらを見れば<br>
+			”それ”は木々の間からあなたたちの前にゆっくりと姿を現した。
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			おおよそ２メートルほどもある痩せこけた身体。<br>
+			長く尖った頭、飛び出た鋭い歯……暗闇に光る赤い目。<br>
+			そして闇夜に巨大なかぎ爪が反射している。<br>
+			クマにしてはあまりにもかけ離れている、人外のバケモノ。<br>
+			それらが10も20も、木々の間からあなたたちを追い詰めんとばかりに<br>
+			にじり寄ってきている。<br>
+			あなたたちは集団で姿を現した「ニクトティヤクト」を目撃する。<br>
+			（SANC 1/1d10）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=81 【SAN値チェック】 (1D100&lt;=81) ＞ 77 ＞ 成功
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 81 → 80
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1D100&lt;=77 正気度ロール がんばれよお (1D100&lt;=77) ＞ 58 ＞ 成功<br>
+			えらいえらい
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 玲子 ] SAN : 77 → 76
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			じり…………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”ー………」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			それでもまだれーこよりちいさい……<br>
+			どうしようかな　４つくらいにするか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうか。成熟し終えてたからかねぇ。木燃やしても意味ねーってことか。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			ステ次第……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			彼らはひそひそと何かをささやきあっている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			たいしたことないんだわ<br>
+			HPだけはあるけど
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			2+1d3 (2+1D3) ＞ 2+1[1] ＞ 3<br>
+			え〜　しょうがないなあ　じゃあ特に前に居るのが3体
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しょうがないってｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			戦闘シではないので、逃げられるんですけど<br>
+			せっかくなのでぶん回していってくれよ！というきもち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだよな。殺すつもりある。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いやほんま5体でもいけるやろおまえらのステなら<br>
+			っていうくらいなんだもん<br>
+			じゃああれだな　ダレるからHPちょっとへらして4体にしよう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			yada<br>
+			いっしょじゃん　きいー！<br>
+			1d100 (1D100) ＞ 76
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			1d100 (1D100) ＞ 7<br>
+			やるきやん<br>
+			それじゃーはりきっていきましょう<br>
+			戦闘Rです！<br>
+			4体転がしたら　こわ……　って感じで全員去ります
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			今日は日本刀でいくつもりだが、<br>
+			HP高いのか。太刀のほうがだれない？
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			ううん　いけんじゃないかな<br>
+			人間くらいしかない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			おｋ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おうよ。日本刀に手をかける。抜刀。<br>
+			CCB&lt;=98 【居合】 (1D100&lt;=98) ＞ 76 ＞ 成功
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 55 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d10+1d4 【日本刀ダメージ】 (1D10+1D4) ＞ 1[1]+4[4] ＞ 5
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			腕が一本落ちた　ざすっ<br>
+			ギ……ギギギ……　おのれーー<br>
+			CCB&lt;=35 かぎ爪　やりかえすぞっ (1D100&lt;=35) ＞ 17 ＞ 成功<br>
+			えらか？？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらいなぁ
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			35出ただけでえらいわ<br>
+			あ、タゲは柁原さんです
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お。そうか。<br>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 29 ＞ 成功
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			やりかえすぞという　つよいこころ<br>
+			まあ　ですよね<br>
+			スンとした<br>
+			ではいまのがA　つぎB<br>
+			CCB&lt;=35 催眠 (1D100&lt;=35) ＞ 77 ＞ 失敗<br>
+			CCB&lt;=35 催眠　C (1D100&lt;=35) ＞ 74 ＞ 失敗<br>
+			CCB&lt;=35 催眠　D (1D100&lt;=35) ＞ 53 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			催眠…
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			確率論　とは
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=48 居合ーーーーーーー！ (1D100&lt;=48) ＞ 69 ＞ 失敗<br>
+			ふえん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一回成功したからそんなもんだ…
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			にほんとう……ぬいた……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】Aへ (1D100&lt;=99) ＞ 59 ＞ 成功
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 24 ＞ 成功<br>
+			えらいわ<br>
+			A優秀がすぎんか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらかー
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=35 かぎ爪　やっぱり柁原にしよう　俺の腕を・・！ (1D100&lt;=35) ＞ 82 ＞ 失敗<br>
+			はい<br>
+			x3 CCB&lt;=35 催眠 #1<br>
+			(1D100&lt;=35) ＞ 72 ＞ 失敗<br>
+			<br>
+			#2<br>
+			(1D100&lt;=35) ＞ 5 ＞ 決定的成功/スペシャル<br>
+			<br>
+			#3<br>
+			(1D100&lt;=35) ＞ 7 ＞ スペシャル<br>
+			ほう<br>
+			ｃとな<br>
+			まず7のほうから処理しよう　POW10との対抗どうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 46 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			RESB(16-10) (1d100&lt;=80) ＞ 34 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｃのほうはじゃあ　半分で<br>
+			目標値45と　40になるな
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			神社<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 55 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 88 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 50 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 38 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 88 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 5 ＞ 決定的成功/スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 63 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 3 ＞ 決定的成功/スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 9 ＞ スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 35 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 10 ＞ スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 8 ＞ スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 48 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 18 ＞ スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 22 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 19 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 95 ＞ 失敗<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 4 ＞ 決定的成功/スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 47 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 70 ＞ 成功<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 13 ＞ スペシャル<br>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 98 ＞ 致命的失敗
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			RESB(8-10) POW対抗こうか？ (1d100&lt;=40) ＞ 98 ＞ 致命的失敗
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 49 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			うわああああああああん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 53 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			叔父さんはえらいなあああああああ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子？　いやしかし失敗やで柁原も。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あ　そうか<br>
+			半分にしてへんかったんか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			頭の中を何かに支配される。<br>
+			シナリオには　失敗すると相手を《こぶし》で殴りつけてしまう。<br>
+			ってかいてるんですけど<br>
+			こぶしがいいですか　日本刀にしますか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			相手って玲子と柁原がお互いにってこと？<br>
+			日本刀死ぬんでは？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なお　この一発だけで後にはひきずりません<br>
+			そう<br>
+			柁原のターゲットは玲子　玲子のターゲットは叔父さんに固定される
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんなんで殺したくはねーんで、こぶしで。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			回避もできる<br>
+			だいすどーぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=55 【こぶし（パンチ）】 (1D100&lt;=55) ＞ 37 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=99 回避 (1D100&lt;=99) ＞ 7 ＞ スペシャル<br>
+			CCB&lt;=88 ぐーぱん (1D100&lt;=88) ＞ 5 ＞ 決定的成功/スペシャル<br>
+			ねえ
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=88 こぶし (1D100&lt;=88) ＞ 1 ＞ 決定的成功/スペシャル<br>
+			ねえ？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			回避してええやつか？
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこちゃん？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			いいよお・・（ふるえごえで（だめーじにばいのこぶしだよお
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			げんき！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 65 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			げんき！じゃねえんだよなあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			「？！！！？！？！？！」　なんだこれ？！？！　って顔してる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			かんこせんせいCF出しすぎな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			身体が勝手に動いた、感触だな。<br>
+			「…………　催眠かけれるって書いてあったなぁ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……………」　無言でおこった　鋒を向ける。<br>
+			CCB&lt;=95 日本刀 (1D100&lt;=95) ＞ 100 ＞ 致命的失敗<br>
+			ねえ？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おい？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CF率がよお<br>
+			武器、おとしとこか……　すん……<br>
+			お次のRどうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】 (1D100&lt;=99) ＞ 2 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ねえ？？？？？？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さっきから何だ？<br>
+			2倍…で。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ダイスこわれたとしかいいようが
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=30 回避　どりゃあああああああ (1D100&lt;=30) ＞ 2 ＞ 決定的成功/スペシャル<br>
+			ねえ？？？？？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			壊れた。
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			これはよお　こわれてるよ<br>
+			さすがにねーよ<br>
+			CCB&lt;=35 かぎ爪 (1D100&lt;=35) ＞ 41 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ねーな？　こわれてんな？
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			x3 CCB&lt;=35 催眠 #1<br>
+			(1D100&lt;=35) ＞ 14 ＞ 成功<br>
+			<br>
+			#2<br>
+			(1D100&lt;=35) ＞ 74 ＞ 失敗<br>
+			<br>
+			#3<br>
+			(1D100&lt;=35) ＞ 89 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			RESB(16-10) POW対抗 (1d100&lt;=80) ＞ 29 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 87 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			エネミーの回避ｃとかは無視しまーす<br>
+			しくしくしながら武器ひろう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう…
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			えええん………泥ついたよお……<br>
+			えええん<br>
+			まだ一匹も減ってないの何で？？？？？？？<br>
+			柁原先生どうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】 (1D100&lt;=99) ＞ 13 ＞ スペシャル
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 20 ＞ 成功<br>
+			ねえ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なあ？<br>
+			終わらんｗｗｗｗｗ
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			回避なくそっかなもう<br>
+			はい　だめーじどうぞ（ざつ<br>
+			30なんて実質ゼロだろって思ってたんですよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ<br>
+			1d10+1d4 【日本刀ダメージ】 (1D10+1D4) ＞ 10[10]+2[2] ＞ 12
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			いっぴきふきとんだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わらうだろｗｗｗ
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			x3 CCB&lt;=35 催眠 #1<br>
+			(1D100&lt;=35) ＞ 72 ＞ 失敗<br>
+			<br>
+			#2<br>
+			(1D100&lt;=35) ＞ 14 ＞ 成功<br>
+			<br>
+			#3<br>
+			(1D100&lt;=35) ＞ 7 ＞ スペシャル
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ぱうたいこうにかい！<br>
+			RESB(16-10) POW対抗 (1d100&lt;=80) ＞ 91 ＞ 失敗<br>
+			RESB(16-10) POW対抗  (1d100&lt;=80) ＞ 26 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 98 ＞ 致命的失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			んっふｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ダイス…<br>
+			CCB&lt;=55 【こぶし（パンチ）】 (1D100&lt;=55) ＞ 88 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=88 こぶし (1D100&lt;=88) ＞ 75 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(18-10) 【POW対抗】 (1d100&lt;=90) ＞ 43 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			叔父さん回避！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 30 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			えらいえらい<br>
+			CCB&lt;=95 日本刀　もう！ (1D100&lt;=95) ＞ 64 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ダイス入り乱れてて混乱したｗ　そうだったわ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1D10++1D4 日本刀　ぶっとばしてほしい (1D10+1D4) ＞ 10[10]+2[2] ＞ 12
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			いいねえ<br>
+			イライラが　こう　出ています<br>
+			B瀕死
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】Bいっとくか。 (1D100&lt;=99) ＞ 25 ＞ 成功<br>
+			1d10+1d4 【日本刀ダメージ】 (1D10+1D4) ＞ 8[8]+2[2] ＞ 10
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			しんだ
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			x2 CCB&lt;=35 催眠 #1<br>
+			(1D100&lt;=35) ＞ 42 ＞ 失敗<br>
+			<br>
+			#2<br>
+			(1D100&lt;=35) ＞ 76 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			hi<br>
+			CCB&lt;=95 日本刀 (1D100&lt;=95) ＞ 53 ＞ 成功<br>
+			1D10++1D4 日本刀Cな (1D10+1D4) ＞ 6[6]+1[1] ＞ 7<br>
+			あっとにっひき
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】 (1D100&lt;=99) ＞ 88 ＞ 成功<br>
+			1d10+1d4 【日本刀ダメージ】 (1D10+1D4) ＞ 1[1]+2[2] ＞ 3
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			！？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そよ風
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			CCB&lt;=35 かぎ爪　まさか生き残るとはなという顔 (1D100&lt;=35) ＞ 51 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=95 日本刀　当たらなければ意味ないんだよ！ (1D100&lt;=95) ＞ 56 ＞ 成功<br>
+			1D10++1D4 日本刀 (1D10+1D4) ＞ 1[1]+4[4] ＞ 5<br>
+			おっし！　　　沈めた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらいぞ
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			あ……　あーー　さいご　さいごですね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【日本刀】あと1匹 (1D100&lt;=99) ＞ 25 ＞ 成功<br>
+			1d10+1d4 【日本刀ダメージ】 (1D10+1D4) ＞ 5[5]+4[4] ＞ 9
+		</p>
+		<p class="player p7">
+			<b>ニクトティヤクトの幼体</b>
+			ひぃん<br>
+			CCB&lt;=35 かぎ爪 (1D100&lt;=35) ＞ 17 ＞ 成功<br>
+			1d2 (1D2) ＞ 2
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			CCB&lt;=99 回避 (1D100&lt;=99) ＞ 57 ＞ 成功<br>
+			CCB&lt;=95 日本刀 (1D100&lt;=95) ＞ 27 ＞ 成功<br>
+			日<br>
+			1D10++1D4 日本刀　でえいい！ (1D10+1D4) ＞ 2[2]+4[4] ＞ 6<br>
+			ぴったりー！<br>
+			えらだな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えら
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			4体の屍が積み上がる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ダイス壊れたかと思ったなぁ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ほんとだよお<br>
+			どんだけだよおってくらいCFばかりだったが？<br>
+			何十体もいた彼らは次々にざわめきはじめ、<br>
+			一匹　また一匹と森の中へ消えていく。<br>
+			そして最後の一体がふいと目の前から消えるように見えなくなったところで<br>
+			風が吹いた。<br>
+			周囲の異様な光景は払拭され、<br>
+			静かな夜の森、細い道の中途にあなたがたはいる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……はあ………」　ぐったり<br>
+			「調子ぜんぜんでなかった……」<br>
+			CCB&lt;=48 居合　ふんっ (1D100&lt;=48) ＞ 18 ＞ 成功<br>
+			練習ならできるのになあ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			かちん。　しまう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			無駄に動かされた気分だな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「追いかけるのもうやーめた　って感じだったね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺してがスッキリしねーな、　とは玲子の手前言わんが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「あれが木のお化けかあ　確かに熊って言われるかもね」<br>
+			「？」　どうしたの？って顔で見た
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「アレで全部なんかねぇ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「いっぱいいたよね」<br>
+			「でも、なんか……　逃げてった感じしたから」<br>
+			「引っ越しするかも」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「あぁ、もっと居るだろと思うが。」<br>
+			「………全部ぶっ殺してやりてーところだ。」<br>
+			「が、とりあえず逃げたなら仕方ねぇんで、帰るぞ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「いっぱいは大変」<br>
+			「それに…………　柁原さん殴ったら、とうきょうわん　でしょう？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………はは」<br>
+			今度こそ車乗り込んで帰るぞ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「やだもん」<br>
+			はーあい<br>
+			おとなしく運転席のうしろにすわる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「催眠で殴らされてるもんは、カウント外じゃねーか。」<br>
+			ぶっ飛ばそう。ぶっ飛ばせるか？判定するか…
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「そう言ってくれるかなあ」<br>
+			ｃだそ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そこまで心狭くねーだろ。」多分。<br>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 76 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			安全運転だった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			疲れてたわ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「へへ。　そうだよね」<br>
+			「……………ねえ、らーめんたべたい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……ぁ”？」<br>
+			今って何時頃なんだ？　深夜だと思ってたが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			よる！　そんなに遅くはないんじゃないかな、探索中が日暮れだから<br>
+			きっと21時とかそのくらい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まじか、……　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			そこで　まじか……　ってなるのおもしろいんだけど
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じゃー、適当にラーメン屋入る。多分、辺鄙な場所にあるやたら駐車場のでかいラーメン屋。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			やったー！<br>
+			街道沿いのね　看板ピカピカしてるやつ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			今すぐ帰らせろって柁原がいうもんで…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>玲子</b>
+			えへへへへへへへへへ（にっこにこでラーメンと餃子と明太子ごはん食べた）<br>
+			寄ってくれるかなあ　どうかなあ　って後ろの席でそわそわしてた<br>
+			ウィンカー出たとき顔が　ぱああ　ってなったよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ……　カウンターに座って、適当に味噌ラーメンと餃子たのんだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			もうお醤油は倒さない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			無言でラーメン啜ってる。朝も夜もラーメンなのは気にはせんが。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「……怖かったけど、叔父さんとラーメンたべれた」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ラーメン食べれた　ってなんだ。と、視線だけあげる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			へへ。ってわらう。<br>
+			ずるずる。塩バターコーン。　札幌系だな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな札幌ラーメン屋。<br>
+			追加、替え玉頼んだ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あんまり言うと困らせそうだから、それ以上はいわない。<br>
+			ごきげんな顔でラーメンたべる。<br>
+			札幌ラーメンで替え玉　あたらしいな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			追加ラーメン。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ラーメンスープかけた明太子ごはんもっぐもっぐしてる<br>
+			「おいひい」<br>
+			朝ごはんよりずっとおいしいなあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			よく食うな。<br>
+			よかったなぁ……　ずるずる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			んふふーーー　始終ごきげん<br>
+			時計を見上げて、21時すぎ。<br>
+			きっと家に着く頃には日付がかわるだろう。<br>
+			そう思って、また笑った。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まー、寒ぃし、ちょうどいいわな。北海道ラーメン
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あったまる。ラードで蓋されたいつまでも熱いラーメン
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おうちかえるか〜<br>
+			後部座席でぐうぐう寝てる　れーこ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ちょっとゆっくり食って、帰るかぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			やさ……やさ……………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子、殺す気は毛頭なかったが、　あまりにも玲子が何も考えてなさそうに起き上がったんで。<br>
+			言葉をなくした。ままだ。　帰ろう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうだねえ　あの子の反応は　左胸さすさすしたくらいだった。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			特に言うことはないがな。それならそれでいい。<br>
+			車に戻って、玲子の家まで送り届ける。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			着くころには熟睡だ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう、疲れたな……
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			すよよ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「着いたぜ。糞ガキ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「！」　がばっ<br>
+			右見て左見て手わきわきして　「よかった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………そんなに死ぬと思ってたのかよ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「ゆめみてて」<br>
+			「しぬとは……あんまり思ってなかったよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			夢………　「人形になる夢か？」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「また手がうごかなくなってた」<br>
+			「日本刀持てないのはやだなって思って」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」そこかよ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おっことしたの、しょっくだった……<br>
+			100Fじゃなくて……両腕だめになったときの……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう……<br>
+			何が気持ちわりーって、玲子が狙われた理由。ゴミ箱いきになった理由。がわからねーところだよなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あ〜　それは探索者はわかんないねえ　すごいどうでもいい理由だけど<br>
+			（だいたいれーこが言ったとおり）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だよなぁ〜
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			狙われたのはただのランダム
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だろうなぁ〜〜〜〜　柁原は意図があるんかと考えるわなぁ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			シグマさんの過去作しらべたら少しは腑に落ちるかもね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あー、そうすっかぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ここ5年の『まるで生きているかのようなすばらしい作品』<br>
+			叔父さんのこころが平穏になるかんじのラインナップにしておいていいよ<br>
+			JKばっかりとか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			たまに男もいるけど
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			妻の写真とか、探したら出てくるだろ。黒髪ロングとかにしとこう…。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			やっぱりそっち路線で落ち着きたい叔父さん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ランダムも嫌なんだよなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			デリケートなヤクザだからね<br>
+			れーこが攫われる理由にはわりとデリケート
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			神話的現象にかんしてセンシティブヤクザだから。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			いやだなそんなセンシティブヤクザ<br>
+			ニャルアレルギー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ほんまにな。しゃーねーだろ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ニャレルギー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			会長とやらも、調べとくかぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			◯◯製薬<br>
+			そっちこそ調べたらすぐ出る
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやろな。<br>
+			「身体に異変が起これば、連絡しろ。」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			「うん」<br>
+			運転席の後ろからぎゅってしていい？　する
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どうやって…………　？<br>
+			シートごとか？？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			座席ごとだから叔父さんには腕しか触れないよ<br>
+			そうそう<br>
+			ヘッドレストのうしろか上にれーこの頭がある<br>
+			「おやすみなさい！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ぁ”？　おう」
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			言い終わる頃にはもう離して、　ドアあけた。<br>
+			日本刀と荷物握って外に出る。<br>
+			ドア、ばたむ！<br>
+			運転席が見える前までちょっと行って、手ふってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぁ”ー…なら、先に車だすかぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			おみおくりをするぞってかお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			静かに、BMWが動き出す。<br>
+			飯も食ったし、事務所に寄る必要もねぇし、帰るかね。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>玲子</b>
+			低速時特有の　じりりり、って地面の上でタイヤが擦れる音がきこえる<br>
+			はあ。。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			せやな　じりりり
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			だいぶ、だいぶ長い一日が終わる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			さいこうよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			バックミラーのはしっこで、黒髪は踵を返した。<br>
+			おつかれさまだよ。シナリオは以上です！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう……おつかれさまでした！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おうちでぐったりする？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えっちなことして楽しいだけのシナリオでした（そうか？<br>
+			ぐったり……はせんが。　そうだなー<br>
+			今日は、シャワー浴びた後、酒飲んでるな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おしゃけ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			酒のみつつ、スマホで会長なんたらとか、調べてる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			アブラギッシュおじさんがでます
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あとは、刀だな。刃こぼれがねーかも確認して、軽く手入れする。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おにんぎょ壊して刃こぼれしてるとれーこがしょんしょんするので<br>
+			していません
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			深夜3時、4時くれーまで、酒のんで　寝る。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			手入れは玲子もしとるなあ　泥ついたのも落ち込んでいる<br>
+			すよよ……<br>
+			いつものマンション前へ<br>
+			いつもの人物を迎えに行く<br>
+			いつもの明日が待っていることでしょう。<br>
+			クリア報酬<br>
+			シナリオクリア1d8<br>
+			ニクトティヤクトを討伐した +4<br>
+			あとラーメンたべてくれたから+1d3もあげゆ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d8 (1D8) ＞ 1
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 80 → 85
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やさしさｗ<br>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 85 → 86
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ラーメンの効果
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			1d8+4+1d3 (1D8+4+1D3) ＞ 4[4]+4+1[1] ＞ 9
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 玲子 ] SAN : 76 → 85
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			さいだいちばっかりだしたなあ<br>
+			れーこは勇気をだしてラーメンをおねだりしました<br>
+			やったー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			回復！<br>
+			あれは、勇気だったんだなぁ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			だよ！<br>
+			どうしよ、どうしよ、ってだいぶかんこは相談された
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだったのかｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			うん<br>
+			ばらさないでよ！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			やだって言われたら落ち込むからこわいんだって
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜〜〜〜　これ、玲子一緒にいかんかったら、どうなってたん？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			つれてかんかったら、壊せないので<br>
+			とりにかえってきて　ってなる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうなるよなぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			電話してそっちで自害しろよ　って言われても<br>
+			そのときもう両腕動かないので<br>
+			なんとか足で電話は出るけど……うーん<br>
+			まあ、時間がよりかかる。<br>
+			家に帰る頃にはもうマネキンのれーこが家にころがってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだろうなぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			すごい怖いおもいしたとおもうんだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まぁ、多分舎弟かだれかに連絡いれて、穴あけさせるわな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			しゃていｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			パシらせる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいそうなしゃてい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そこのJK穴あけろって。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			マジやけにリアルでちょーこええんですけどこれなんですか柁原サン！！！<br>
+			そういう趣味あったんですか！？<br>
+			おうちまでありますけど？！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			動かなくなる前に連絡するだろ……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			破壊の程度がどのくらいあればOKなのかは明記ないんで<br>
+			まあ、かんこは、殺すつもりでぶっこわせっておもってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			面倒くせーってなったら、若か宮脇に連絡するわ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はなしがはやいれんちゅうな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう。話がはえー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇はねえな<br>
+			市ヶ谷さんのが先じゃん？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			うーん。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうでもないか〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇が先だなぁ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だちだからか〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだなぁ〜　
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			しぬほどやだけど
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			穴開けるだけでいいっつって。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇こめかみ撃ってった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうか。話がはえーな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			でもあれだな　めんどくせえな　つって移動はした
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ナメクジスピードで、山奥まで魂くるん？？？？？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はは　誰かにやらそうとしたら、たどりつけない　ってしようとおもってたよ<br>
+			なめくじ、車で3時間4時間の距離むり
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			たましいが、なんでそんなナメクジなんだ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			シナリオでは取りに帰ってこい　しか書いてないし<br>
+			プレイヤーでない人物にやらそうとしたら、アウトかなーって<br>
+			かんこのいめーじ＜なめくじ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			封神演義みたいにびゅーんって飛んでくれ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			それ死ぬときや
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺すじゃろ？（ドールを
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ドールはただのいれものだからなあ<br>
+			でも臨死体験はしてるの
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			人間もただの入れ物だよ。<br>
+			しかし、ギャクシじゃなかった…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			屋敷内くらいはちゃんと移動できる<br>
+			木からおろすまえに人形こわすと、落下ダメージはいる<br>
+			首ごろーーん！　わー！<br>
+			おい店のオヤジてめえなんか知ってんだろ<br>
+			くらいまではギャグシ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			地下室ねえ、爆弾あったの
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど！？<br>
+			木を燃やせと。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			非戦闘員探索者が、わんちゃん化け物ころせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。そっち。<br>
+			木燃やさなかったらどうなってるの。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あんね、シナリオなんもかいてないの<br>
+			だから処理に差はない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			書いてないか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			燃やしたから帰りすんなりかえれるとかもかいてない（はず）<br>
+			ほんとはHP20で「群れ」として扱われている　おニクちゃん<br>
+			たかだかHP20で　群れ　とはお笑い草だなとおもう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			もう木は成熟しちゃってるって思っていいの？<br>
+			つーか、シナリオかったから読もう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うーん、そこも書いてあったおぼえがない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			シグマが死んだ理由…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			一時期非公開になってたからもしかしたら変わってっとこあるかもな<br>
+			心臓発作だよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			発作。それは、神話的理由ではなく？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			れーこ出荷してすぐ、心臓発作　うん。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			MAJIKAー！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			MAJIDAー！<br>
+			このシナリオね、とてもいいなあとおもってるとこがあって
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			シナリオ読むわー。つーかまわす。お部屋つくる……<br>
+			ほう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			判定失敗しても、情報はでるの。<br>
+			失敗すると、KPCの人形化がすすむ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど？　
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だれかさんめぼし99だからよ<br>
+			ぜんぜんすすまねえんで
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			シナリオ通りに処理してたら最後まで片腕だけでしたね<br>
+			Fしたら2段階進めることにしてるんだけど<br>
+			とみさんFしまくって　もうその先がないよお！！！！ってなった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			失敗しまくったら死ぬ？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			しなない！<br>
+			やさしいでしょ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お、しなないのか。やさしい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			シナリオ設定だと0（全部動く）から4まで<br>
+			4でも喋れはするんだけど、とみさんは6くらいまでいってた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			6ｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			から、さいごはもうただのモノよ<br>
+			たぶんな、4の先で　5は喋れなくなった　とまでして<br>
+			そっからさらに先？！もう無いよ？！！？っておもった記憶ある<br>
+			KPは存分におにんぎょRPをたのしむといい<br>
+			みたいなこと書いてある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おにんぎょRP…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おぶって……　みたいな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ほな、四郎と、都市伝説課先輩あたりを狙おうかね。<br>
+			生きてたら（先輩は
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うんうんうん<br>
+			せんぱあい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			後輩しぬかもしれんし。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あんまロスト見ないけどねえ、都市伝説
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうなのか。よかった。だいぶ死ねるキャラシでいったよ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うーん　まあ、　ぽかの思う死ねるキャラシならなんとかなるんちゃうか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			KPが難易度調整してくれるっぽい感じはある。戦闘については。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			戦闘技能は必須ってあったきがするからそこはまあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			回避60しかない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			わあ<br>
+			　　　　　　　　　　　わあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だから、死ねるかなぁって。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			どうしたのぽか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今の所、回避全部成功してんだけどな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			秘匿にそんなおおきななにかが
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			新人だから、先輩より低いステータスがよくて、先輩が回避70だから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なるほど
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			図書館以外ほぼ全部、先輩より低くしているはず。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			回避は85から　ってオニーサンのおでこに書きたい<br>
+			かわいいね〜〜〜〜〜〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			図書館は、引きこもりだったから、本よんでるかなーって。<br>
+			なので、先輩が低かったらわりと死ぬなーって思ってたが、先輩も回避そんなたかくないから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			先輩、バールのようなもの（バール）もってるよね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そう。先輩、バール。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			悪霊退散バール
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			後輩、仕込み杖。<br>
+			日本刀もってくる人多いなか、弱い。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこえものなににしようかなやんでる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			日本刀率すごい高い感じある。ついったーみてると。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だよねえ<br>
+			だからいまはMAキッククソゴリラ女が最有力<br>
+			KPじゅんこさんだし<br>
+			SIZ18のDB1d6が出るまでダイスふってやろうかと<br>
+			おっぱいもな（SIZ18）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			無限ふりなおしなんかｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			むげん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			3回だったから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			全部はむげん<br>
+			きょにゅうのゴリラ女先輩
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			うちの子たち、よわい。大変によわい。特に後輩よわい。<br>
+			死んで帰ってくるかもしれんｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぎあさんのウデマエに期待しよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやなｗ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			しんだらちゃいなでおいで
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			チャイナなぁ〜〜〜〜　
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あそこも首もげても問題なかろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ない。全然ない。<br>
+			びっくりしてくれるとは思う。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そんないめーじあった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぎあさん、光の人だしあんま殺さないイメージあるから。<br>
+			がんばって生きるよ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			うむ<br>
+			ダイスごしごしして
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かんこ、先輩？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			今日みたいな出目はだめです<br>
+			せんぱい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あ、はい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ゴリラ<br>
+			だからゴリラ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			先輩。安心感ある。かんこの先輩は。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ふふーん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だれといくんだっけ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			後輩あづまさんだからな<br>
+			さいつよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			つよい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいがさいつよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			もう、早速うちの後輩、先輩にすごい……　こう、虚無をかかえた。<br>
+			すごい裏切りにあった。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			吾妻さんが後輩というだけで””””””勝ち”””””””が約束されてる<br>
+			はやない？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやな。勝ち確定やわ。<br>
+			はやいやろ。<br>
+			信頼を一瞬で裏切られた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			約束を一瞬でやぶられた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			オニーサンだもんよ<br>
+			かわいそうに
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			もう、すごい困惑してて。どうしようかと。<br>
+			困っている後輩。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そのくせいばるからな<br>
+			かわいいが止まらないんじゃよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そう。先輩ぶるし、俺信頼できる先輩してる！！って自信満々だし。<br>
+			ギアさんもがんばってるって言ってるから
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			つらい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あんまり言えないのだが、さっきオニーサンには、言ったわｗ<br>
+			いや、オニーサンはがんばってるんだろうが、後輩は虚無になったよ。<br>
+			虚無をかかえて、またあした都市伝説課です。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいそうに
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			心の傷…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ふぉろー……<br>
+			望めんな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えぐられる……<br>
+			メンタル豆腐な後輩にしたから。<br>
+			ちょっと、だいぶ、ぐさっと。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぺよぺよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原だったらけろっとしていることも、後輩はむりです。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			一揆を起こそう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			後輩には起こせないんですよ一揆を。<br>
+			はぁ〜〜〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぷぷぷ<br>
+			虐げられておいで
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			闇だけかかえた。<br>
+			だいぶこまる。噛み砕けなくて。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			こんな職場辞めてやる〜〜〜って
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やめね〜〜〜〜〜〜〜〜〜〜<br>
+			はあ〜〜〜〜〜〜〜〜〜〜〜〜＾＾＾<br>
+			がんばる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｗｗｗ<br>
+			ふぁいと
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ　はぁ　<br>
+			捨てKPCはだいぶ予想を裏切られて楽しかったなぁ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ラーメンおいしかった（つやつや
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あったまったなぁ<br>
+			味噌ラーメン。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			塩バターコーン
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今は、まぁ柁原も心が穏やか。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			よかったよかった<br>
+			れーこはしばらくちょとこわいゆめみる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そやな………
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			殺されるほうよりよっぽど動けなくなってくほうがこわかった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな………<br>
+			まぁそれも、わかる。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ウン<br>
+			ありがとね　叔父さん<br>
+			おたんじょうびおめでとう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			楽しかった。ありがとせんきゅー
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			へへ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			誕生日（またわすれてた
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			もうおわっちゃったけどね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			煙草は、何事もなかったかのように吸う。かじはら。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			れーこは叔父さんの誕生日　いちにち、いっしょだったの<br>
+			すごい　へへへへへ　っておもった<br>
+			喜んじゃいけないんだけど<br>
+			へへへへへへ　って
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			へへへへ<br>
+			よかったよかった
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			でもやっぱりうれしいのだ<br>
+			39さい！！！！！！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あと、若いないからか、すげーちゃんとヤクザだったきがする柁原。<br>
+			39歳だな〜〜〜
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ｗｗｗｗｗｗｗｗ<br>
+			れーこあんまり邪魔しなかった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			な
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			えらい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらいえらい
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			はやいとこ顔に年齢追いつけよ　ってメッセージも来ています
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			あのおじさんは知ってるんだろうか　叔父さんの誕生日
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どうじゃろな。知ってるかもしれんが、覚えてるかはしらん。宮脇よな？？？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			うん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			生年月日は隠してないしな。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			知ってたとしてもべつになんもしないし<br>
+			過ぎてから　そういやあいつそろそろ40か？　とか<br>
+			自分の年令込みで間違えてそう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せやなｗ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			日付は覚えてるけど、思い出さない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そんなもんよなぁ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			そんなもんだよ　おじさんは
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			きっちり覚えてる方が気持ち悪い
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			当日思い出すのは気持ち悪い<br>
+			データとして覚えてるのは別に　あの男わりとモノ覚える
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スマホのカレンダーに自動で誕生日でてきたりするよね。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			女の子の誕生日覚えるの得意なやつ<br>
+			カレンダーにゃいれねえなあ？！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			いれてないのに、勝手に登録されん？？？
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			プロフィールに登録してるとでるよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どっからその情報もってきてるんだろうって思うよ。
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			すまほの
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			うーん。<br>
+			まーええわｗ　ねようねよう！
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ねよ！<br>
+			おやすーみ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おやすみ、ありがとーー！！
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			ﾉﾉ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			たのちかた<br>
+			ノシ
+		</p>
+		<p class="player p4">
+			<b>玲子</b>
+			叔父さんがいっぱいやさしかった<br>
+			ﾉ
+		</p>
+	</div>
+</body>
+</html>

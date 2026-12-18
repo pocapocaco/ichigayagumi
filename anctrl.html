@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+	<title>アンコントールラブルの極彩式</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #f7f7f7;position: relative;}
+a{color: #666666;}
+a:hover{color: #CD0000;}
+h1{font-size: 21px;color: #666666;margin: 0px;padding: 0px;border-bottom: 1px solid #CCCCCC;}
+h2{font-size: 16px;color: #666666;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #CCCCCC;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #EFEFEF;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 30px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #FFFFFF;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#f7f7f7;border-left:1px solid #CCCCCC;}
+.other{background-color:#fff7ef;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #CCCCCC;}
+.group{background:#f9f9f9;border-left:1px solid #CCCCCC;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+<style>
+.tab_0{}
+.tab_0.selected{display: none;}
+
+</style>
+</head>
+<body>
+<label for="toggle" id="label_toggle">表示/非表示</label>
+<input type="checkbox" name="toggle" id="toggle">
+<header>
+<label>▽ 非表示にするタブ</label>
+<label for="main"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="main">メイン</label>
+<label for="zatsudan"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="zatsudan">雑談</label>
+<label for="tab_0"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="tab_0">info</label>
+</header>
+<div class="wrapper">
+<h1>アンコントールラブルの極彩式</h1>
+			<img src="img/anctrl.png" width="80%">
+<h2 id="day1">アンコントールラブルの極彩式</h2>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    HP回復していい？   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    もちろん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わーい！！帰りに自然治癒した！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    自然治癒た！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    準備はおKよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うしこれでいっかな。じゃあのんびりはじめてまいろ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    クソラブホ音源からしっとり音源になった！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    スクショとっとこ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    撮れた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    トレーラーが別サイトで配布されてることにいまきづいた<br>   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お。こっちで撮ろ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こっちのがかっこいいや　こっちにしよ！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「いつか、この色に殺されてしまうのだ。」<br><br>アンコントローラブルの極彩式   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    旅館のチェックアウトをして、事務所までの遠い道程に車を走らせていたことまでは覚えている   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    覚えている……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    流石にもう帰ることが出来るだろうと、きっと、思っていただろうが<br>―――――…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    思ってたね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――かつてその色は、多くの人間を殺したらしい。 <br>だから今、自分の中で何かが死んだのもきっとこの色のせいであり、 貴方も、貴方達も、いずれこの色に殺されてしまうのだろう。 そういえば、貴方に流れている血の色は何色だっただろうか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　<br>　――頭が痛い。<br>　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    麻酔をした状態で内臓や頭の中を直接かき乱されるかのような奇妙な感覚は、最初こそ痛みは無かったものの、次第に明確な頭痛という痛みへと変貌を遂げていく。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    熱を持つ痛みと共に意識が覚醒する。 <br>貴方はその瞼を開くが、先に見えていたのは自分の部屋でも、見覚えのある景色でも無かった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    それどころか、目の前に広がっていた景色はどこかの部屋だったが、認識した景色はすべて目が痛くなるほどの彩度を持った極彩色だったのだ。<br> ＜SANC 1/1d4＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=63 正気度ロール (1D100&lt;=63) ＞ 68 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 2  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 63 → 61   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・探索者の視界は、異常な程彩度の高い色にしか見えない。<br>イメージするのであればサーモグラフィのような感じだ。<br><br>・ここが病室であることが形状から何となくわかる。<br>しかし探索者のベッドを囲むようにカーテンで仕切られているためこの部屋全体を見ることはできない。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：自分自身、ベッド、カーテン】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    全身の気持ち悪さで目覚めたが、視界の異常さが際立った。記憶はあんだな？糞かよ。またか？んで、何だ。<br>自分自身を確かめる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    探索者の現在の恰好はいつもの服装であり、病衣などではない。<br>しかし身に着けている物以外の持ち物や武器などはなくなっている。<br>未だに軽い頭痛と視界の異常はあるものの、それ以外の不調は見られない。<br>外傷などもないが、どうして自分自身がこの場所にいるのか分からず、直前の記憶もはっきりしていない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜アイデア＞、＜医学＞または＜知識-10＞<br>句読点の前後で情報は異なる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 37 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=65-10 知識 (1D100&lt;=55) ＞ 61 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=22 医学 (1D100&lt;=22) ＞ 72 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    アイデア情報だけ！<br>色は気味が悪いが、感触には問題がない為自分だけにそう見える幻覚だと分かる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    幻覚……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    幻覚なぁ……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ベッドを確かめる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    探索者が眠っていたベッドだ。病院に近い構造で、近くには点滴台や小物棚もある。<br>しかし、現在の貴方の視界からすれば、どれも通常の色彩とは異なる気持ちの悪い配色になっていた。<br>＜目星＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この異常さは、明らかにまた神だの何だのの類だろ糞が。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=86 目星 (1D100&lt;=86) ＞ 93 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    見えねえ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    かじはらー！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    まあ色がおかしいからな…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    視界が異常。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ではなにも見つけられない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    カーテンを見る。外見れんのか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    彩度の高い赤色とピンク色に見えるカーテン。<br>触った感触などは普通のカーテンのようだ。そのまま開けることができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    開く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しゃーっ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    カーテンを開けた先に映った景色も、誤った色を除けば普通の病室のように思える。しかしそのベッドのうちの一つに、見覚えのある人物が横たわっていることがわかる。市ヶ谷の姿だ。<br>何故か極彩色に見える景色の中で、市ヶ谷の色彩だけは通常通りに見える。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」いんのかよ。普通に見えるが？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いてよかったが、いんなよとも思う。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    {PC}   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    むむ　置き換わらない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    書き方間違ってる？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原.   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あ、よし、いけた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いけた！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おい。目ぇ覚ませよ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    さて。若を見つけたところで、特殊ルールを公開します。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    本シナリオはでは探索中、特殊なルールを使用する。<br>PC、KPC共にシナリオ開始時から【特殊値】を数えられるようにする。<br>この【特殊値】は探索中、技能を振る度に1d4ずつ加算する。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ここからさき、技能をふるたびに1d4振ってください   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    Otherにも同じこと書いておいた！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ありがと！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛……？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    柁原に声をかけられて、目覚めた。　「なんだァ、此処」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    体温なり脈なり確かめようとーーーしたところで起きたな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    事務所じゃねえな。いっそうんざりした表情をする   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………知るか。おい、体調と視界はどうだ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「体調？　気分は最悪だがよ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    眉を寄せ、　「ちっと頭はいてえがな……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………あ゛？視界？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「見え方が妙じゃねえか？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………いんや？どういう風に見えてんだ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「テメェ以外の見え方が……なんだ？うまく見えねえ。色がガチャガチャしてやがる。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「色が……手前、また目玉の上になんか乗せてんじゃねえだろうな」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………テメェだけいつも通りに見えてんだが。理由なんざ知るか。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「知るかじゃねえよ……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ぐるりと辺りを見回す   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    改めて病室全体を探索できる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：窓、扉】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    窓を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――病室の窓には鉄格子が取り付けられており、外への脱出は難しいと感じるだろう。そもそも、その窓の向こうに見える景色も貴方には極彩色の気味の悪い色をしており、現在が昼なのか夜なのかも定かでは無かった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「お前は多くの世界を見すぎた。ここで休もう。」 <br>「外に出てはいけないよ。ずっと。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    貴方の耳元で誰かが囁くような声を聞く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……」振り向く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    まるで壊れた機械から発せられるかのようなノイズ交じり音だったが、 不気味なその声が聞こえた方を見ても誰もいなかった。<br> ＜SANC 0/1＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=61 正気度ロール (1D100&lt;=61) ＞ 66 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 61 → 60   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おい、聞こえたか？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    技能を振るたび、なのでSANCとかアイデアロールとかは加算なし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーい   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？？？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………何のはなしだ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜アイデア＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「外に出んなとよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 40 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ノイズ混じりの歪な声だったが、それが自分の声によく似ていたような気がした。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    気色悪ぃ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……帰りてえんだがねい」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「誰に言われてんだよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「知らねえ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「しかしうまく見えねえな。外は何があんだよ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「は」　声だけ嗤って<br>「まあ、手前さんをそのまま帰して良いとは思えねえがな」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「この目じゃあ何も出来ねえだろうな」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………こういう時ア、俺も同じだと思ってたがな」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ベッド見てくれよ……。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前だけか……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あー？？？しかたねえな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「みてえだな。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 目星 (1D100&lt;=81) ＞ 76 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    えらーーい   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ベッドの下に何かが落ちていた。どうやらドライバーのようだ。<br>このベッドには拘束具もあることから、精神的な重病人を収容していたようにも見える。<br>▼さらに＜アイデア＞または＜知識＞を行うことができる。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ひょいと拾って、工具を手元で裏表する   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1d4 (1D4) ＞ 3  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=90 知識 (1D100&lt;=90) ＞ 29 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    精神病棟であれば、自殺防止の為にカーテンは無いことが多い。また、自傷の原因や凶器になり得る工具などが精神病棟にあるのはおかしいと感じるだろう。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「病院………らしくねえな。あそことは別の施設か」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    任せな！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    何に使うか知らねえが、工具は柁原に差し出す   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    良く分からねえが受け取る。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「一見病院だがね」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あそこってのは隔離病棟のことだよな、らるらの。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    そうそう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「時間やらは分かるか？昼か夜かも分からねえ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    言われて、ポケットを探る。が、携帯もない。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「わかんねえ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    外見ても昼か夜かも分からねえか？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    書いてねえな。あとで適宜もしかしたら変えるかもしれねえが<br>窓の外を見て、　「夜だな」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんだ。黒もわかんねえのかよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「重症だな……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「出てみるか」扉を開く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    スライド式の扉だ。特に鍵などはかかっていないようだが、<br>開けようと一度動かしてみると、何かが引っかかってうまく開かない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜STR14＞との対抗となる。探索者同士協力して開けることができる。<br>その場合は互いのSTRを合算した値とSTR14で対抗を行う。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    一旦手伝わねえ、なあこれ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    RESB(16-14) (1d100&lt;=60) ＞ 56 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    えらい。ちなみにSTR対抗は加算対象らしい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 1  </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    計算はKP側でする   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はい！！   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    計算ってか、メモ！？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――鍵は掛かっていないにも関わらず、頑固にも動かない扉を開ける為に力を込める。 <br>しばらくして、ガコンと音を立てて扉が急に開き、貴方はバランスを崩しそうになるだろう。なんとか踏みとどまり倒れることは無かった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    一度床に向けた視界を上にあげると、扉の先には廊下が続いており、その景色もまた極彩色の景色が映し出されていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　<br>..ただそれだけならばよかったが、<br>　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    明らかな異変がそこにあることに気が付く。<br>貴方には彩度の高い青色に見える液体が、扉の向こうの床や壁に飛び散っていたのだ。恐る恐るその正体に目のピントを合わせ、極彩色の景色の中に横たわる物を認識する。 扉の先に続く廊下にはいくつかの扉と、絨毯を引くようにぶちまけられた青色、そしてその色を零した原因である多数の死体が転がっていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    それだけではない。<br>貴方がたった今開いた扉の後ろには、貴方の開いた扉に足の一部を挟まれた奇妙な色の人間が一人転がっていたのだ。<br>その人間はまだ生きているのか、何度かもがき苦しみ、しかし挟まれた足から大量の青色を垂れ流してやがて静かになってしまう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    貴方は、扉の開かなかった原因がこの肉の塊であることを理解すると同時に、 あっけなく死んだ人間の末路と、部屋の外の惨状を垣間見ることになるだろう。 ＜SANC 1/1d4＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=60 正気度ロール (1D100&lt;=60) ＞ 46 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 60 → 59   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1D100&lt;=66 正気度ロール (1D100&lt;=66) ＞ 1 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    おわ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 市ヶ谷 遊 ] 🎫 : 0 → 1   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    殺しちまったみてえだな、くらいにしか感じねえ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1クリなので0扱いにする<br>ああ死んだな、くらいの感覚   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>       </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……で、こりゃ血か？俺には全部青に見えるが、テメェには赤に見えてんのかよ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あ？　あ。待った   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    俺はSANCねえわ　つまりクリチケもねえんだが…   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    もったいねえから柁原にあげる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 市ヶ谷 遊 ] 🎫 : 1 → 0   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「血？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………何言ってんだ？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    SANCがないKPC……！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「違えのか。何だこの、飛び散ったもんは。死体だらけなのは分かる。」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    もったいねえー！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………何言ってんだ？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんもねえじゃねえか」覗き込んで   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「何が挟まってたんだよ。随分格闘してたが」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「…死体が見えんのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「足が引っかかってるが。……俺が開いたからか知らねえが、死んだみてえだな。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………………俺には、何もねえように見える」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「へえ。また違う場所にいるって感じでもねえが……。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    死体を避けつつ進んでいく。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんが見えて、俺には見えねえもんがあるのかねい」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    このあとの描写までにしよう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「らしいな。」死体は蹴れるのか？軽く靴で転がしてみるが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――気を取り直し、まずはこの施設からの脱出を図る為、周囲の状況に再度目を向けた。 <br>奇妙な色に見えているとは言え、構造自体がねじ曲がっているわけではなく、この場所が長い廊下であることはすぐに理解できた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ころろん。転がる。重みを感じる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ただ、現状の貴方は正しく本来の色を認識できない為、廊下の左右にある扉は最奥のエレベーターを含めて様々な色彩に見えている。 <br>本来の色は貴方には分からないが、もし確認するならば市ヶ谷に聞けばわかるかもしれない。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：緑の扉、黄色い扉、白い扉、赤い扉、青い扉、エレベーター】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「蹴れるっつーことは実際あるのかねえ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーい   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………そこにあんのか？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    柁原が蹴っていたあたりに進んでいくも、器用に跨いでいく。<br>本人は無意識っぽい。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ゴロゴロ転がってやがるぜ。死体があるってこたぁクリーチャーが食ってるわけじゃあ無さそうだな。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ここまで！！！わたしも読み込めてないからなんかKPCっていうより   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    探索者気分で進んでいる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    また目がおかしくなった！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    探索者気分でやってこ！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まただよ！！！お肉ちゃん連れてくればよかったな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    また目が！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    目が！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お肉ちゃん！！！！！！！！来てくれ！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    探索者、すぐ目をやられる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若は無事　たぶん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たぶん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どうなんでしょうね（どうなんでしょうね）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    面白いからこのまま読み込まずにいこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん。一緒に遊ぶ感覚でいこ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    また明日だしね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そう、連日！！！わあい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わあい！！楽しいシナリオ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    連日だから睡眠時間大事にしていこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん！！ねよう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    楽しんで！！！このひとのしなりよは面白いの多い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おやすみなさい！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    明日もたのしみだなーーーーーおやすみ！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    続きたのしみ！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よいしょ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    こんばんは！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こんばんはー！！！わわわ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    KPもなにが起こるかわからない続きだよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんで若にはみえねえのかなーーーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんでだろうねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    （ほんとうに）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    探索っぽい曲にかえよう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よし　準備はよろしおかな！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう！！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    辺りを見回すように、首をめぐらせる。眉を顰めた。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺にゃあ見えねえな……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「廊下にあんのは……扉が５、あとはエレベーターか。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「それは見える」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「全部違う色に見えるが、どうだ？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「あん？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………全部、白だが？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……白に見えんのは１つしかねえ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「どれが白に見える」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    どこだ。白い扉に見える方を指さしつつ伝える。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「へえ？　何でかねい。確かに扉ア白いぜ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そっから行くか。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    頷く。ついていくとも   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    白い扉から見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    扉だ。白い。入るかい？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    入る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ―――今まで見えていた極彩色の風景に比べ、この部屋の色彩は全体的に白と黒だけで構成されていた。<br>部屋の中を確認すれば書庫なのか いくつかの本棚と敷き詰められている本が目に留まるだろう。他にも金庫や机も調べることができそうだ。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：金庫、資料棚、机】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    机から   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ◆机<br>机の上には一冊の資料が開かれたまま置かれている。<br>また、扉の鍵らしきものも発見できる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    資料みる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【死に至る色】 <br>古代より色は人間を魅了してきたと同時に多くを死に至らしめて来た。 <br>色彩は時に顔料として金よりも貴重とされていた時代があるが、19世紀に至るまではほとんどの画家は白を表現するために鉛を使用していたと言う。 他にも、白だけでは無く、強い毒性のあるヒ素も緑色の顔料として使用され、１８世紀では絵具だけではなく壁紙や子供のおもちゃ、ドレスにまで幅広く使用されたが、その毒性から徐々に使用者は衰弱したという。 このような事例は白や緑だけでは無く、様々な美しい色にも見られていた。 <br><br>「私たちは、美しい色彩にやがて殺されてしまうのかもしれない。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――最後だけ手書きで書かれていた。<br>読み終えた瞬間、また自分の声が聞こえた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　<br>「殺されてしまう前に、その色を見る側に回ればいい。自分の色を見せず、相手の色を見る方法。わかってんだろ？」<br>　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    顔をあげると、壁に文字が書かれている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「赤色が見たい」と。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……これ、見えるかよ。」壁の文字を指差す。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    指差されて、壁の方を見た。首を捻る。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんもかかれてねえが。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原　1d100   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d100 (1D100) ＞ 38  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    SANを38減少させる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 59 → 21   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    不定になるのか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    その通り。強制不定   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――いつの間にか、貴方の手は震えていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    資料が落ちる音と紙のばらける音が鼓膜に響く、そんな些細な音すら貴方の聴覚は鮮明に拾っていた。だから、次に聞こえてきた市ヶ谷の息を呑む音も聞き逃すことはなく、その後に発せられる反論を許すことはなく市ヶ谷の手首を掴み床に押し倒した。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    今貴方自身が検証しなければいけないこと、それは内側に渦巻く欲求と願望をぶちまけ、その先に見える色が何色なのか証明しなくてはならないのだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    貴方はずっと考えていた。彼の血は何色だっただろうか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ▼探索者は一時的に発狂状態となり、＜殺人癖＞あるいは＜他傷癖＞に固定される。   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    ほぉん？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほおん……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    衝動が、理性を追い越した。何かが切れるような音がして、気づけば相手を床へと押し倒していた。極彩色の中、ただ１人はっきりと認識出来るコイツの、その下を流れる血の色――それが何色なのかを、確かめずにはいられなかった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ダメージロールまで行って構わない、KPCは回避できません。なおこのダメージ値がいくつでも、ここでは死なないから安心してほしい。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    首元に齧り付き、皮膚を食い破る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いつも齧ってるしなあ、って思うと   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ダメージどれくらいだろうね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね。どれくらいだろう。決めて良いよ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これで普段のダメージ値もわかる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌すぎる。たいしたことないと思うんだよな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ッ！？」　驚きに目を瞠る。背を強かに打ち付けた痛みもあったが、それよりも   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「柁原、おい！」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    首元が食い破られ、鮮血がシャツを濡らす。赤だ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なお、ここ自動気絶するところまで減らしてほしくて……進行上   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう？！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こくり   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    んじゃ1d3とかを何度も振る的な感じにしようか。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    シナリオをみて、おおうってなった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛みまくったらいいんだよな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たくさんふろう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3 (1D3) ＞ 3  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    殴ってもいいのになとおもったが血だもんなー   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ちゃんと最大   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「いってえな、クソ、どうしたよ」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    あれだ。今だけダメボもつけて良い   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    赤だ。視界が赤に染まる。その赤が喉の奥まで満ちて、体の内側を焼いていく。   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    進行上精神分析もできねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ダメボな。次からダメボもつける。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    すぐ落ち着くと思ってか、怒りは顔色にない   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「何だ。…変なもんでも見えたかよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    声は鼓膜を揺らすが、理性は戻らねえ。血を啜る。足りねえ。また抉るように歯を食い込ませて、皮膚を引き千切る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3+1d4　ダメージ (1D3+1D4) ＞ 1[1]+3[3] ＞ 4  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 市ヶ谷 遊 ] HP : 12 → 5   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    うし。ショックロール圏内   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    たいしたことはねえ。すぐ落ち着くだろうと踏んでいたが、何度も皮膚を食い破られる痛みに、顔をしかめた。やっと抵抗するべく、腕で押し返す。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=13*5 CON×5 (1D100&lt;=65) ＞ 78 ＞ 失敗  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「いってえ、てめ………」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    失血のショックでか、一時的に意識が遠のいた。上手に気絶する。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これって気絶したら理性が戻っていいの？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それとも食べ続けるの？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    お、じゃあ先に描写しちゃうね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――「....定期放送。もしこの音声が聞こえている者がいれば治療室まで来るように。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ヂュ、と音を立てながら肉を喰らった。獣じみた衝動が理性を押し潰す。ただ、求める。奪い、呑み込み、腹の中へ。滲み、混ざり合うまで渇望した。<br>   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    切れ途切れの音声が貴方の耳元に音が響く。 <br>....ふと、貴方はその声をきっかけに意識を取り戻した。我に返った時、目の前にあるのは貴方の見たいと強く渇望した赤色ではなく、彼の身体から流れている極彩色の青色だった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    傷口からあふれ出るその青色を見つめていると、熱が一気に覚め、自らが行っていた行動を全て理解するに至ってしまう。 <br>＜SANC 1/1d4＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=21 正気度ロール (1D100&lt;=21) ＞ 11 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    発狂を強制的に解除   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 21 → 20   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    青い血をながしながら、意識を失っている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………」体を起こし、見下ろす。血の色と、コイツを。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    手のひらの震えは止まっているか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    止まっている！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    血が青色なだけで、若は普通に見えるか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうみたい。血の色だけ青に見える、もう赤には見えない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………クソが。」抗えねえ衝動だった。理性ごと奪われた。そんな感覚だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    青に見える血も、あの瞬間、確かに赤だった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    赤だった。でも今は青だ。もう赤い血が見られないような気がしてくる、焦燥   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この視界が面倒だ。どこまでが本物なのか識別できねえ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    若は、死んではいないがしばらく起きる様子はない。廊下に戻ることもできる。若は放置しても、そのまま連れて行っても構わない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……治療室があんのか。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    しかしなあ、先にこの部屋を見てえ気もする。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    もちろんみられる。まだ見てないところがある！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    鍵を手に取る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    資料棚を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    鍵だ。いまはどこの鍵かはわからない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    市販の参考書や文献なども見つけられる。<br>その中でも、色に関する資料が多い印象を受けるだろう。<br>＜図書館＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 99 ＞ 致命的失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あの   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    大事なもんがありそうな気がすんのになあ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    どうしようかな。どうしようかなー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    クリチケつかうってほどではないか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    やーここは見てほしくはあるので、情報は出したいんだけど   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    99Fは罪だからなんか背負ってほしい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    代償。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    情報あげるから、なんか背負ってください。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    希望は聞いてあげよう。KP足を組む   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    不定追加で、赤への渇望とかなら今の気分にあう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    おお、良いですねえ。じゃあねえ。後遺症追加ね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    今の不定にまた追加すんの？？？？？？？？？はぁ？？？？って思ったが、罪なので。はい。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    一度の99Fにたいして罪重すぎでは？とおもわないでもない   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    シナリオ終了後も残ってるかどうかはなんか後でダイス振ろうね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    というわけで、赤が見たくてうずうずしながら本を読む   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ２冊の資料にしおりがされており、しおりのページをそれぞれ確認することができる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【色相心理学についての考察】 <br>色相心理学とは色が人間の心や行動に与える影響を研究する学問であり、 色彩は無意識のうちに私たちの感情や行動に影響を与えるとされている。 <br>かつて古代ギリシャから色相心理学に関する研究が行われているとされており、感情は色で分類できる他、精神的な面でも色は人間に影響を与えると記述を残していた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    とり逃したらKPが困る情報にダイスふらせるのって本当にKPが困るよなあ………   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【それぞれの色の意味（一部抜粋）】<br>赤→情熱、興奮、暑い、怒り、爆発、圧力、勇気、燃える、争い、強烈、激しい、積極、愛情、生命 <br>黄→明るい、楽しい、陽気、子供っぽさ、注意、注目、目立つ、不安、軽率、愉快、閃き、知性、危険 <br>緑→穏やか、安らぎ、成長、生命力、自然、平穏、落ち着き、平和、安息、永遠、復活、健康、調和、嫉妬 <br>青→静寂、冷たい、冷淡、冷静、誠実、信頼、平和、落ち着き、大人しい、知性、悲しみ、ゆううつ、精神的 <br>白→清潔、浄化、純粋、純真、無垢、祈り、許し、罪悪感、完璧、繊細、空虚、明るい、冷たい、新しい、無意味   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうなんですよねえ。これはしかし渡しておきたくて…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ただの失敗なら、時間をかけて～～～とか言えるんですけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    F…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    罪   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    罪   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    1d4振ってください   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 2  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ありがとう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    色の意味とイメージを頭に入れる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    焦燥感を覚えながらも、冷静でもあった   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    此処は研究室か何かか。またしょうもねえ実験でもしてんのかねえ……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かもしれねえなあ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    金庫を見る。 (1D12) ＞ 7  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ダイスボタン間違えておさえた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    なんか指定あったっけって焦った   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    重厚な金庫だが外部から強い力で破壊されている。<br>しかし、破壊がされてはいるのになぜか中身は持ち出されていないようだ。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【ＨR-X00-01】【ＨR-X00-02】 <br>「ハスターリク」の落とし子である【ＨR-X00】の投与実験の結果、一部の適正のある人間内に入りこんだ場合のみ、新たな落とし子として分裂し、その身体に適応することが確認された。 しかし、まだこの存在は不完全なものであり、適正の無いものが感染した場合、すぐに暴力衝動や殺人衝動に駆られる為、注意が必要。 <br>適正がある場合でも、幻覚症状、錯乱、或いは突発的な暴力衝動が現れる場合がある。 ただし、この落とし子同士は【反物質】にも似た性質を持つ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    反物質について＜化学/2＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=1/2 化学ってわらうんだが (1D100) ＞ 78  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    さすがに失敗だな。1d4もどうぞ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 3  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    よくわからんかった。反物質ってなんだ？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原が知るわけもなく―――   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    これはなにかの資料が入ってたってことかね。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    やっぱり実験じゃねえか……投与されてそうだな……糞が。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ＾＾   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    察しが良い   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この部屋はこんくらいか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    はい。こんくらいです   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若を肩に背負う。治療室を探してえんで廊下に戻るが……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    どこかねえ。部屋の名前は書いてねーんだよなー？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    背負われる…   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    書いてないな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    赤を求めてんで、赤い部屋に引き寄せられる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    がちゃ、扉には鍵がかかっているようだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    拾った鍵を入れてみる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    すんなりと入る。よくわかったなといわんばかりに   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    扉が開く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ………あくのかよ。鍵を改修して、中に入る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――扉を開けた先に見えた風景は、全体的に赤い色に塗りたくられた病室だった。 <br>貴方が最初に閉じ込められた部屋に似た構造をしているが、異なる点を上げるならそこら中に目に痛いほどの色彩を散らしながら幾つもの死体が転がっていることだろう。 <br>＜SANC 1/1d4＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=20 正気度ロール (1D100&lt;=20) ＞ 45 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 4  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 20 → 16   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：部屋全体、机】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    死体もサーモグラフィー色なんだよな？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    部屋全体見る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。サーモグラフィー色だ、血も赤に見えない   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    いくつもの死体が重なるようにして部屋の床を埋め尽くしている。<br>歩けない程ではないが、かなりの広さがあった廊下よりも小さい部屋なのに、廊下に転がっていた死体の数を大きく上回っているように思えた。<br>部屋に対して＜目星＞または＜アイデア＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 59 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    壁の一部に、様々な色の液体で文字が書かれている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「上書きした色彩は元の白には戻らない。 故に、濁った色は同じような汚い色で上書きすることしかできない。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    さらに＜アイデア＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 16 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    彼らはそれぞれ武器を持っていたり、爪に色が付着していることから暴力を振るった痕跡も見られる。もしかすると、彼らは互いに殺し合ってこうなったのではないだろうか。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    さっきまでのクリーチャーの方がまだ単純な分マシとすら思えるな。どっちも胸糞だが。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    机を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    机の上には極彩色に見える血液に汚れた資料がいくつかある。<br>＜図書館＞または＜目星＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=86 目星 (1D100&lt;=86) ＞ 27 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    資料を発見する。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【狂戦士薬】 <br>「深きもの」が所持していたという薬品の一つ。 この薬は使用者に強い殺人衝動を引き起こす薬だが、それ以外にも幻覚、錯覚により達寄り多くの耐久性を得たと錯覚する症状が見られている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    さらに＜目星＞＜アイデア＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=86 目星 (1D100&lt;=86) ＞ 11 ＞ スペシャル  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    アイデアも別か？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    いや、同じだ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    資料の一部にメモがされている。<br>「【ＨR-X00】が引き起こす殺人衝動は「狂戦士薬」に類似したものがある。<br>なお、落とし子が引き起こす暴力衝動は発作的であり、発作がどのようなきっかけで発症するかの関連性は未だ不明。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そういや1d4ふりそびれてるな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ！ほんとだ。お願いします   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    失敗（F)した技能も1d4振るでいいのか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    はい。成否に関わらず、技能を振った分振れる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4+1d4+1d4+1d4 (1D4+1D4+1D4+1D4) ＞ 2[2]+1[1]+1[1]+3[3] ＞ 7  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この部屋はこんくらいか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    これでぜんぶ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    とりあえず廊下戻って、緑の部屋へいく。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方には彩度の高い緑色に変色している扉を開ける。 <br>この部屋は先ほどのスライド式の扉とは異なり重厚な扉であり、電子ロック式のようだが鍵はかけられていないようだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しかし、扉と同じく全体的に真緑に染まったその部屋の中に入ってすぐに貴方達の鼻孔を腐らせるような刺激臭がこの部屋に充満していることに気が付いた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    咄嗟に自分の口や鼻を服の裾などで拭うことはできるが、直後、まるで貴方達が足を踏み入れたのを合図にしたかのように、後方から音がする。 <br>...貴方達がそれに気が付き、振り向いた頃には遅かった。 いつのまにか、貴方達が入ってきた扉が閉められていたのだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    扉を見て舌打ちする。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    口を覆う行為でさえ無意味であるかのような気持ちの悪い感覚が意識を揺るがしていることに気づける。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    先程まで治まりかけていた頭痛が激しくなり、吸い込んだ空気をまるで拒否するように肺が痛み始め、さらに連動するように喉が震え吐き気すらこみ上げてくる。<br>長居するべきではない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    研究室のような内装をした部屋の中には毒ガスか何かが充満しているのか、この部屋にいるだけで身体に痛みを覚え始める。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ここから部屋の探索を行うことができるが、探索を行う度にＨＰを-1d3する。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：扉、資料棚、薬品棚】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    扉を開けようとするが、開くか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    開かない。がちゃがちゃっ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    扉の情報はとりあえず開かないってだけか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ！それ以外にもある   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    扉を確認すると、鍵が掛かっているようでびくともしない。<br>扉のすぐ横には認証用の機械があることが分かる。扉の開閉の為にはカードキーが必要らしい。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜聞き耳＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=58 聞き耳 (1D100&lt;=58) ＞ 37 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    意図的に誰かが扉を閉めたのだろう。扉の向こうから声が聞こえてくるが、<br>しっかりとした言葉になってない支離滅裂な言葉であることがわかる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    …………鍵を探さねえと。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    1d4と、ダメージ1d3   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 4  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3 (1D3) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 14 → 13   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    資料棚を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    資料棚に対して＜図書館+20＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83+20 図書館 (1D100&lt;=103) ＞ 19 ＞ スペシャル  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 3  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    図書館たっけ～～～～～～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いつの間にかな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    乱雑にかき集められてテキトーにファイルに押し込まれた報告書を発見する。<br>ページも時系列もバラバラである為、一部の情報しか把握できない。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【バラバラにされた報告書】 <br>いくつかの資料が見事なまでにバラバラにされている。 どうやらこの場所は研究施設のようだったが、元々は探索者でも聞いたことのあるような大手医療機関から分裂したグループのようだ。<br>しかし、ここ数年はしっかりとした記録が提出された形跡が無く、読み進めていく程、聞いたことも無い物質の研究についてや、研究の材料に人間を使用したような記述など、明らかに法に触れるような内容も目立っていく。 一番最近はとある「HR-X00」というウィルスについて研究を行っていたらしい。 <br>しかし、そのウィルスに関しての研究報告は提出されていない。途中で途切れてしまっている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3 (1D3) ＞ 2  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 13 → 11   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    探索者が資料棚を足早に離れようとした際、資料の間に挟まっていたのか、一枚のプリントが零れ落ちる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう、見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    研究とはまったく関係のないネットのページが印刷されたプリントのようだ。<br>一部の研究員の趣味なのか、いくつか都市伝説やオカルト記事などをまとめたものが挟まっている。<br>そのうちの一つになんとなく目が行ってしまう。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【「緑の部屋」】 <br>拷問の方法として噂される手法の一つ。 壁、床、天井、家具からありとあらゆるものを緑色にした部屋に人間を監禁し放置すると、次第に人間の視界は彩度の高い緑色に耐えられなくなり、反対色である赤色が見たくなり自分のことを傷つけてしまうというもの。<br>この話は一種の都市伝説であり、実際にこの方法が行われた記録や、人間が本当に赤色が見たいが為に自傷行為を行うのかは定かではない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    苛々しながら読んだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    いらいらっ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    薬品棚を見る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    薬品棚にはいくつもの薬品やそれに関連のある道具が仕舞われている。<br>＜薬学＞或いは＜知識-20＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=65-20 知識 (1D100&lt;=45) ＞ 41 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    えっら   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    成功すんのかよ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    薬品に詳しくないものでも見たことのあるような麻薬や、それに該当する危険な薬物などが恐ろしいことに分別されずにごちゃまぜに管理してある。<br>しかし、しばらくケース自体を開けられた痕跡がない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ありがとうありがとう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    さらに＜目星＞＜アイデア＞を行うことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>       </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 48 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    管理表の一部にメモがされている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 4  </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【メモ】 <br>「薬の発注をα（アルファ）に申請したが、彼はどうやらこの研究を良く思ってないのか、発注を拒否された。」 <br>「まったく、我々の研究の素晴らしさがわからないやつだ。」 <br>「そもそも彼の思想は理解しがたい。まるですべてを研究対象のように観察しているように見えるが、しかしそこに悪意があるように見えない。」 <br>「本当に何を考えているのかわからない不気味なやつだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    がちゃがちゃ、引き出しを開けていると、最後のひとつにカードキーが入っていることに気付く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    これを使えば出られそうだ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3 (1D3) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 11 → 10   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    苛々しながらカードを拾って扉から出ようとする。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しゅー　ぴー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    廊下に出て、動いてる奴がいねえか探す。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    廊下に出ることが出来た。廊下には誰もいない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いねえ……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞が   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    はは   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    背後を確認しつつ、黄色い扉をあける   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――扉の先に見えたのは子供が利用するため遊び場、のプレイルームと呼ばれる場所だ。 <br>簡易的なクッションと仕切りしかない部屋であり、貴方の瞳には、その光景全てが極彩色の黄色ばかりに見えてしまうだろう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しかし、貴方達が足を踏み入れた瞬間、近くで物音がした。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    物音の方へ振り向く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    貴方の背後に一人の男が出現しており、男は自分の目や口から液体を垂れ流しながら、近くに合った瓦礫の一部をこん棒代わりに握りしめ襲い掛かってくる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    突然ですが戦闘です   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若を床に下ろす。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    おろされた   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    柁原が先だ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=84 キック (1D100&lt;=84) ＞ 95 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    柁原ああああ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    Fはしてねえ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    あ、ここは1d4しなくていい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=30 棍棒 (1D100&lt;=30) ＞ 43 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=84 キック (1D100&lt;=84) ＞ 69 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=10 回避 (1D100&lt;=10) ＞ 16 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    惜しい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D6++1D4 キック (1D6+1D4) ＞ 2[2]+1[1] ＞ 3  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    ごほ、と咳き込むも口元はにたにた嗤っている   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=30 棍棒 (1D100&lt;=30) ＞ 52 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=84 キック (1D100&lt;=84) ＞ 27 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=10 回避 (1D100&lt;=10) ＞ 12 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D6++1D4 キック (1D6+1D4) ＞ 1[1]+2[2] ＞ 3  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    出目が乗らねえなあ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=30 棍棒 (1D100&lt;=30) ＞ 42 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    ぶんっ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=84 キック (1D100&lt;=84) ＞ 93 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=30 棍棒 (1D100&lt;=30) ＞ 49 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=84 キック (1D100&lt;=84) ＞ 36 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    CCB&lt;=10 回避 (1D100&lt;=10) ＞ 20 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D6++1D4 キック (1D6+1D4) ＞ 1[1]+1[1] ＞ 2  </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    あ、自動気絶だ。くそ…   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    ――その男が吐き出したのは、もはや血液なのは極彩色の液体なのか、貴方には判別がつかなかかった。<br>男は狂ったように笑い続けながら、やがて傷口からあふれる液体と共に溶けて消えて行ってしまうだろう。 <br>＜SANC 0/1＞   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=16 正気度ロール (1D100&lt;=16) ＞ 61 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 16 → 15   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こいつは被験者だろうが……、生きてる奴がまだいんだな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>狂人</dt><dd>    戦闘終了後、改めて部屋の探索を行うことができる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【探索箇所：狂人、部屋全体】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    しかし消えたのは何でだろうなあ……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    狂人から   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    狂人が溶けて行った場所には、持ち物だけが残っている。探ってみるのではあれば、彼の手記を発見する。<br>最初は普通のメモや日程の管理などがされた記載が見受けれたが、次第に狂ったように同じ言葉ばかり書き連ねていたり支離滅裂な記載が目立つようになる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    最後のページには以下のように書かれており終わっている。<br>Xの部分は文字が滲んで読めなくなっている。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【最後のページ】<br> 「XXが見たい。XXが見たくて、それを殺した。だがまだまだ足りない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………」ぁ”ー……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こいつらの視界は、どう見えてたんだろうなあ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    部屋全体を見る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    先ほど襲ってきた男に意識を取られていたが、廊下と同じようにこの部屋にもいくつもの死体が転がっている。<br>＜目星＞＜アイデア＞を行うことができる。情報は別々だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=86 目星 (1D100&lt;=86) ＞ 50 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 74 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 2  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜目星＞成功情報<br>死体の一つが、何かを握っているようだ。色彩がしっかりと判別できないため分かりづらいが、おそらくこの施設の地図のように思える。<br>どうやらここは４Ｆのようで、１Ｆに出口があるようだが、下る手段はエレベーターのみのようだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜アイデア＞成功情報<br>なぜか倒れている人間が子供用のスケッチブックを持っていた。<br>周辺には極彩色のクレヨンが転がっている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    地図は一応ポケットにつっこむか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    突っ込める。ごそっ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そういや地図に治療室って書いてあったか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    スケッチブックも見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    シナリオにこれ以外の情報ないから、治療室、書いてなさそう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    役に立たねえ地図だなあ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    スケッチブックには極彩色が塗りたくられている。<br>実際何色なのかはわからない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    特に情報はねえか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ないな。KPCがもし起きてたら何色か教えてもらえたかもしれない。<br>気絶している。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    このアイデアは一体何なんだ……。子供がいたってことかねえ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞が。手前の部屋から入る想定してるのか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    お察しの通り…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんじゃあスケッチブック持って行く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    持っていくことは出来る！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    仕方ねえ、手前から順番な。青色扉へ向かう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    探索者にとっては彩度の高い青色に見える扉だ。<br>開けようとしても、開くことはない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    鍵を使ってみる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    開かない。ここはまだ探索出来ない部屋のようだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    手前から順番じゃねえのかよ　いらっ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ははははは   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    じゃあエレベーターだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――廊下の奥にはエレベーターがあるが、現在は電気が通ってないのか 開く様子はない。ボタンを押してみても反応がないようだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    階段は近くにはなく、別の通路に向かうための道がもう一つあるようだが、現在はシャッターが閉められ、その先は向かえなくなっている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おい。糞が。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方はある程度部屋を見終えたが、根本的解決につながる情報も直接的な脱出の手立ても見つからないまま極彩色の景色を彷徨い続けていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    他に何か調べることができる場所は無いか....と、未開拓の地に向き直ろうとした所で <br><br>廊下の奥から音がした。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぁ”ん？何だよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    その正体は、目の前のエレベーターだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    先程まで開くことの無かったエレベーターが稼働し始めていたのだ。<br>しかし、次の瞬間彼は動き出していた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    突如貴方の首筋に鋭い痛みが走る。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    気付いた頃には遅かった。<br>背負っていた市ヶ谷が、あなたの首筋に深く噛み付いたのだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……ッ、てぇ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    髪を掴み、どこにそんな力があるのかと――――容赦なく床に組み伏せる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「んだよ。テメェもかよ！」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    目が赤い。<br>本来の瞳とは異なる血のような赤色をしており、興奮、熱、怒り、愛情、激しさ、生命の本能的欲求を全て混ぜ込んだかのような汚らしい色は、光を宿すこともなければ焦点も合うこともなくただ貴方を見下ろしている。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「はははッ！」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    組み伏せた柁原の背を踏みつけ、嗤う。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    そして、再度首筋に噛みつく。床に柁原の血が垂れ落ちるが、あなたにはその血の色が青に見える。青、青、青。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    傷口に指を突っ込み、掻き混ぜ、血の色を引きずり出そうとする。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「オイ、目ぇ覚ませ……！」っつっても、俺と同じならどうしよもねえだろう。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    かくん。口元を青で汚しながら、焦点のあわない目で、そして首を捻る。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「足りねえなア。もっと、この色が見てえ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「赤か。テメェには赤に見えんだな？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………赤」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    引き剥がそうとする。俺が目ぇ覚ましたのは何が理由だったか。館内放送か。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………ああ。赤、赤だ……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    小さく呟き、身体を離す。ふらふらと、壁にぶつかりながら、エレベーターの方に歩いていく。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    思った以上に柁原はダメージが深いようで、すまん。追えない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ……チッ。追いかけーーーようとするが、体が思うように動かねえ。糞が。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    意識が遠のく。思いのほか血を多く、流し過ぎたか、3シナリオ目という疲労の蓄積か。   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    3シナリオ目   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは気絶してしまう。<br>だが、その直前、＜目星＞＜聞き耳＞を行うことができる。情報はそれぞれ別   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    3シナリオ目ならしかたねーよ気絶しても   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    という、はいりょ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    屈辱ではあろうからな気絶   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=86 目星 (1D100&lt;=86) ＞ 76 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=58 聞き耳 (1D100&lt;=58) ＞ 44 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 4  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d4 (1D4) ＞ 4  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    寝不足シナリオからの続きだからな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    せっくすもしたしね…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    したな………   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜目星＞成功情報<br>視界に誰かの姿が映った。その男性は青い部屋の扉から出てきたように見えた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜聞き耳＞成功情報<br>「......自力でここまで残れたとは、君なら問題なさそうだ。...彼はかなり進行が速いようだが。」と誰かが貴方に呟いていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    意識が遠のいていく   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    彼は進行早い…………   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方が次に目を覚ますと、そこは今まで極彩色に見えていた部屋とは異なり、清潔感のある一室の風景が視界に映った。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ラブホで寝たけど、実質動き回ってたしなあ。気絶しても仕方ねえな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    貴方はソファに横たわっており、市ヶ谷に噛まれた首筋には包帯が巻かれある程度の処置がされていた。<br>しかし、ある程度の処置がしているとは言え、かなりの大怪我だったはずなのだが、今はほとんど痛みがないことに気が付くだろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どんなに体力お化けでもしゃーなし   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    「..目が覚めたか。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    体を起こして、男に向き直る。動けるよな？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    動けるし、この部屋も男も、正常に見える。極彩色じゃない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    「こちらで君の処置はさせてもらった。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。覚めたな。……視界が戻ってやがる。いや、この部屋だけか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「テメェが誰か聞いていいか？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    「単刀直入に言おう。君は病に罹っている、治療できたわけではない」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    「α」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>＿＿＿</dt><dd>    「そう呼んでくれたまえ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……わかった。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    オメガバースの話題していたところにαって出てくるから、ああコイツはαかあっておもってしまうよね仕方ないよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「今回の件以外の余計な話をする気はない。病に罹っているのは、先ほどの彼もそうだね」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「その病原体の習性には少々興味がある。君に感染した病原体の観察と実験に協力してほしい。もちろん、君に詳細は話すし、拒否するのであれば、これ以上君に干渉はしない。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    わたしもねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    あるふぁ　あるふぁかあ＾＾；　ってなったよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    さて。とりあえず柁原はHPを全回復してくれたまえよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「実験か。答える前に質問してえんだが、俺をこんな体にした奴らとの関係は何だ。仲間……ではなさそうだが。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「ふむ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 10 → 14   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「明確には話せないがこの研究所の研究に関して、一部だけ協力をしていたんだ。....といっても僕とこの研究所の者達とは話が上手く合わなくてね。彼らは僕を嫌っていたようだけど。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「僕も彼らに興味はなかったし、協力している件を終わらせたらしばらく離れていたんだ。そしたらしばらくこの研究所から連絡が来なくなってね。確認のため来てみたらこのザマだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「わかった。協力ーーー、っつうか手を組みてえ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「助かるよ。僕が提供できることであれば、君に情報を渡そう」   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>α</dt><dd>    【聞けること：”病原体とは”、”現在の自分達について”、”これからどうすればいいのか”】   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺がしてえことは、俺ともう１人の体を治してえのと、この胸糞悪い施設をぶっ潰してえって事だけだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「病原体っつーのは何だ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「僕は直接見たわけじゃないが、監視カメラや記録などを確認する限り、彼らが研究していた【HR-X00】という新種の菌...いや、正確には生命体なのだが、これが関わっている。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「この生命体の根源は「変化するもの」と呼ばれる生命体でね。性質はHR-X00とほぼ一緒で、この生命体の一番の特徴は、微生物程度の大きさしかない生命体であるにも関わらず、どのような病原体にも姿を変えることができてしまうところだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「落し子がどうのっつー資料を見た。どうせ神だか何だかの関連じゃねえかと思ったんだが。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君、結構詳しいんだね」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「まさに君と彼が感染しているのはHR-X00のさらに派生の落とし子だ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「これはまだ様々な病原体に変化する力が未熟な代わりに、強い幻覚作用と発作的な殺人衝動を引き起こす。この研究所のデータベースをハッキングして分かったことだが、君たちに感染した２つの落とし子は、どうやらそれぞれ性質が違うらしい。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君は幸い、進行が遅い個体のようだけど。彼は………速いようだ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    個体っつーな……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    個体   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「-01と-02の違いか。それは取り出すなり、殺すなり出来んのかよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「そうだね。君はこの状況を打破したい。僕が提示できる、解決策だが」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「彼を君の手で殺害してほしい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……それで、何が解決できんだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「反物質って知ってるかい？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「知らねえ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「ふむ。まあ分かりやすく言うとね、君の個体と彼の個体。この二つの落とし子は”反物質”にも似た性質を持つ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「つまり”互いに打ち消し合う力”があるんだ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君が殺害することによって、相手の感染源を消滅させることが可能だと踏んでいる。あ、君も一度で良いから彼の攻撃を受けてね。でないと打消しにならないからさ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「なんとなく理解した。アイツの身体はどうなる。殺しても死なねえのか、生き返らせんのか。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    殺しても死なねえ　という　重探索者の感覚   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「この落とし子は細胞にも変化することができるからね。修復能力も向上している。君、もう首の痛みなんてないんじゃない？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「うまいこといけば、身体だけ回復して細胞は消滅してるとおもうよ。まあ絶対とは言わないけど」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    はなしが速い～～～これが重探索者   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「なるほど。殺しても死なねえの方か」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    話がはやすぎる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「そう。確率でいえば、高く見積もってくれて構わない」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「んじゃあ、流血しすぎねえように、体を残したまま殺さねえといけねえな。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「ん－、そうは言ってもね。血液を通じて相手の身体に落とし子を混ぜ込ませないと、打消しにならないから」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ここは通常探索者ならもっと苦悩するシーンだと思うんだが、話がサクサクで。サクサクだな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「流血はしたほうが良いとおもうよ？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    殺すことに抵抗があったらうまく説得しよう！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    ってのが、まったくなくて助かる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ふぅん……流しすぎても大丈夫なのかよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「しすぎねえように、って配慮は要らねえわけだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「そこは、落とし子が頑張るんじゃないかなー」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「はは、」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    他力本願だとは思うが、嫌いじゃねえ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「そうだ」　持っていたケースをごそごそする   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    注射器をひとつ取り出した。手渡してくれるぞ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    経験上抵抗がうまれねえ。問題解決が優先だもんな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「あまり効果は期待できないが、一応彼らが所持していた鎮静剤をこちらで改良したものだ。一時的に進行を抑えることができる。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    注射器を受け取る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君をここに連れてきた時も君に投与した。おかげで今は異常な幻覚症状はおさまっただろう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ああ、あの気持ち悪ぃ視界は幻覚か。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「こいつを、アイツにも打てばいいのか。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君自身が衝動に飲まれて危ういと感じた場合は自分に投与してもいいだろうし、彼に投与しても良いよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「さっき言った通り、一時的なものだからね。君がまた幻覚や凶暴性に悩まされないとも限らない」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「分かった。……助かる。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「ううん。僕も観察が出来るからWIN-WINだよー」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「アイツがどこへ行ったか分かるか？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「エレベーターの方だね。いま停まってるのは……1Fかな？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全部聞いたよな。聞いたな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    はなせること全部はなしてる！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「んじゃあ、行くか。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「検討を祈るよ。僕はモニターから見守ってるから」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「がんばってねー」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ああ、観察と実験ってのは勝手にしてくれ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    やさしいね。手をひらひら振る   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    エレベーターに向かいながらスケッチブックを見る。何色だ？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    真っ赤にぬりたくられた絵だ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はは、そうかよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    エレベーターへと歩いていく   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よしここで区切ろう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんて順調なんだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーーい！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すごい合法的に戦える   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    順調！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    合法的に殺せるが、刀がない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    刀がない………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちゃんと殴られてくださいねほら理由があるから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    刀がない…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    刀がないな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    出すか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あるふぁならもってるかもな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    出てくんのわらうよ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「あ。そーだ」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    やさしいからね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうせ殺すなら刀欲しいだろ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    出ていく背中に、ぽいっと太刀と日本刀投げる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛み合いをするよりは、刀でさあ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「回収しといたよー」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    受け取った。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そりゃあ助かるねえ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    おててひらひら。今度こそ青い部屋に引っ込んだ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ガリガリチマチマイチャイチャするよりは、刀で殺したいね〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    いや、いまは白い部屋にみえるけどね。はいれなかった部屋だ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    刀でころしてえ～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    え～～～～～～～～～～これいいしなりよじゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    やった〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うれしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いいしなりお！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    偶然なんかいいかも？くらいで買ったけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こんな合法的に殺しあえる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    しかも傷のこりませんよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若様はHP5なの？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    修復してくれるから！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    えらいね〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    さていくつでしょうねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    落とし子分HP増えてるから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原もふえてるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    目に見えないHPが増えてます   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    回復以上のHPが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、つまり　いっぱい戦えるって事？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たくさん1d4ふってもらったあれ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    その分、Fも出る確率あがるってこと？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おとしごHP加算   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、いっぱい！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    上手に100F出してくれや   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そんなに振ったらFが出ちゃうよぉ………///ってなるけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だはは！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    回避しないを選択すれば、ダイスふらないからFもでないよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    太刀は落とすかもしれんが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はあ　たしかにな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たまには傷も受けねえとだし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあでも刀をだしたからなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ダメージでかいから、もうちょいおおめに加算しとくね…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    斬り合いだけじゃなくて、血を交わらせる必要もあったわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こんなん太刀ならすぐふっとぶ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    血塗れになって抱き合わないと………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    抱き合わなくてもいいよｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    普通に殺したら、血が混ぜ込めねえのは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちょっと考えてRP入れないとって思ってるよ！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はは、どうなるのかなーまあそう、こぶしとかじゃないからねー距離あるからね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    刀つかう分ちょっと考えてね！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    一気に殺しちゃだめ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だめ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    相殺しないといけない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    血を混ぜつつ、戦う   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    難しいｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わははは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛みあいなら簡単だったが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いいかんじに血飛沫がでれば   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    自動的に浴びるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちょっと考えよーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うきうき   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ふふふ　つづき！明日！きょう！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すぐだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    せっかくだからね、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    せっかくだからねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    戦えるよ心置きなく   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    やったぜ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    戦いだけよりは、血を混ぜる演出の特殊状況も楽しまねえとな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いやーおもしろいなこれ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なかなかあってるじゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    勿体ない精神で欲張ってやろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うまいかんじに混ぜよう！若は正気じゃないから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あってるねえ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あんまそういうの、考えないかもしれん（しんこうがはやい）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    血を混ぜるなんてさ、ヤクザの契と同じだって。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うんうん。そうだよ。簡単だよ。ヤクザだもの。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    契り　かわしますか　契り   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひひひ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たのしみだなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わはは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    明日楽しみ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今日こそ早くねよう！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たのしみ！！！今夜もよろしくね！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おやすみ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今日はねよう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちゃんとねよう　おやすみ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひょこ　今日は23時終了！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ノ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ノノノ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    卓をしないとしんじゃう。今日はもう、遊ぶぜ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    戦う！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    戦いだ！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    お見送りされたところから再開だ。廊下に一人。市ヶ谷はおそらくエレベーターに乗った。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    １階へ向かう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方がエレベーターまでやってくると、開いた扉の向こうには赤色一色だった。 乗り込みボタンを押すまでの間も血生臭さに見舞われ、吐き気を催す。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    床や壁、天井にまで血液が付着しており、今はその色は明確な赤色に見えており極彩色の青色ではなくなっていた。<br>その赤色を見た瞬間に”自分が先ほど見ていた極彩色の幻覚は収まったのだ”という実感と、”もっとこの色が見たい”という無意識のうちに滲み出た感情が交差する。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ちーん<br><br>いつのまにかエレベーターは目的地の１Ｆに到達していた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    s5d5 (5D5) ＞ 19[5,4,1,5,4] ＞ 19  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    s5d5 (5D5) ＞ 17[5,1,5,5,1] ＞ 17  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちょっとご相談なんですが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いま二人とも、HPが増加している状態なのね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんですけど、若がめっちゃ速攻気絶しちゃってあんま加算ないの   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    増やして良い…？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なるほどｗｗいいよ！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    速攻で気絶部屋に連れてってしまったから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうなのよ。KPC気絶部屋に速攻いっちゃったから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すぐ倒れちゃってもおもしょくないかなと。ありがと！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    エレベーターの先は先ほどと同じような廊下が見えるが、先に扉がある。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――扉に近づけば近づく程、吐き気を促進するような血の匂いと腐臭が強まってくる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「....一つ伝え忘れていた。」<br>その刹那、廊下に取り付けられていたのか、施設内のスピーカーから先ほどの男性の声が突如聞こえた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君の声は聞こえないから一方的に話すことになるが、よければ耳を傾けてほしい。 先程言っていた打ち消しの方法についてだが、衝動に任せたまま殺害した後、彼の意識が元に戻った場合、それ以上の攻撃はしないこと。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君もその衝動に打ち負ける可能性だって十分にある。注意しておくように。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    ブツリ、とスピーカーからの音が途絶えた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    衝動なぁ……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    扉開くぜ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――”扉一枚でよくここまで遮れたものだ。” <br>...そう関心してしまうほど、廊下に漏れていた匂いとはけた違いの血の香りが開かれた扉の向こうから溢れ出した。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    一つ、また一つと音を零しながら流される赤色が、この空間を埋め尽くしている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    床、壁、天井、配置された物にも全てその鮮血で塗りたくられており、周辺にはこの場所から逃げ出そうとしていた研究者達の死体に、おそらく外から連絡を通じてやってきた者達の死体まで転がっている。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ははははは！あーあ、ここの赤はすぐ黒になっちまう」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「よう。お愉しみ中だったか？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「もっと、もっと赤くしねえと。なあ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「よお」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「そうさな。お楽しみ中だ、手前さんはどうだよ」<br>両腕や服、血飛沫で赤く染まっている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    次第に、世界が徐々に極彩色の景色へと移り変わり、先ほど見えていたはずの赤色が見えなくなっていく。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ここSANCあるんだけど　ねえな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「はは、そんじゃあ俺も仲間に入れろ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嬉々としている   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いらんなっておもって消してます   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんだ？見せてくれんのか。なあ、なあ、手前の血は何色だ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    貴方の意識も大きく揺らぐ。 <br>自身の中で、何かが脈打つ音が聞こえたような気がしたのだ。先程までかろうじて残っていた自身の理性が貴方の中に宿った異物によって衝動に塗り替えられていく。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺の血か。さあな。今のテメエには何色に見えんだ？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    野暮なアナウンスです。<br>戦闘開始前に、鎮痛剤を自分あるいはKPCに打つことが出来る。ただし打っても打たなくても、END分岐には影響ない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すごい、この描写はうちよそ相手を殺すなんて……ってPCでも安心の描写だな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    何色か。目を細める。<br>「黒」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    そう。そういうひとたちにむけたもので   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    KPC殺すのいや！！！ってひとも来られるシナリオだ   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    んな描写なくても殺すつもり満々だ。   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ですよねー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    現状打つ気はないな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そうだな、打つなら俺だな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ほう   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    自分に打つことも出来るぜ。戦闘開始前に、今なら   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    そうしたら視界もクリアになるかもな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    視界や殺意はともかく、理性がぶっ飛ぶのは避けたいんで。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    殺意だけで理性が保てるなら打つ必要はねえ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ふんふん。理性はな、αの言う通りなら完全体でなくとも効果はありそう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    こういうところが、柁原の市ヶ谷組のTOPに対する敬意的な何か。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    打つかい？打たなくてももちろん良い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんだよかっこいいじゃん   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    んなら打つか。こっちの血を混ぜることを忘れるわけにいかねえんで。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方は持っていた注射器を自分自身に打ち込む。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    専門的な医学知識があるわけでもないのだが、むやみに打ち込んだ注射器から流れる液体が流れ込んでくる感覚と共に押し寄せてきた衝動は収まっていく。   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    仕事なんでな。解決しねえと。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しかし、完全にそれを抑え込むことができたわけではないようで、少しでも気を抜けばその衝動に駆られて、目の前の人物の肌を引き裂きたいと考えてしまう。<br>視界も正常に戻っていく。極彩色から、赤に。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    目の前の人物の肌を引き裂きたいのは通常運営なところある。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうなんだよなー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    5d4 (5D4) ＞ 13[4,2,4,1,2] ＞ 13  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原は、自分のHPに67加算してください。<br>ただし、このHPは実際に増加したものではなく、幻である。柁原はいま、そのくらいのHPが自分に存在すると思い込める。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 14 → 81   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    市ヶ谷にも同様の処理   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ。おあつらえに、部屋には日本刀が落ちている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「拾えよ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「へえ？――――優しいじゃねえかよ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    遠慮なく拾わせてもらうわ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「丸腰を殺しても仕方ねえからな。存分に愉しませてくれや。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ケケケ。その言葉、後悔すんなよう」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「血を見せてくれよ。こいつらのじゃ足りねえんだ」<br>構える。というかたちで、戦闘開始だ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう。俺からでいいな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    アナウンスがひとつありました。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    互いに衝突するような形であるので、回避行動を考えている余裕はない。<br>したがって互いに回避を振ることはできない。探索者のみ＜受け流し＞の判定は可能。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    この戦闘において回避技能は使用不可です。<br>では改めて、柁原からどうぞ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    受け流しな。了解。太刀の耐久は30だっけか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    確認してきた。耐久30です！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おうよ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=98 居合 (1D100&lt;=98) ＞ 32 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 11[6,5]+1[1] ＞ 12  </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    せっかくだから攻撃描写しっかりしていいぜ   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    回避しない分、いうて何発か当たると死ぬ   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    おうよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    抜刀と同時、刃が閃く。<br>空気を裂く音と共に、血飛沫が弧を描いた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「テメェの血も浴びろよ。」<br>死なねえのなら、容赦はねえ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    目の前に飛び込んできた刃が一閃。<br>肉を断つ痛みとともに、血飛沫が赤い部屋を、赤く染める。その赤は市ヶ谷も見えるようで、悲鳴ひとつあげずに嗤う。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ああ――――良いねい。あいつらは抵抗しねえからよ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺の赤が見えなかった」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 日本刀 (1D100&lt;=81) ＞ 40 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1D10++1D4 日本刀 (1D10+1D4) ＞ 6[6]+1[1] ＞ 7  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    受け流しをする   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    恍惚に眦をゆがめて、刀を振りぬく。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 27 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    見せてくれねえのかよー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] 太刀 : 30 → 23   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう。まだだな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    鉄同士がぶつかりあう軋みに、表情を歪めた。<br>「遊ぶんじゃねえのかよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    刀を弾き飛ばし、ニンマリと嗤う。<br>「遊んでんぜ？ 簡単に見れると思うなよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 11 ＞ スペシャル  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 8[2,6]+4[4] ＞ 12  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    受け流ししてえ俺も～～～～～～～～   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    きーーーーーーー   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ずるい！！！＞＜   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    狙いを定め刃を静かに滑らせる。<br>刃が布を裂く。体に鋭く、深い刻印を残してやる。   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    探索者は受け流しできるって言われたからなあははは   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    赤が散る。血の色が上書きされる。<br>痛みではなく、苛立ちが恍惚に混ざる。腕を持ち上げると、断たれた肉から新たに血が溢れた。動きづらい。   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なんでKPCも受け流しさせろよ！！！いやわかるけど   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ここで泥仕合してもって分かるけど…   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    むかつくー！！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「もったいぶりやがって。何様のつもりだ？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 日本刀 (1D100&lt;=81) ＞ 22 ＞ 成功  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1D10++1D4 日本刀 (1D10+1D4) ＞ 9[9]+2[2] ＞ 11  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    受け流しするにきまってんだろ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    苛立ち任せに、叩ききる。てめ、てめえ～～～～～～～～～～～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ダメージさきにふるんじゃねえよｗｗｗｗｗ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 82 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] 太刀 : 23 → 12   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    受け流すな！！！！！！！！！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「おい！」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そりゃあ勿体ねえからなあ！！」刀を払い、嗤いながら吠える。金属音が響いた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    刀が打ち合う感触だ。この音は、心地良い。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なあ、にが、もったいねえだ！見せに来たんだろ、さっさと斬らせろ、絞り出せ！」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こりゃあ滾るなあ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 38 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 5[4,1]+4[4] ＞ 9  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    はら、たつッッ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    腹に力を込めて斬りかかる。刃先が肉を払う感触が手に届いて、鮮血が飛び散った。俺にゃあ赤に見える。赤だ。こいつの、赤だ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    一回くらい回避していいか、なあ、なあなあなあ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぁ”？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    だめに決まってんだろ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あ゛！？！？！？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    血ぃ流せよおら。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    糞が～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ぐッ………」<br>絶え間なく血が、肉や皮膚から、服に染み出してこぼれる。ぐらりと身体が一瞬揺れて、姿勢を立て直した。奥歯を噛む。額に青筋が浮かぶ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    部屋も自分も赤いが、黒く染まり、柁原の色は赤くない。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前………」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 日本刀 (1D100&lt;=81) ＞ 94 ＞ 失敗  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あ、くそ、くそくそくそ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 41 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 13[7,6]+4[4] ＞ 17  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    身体の意思に反して、腕がおざなりだ。ちょいと血を流し過ぎたか   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    回避していいか！？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    なあ一回だけだからよお～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    駄目だが？？？？？？？？？？？！！！！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    糞が～～～～～～～～～～？？？？？？？？？？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「はは、剣筋が乱れてきたぜ？」<br>呼吸を短く吐き出し、肩を沈めて振り抜く。<br>斬るたびに冷えた音が耳を打つ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「五月蠅エ。手前、が、払うからだろうが、なあ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「見せろよ。あるんだろ、赤がよ、死ね、死ね死ね死ね死ね死ね」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 日本刀 (1D100&lt;=81) ＞ 85 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    筋肉が軋み、血の熱を感じる。暑い。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 27 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 7[5,2]+4[4] ＞ 11  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    荒く刀を右に、左に振りぬく。当たらねえ。俺の血ばっか動きにあわせて流れていく   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ぐ…………」　苛々、イライラ、いらいら   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    切り裂く衝動に、身を任せた。荒々しく鋭い一閃だ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    立っているのもやっとのていだ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    当てたい…   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=81 日本刀 (1D100&lt;=81) ＞ 65 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    受け流すんで。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「糞がッッッ」　て、てめえ～～～～～～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 19 ＞ スペシャル  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1D10++1D4 日本刀　ぎー (1D10+1D4) ＞ 9[9]+2[2] ＞ 11  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    払ってやる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    耐久１まで削れたな。刃がミシミシと悲鳴をあげている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    だが、コイツにぶっ壊されるんなら本望ってもんだろう。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    鉄の悲鳴が、刀から伝わる。苛立ちのなかで、にんまり、少しばかり嗤う。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] 太刀 : 12 → 1   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう、もうちょっとで届きそうだぜ？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。もう次で終わりだなア」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 13 ＞ スペシャル  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 15[8,7]+2[2] ＞ 17  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………ッ、　ぐ」　みしみし、太刀と同じように身体も悲鳴をあげる。<br>どこもかしこも赤い   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どうしようかなー   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    s1d2 (1D2) ＞ 2  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    刃の軌跡を思い描く。身体ごと流れるように振り抜いた。ためらいなく首元を狙ってやる。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    首筋から致死量の血が、散る。<br>目の前の刀は折れそうだが、折れそうだが―――   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=70 噛み付き (1D100&lt;=70) ＞ 15 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    噛み付き   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    はい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛み付き……   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    あ、と、口を開き。柁原の首目掛けて噛みつく。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1D6++1D4 噛み付き (1D6+1D4) ＞ 1[1]+4[4] ＞ 5  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] HP : 81 → 76   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    皮膚も肉も食いちぎる。やっとこいつの赤が見られる。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「はは！！！」　   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……つまんねえ事すんじゃねえか。どうした？苛々したかよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=95 太刀 (1D100&lt;=95) ＞ 46 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2D8++1D4 太刀 (2D8+1D4) ＞ 7[1,6]+2[2] ＞ 9  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ッッたりめえ、だろう―――…が　刀の色なんざ、見たくねえ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    引っ付きやがる糞若の背肉を、斬りつける。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    嗤いをたたえたまま、切り付けられた肉が、身体がいよいよ重心を支えきれずに、膝をつくが   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    KPCのHPがマイナスになったため、最後に捨て身の攻撃をします。<br>避けることが出来る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    避けるが。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    先に回避を振るのか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    確定で避けられる、が、避けて良いんだな？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    噛み付きで血が交わったという認識だが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    OK　じゃあ　避けることが出来る   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    これじゃあ足りねえなと思える感じか？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    刀を振るうが、柁原はそれを避ける   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    なんとなく、足りない気はする   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なんとなくたりねえ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    足りねえんなら、自分で腹かどっか斬ってコイツの血と交わらせることはできるか？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    絶命してるから本来は間に合わないが、良いよ！   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    後遺症がつくだけだから   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    間に合わなかったらそれはそれで面白いんだよな   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なので、間に合わなくても良い   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    気もする…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう。そんなら回避はする。<br>俺の血は飲んだか、飲んでねえか、分からねえ。<br>咄嗟に判断し刃を腹に突き立てる。<br>身体から放たれた赤が舞った。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若はぶっ倒れたんだな？<br>なら、腹を重ねるようにして、血を垂らしてやる。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    最期に振り絞った身体がそのまま、床に落ちる。もう幻想の体力も残っていないのか、そこで絶命している。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    そうだね。ぶっ倒れてる。あなたは血を垂らす。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    s1d100 (1D100) ＞ 36  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛まれるのは全然いつも通りなんでいいんだが、   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    真っ赤な血が周辺を汚す。 <br>もはや血液にまみれた貴方達やこの空間を、さらに上書きするようにしてその色で塗りたくることしかできなくなっていた市ヶ谷は、ようやく動きを止めた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    だが、貴方がそれを認識してもなお、貴方の中の衝動が収まることはなかった。 貴方がまた、赤色を見るために、或いは目の前の人物を傷つけたいという衝動のままに、とトドメを刺したその身体に追撃を与えようとするだろう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    しかし、あなたは鎮静剤を打っていたので、死体にさらにとどめを刺す衝動を抑えることが出来る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    狂った状態の若には斬らせられねえな、って柁原が思ったんでな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ここは衝動抑えられるけど、刺しても良い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どういうことお！？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    衝動を腹に沈める。刺さねえ。其の為に薬を打ったんでな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若、もう一回越えられるHPしてなかったから、日本刀より受け流しされない可能性がある噛みつき選んじゃったな。狂ってるから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、わかんねえ？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わかんねえ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    市ヶ谷トップが狂って、側近をぶっ刺した、という実績を作るわけにはいかない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ということ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    市ヶ谷トップの面子を保ちたいんで。そんな状況にはさせねえ、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はあ～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    伝われ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    伝わったか？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    伝わったが　伝わったが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    噛むなら別にいつも通りなんでいいが……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なるほどなあ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    血ぃ交わらせるも何も、全部自分で斬ってヤルんなら何も問題が起きねえんだわ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原は、急激な眩暈を覚える。視界が白く、黒く、赤く塗り潰される。<br>いちどここで気を失ってしまう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    部下をぶっ刺したという実績にならないので、トップの矜持は保たれる。し、柁原も仕事したと思える。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    色々ちゃんと考えてんだなあ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原、仕事した。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なので薬飲んだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ――貴方は目を覚ます。 瞼の先に映ったのは今まで見えていた極彩色でも鉄臭い匂いを放つ赤色でもなく、無機質な白い天井だった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    飲んでないと、衝動に負けちゃうからね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    市ヶ谷組が大事すぎる男。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    守ってくれてんなあ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    キー　でも斬りたかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    市ヶ谷組組長の矜持を保ってくれよ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「あ。起きた？気分はどう？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    KPCは進行しきっちゃってるからね   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    横目でαを見て、フンと嗤う。<br>「…………悪くねえ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「で、アイツはどうなったんだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「......君たちに感染した【HR-X00】の落とし子２体の対消滅を確認した。 今回は君たちのおかげでよいものが観察できたよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「えーと、それでね、怒らないで聞いてくれる？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君たちの身体は対消滅の際に発せられた落とし子の活性化によって修復はされたとはいえ、完全ではなかったようでね……」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    いまシナリオ読みながらびっくりしてるんだが   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。そんで、何だよ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なに？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    いやこれはαで言おう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「完治する前に、病原体が消滅しちゃったんだよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「全治二週間」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「手当は責任もってするから。一応こう見えて僕は医者の端くれみたいなものなんだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「二週間預からせてもらって良いかな？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「病原体が消滅ってのは、良く分からねえことが起きたってことか？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    二週間事務所に帰れねえ～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    理解してねえな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わらっちゃうね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    せっかく帰れると思ったのにね！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「ああ、うん、本当は病原体が、身体を完治させてから消滅すると思ってたんだよね」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>α</dt><dd>    わらっちゃったよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「絶対安静」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そうかよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君は幸い、ほとんど怪我がなかったから。完治してると思うけど」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ま、生きてんなら良いだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「うん。生きてるよ、そこは保証する」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    というわけで、隣のベッドで、包帯やらなんやら手当をされた状態で、むすっとしている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はは。不機嫌かよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    隣に寝てんのか？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    超絶不機嫌   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    おう。隣に寝てる。斬られたところには包帯巻かれてる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう、生きてんな。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………おかげ様でな」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全治二週間って、だいぶマシだよ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「煙草厳禁だとよ。糞かよ」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ね。全治二週間のところまでは病原体が回復させてくれたっぽい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そりゃあ体に毒だなあ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛――――――」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前、起きたんだろ。帰る」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「駄目」　絶対出してくれない   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……………」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺だけ帰っていいか？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「事務所の様子見てきてやるよ。」<br>ついでに女も抱いて来るがな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「正直、手前さんが二週間ここにいる意味アねえな……」<br>ねえんだよな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ねえよな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ねえんだよ。事務所ほっぽって二週間いる方が問題だわ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    むしろ居るっつったら帰れよってなるだろ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    なる。帰れ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    怪我してんなら残すけどな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ピンピンしてんな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。頼む。ついでに煙草買ってきてくれや」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おうよ。見舞いで１カートンでも持ってきてやる。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    禁煙って言われてるがな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    知らん。禁煙のが身体に悪い   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「頼むわ。あ゛ーくそ、何日離れてんだ……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    もう数えてねえ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    身体鈍る   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「理由は適当にでっち上げといてやるよ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。適当に誤魔化しといてくれ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……しかし、ここ何処だよ。地図で来れるところか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    目ぇ覚めたら居たんだったわ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「知らん」　αを見る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「まあ地図には載ってないけど、地図なら書いてあげるよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……おう。」来れるんだな？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    シナリオに書いてないんだよな。まあ異空間ではなさそうだから、来られるはず   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    車……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「そういえば君たちが乗ってた車」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」車   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「山のどっかにあるとおもう」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……歩いて探せってか？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「僕だって途中参加者だからさあ」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「君たちを誘拐してきたのは、ここの研究員だし…」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そりゃそうだが……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「糞か。テメェ……１人くらい拷問用に生かしとけよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「全部死んでたかな……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    殺した。ふんす   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「駐車場みてえなのねえのか？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    誘拐するにせよ、車があんなら使うとおもうがねい。<br>どう誘拐したのかしらねーが   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あんのか？探すしかねえのか……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞か？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    幸運………　しちゃいます？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 幸運なら任せろといいたいが (1D100&lt;=90) ＞ 56 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    えらい。じゃあ、車は駐車場にある！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    糞がって探しに行ってすぐ見つかるやつだよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    駐車場があるような場所なら戻って来れるかって思うだろうな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    誘拐に車は必須だからね。きっとある   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    簡単に誘拐されるヤクザ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜＾   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「迎え来いよ」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いやすぎる〜〜〜〜〜〜〜〜〜は〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    また誘拐されるらしいぞ…12月に   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    あっちは拉致か　同じだが？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。着替えやら食いもんくれぇは持ってきてやる。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    近けりゃ毎日でも来てやるが、遠けりゃ３日に１回くらいはな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「着替え………」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ずっと着替えてねえのか俺たちは。それはそう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    着替えてえだろ。流石に。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    飯も食いてえだろ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    めちゃくちゃ着替えてえよ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    飯も食いてえよ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    一週間でねを上げる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    新聞も持ってきてやる   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    情勢   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    大事だからな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「頼む」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………あ゛ー帰りてえ…」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。頼むからこれ以上変な奴らに巻き込まれてくれるなよ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺の所為じゃねえが？？」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんなんだよ次から次によ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何回巻き込まれりゃすむんだ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……流石にこれで終わりだろ」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若様、入院中に神話技能減少シいくといいよ。KPするから。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「終わったよな？」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    入院中に   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……多分な。」   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    フラグじゃんこの会話   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あっという間に終わるし、巻き込まれってほどにもならないけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    せっかく入院しているので。   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    せっかく？？？？？？？？？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本来KPレスだからあっという間だし、平和におわるよ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「………見舞い早く来いよ」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    せっかくだし、今のうちに神話技能まで回復しとこ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    なんかやだから…   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なるほど　わーいじゃあいっちゃおう   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    いまいくつだっけ   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    うわ34か   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……おう。」すげー念をおしてくるな。   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    まあ減らせるなら減らしたいな   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    渋い表情をしている   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    １２月まではもう増えることないだろ。多分。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ、柁原はSAN38回復する（これは報酬ではなく）   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 15 → 53   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    病原菌にもっていかれてたSANが戻ってきた。冷静だ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「気味悪ぃからよ。勘だが……」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「どうも、妙な縁繋いじまってる気がする」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……おい。まだあるってーのか？！」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「ねーならねーに越したこたないだろ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「糞かよ」帰れねえじゃねーか。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「糞だったろずっと」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………ァ”ーーーー」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「休むなってことかねえ……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……明日にはまた見舞い品持って来てやる。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞かよ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………ん」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「新聞も。病院騒ぎがどうなったか、確認してねーしな」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    暫く俺も泊まりになるじゃねえかよ！！！！！！！   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    いや帰って良いが！？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    帰るが、明日来てまた泊まることになるだろうが。<br>テメエがまだ続きがありそうだ　っつーからよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    １人で巻き込まれたらぶっ殺すぞ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    重探索者の感覚だっつの。思うだろ、これ、思うだろ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    嫌な勘を働かせんじゃねえ〜〜〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ケケケ   </dd></dl>
+<dl style="color:#3f51b5" class="zatsudan"><dt>柁原 侑司</dt><dd>    はぁ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    せっかく帰ってのんびり出来ると思ったのにね〜〜〜〜〜〜＾   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    いやまじでのんびりはして良いんだけどな！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若様にまだ続きあるって言われちゃあ、どうしようもねえだろ！！！   </dd></dl>
+<dl style="color:#9c27b0" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    探索者目線は、これがエピローグなのかわかんねーしな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    事務所からの距離決めようぜ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    どう決めるかな   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    1d100 km (1D100) ＞ 46  </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    わりと近い   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    話してる間に、地図書いてくれた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    46分か？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    kmか   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    46kmなら違ぇな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    隣町くらいか   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    いや隣県くらい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんなら、毎日くれぇの感じで様子見に来てやるよ……。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    優しいじゃん………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    泊まるよりマシだ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    おう。泊まりじゃなくて良い   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いきなり消えてたら困るしな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    有り得るから困るな。感覚   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あるだろ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そもそも此処も異空間みてえだから、巻き込まれねえとは思うが。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    病院より安全   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    αに電話番号渡すんで、何かあれば連絡くれ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    任せて   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「責任もって、怪我が治るまで預かるよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……頼んだ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>α</dt><dd>    「データとらせてくれたお礼だからねー」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「んじゃ、帰るわ。」   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。事故んなよ」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ちょっかいかける奴が居ねえし、心配ねえわ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    ちょっかいかけられねえー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    さっさと帰って、事務所の様子見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    事務所は平和。ねむたくなる病気も治ってた   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    女抱きに行く余裕もできる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    余暇だよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    やっと帰宅出来たわ。何だったんだよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    女抱きに行くし、酒も飲む。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    やっと日常が戻ってくる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なんなら宮脇誘って酒飲みに行ってもいい。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そのくらい発散してきたほうがいい   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    3シナリオ帰れなかったのふつうに可哀想だからな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    しかも、らるらが長期間帰れねえしな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    らるらの消費日数でかい   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    若様かわいそうに……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あいつまだ二週間帰れねえぜ　はは   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【クリア報酬】 END+2d10 <br>＜任意の戦闘技能＞+1d10 <br><br>【後遺症】 「奇妙な傷跡」 KPCに最後噛まれた場所、KPCは探索者に攻撃された場所に傷が残っている。 ハスターリクの抗体を持っている為、conかstr+1する。その代わり、探索者はＫＰＣから受けるダメージに1度だけ＋１の固定値が付く。（ＫＰＣも探索者から受けるダメージに一度だけ＋１） 1D3卓終了後に効果はなくなるが、傷自体を残すかはＰＬの任意。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    もう１回くれぇ早めに自分の腹斬っとくべきなったな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    しかし、斬らせんのは回避出来たんでいい。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    若のHPが加算してもぜんぜん低かったからさ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    危うく混ざらないところだった   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    面白い後遺症だ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    首の傷がのこっちゃう。1d3卓で消える！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あと１発分くらい残ってると思ったんと、噛んでHP減ったからわんちゃん何も無しでいけっか？って思ったんだよな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    しかしそれでも攻撃に当たるわけにはいかなかったんで、F出なかっただけ偉い。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D3 卓終了後に (1D3) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    速攻消える   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    conかstr+1だな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    結果的に噛み付いて良かったのか　いや血を分けてくれる気はあった   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    若だけ発狂して……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    血を分ける気はあったんで、噛むとかは受け入れる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    良かった。日本刀は駄目だった   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    日本刀は良くなかったな。こぶしとかなら受け入れてたんじゃねーかな。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    血がみてえからなあ   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    手っ取り早く刀選んじゃうな   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    だよねえ〜〜   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    発狂してたのにプチオコしてしまった   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    なんで受け流しすんだよくそが～   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    市ヶ谷組トップのプライド捨てんじゃねえよ。   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    発狂してんだから捨てるわ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そういやー、柁原が薬のまなかったら、どうなってたの？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    死体に追撃するってやつ、薬うってたから自動成功になったんだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あそこがまずPOW*5判定に切り替わる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    他は特にないかな。狂気RPが出来るよ！ってくらいっぽい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どっちかというとKPCにうってたらきつくて   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    技能値が全部半減する   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    下っ端が死んだだけで大泣きする子だと知ってるから余計に。怪我すんなとか言ってくるし。そんな奴が気が狂って柁原斬ったって後から気づいたら罪悪感とか感じねえのかなーとか。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なるほど。バーサーカーになってるから   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    それは陥るよ。普通だったら   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    でもこいついま倫理観ない不定もあるから   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    今だけは平気かなーってなってた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうそう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    弱体化する   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    あとから戻ったときに凹む可能性あるから……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    優しいねえ！？！？！？！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    POW5失敗したらどうなんの？？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    柁原は色々無意識レベルで加味してる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    死体蹴りして、探索者は失神   </dd></dl>
+<dl style="color:#888888" class="main"><dt>ぽか</dt><dd>    意識的には、市ヶ谷組の為。無意識レベルで若の性格を考えてる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    くらいっぽい。確定で噛み付いちゃう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    捨て身の攻撃って何したの？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若は今回日本刀にしたけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    シナリオだと、身体全体がめりめりって裂けていって   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    噛みつきにいく！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    めりめり！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    めりめり！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今回は発狂してるから刀にしちゃった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    日本刀だったら避けるし、避けてて正解だわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    基本的に柁原は若のことよく考えてるんで…………これでも…………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    伝わらないけどね……表にださねえから！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    昔からよく考えてたよな？？？！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    言わねえけどな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いわねえし態度にもあんま示さない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLレベルでも説明しないと伝わらないやつ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    オニーサンが、えー！？って言うやつ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ト書きにすら書かせてもらえない心情。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原よお   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    自分の好き勝手してますが？を装いたい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあ確かに、若は、最後の傷は残るからさ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    1d3卓だけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    不定抜けたらふつうに落ち込む。正確的に   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    性格…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    性格……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういう性格だから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    起きた時に避けたことを怒られなくて良かったなあ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    記憶あるんだろうが、その話もしなかった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あー怒らないな。なんかな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんか、怒りはなかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    組長が発狂したって事実は柁原が認識しただけだし、結果何も起こってない（斬られてない）ので、適当に流そう、という魂胆。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ははははは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若もあんま、発狂してるときの話題は出したくないみたい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若はもう記憶すら残ってないことにしとけば良いと思ってる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ので、話はしなかったって柁原は思ってる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原……なんだかんだ、こう、やさしいよねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はなさないやさしさ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    記憶ねーだろ？おう、そうだな。何もなかった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    優しさだが、伝わりづらい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なにもなかった。発狂してない。病原体に犯されてない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ただ、すげえ大変だったな・・　とはおもってる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだね……大変だったね……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLは愉快にわーーーいきりあいだーーーって思ってたのに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    実際はじめたら、重たい重たい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原全然若に斬らせるつもりなくて、そうだな！！？？？ってなった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    斬る気満々だったのに始めるまで！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    言われてみればそうだな？？！！がきりあい始まってから気づいた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原の無意識レベルが、直前になるまでPLに伝わらない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    難しい、この男。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原むずかしい　すごくむずかしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    斬らせねえのかよ　って思ったもん。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若はあんなに単純なのに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんで？って聞いて、ようやくなんか思考が流れてきた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    行動の理由をあとで知らされるPL。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    知らせてあげてせめてＰＬには   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    言われたら納得なんだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    最初に教えてほしいPLには。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    治るって言ってるから良いじゃんって   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ならないんだな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    実際治らないしな全部は   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わーーいってなったPLのはしゃぎっぷりを返してって思った。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぼろぼろで2週間安静にってなるところだった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    重てえんだよわーーいってならねえよ！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おもてえな～～～～～～～～～ＰＬはわくわく戦闘しようとおもってたのに！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    二週間安静は、血ぃちゃんと混ざっててもそうなの？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん。血混ざってもそう！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わはは。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ぼろぼろやんか〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぼろぼろだよー若だけ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原も斬られてたら２週間だったのか？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    傷は、αがなんとかしてくれるでしょう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わーーーｗｗｗ１人だけピンピンしたまま帰宅してしまったｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひひｗｗｗｗｗ　ぴんぴんだなこれは流石に   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ってなっちゃったな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    噛みつかれただけだし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    αも帰すなってなった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    HP76残ってるもんな……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうよ　さすがに、病原菌消えるまでに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これくらいは直せるでしょ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだね……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若様も２週間がんばって治療して、ついでに神話技能も減らせればお得だよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    お得！！！へへ　神話技能減らしに行く   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    １日で終わるから、明日やるか、18日にやるか。仕事の忙しさとかとかで明日きめよう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    描写追加する時間とかはない。ごめんな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ありがとう～！どっちでも大丈夫！ぜんぜん描写追加とかは、気にしなくて良い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わたしもこんかい読みながら回したくらいだし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まじかよ二週間拘束されんのかよってなったわ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    KPレス、15分もあれば終わる。ゆっくりRPしてもらおう。ついでにお見舞いとかこさせるね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    え、やった～～～＾o＾   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    卓のために仕事がんばるわ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    看病RPができる？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    看　　　　　　　　　　　　　　　　　病   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    卓のためにがんばろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    看病　とは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    看病？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原が？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しないな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    しないよな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLだけがはしゃぐ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    熱とか出しててよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    看病？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わらう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ええーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    怪我いっぱいしたら熱とかでるでしょ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    知恵熱とか出しとこうよ！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    出るかもしれねえけど……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    弱ったら看病してくれる！？柁原が？！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原が…？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原は何も嬉しくないが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よわろう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLは嬉しい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わーーーいｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    看病させよう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わらう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    可哀想   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    可哀想ｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    （柁原が）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    看病シナリオ……？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ＫＰレス看病シナリオ、・・・？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    可哀想だからやめたげて！！！！！！！！！！！？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    エピローグくらいでゆるしてあげよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    可哀想だから（柁原が）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    １日で終わる看病シナリオありませんか？　可哀想。無い、今から多分無理。残念。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あるかもしれないが探して読む時間がない　日程増やさないと出ない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    看病で終わるシナリオなくない？シナリオだよ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ついでに神話生物出てくるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    看病くらいは、シナリオ外でやらしてあげよう　どちらにせよ可哀想   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    熱、出しますかっと…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でも煙草は吸いたがるきっと   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ははは。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    煙草はねえ、うん。１カートン持って行くから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そしてαに怒られよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    一緒にめっ！てされよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    絶対安静　ぷんすこ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    っておこられて空気ぶったぎるね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よしじゃあ次回看病とＫＰレス　今日か18！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    じゃあまた！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おやすみなさい！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    遊びたいから頑張って帰る   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今日もありがとう！！！おやすみー！！！！！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    2d10 (2D10) ＞ 14[6,8] ＞ 14  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 53 → 67   </dd></dl>
+<dl style="color:#9c27b0" class="main"><dt>市ヶ谷 遊</dt><dd>    2d10 (2D10) ＞ 16[10,6] ＞ 16  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    任意の戦闘技能 かんがえよう…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    組みつきかMAとかにしとけば、成長してもたいしたことないから良さそうだな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d10 (1D10) ＞ 4  </dd></dl>
+
+</div>
+<footer></footer>
+
+<script>
+const Hide = (checkbox) => {
+  const elmntTarget = document.getElementsByClassName(checkbox.id)
+  for (let intCount = 0; intCount < elmntTarget.length; intCount++) {
+    const message = elmntTarget[intCount]
+    const contexts = message.className.split(' ')
+    let elmntChecked = checkbox.checked
+    contexts.forEach((context) => {
+      const contextCheckbox = document.getElementById(context)
+      if (contextCheckbox) {
+        elmntChecked &= contextCheckbox.checked
+      }
+    })
+    message.style.display = elmntChecked ? 'none' : ''
+  }
+}
+</script>
+</body>
+</html>

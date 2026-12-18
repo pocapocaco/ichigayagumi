@@ -1,0 +1,9944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>嗚呼！なんて美味いカレーなんだ！</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [メイン] タブ */
+		.t0 {
+			background-color: #080808;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* [雑談] タブ */
+		.t1 {
+			background-color: #131212;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [お祓い] タブ */
+		.t2 {
+			background-color: #1a1919;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [情報] タブ */
+		.t3 {
+			background-color: #1a1919;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* 発言者：GM */
+		.p0 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p0 .diceroll { background-color: #888888; }
+
+		/* 発言者：ぽか */
+		.p1 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：母神 玲子 */
+		.p2 { color: #2ca4a1; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p2 .diceroll { background-color: #2ca4a1; }
+
+		/* 発言者：かんこ */
+		.p3 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p3 .diceroll { background-color: #888888; }
+
+		/* 発言者：柁原 侑司 */
+		.p4 { color: #007bbb; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p4 .diceroll { background-color: #007bbb; }
+
+		/* 発言者：店主 */
+		.p5 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p5 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p6 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p6 .diceroll { background-color: #888888; }
+
+		/* 発言者：鹿 */
+		.p7 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p7 .diceroll { background-color: #888888; }
+
+		/* 発言者：熊 */
+		.p8 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p8 .diceroll { background-color: #888888; }
+
+		/* 発言者：羊 */
+		.p9 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p9 .diceroll { background-color: #888888; }
+
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>嗚呼！なんて美味いカレーなんだ！</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="100"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		<td nowrap width="100"><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap width="100"><label><input type="checkbox" id="t2" value="t2" onclick="ShowHide(this)" checked>[お祓い]</label></td>
+		<td nowrap><label><input type="checkbox" id="t3" value="t3" onclick="ShowHide(this)" checked>[情報]</label></td>
+		</tr>
+	</table>
+
+	<img src="img/curry.jpg" width="80%">
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			てすてす
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			まだちまちま準備してるのでコマ準備したりどうぞ～
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ノノ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ノノ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			準備ができたと思われる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			…………
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はぁ…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			溜息つかないでよ<br>
+			きょう。<br>
+			…………柁原さんに会った日。<br>
+			だよ。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			………日付見る<br>
+			2/6<br>
+			ああ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			2/6
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			きょうから18です。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原はこれ、どんなテンションで挑めばいいのかな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			よっし準備できた。突貫なんでたまに処理ゆっくりやりますが<br>
+			とりあえずカレー屋にきてくれ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さん先にカレー食べてて
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			インドカレー？<br>
+			なにかれー？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			カレーガチ勢<br>
+			かんこおちゃとってくる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			・最近出来たこのカレー屋では珍しい食材が取り扱われている事で話題を呼んでいる。<br>
+			・牧場と提携しており、野菜などもこだわっている。<br>
+			・オーナーが仕留めた獲物の肉が出されるので日によってメニューも変わる為、何があるかはその日行ってみなければ分からない。運が良ければ鹿肉や熊肉も出る。<br>
+			このあたりはSNSですぐ出てくる情報なので知っててもいい<br>
+			わりと本格的で評判のいいカレー屋
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原が食材だとかこだわりだとかまったく興味をしめさねぇんで
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			腹減ってるときにいい匂いした　とかでじゅうぶんなのでは
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			適当に入ることになる。もう、ここしか食う所ねぇなくらいの。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うん。それで十分だとおもう。<br>
+			たまたま仕事帰りに見かけた飯やくらいで<br>
+			玲子は先に入っててもいいけど注文はまだで頼むわ<br>
+			カレーは一緒に食べてくれ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あたしあとがいい
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あとでもいいよ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんあとからだと店でてくでしょ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			……わからないけど、うん。先がいいな。<br>
+			とりあえずすっげー憂鬱そうにしている柁原に、側近香水かけて仕事だって伝えたんで。
+		</p>
+		<p class="player p3">
+			<b>かんこ</b>
+			はーーーーーーあの背中さいこうだな<br>
+			しごと
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			かわいいなあ憂鬱な出涸らし<br>
+			はあはあ
+		</p>
+		<p class="player p3">
+			<b>かんこ</b>
+			かんこ最近もうずっと宮脇<br>
+			だらだらしてる叔父さんかわいいな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			今日は玲子だよ宮脇。いや宮脇できてもいいけどさ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			宮脇こいよ…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やだ<br>
+			あのおじさんくさい
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			わらった
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			まあ柁原は玲子と宮脇あわせたくねーんで…。<br>
+			よし、がんばろ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			がんばって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			れーこと宮脇すごい仲悪い
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			探索者はジビエカレー屋「アンノウン」へとやってくる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			GMかわいいかおしやがって
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			アンノウン
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			非常に評判の良い店であり、普段は日々行列が絶えない。<br>
+			運良く探索者たちはこの日「アンノウン」でカレーを食べる事となる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			なんかライダー魂が
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			もう名前がやばい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			最高の食材、最高の肉で作られた最高のカレー。それは人を惹きつける。<br>
+			クトゥルフ神話TRPG　嗚呼！なんて美味いカレーなんだ！<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			柁原こんな店にふらっとはいっちゃうの<br>
+			幸運Fしすぎでしょ<br>
+			推奨とかまったく見てないけどなんかゾウ出るって書いてあった気がした
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ゾウ？<br>
+			？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			では先に到着するのは柁原だったね。ここは少し歓楽街から外れた場所に位置する。とても美味しいカレーの匂いが漂っている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			象
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			クソが……。入るわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			カレーのいいにおい！<br>
+			クソがｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			かわいい<br>
+			すごいかわいいクソっていいながらカレー屋入る叔父さん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ガラッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			さいこうだな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			「イラシャイマセ。何名様ですか？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			アーーーーーー　久しぶりに推しがうごいてるよおおお
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			……………。<br>
+			「ひとりだ。」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「オヒトリサマ、ご案内ネー。」<br>
+			運よく今は他に客が一人もいない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			市ヶ谷組の世界観とマッチしてないですけど
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			店主はお冷を出してくれる。なおメニューはお任せ一本。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この店主のテンションが
+		</p>
+		<p class="player p3">
+			<b>かんこ</b>
+			んっふ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			インド人の立ち絵なんてすぐでてくるかよ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			メニュー１種類か。まぁいい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			いらすとやさんと市ヶ谷組が同じ画面に居る日がくるとはな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			宮脇の立ち絵やったらつくれそう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			では、玲子。きてください。メニューはダイスなんで。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			ｗｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			一緒に振ってもらいますネー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はぁぃ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………………」　店の外で看板見上げてる
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			店内は狭く、客席はカウンター 6 席と 2 人用のテーブルが 4 席のこじんまりとしたものだ。ジビエを扱っている為か、店内には鹿のツノや海外のペナントが飾られている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………おなか、すい、た……なぁ。」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			出涸らしはカウンターとテーブルどっちかね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			カウンターあるならカウンターだろうな。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			ではカウンターに座っている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			きゅっ　ってした顔で「たまにはよし」　決意した<br>
+			からんからーん　ドアベル鳴る<br>
+			「…………！」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「イラシャイマセー。何名様ネー。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はっ　店員さんいた（下見た）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			しかたねえ突貫でインド人つくる<br>
+			（世界観を合わせる）
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「え、えっと、あそこのひとと待ち合わせです！」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			してねぇよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			カウンターのくそこわ顔のひとを指す
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			してねぇが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふーんだ
+		</p>
+		<p class="player p3">
+			<b>かんこ</b>
+			だいぶずうずうしくなったなあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			「オオ、待ち合わせか。では隣座るネ。注文伺うヨー。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			オニーサンいっしょうけんめいインド人作ってるｗｗｗｗｗｗ
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			がんばったアルヨー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんで中華臭すんの
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「はいっ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			しらん(&#39;ω&#39;)
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			モンゴル臭
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ててててっ　小走りで叔父さんの隣の席すわる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			でもなんかかわいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			では席座ったら、オフタリサマは目星するネ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 80 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=81【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=81) ＞ 32 ＞ 成功</span>
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			ブックスタンドの週刊誌の表紙に以下の見出しが目に入る。<br>
+			・「怪奇！動物死骸、放置事件」<br>
+			　時期は一ヶ月前ほど。<br>
+			この付近の街（カレー屋「アンノウン」のある街）では怪奇現象が起きていた。付近では生息していない動物の死体が発見されたり死体の特徴として、全ての動物が綺麗に背骨を抜かれているのだという。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………おじゃまします」　しれーっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「お仕事帰り？」　ブックスタンドから適当に一冊とった
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……おう」それだけ言って、ブックスタンドの週刊誌の表紙みた。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			1d20振るね。カレー作ってるよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d20 <br>
+			<span class="diceroll">Cthulhu : (1D20) ＞ 7</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			1d20 <br>
+			<span class="diceroll">Cthulhu : (1D20) ＞ 13</span><br>
+			「わ。きもちわる」　記事のはなしな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もはや、怪奇現象って文字みるだけで嫌な予感しかしねぇ<br>
+			その週刊誌とって中みたら、詳細わかるか？
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			柁原＞<br>
+			ナン、グリーンカレー、メイン具材は熊、にんにくチップ、10倍辛<br>
+			サイドメニューはバニラアイス
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこ読んでるよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだその変な組み合わせ…
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			それ以上の情報は分からない＞週刊誌<br>
+			ダイスで決めてるから
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			国籍がバラバラすぎる…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………………」しぶい顔の叔父さん、頬杖ついて隣からみてる
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			玲子＞<br>
+			白米、イエローカレー、メイン具材はマトン、ゴボウ、パクチー、激アマ<br>
+			サイドメニューはポテトサラダ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わるくなくない？<br>
+			「……叔父さん、叔父さん、アイス交換しよ」
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			わるくないな。激アマってところがあれだが。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「お待たせいたしました。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう。」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			ひとりひとりのテーブルの前に置いていく。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……おんなじの出てくるんじゃないんですね」　店員さんに言った
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かんこは甘いバターチキンとかすき
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			「メニュー、今日捕まえた獲物ネ。数もいつも違うヨ。」<br>
+			「だから好きにつくらせてもらてる。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			今日　捕まえた　獲物
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ふうん」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「オキャクサン、レアよ。熊は精力ツクヨー。」<br>
+			「でも値段は一緒、リョウシンテキ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……熊！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「熊か……」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「…………」叔父さんの顔見ながら叔父さん熊とやりあったら勝つかなって<br>
+			考えてた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			食ったことねぇわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこもない
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「熊。滅多にミツカラナイ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「くま……おいしい……？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「熊、今日獲ったのかよ」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「オンナノコは、甘いの好きカ？」<br>
+			「トッタヨ。オイシイヨ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「うん」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どこでだよ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どこでだろうな<br>
+			叔父さんのアイスとポテトサラダ交換しながら返事した
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			にこにこしてる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「こっちは何のお肉？」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「ソチラお客さんのは、マトン。ヒツジネー。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「あ、聞いたことある　わりとふつうだ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羊も獲ったのかよ…<br>
+			訳がわからねぇな。しかし、食う。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「新鮮オイシイ。あたたかいうち食べるヨ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ねえ叔父さん熊肉ひとっつちょうだい」<br>
+			ごはんのお皿だす
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………。」<br>
+			「…………好きにくえ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「　！　　　やった　」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			探索者がカレーを一口、食べた時。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんで女ってのはこう、いちいちひとの食ってるもん一口って言うんだろうなと思ってる。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			そのカレーは異様に美味しい…と感じた。<br>
+			いや、美味すぎる。あまりにも美味すぎる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんのカレーの中にスプーンつっこんでお肉ごはんのうえにかけて食べた<br>
+			ただのチキンカレーなら言わないんだけど　熊。　ってなった
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			まさに極楽、自分すらも溶けてカレーの一部になってしまったかのような…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			極旨10倍辛。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			脳内を駆け巡るインド人のダンスたち…いや、これは幻覚かもしれない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			幻覚だわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どうしてカレーシナリオってこう全部あたまおかしんだろう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「…………！？？！？？」　どっぎゃーん<br>
+			これが……熊………　っておもってる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そしてどこまでもカレーシナリオでしか使えないBGMたちだよな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			とにかく、これは本当にただのカレーなのだろうか？ もはや正気が保てない美味さに正気度判定すらある。 <br>
+			＜ SANc 1/1d3 ＞
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			インドシナリオがカレーしかないのかもしれない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=88【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=88) ＞ 41 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=75【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 16 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			減少は任せる！（だいのじ）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b>system</b>
+			[ 母神 玲子 ] SAN : 88 → 87<br>
+			[ 柁原 侑司 ] SAN : 75 → 74
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おう
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			暫くカレーを楽しんでください。頃合いを見て状況移行します。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うますぎて正気を失うってなんだよ…
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			知らないアルヨ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「おいし！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うめぇ……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「熊、すごいな」<br>
+			「………熊かぁ……」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原にカレーを愉しむような食レポっつっても、うめぇしか言えねぇよ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「勝てるかな……」　（？）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			カワイイアルネオキャクサン
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じぶんのも食べてみよ<br>
+			マトン。　　　うま！　
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」何いってんたこいつは。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			こっち見た？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いや、みてねぇけど。<br>
+			なんだ<br>
+			とりあえず食ってるわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちぇ<br>
+			「おかえし」　マトンのお肉、ナンの上にころってした
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うめぇから、黙って食い続けてる。<br>
+			「……………。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「外でカレーはじめて食べたけど　　……おいしいなあ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			放置してたナンを食う。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さんここよく来るの？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「来たことねぇよ……。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「そなんだ」　目ぱちぱちってした<br>
+			「よかったね、アタリで」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………あ”ー、そうだな」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			んふ　　　（にこってした
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			上手ぇが、怪しすぎっだろ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			がつがつ　めっちゃたべるぞれーこは<br>
+			「ごはんっておかわりもらえますか」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			「おかわりね。カシコマッタヨ。」<br>
+			そういって店主はあなたたちに背を向ける。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			キッチンのぞきこみたい<br>
+			なんかみえないかな　なんか
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			…ああ…スパイスの香りが心地よい…もっと食べたい………
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ありがと」
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			あなたたちは、あまりの美味さに気絶する。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			カレー食い終えて、猛烈に煙草が吸いたくなってきたんだが……<br>
+			気絶？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			気絶する。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			強い<br>
+			シナリオが強い
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			確定です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			確定ロル
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………アイス……」　まだたべてなかったのに……
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			インド人のダンスの幻覚見るくらい美味しいんだよ？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぱた
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			気絶してください。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			強いｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			気を失う……
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			ぱたり…………　あなたたちはおかわりを待つことなく気を失う。<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			この2人を気絶させるカレー　なかなかだぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			次に目が覚めたのは、慣れ親しんだ鉄臭い悪臭に気付いたからだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			うめえ　うめえ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			慣れ親しんだ鉄臭い悪臭……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			慣れ親しんでないよわたしは！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず見るわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まだぱたりしてよ<br>
+			「　………アイス……　」ねごと
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			体を起こせば、壁は天井まで届くほどの激しい血しぶきで汚れている事がわかる。<br>
+			6 畳ほどの広さの床にはちぎれた内臓や骨が散乱しており、鉄臭い血と腐臭で塗れている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			屠殺場
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			そして、ここにいる全員が真っ赤な液体…血液で濡れている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			全員ってわたしらいがいにもいるの！？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			俺ら以外にも誰か？何か？いるのか。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ここにいる全員（ふたり）
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあ血みどろでねごと言ってるね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほど。怪我はしてねぇのか？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			●探索箇所：探索者自身・壁・部屋に落ちてる骨や内臓
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まー自分を見るわ。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			持ち物は一切持っていない。 また、怪我はとくにしていない。返り血のようだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			財布…
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			玲子も返り血だなってわかりゃ、…………骨と内臓みるわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほっとかれる！<br>
+			えん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			生きてんなら起こす必要ねぇだろ。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			目星、医学あるいは生物学
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 57 ＞ 成功</span>
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			骨が多い。続いて脳みそや内臓のクズだ。肉（筋肉や脂肪）はあまり落ちていない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=6【医学】ねぇよ <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=6) ＞ 90 ＞ 失敗</span>
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			それ以外は特にわからなかった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			寝とこ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			寝とくのか……とりあえず、さきに見るわ……。壁を。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すうすう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			壁を見ていくと、ドアらしきものが 1 枚あるが、取っ手がないようだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さん蹴りそう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			開かねぇか？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			開きません。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			蹴ったり、周囲に鍵とかがねーか確認する
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			蹴るわ…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			蹴ってもびくともしない。鍵はみつからない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			蹴るよなあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			さて、一通り探索を終えると、部屋の上部にあったスピーカーから「ピー…ガガ…」続いて「バフバフバフ…」と音がする。<br>
+			聞き耳どうぞ。起きてるひとだけね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんの音だよ…<br>
+			CCB&lt;=30【聞き耳】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=30) ＞ 1 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わらった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんなん
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			困惑
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんじつはインドだいすきなんじゃないの
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			では、はっきりと、動物の鼻息ではないかと確信する。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=30【聞き耳】成長する <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=30) ＞ 58 ＞ 失敗</span>
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			えらい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d6 でいいのかね <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 4</span>
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			OKOK<br>
+			スピーカーから音がした後、部屋の扉がウィーンと横にスライドした。 探索者たちはこの部屋から出ることが出来るだろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」何の音だったんだ<br>
+			「おい玲子」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			鼻息
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			鼻息　＃とは
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			鼻息<br>
+			「起きろ」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(11*5) <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=55) ＞ 14 ＞ 成功</span><br>
+			えらいなあ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			えらいえらいおはよう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「　……………　」　むくり<br>
+			「アイス」<br>
+			「あれっ」<br>
+			「なにこれ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「さあな。とりあえずここから出るぞ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さんどうしたの　　　って、　えぇ……　」<br>
+			髪がびがび
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			血まみれ<br>
+			なおけがはありません
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「えぇぇーーー　カレーたべてて、それで？」<br>
+			よいちょ　たちあがる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			玲子より先に扉から出て、外確かめる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すんすん　くさい。<br>
+			叔父さんのうしろから顔ひょこする
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ドアを抜けると、そこは 10m 四方ほどの部屋だ。部屋のちょうど中央に、部屋を２つに分けるような形で鉄格子がはめられており、 探索者の居る場所はまるで檻に入れられているような形だ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			赤いとこが出発地点ね
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			その通り
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			俺らはいるのは、MAPの左っかわなんだな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いぶかしげなかお<br>
+			Deer
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			鹿
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			鉄格子の向こう側の壁際に、一頭の大きな雄鹿が座っている。入ってきた探索者たちをチラと見て鼻をスンスンと動かしている。<br>
+			鉄格子よりこちら側には骨や肉片、壊れたテーブルやイスが転がっており、 血なまぐさいが、どこかからスパイスの香りも漂ってくる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ま、まさかこれは……」<br>
+			「カレーの具」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………。」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			あなたたちは左側にいて、点線のところが鉄格子。<br>
+			その向こうに鹿がいる。<br>
+			（いまコマおいたところに鹿）
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「わたしたちもカレーの具？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			檻あかねぇか、確かめる。蹴る。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			がしゃん！ととても五月蠅い金属音が響いた。びくともしない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこはなんか積まれてるのが気になったぞ<br>
+			なにころがってるの？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			目星・聞き耳ができます。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 93 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=81【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=81) ＞ 100 ＞ 致命的失敗</span><br>
+			わろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=30【聞き耳】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=30) ＞ 46 ＞ 失敗</span>
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			玲子さん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=37【聞き耳】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=37) ＞ 20 ＞ 成功</span><br>
+			えへっ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			では玲子さんはそれに躓きました。HP-1
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 母神 玲子 ] HP : 14 → 13
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……きゃあっ！」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			瓦礫のそばに一つの看板が割れて落ちていた。【どうぞ召し上がれ、●●牧場レストラン】とあり、牧場名は掠れていて読めない。＞目星情報
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「な、なに」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			動物のなきごえがする。それも 10 体や 20体ではなくもっと多くの動物だ。<br>
+			そして何処からともなくスパイシーなカレーの香りがする。 ＞聞き耳情報
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			しりもちついた　「……いった………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			●●牧場レストランについて、知ってたりしねぇ？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			いやまったく。知りませんね。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			一体どこから鳴き声が……？？？？？？<br>
+			鹿の方向？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			がちゃ、と、鉄格子の向こう側のドアが開く。
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			続けて入ってくる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「熊！！！！！！！！」立ち上がった<br>
+			「初めて見た」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「おで。あいつにする。」<br>
+			熊が柁原を指差した。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「？？？？？？しゃべった？？？？？？」
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			「アタシあれにする～」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………ぁ”？」
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			羊がぎょろっと玲子を見ている。<br>
+			動物が突然喋り出した現象に正気度判定＜ SANc 0/1 ＞
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「アレとはなによ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=74【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=74) ＞ 52 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=87【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=87) ＞ 37 ＞ 成功</span>
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			「あれ～」　歯をむき出しに嗤う
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………むかついた」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			鹿は、こくりと頷いた。<br>
+			「母神玲子、通れ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………なによ」　ふんす
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			すると檻の扉がギギギとスライドして開く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			開くんじゃねぇか……　自動で開いたのか？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			自動で開く。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「鹿に指図されるの……」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			通れ、と言ったので開いた。<br>
+			「早くしろ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原も出ようとする。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………」　ぶすっとした顔で出るぞ<br>
+			まあそうだよな
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			柁原さん、回避どうぞ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 8 ＞ スペシャル</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			むだにでめいいから<br>
+			わらっちゃうんだよな
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			檻の左右天井付近に設置されているレーザーを浴びるが、避けた。＞柁原<br>
+			「順番だ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「うわァ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			レーザー…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ハイテクなの　なんなの」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なんだってんだ……」いや、なんだもクソもねぇわな。またかよ。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			鹿ははやくしろって、カッカッしてる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんは中にとりのこされたんだな？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「母神が出たら、次は柁原だ。」<br>
+			「二人一緒に通過できるようには作られていない。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「よくわかんないけど　叔父さん、後でねっ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」<br>
+			煙草もねぇの？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			ないけど？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かわいそ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんでだよクソかよ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			母神が檻から出れば、部屋の外への扉を通らされる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すたすた
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			扉を通りしばらく暗く狭い道を歩いて行く。<br>
+			横 1m ほどしかない通路。徐々に明かりも届かなくなり、道は暗くなっていく。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			左右上下くるくる見ながらお風呂……っておもいつつ歩く<br>
+			鹿は前を歩いてるの？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			この辺りで、鹿に、「柁原、通れ。」　って命令が入る。<br>
+			鹿は入り口です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いらっ<br>
+			通る
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあ私はもうひとりであるいてるのか
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			速足でいけば追いつけるんじゃないかな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			大股で歩いてるわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さん呼ぶ声聞こえたら立ち止まるなあ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			とことこ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……なんだったの一体」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			視界は闇に閉ざされる。光源がどんどん消えていく。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さん来るの見えるの？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのうち合流すんのかね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あまりに意味がないからそれはないんじゃなかな（PL<br>
+			熊vs叔父さん　たのしみだな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原は大股でイライラ歩いてるな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこは立ち止まってる　くるかなぁって<br>
+			うしろみてる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			暗闇のなかで、二人は合流する
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そして次の瞬間、背中を強く押された
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「わっ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			押し込まれた先にはゴムのような感触があり、床からゴウンゴウンと音がした。二人はベルトコンベアーで運ばれているのではないかと感じる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「？？？？？？」　足元がゴム？<br>
+			周囲はなんにもみえないの？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			足元がゴム。<br>
+			何も見得ないが運ばれている感覚はある。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんにはさわれる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………。」前方をみる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぺた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぁ”？？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ごうん　ごうん　ごうん　ごうん……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「よかった　いた　」<br>
+			「押したの私じゃないからね」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			あんまりすぐ場面転換しても情緒ないからゆっくりやるよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			軽く眉間よせて、目ぇ細める。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			ちなみに運ばれてる間に調べられる箇所は一切ありません
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			知ってるっつーんだよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じょうちょ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どのへんに情緒が？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			しゃがんでゴム床ぐにぐに
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			運ばれました、はい次イ！ってなったら会話できないでしょ//////
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			両側壁？<br>
+			会話　ここで　会話？
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			会話
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どんな会話をもとめられてんの
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			会話…ねぇけど…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			さすがのれーこも困惑
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			両側壁っすね<br>
+			えっ推しになんかはなしてほしい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さんと熊戦うのかと思った」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だってよ、叔父さん　がんばって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>店主</b>
+			おまえらだよ<br>
+			あとこのあとジェットコースターみたいに描写転換あるからってのもある
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………勝ちそう」　くすくす
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原がここで、何を喋れとって黙るんだが？？？？？
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			熊<br>
+			出涸らしなんですぐだまる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」何で笑ってんだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いや　さすがに黙るだろ
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			そうか。残念だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「これどこまで続いてるのかなあ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			会話というものをすべて玲子に押し付ける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			ごうんごうんごうん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………さあな」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			がんばってるでしょ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			逆走する気にもなれねぇ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「歩いてってみる？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ああ」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			されても困るっすね逆走
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			戻るよりは前だろ<br>
+			「決まり」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			では、あなたたちは歩いていく
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ずんずん<br>
+			でも先頭は叔父さんにゆずろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			歩く。ずかずか
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			しばらく運ばれていくと、ガコンと音がして床穴の中へ放り出され、敷き藁の上に落とされた。周囲は暗くまだよく見えない。狭い箱の中に落とされたのか、動くことは難しい。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？！？！？！？！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぁ”？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんと一緒くたに？？！？！？！？！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			はい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えっ　幸運ふっていいですか
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			どうぞ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やめろ<br>
+			回避すんぞ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=80【幸運】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=80) ＞ 92 ＞ 失敗</span><br>
+			くうきよむじゃん……
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			玲子…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんの上にはおちない　えらいれーこなので<br>
+			「なによもーーー！！！」　おこった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>鹿</b>
+			成功したらどうしたん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんの上に落ちようとおもってたよ？<br>
+			だって後ろ歩いてるんだもん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんでここで、ラッキースケベ狙いで楽しめるんだよ…
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			なるほどな。ラッキースケベだ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			こちとらミニスカートやぞ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			興味がねぇが………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ちくちくする」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あ。すまん。これ一人ずつ落とされるわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そんなのしってるもん！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろ<br>
+			別のばしょに？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そもそもラッキースケベなどなかった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なあんだもーー
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			母神が落とされて、次柁原が落とされる。別の場所に。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			合流した意味などなかった
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			意味はあるわい（わたしてきに）
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なにによって落とされんだよちくしょう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			機械。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			声は聞こえる？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			トイレの個室程度の広さしかない場所に一人ずつ詰められる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			中には稲わら
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			暗闇。<br>
+			そして突然、目が眩むほどの光が当てられる。目が慣れてくると、自分たちの様子がわかるようになった。<br>
+			探索者は透明な四角いガラスボックスの中に1 人ずつ入れられている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんぞ💢
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			探索者それぞれの前に、幅 15cm ほどの鉄の板が正面から向こう岸にかけられている。そして、その下にはグツグツと煮立った鍋がある。匂いからして、これがカレーであることがわかる。<br>
+			細い板の向こう側には「Gole」という旗と檻の出口であろう扉があり、シカが座っている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			Goalじゃないの
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			誤字かもしれないがGoleって書いてある。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう<br>
+			さすがインド<br>
+			おおらか
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おおらか…？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「これからレースを始める！どちらが先に渡りきるか！足を踏み外してカレーの具になるか！」<br>
+			うおおおおおおおお！動物たちの歓声があがる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………ぁ゛？」　叔父さんのまねした
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「落ちれば『アンノウン』まで確実に戻れるでしょう。それまでに、肉が残ってるとは限らないがね！」<br>
+			知識が振れます。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			見上げたけど　なに　観客いるの
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=65【知識】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=65) ＞ 65 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=90【知識】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=90) ＞ 50 ＞ 成功</span>
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			コロシアムみたいなかんじで。周りには動物がいますね。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うっざ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			鉄格子の外の形から、巨大なサイロ（牧場にある家畜の飼料を入れる倉庫） の中にいるとわかる。改造して鉄格子を立てたりステージを作っているのだろう。＞知識情報<br>
+			「ではここで人間レースのルールを説明する。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			オニーサンはどうしてこれに叔父さんとれーこ入れようとおもったの
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			・＜ DEX*5 ＞で 1 マス進む。<br>
+			（足を使う技能（忍び歩きやキックなど）で代用しても良い）<br>
+			・合計で 5 マス進んだらゴールとなる。<br>
+			ファンブルした場合、下に落ちることはなく1 回休みとする。 クリティカル時は 2 マスなど、クリティカルルールは KP が自由に設定して良い。<br>
+			<br>
+			別の探索者と手を取れる距離ではない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>鹿</b>
+			たのしそうだったから<br>
+			＾＾
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			💢💢<br>
+			当然キックでいくが
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			まあ最後までやればわかるんじゃないすかね<br>
+			ギャグシナリオだとおもってっとしぬぞ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あーー　賭けにされてんのかなあ<br>
+			熊が叔父さんに賭けてて　羊がわたしに賭けてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いっらああああ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いつのまにか玲子の方がキックもパンチも上なの解釈違いなので、
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「では、いざ！勝負！」　ぱーん！空砲が鳴る。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			修行いかねば…ってなった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でも髪、髪で結んだ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なにしてんだ玲子は…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			順番はDEX順で。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			気合い入れた<br>
+			叔父さんはそのとき拳銃あげてたでしょ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=73【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=73) ＞ 2 ＞ 決定的成功/スペシャル</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			は？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			つよすぎんだよな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=73【キック】成長 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=73) ＞ 83 ＞ 失敗</span><br>
+			1d6 <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 6</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			クリティカルなので2マス進めるし成長、は？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>鹿</b>
+			修行いかねばのそばから
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 67 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほぼもう同値じゃん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「オオーッ！先制は柁原選手！大きく踏み出したァアー！！！」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いっっっっらあああああああああああ💢💢
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			柁原2マス、玲子1マス、細い板を進む<br>
+			では柁原サン。どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=79【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=79) ＞ 2 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			ねえ<br>
+			なんなん？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=79【キック】成長 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=79) ＞ 4 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近よ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			なんなん？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとなんなん？<br>
+			あなたの側近よ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらいがとまらん<br>
+			ちょっとまってくれこの男ほんとうに
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			ええと、じゃあもうゴール間近っすね……
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">お祓い</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=81【目星】そういやさっきのめぼしFは <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=81) ＞ 10 ＞ スペシャル</span><br>
+			はい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			鹿の側近ではないっすね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 92 ＞ 失敗</span><br>
+			ｗｗｗ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			見惚れたのか、一歩も踏み出せない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			見惚れたっていうかなんていうかPLがあきれたよね<br>
+			まだいちますめにいます
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			思わず足を止めてしまう。真下にはぐつぐつとカレーが煮込まれている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			有能すぎんだろ側近
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			柁原4コマ、玲子1コマ<br>
+			「どうしたのかー！！！母神、一歩も進めナァーイ！！！」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちょっとPLがわらいすぎてて
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			柁原さんどうぞ。もうゴールっすわ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=80【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=80) ＞ 58 ＞ 成功</span>
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			はい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			余裕だわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 58 ＞ 成功</span><br>
+			ふたつめですが？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			柁原がゴールしたその瞬間だ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんは鹿タッチ<br>
+			こっちの橋おちるんじゃねえの
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			ガラガラガラ！とゴールラインに鉄格子が下される。まだゴールしていない母神はカレー鍋側に取り残されてしまう。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			落ちはしなかった
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「ゴーーォル！！！！！勝者は柁原選手！！！！！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			選手じゃねぇよ…
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			敗者となった母神は肉体に違和感を感じる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			腕や足もモゾモゾと皮膚の下に何かが這っていくような感覚がする。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なになになに
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			見れば腹の肉が突然肥大化し、はちきれんばかりになっていた。<br>
+			敗者探索者のみ正気度チェック＜ 1d3/1d6 ＞
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			羊でびゅー！？<br>
+			CCB&lt;=87【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=87) ＞ 14 ＞ スペシャル</span><br>
+			1d3 <br>
+			<span class="diceroll">Cthulhu : (1D3) ＞ 3</span>
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 母神 玲子 ] SAN : 87 → 84
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ちょっっっっっと！」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			母神は、渡り橋の上で起きた突然の体の変異にバランスを崩し、橋から落ちてしまうね。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やっぱりおちるんじゃあああん！
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			落ちますよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おい……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「　ひゃ　」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			助けに行けませんよ鉄格子おりてますんで。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんへ手はのばした<br>
+			ぼちゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「クソが…」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			鍋の中に落ちる…！<br>
+			ぼちゃん………いや、実際はどすんっと硬い鉄板の上に落ちた感触がした。鍋に落ちる直前に、スタッフであろう牛たちにより鍋の上に鉄板が敷かれ、鉄板の上へと落ちている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？？？？？？？？？<br>
+			「カレーは炒めるもんね！？」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「負けてしまったが…ここまで持ち堪えたなら、死ぬのはまだ早い。弱い肉も、使える食材としてもっと美味しくなってもらおうじゃないか。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「そりゃぁ叔父さんのが強いよ！！！」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「柁原選手おめでとう。勝者の部屋へご案内しますよ。君のための特別コースがこの先にある。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いきたくねぇ…<br>
+			まったくめでたくもねぇ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「あっちは敗者コースだ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「でもねぇ　…………叔父さん仕込みをなめるな！」　たんかきる
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			母神は雄牛やクマに腕を掴まれ、鉄の檻に入れられ運ばれていく。ゆっくり。ずるずる。強制連行だしお腹は大きい。<br>
+			「仕込み？肉の？」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			げしげし　鉄の檻蹴る
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			ここから先。強制別行動になりますのでそのつもりで。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこはげんきです
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「暴れんじゃねえぞう。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「うっさい」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			熊かわいいなぁ…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			現実逃避すな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			蹴った
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「困ったなあ。まあ美味しそうだしなあ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ひょこって顔のぞかせてんの滑稽でかわいくね？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「熊肉にしてやる」　げしげし
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこは熊vs叔父さんがみたかった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「いや、具材そっちなんで。」<br>
+			のっしのっし玲子を運んでいく。<br>
+			別の熊は、柁原に「おい、あんたはこっちだ。」と勝者部屋に促す。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「誰が黙って食われるもんですか」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」はぁ……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこはげんきです
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			元気そうだなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			仕方ねぇんで、歩く
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			素直だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			こういう時に逆らっても意味ねぇこと知ってるからな<br>
+			優秀な探索者だから
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			つかれた探索者のかお
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			南側の扉へ案内され、その先の地下通路へ誘導される。<br>
+			通路の中へ投げ入れられた後、扉は閉められてしまう。 戻ることは出来なそうだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			若はこのシナリオ読んで、ぜってえいかねえっていったからな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			若様は　はい　チキチキレースとかしないでください
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あ”？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			わたしは、ただ二人においしいカレー食べてほしかっただけなんで。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一発蹴れるか？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			蹴れますけど。開きませんよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いや、熊に。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あ゛？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			若様Dexれーこと同じでキックもそんななかったはずなんで
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぁ”？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			（やれーっ）
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			（回避みてきた。ねえな）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちゃうわ11じゃん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			まあいいやどうぞ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=80【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=80) ＞ 63 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			CCB&lt;=9 回避 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=9) ＞ 80 ＞ 失敗</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1D6+1D4 キックダメージ <br>
+			<span class="diceroll">Cthulhu : (1D6+1D4) ＞ 2[2]+4[4] ＞ 6</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			9？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「あいたっ！！！！！」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			もうなくてよくない？その回避
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「なにすんですかもー。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あ”ー……」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			CCB&lt;=40 突進 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=40) ＞ 77 ＞ 失敗</span><br>
+			どごおん！って壁にぶつかった<br>
+			アイデアどうぞ。＞柁原
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「イラッとしたんでな…」<br>
+			CCB&lt;=90【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=90) ＞ 32 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			こいつめっちゃダメボありそうやなっておもった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わらう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			成功したのでね。ダメージボーナス：2d6です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まあ一発蹴れたら満足なんで。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やはり　熊vs叔父さん
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ようこそ蛮族の森へ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おいでよばんぞくの森
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			これむっちゃ蛮族シナリオですよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			さっきもいったが戦闘してぇわけじゃねぇから戦闘にならないんなら一発でいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			動物どちゃくそつよい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			羊もそこそこやってくれるんだろうな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ぽりぽり熊の頭を掻きながら、「勝者なんすからおとなしくしてくださいわあ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かわいい<br>
+			あたまかく熊かわいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やっぱりもう一発ケリたくなった…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いいけどもっかい突進するからな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いらっ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			のっしのっしのっし<br>
+			「はあいこっちっすよお～」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			勝者部屋なにあんだろな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今って通路なんだよな？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふつうにかんがえたらステータスの良い方が行く部屋だよな（期待
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			はい。通路すわ。<br>
+			やがてひとつの部屋に通される。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			今日はここまでのつもりっすので～<br>
+			敗者部屋勝者部屋どっちさきいくかは次回ダイスで決めますわ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう…<br>
+			次回あいてる日、相談しよ…。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			相談しようね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			さっさと終わらせてスッキリしてぇ…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ようこそ蛮族の森へ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これは、スッキリしてぇ…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			なんだよすかっとしていけよ<br>
+			つよいぞ動物たち
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だいぶあいてるよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			日本刀がねぇ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			それはないね<br>
+			日本刀はないです
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			火曜水曜木曜の昼間
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			日本刀がねぇんだよ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			諦めて
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			金曜も終日あいてる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			来週はあいてないんだ。<br>
+			カレンダー送る。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おまえ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			カノヨない週はたしかぽかちゃーんが激務って聞いた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そう。リアルがだめなんだ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			さっさとおわらせってどの口が
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			＾＾
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まあ、暇だったら言うわ。<br>
+			いれちゃって、夜やっぱ修羅ってなったら困るだけなので。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			そんときわたしが空いてればOK<br>
+			明日はかんこちゃんがどっちにせよだめだもんな<br>
+			ああまた部屋を準備せねば。明日の部屋は出来たら送りましゅ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			10～14、卓はないんだが。リアルが未定なので。その日の晩に今日いける！ってなったらお知らせする。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほいよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ありがとオニーサン！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			11と13か14のどっちかいないけどどっちかはいる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			来週は月曜水曜夜、祝日はちょっと未定。いけるってなったらいける。<br>
+			まあそんなかんじで！三人空いてたら続きやろう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあ来週あるとすれば水曜か
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			こっちは隙間産業カレー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			オニーサンは、それ、月、水がいける日ってことかな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かんこ月だめ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			水曜日。祝日（未定）で。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			おっけおっけ。水曜がもしかしたらね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			直前でごめんだが、いけそうなら一応お知らせします
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だからあるなら水曜か祝日昼　夜はあるとおもうたぶん（野良にいってみる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			野良！いってらっしゃい！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うんうん別予定入れるつもりはたぶんない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			昼はだめだ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			昼はわたしもだめです
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			したら祝日もたぶんだめだな<br>
+			水曜だけだ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだ。水曜だけだな。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			OKOK水曜もしかしたらね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まだ返事ないんだよな＜野良
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			野良わくわくどきどきさんだな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			DMであいてる日連絡とりあおう。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いちのせさんのビターステップの募集でさあ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			わたしもいつか飛び込んでみたい！<br>
+			勇気がない！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			もう売ってない、リプレイだけ出たアレ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			野良でであったのが、ノコさんだよ。<br>
+			へぇ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			のこさんそうかんだ！？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あ、そうなんや
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ビターステップきいたことなかった。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			範囲広げるなら野良よな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			クトゥルフオブザマスカレードにとびこんだ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			範囲？輪。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あー　なる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			わたし、だいたい知り合いの知り合いだから<br>
+			他の輪に入らねば！とおもう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			安心安全
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			飛び込みたい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			たまぁにね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			たまにはね。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			たまには！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でもへんじないけど（震
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あれさー<br>
+			鍵垢で話しかけて外した後って見えんのかな？<br>
+			やったことないからわからんけど
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			外してもっかいリプしてみたんだけど……
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			みえないよ。<br>
+			ああ。はずしたらみえる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ほんほんなるほど。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			通知がわからない。<br>
+			このさ、わけのわからないカレーの画面、キャプチャSNSにあげて大丈夫？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あ、じゃあ動物だけ消すね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			上にいるインド人まじわけわからん。<br>
+			動物はいれないから安心して<br>
+			あ、きえた。<br>
+			ほらこれ、いみわからん。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			他のは大丈夫。あげられる素材しか使ってへん。<br>
+			たのしそうでしょ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はっぴーだなって思う。PLは。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			でも作者、鬼畜シナリオばっか描いてる人やからちゃんとえぐみある<br>
+			たのしみにしててね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原はいらっとする。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いらっ☆
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えぐみ…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			推しをいらっとさせたあーい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			不具合…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこはだいぶおこってる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			んふふ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			1d6+1d4 キックダメージ <br>
+			<span class="diceroll">Cthulhu : (1D6+1D4) ＞ 6[6]+3[3] ＞ 9</span><br>
+			おこってるおこってる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ひっ<br>
+			やめてくださいよお
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よかった叔父さんに勝たなくて
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			そうだね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			AVと方向性がちがうよな。イラっとする方向性が。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			鉄の檻にまもられててよかったな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			柁原負けてたらぼてはらだよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			嫌すぎる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			解釈違いですね
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			まあそうなったら足とか。場所変えるけど。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おっぱいはやそう
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			わたしも解釈違いなので変えるわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うそです
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			負けるとは思ってなかった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まあ叔父さんだからね
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			から、うん、あんま考えてなかった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でもあんな勝ち方するとはおもってなかったよ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ボテ腹は玲子のもんです
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぽにょぽにょ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			……
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			クリティカル2連発とか馬鹿なのか？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これまた一部の同人誌にうけてしまうのでは<br>
+			馬鹿だとおもう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			３回だしたね。４回中。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			馬鹿なのか？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			５回か。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			すごすぎてわらうわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			成長までcしなくていい<br>
+			あなたの側近よ…………
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			イライラしてたほうが本気だすな…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			こわいわうちの側近<br>
+			いらいらさせよう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			させんじゃねぇよ<br>
+			寝よう。明日の為に。寝ましょう。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			最近キャットいらいらさせてないから熊で…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			キャットいらいらは無限にみたいが。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ねよ！明日はチョコ買う
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			若様をイラチさせるしなりよ<br>
+			さがそ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			キャットいつもいらいらしてるので
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			寝よう。明日は神代だ！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			寝ます！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おやす！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おやすみなさい！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			おやすみおつかれえー！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ﾉ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			おつ！カレー！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			（あっかんべ）
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			こまりますう
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ノ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いるぜいるぜ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ノ<br>
+			お風呂もご飯も無事食べれたぜ～感謝
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よかったよかった
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			よかったおつかれ！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			せっそんおわったあとお風呂って100％入らんからな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はいらんな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			なんで、ねむいから？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			いやもう明日でいいかなって。なる（なる）
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なる（なる）<br>
+			明日の昼はいればいいやってなる
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ならんけど。そうか。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そんで明日の昼になると　もういいや　ってなる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			なのでありがたい・・・　よし。準備はいいかなー<br>
+			わかる＜明日の昼になると<br>
+			どっちさきにいくか<br>
+			choice[敗者,勝者] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[敗者,勝者]) ＞ 勝者</span><br>
+			はいよ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんのたーん
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			通路だなー<br>
+			通路にいた。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これからなんか部屋つれてかれるみたいなこといってたよね<br>
+			熊とのどつきあい<br>
+			回避Fは死
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			　<br>
+			◆勝者のターン
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			どつきあいなんてことは書いてないが……
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ダイス磨いてくる<br>
+			泥仕合してたまるか
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どつきあいしてたじゃん<br>
+			KPは100Fいっぱいだして
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			柁原が、熊に連れられ長い地下通路を進んで行くと、扉が見えてきた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			たのしいからいっぱいだして
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			熊が器用に扉を開けてくれる。そこはわらの敷かれた大きな部屋…いや、部屋というよりも家畜小屋のような印象だ。部屋の隅には農具やトラクターなどが雑多に置かれている。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「入れ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			やだ！！！そういうのはPCとかKPCで十分（なく）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」いらっとするな。取り敢えず入る
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			部屋の中央には汚らしいテーブルが置かれており、その上には様々な獣が 首を失っている状態でつながれている。それらは明らかに死んでいるにもかかわらず、もぞもぞと動いている。<br>
+			「座れ。」<br>
+			くいっと顎をしゃくるくま。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			くま
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			かわいい<br>
+			推しがかわいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			椅子はあるのか？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとうにどうしてこんなシナリオに呼ばれた
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ある。当然ある。なんか汚れてるけど。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			おいしいカレーを食べてほしかった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「何をするつもりか先に言え」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「え、それ、俺が言わないといけないんすか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「当然だろ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ぽりぽり頭を掻く。そんで、スピーカーの方を見た。<br>
+			そうすると、見えているかのようにスピーカーがザザッと鳴る。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「強者には特別な飼料が必要だ。特別な肉として提供されるために。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			カレー食べるターンすげえ一瞬で終わったけど…………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「新鮮な生きた肉は用意した。どうぞお召し上がりください。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			食えと
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「別に立ったまんま食べてくれてもいいけど。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			鹿いるんか
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			スピーカーから鹿の声がする。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」いらっ<br>
+			動いてる死体見る。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			うごうごしてる。別に美味しそうではない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これは何か目星やら出来るあれか？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			それが出来るようになるのはちょっと後だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちょっと後
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			部屋中に刺激的なスパイスの香りが漂いはじめる。<br>
+			それは異常なまでに空腹を刺激する。今すぐにでも食べたいという欲望が心を蝕み始める。＜ SANc 1/1d3 ＞
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=74【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=74) ＞ 49 ＞ 成功</span>
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 74 → 73
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			続いて、POW*10で判定をしてください。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			スパイスをなんだと思ってるんだ…
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			すぱいすはすごい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すぱいすでなんでも片付くとおもってるな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			このシナリオは全部スパイスで解決します
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(18*10) 【POW*10】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=180) ＞ 68 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぱう１８いみわかんねえな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			*10てなんだよ…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			では、その刺激的な香りと空腹感を耐えることが出来る。<br>
+			ここからの探索特別ルールをお知らせします。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よっぽどやべえってことだよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			ここから先、勝利部屋で1探索技能につき、1回、POW抵抗判定を挟みます。失敗したらどうなるかは、失敗するときにわかる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			安斉さんと同じだと思えば、POW18全然妥当だろ。柁原がしいられてる状況をみると…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			そして同時進行で、敗者部屋での行動ターンを挟みます。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>GM</b>
+			敗者部屋はここをつかう。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			フシャーーー！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			時間進行は同一のものとして扱います。お互いの行動が、何かに連動している、と思ってください。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ああ、こっから下がっていくのか　POW<br>
+			そんなきがした
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			部屋には窓があり、そこから動物たちの声が聞こえてくる。そして部屋の窓の下で敗者の探索者が戦っているのが見える。 そちらを覗くことが可能だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			たたかうんかい<br>
+			1d6+1d4 キックダメージ <br>
+			<span class="diceroll">Cthulhu : (1D6+1D4) ＞ 5[5]+2[2] ＞ 7</span><br>
+			まあまあだな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			では、ルール解説を終えて。<br>
+			探索可能場所：テーブル・部屋全体・棚・窓
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			鍛えてきてよかった
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			勝者部屋は1回探索する→敗者部屋のターン→勝者部屋の探索→って連動
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これもうやっていいんかな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふんふん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			窓の下みたら、どんな感じになってるんだ？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			やっていいよ。一回耐えたからね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そんでなんかが連動すると
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			コロシアムのような場所になっており、敗者の姿を見ることが出来る。コロシアムまでは 5m 以上の高さがある。<br>
+			目星、どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 53 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとわらうんだよなあの目星99
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			様子を窺うと、コロシアムの天井付近には小さな水晶が浮かんでいて、淡く紫色に光っていることに気付く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだあれ。怪しすぎんだろ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p7">
+			<b>鹿</b>
+			敗者であるあなたは、熊たちに連れられて、檻ごと運ばれる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どういうことだこれ　叔父さんがいるのは上層ってことで<br>
+			ころしあむの天井あたりから見てるってこと？
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			檻のなかで体育座りしてる<br>
+			ぶっすーーーーーーーーーーー
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			ドナドナよろしく連れて来られたのは、コロシアム、のような場所だ。乱暴にそこに投げ出される。よっこいしょー。<br>
+			砂まみれになるぞ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どしゃあ<br>
+			「いった！」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>鹿</b>
+			そうそう。ほら、VIP席みたいなとこだとおもってくれれば。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「ぼさっとしてないでください。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「うるっさい」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			VIPな肉扱い
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「今度は何」ぶすっ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			VIP肉<br>
+			まあな　叔父さんぞ？？？？？？？？<br>
+			VIPにもほどがあんぞ？？？？？？？？？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			出涸らしさん出涸らしさん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			傷つけたら東京湾に沈むんだぞ？？？？？<br>
+			わかってんのか？？？おん？？？？？
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			すみませんが一瞬キャラシートを頂きますので、自分の手元にそのあともどしてください。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ハァ！？？！？！？？！<br>
+			叔父さんと殺るとか<br>
+			きいてねえが？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うーん
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぶすっとしてるあなたの目の前に、あなたのよく知る男が立っている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちょっとまってくれ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			みている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			逆暁のED読み返してくる必要ある？
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「？？？？？？？？？？？？？？？？？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>鹿</b>
+			ははっ
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「なんで叔父さん」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「向こうを戦闘不能にさせれば勝利です。敗者が生き残る術は、それしかありません。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			オイ
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「生きたければ、殺せ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「…………ええ？」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うおおおおおおおお、動物たちの歓声があがる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちょっとまってくださいね　ログ読み返してきますから
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>GM</b>
+			ではコロシアムは戦闘ターンに突入します。1R経過ごとに、勝者部屋にターンが移る。これは時間進行同列として扱います。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			はははははは
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>GM</b>
+			すこししたらVIP席から勝者部屋の出涸らしさんが顔覗かせるんじゃないすかね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			おう…
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			がんばて
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			がんばて
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			出涸らしのステータスで100F連発したらごめんね<br>
+			しょせん振るのはわたしよ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			中身が違うからな。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			中身が違うからな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			皮だけだわ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うごうご
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			お腹すいたな…。夕飯がはやすぎて。何かたべよかな…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よんできた
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			食べて！！！
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「わたしが、叔父さんを　　ねぇ　」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			カレーでもいいよ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さんがわたしを　ねぇ　」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			choice[日本刀がある,日本刀はない] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[日本刀がある,日本刀はない]) ＞ 日本刀がある</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ずっる！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			カレーはちょっと……
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ただ黙って、刀に手をかける。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………………」<br>
+			フン、って鼻を鳴らして　髪を結いはじめる。<br>
+			なんかよくわかんない血と砂埃とでぐちゃぐちゃの髪。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			準備をするのを待ってから、戦闘開始だ。DEX順での行動となる。<br>
+			なお玲子は、戦闘してもいいし、戦闘以外（探索技能）を選択することも可能。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えーーーー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ただし柁原は関係ないので殺しにかかります。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			こいよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=77【居合】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=77) ＞ 89 ＞ 失敗</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やっぱり中身がな<br>
+			違うからな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原やないからな。それ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………………」　なんかこう、丸腰のわたしに抜く？？？ってところとか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ゆっくり刀を鞘から抜く。ってかっこよくいう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			出涸らしのシートをもってしても勝利のビジョンがあんま浮かばない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			なんで？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わたしの　ダイスが　くそだから
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「殺されるつもりないって言ってたの、叔父さんでしょ」<br>
+			そしたら目星かなんかでこれを偽物だと気付くなんかみつけたいけど！？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」<br>
+			それはPOW対抗になりますね。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「なんとかいいなさいよ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			POWいくつですか？<br>
+			判定はシークレットで行います。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			16！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			s1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 20</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			尻尾でも生やしてて<br>
+			かわいいやつ<br>
+			鹿の尻尾とかおすすめ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あなたは、この柁原が柁原でないと気付く。まったく知らない、赤の他人だ。そういえばアンノウンに入る際、入れ違えに出ていった客だ。別に似ているわけでもないのに、なぜか、あなたは見知った人物に見えていた。<br>
+			こんなところで振るわなくてもいいのにな。看破しました。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はい？？？？？？？<br>
+			お店出てったひとがここにいるの？？？？<br>
+			幻みたいに見えてた　ってことでいいのかな<br>
+			今もう目の前には知らないオッサンがいるでOK？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			二重移しになっている。玲子なら流石に、それが魔術かなにかによるものだ、くらいは理解していい。<br>
+			いいや姿は出涸らしに見える。が、二重写しになっている。という感覚。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			目こしこしこしこし
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			精神力で看破した。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			んん〜〜〜〜〜〜〜〜〜〜〜って目寄せる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			気を抜くと出涸らしにしかみえない。そんなかんじだ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なるほどおっけ<br>
+			「おジさん、それ危ないよ」日本刀
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			では1R敗者部屋が経過したので、勝者部屋のターンだ。窓の向こうには、あちらの様子が見える。あなたと玲子がいる。<br>
+			行動する前に、POW*9
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(18*9) 【POW*9】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=162) ＞ 69 ＞ 成功</span>
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			余裕っすね。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「手離したほうがいいとおもうけど」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……」クソか…。俺の姿した偽物が見える。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……無理そかな」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			では空腹感を持ち超えたので、行動が可能だ。探索でも、何かしたいことがあれば1行動できる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			部屋全体を見る。<br>
+			部屋に視線をもどして、見渡そう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よし　ぶっとばそう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			農具、トラクターそして探索者の私物なども雑多に置かれていた。持ち歩いていたものがあれば、取り返すことができる。入って来た通路とは別に、扉が北側と南側にある。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			組み付きあればな〜〜〜〜〜〜〜〜〜（武器奪ってやるのに
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			床には付近の地図らしき板が落ちていた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちず
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この部屋は物置小屋ってことでいいか？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			さあ。それはわからない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			このシナリオに真面目に地図作る作者控えめに言ってあほ（愛してる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			私物を取り返しながら地図を拾う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			地下通路なあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			牧場……<br>
+			扉の鍵があいてるか、確かめることは可能か？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ふむ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			処理施設から隣の部屋にいって、そっからベルトコンベアにのせられて、だったよね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			南側は鍵がかかっていない。<br>
+			北側の扉は鍵がかかっている。扉の立て付けが悪く、衝撃を与えれば開きそうな気がする。ただ、音は鳴るだろうね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			がっちゃこーん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今目の前にいるのは熊だけだよな？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			熊倒そ<br>
+			叔父さんならやれるって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			試しに南側の扉開く、まではこのターンで可能？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			熊はいる。のっそり。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			その足に殺されたい<br>
+			熊が羨ましい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			開く、か、ちょっとまってね<br>
+			うん。いけるな。いけると判断した。<br>
+			扉開くまで行動出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			では、開いてみるだけ開いてみる。どこへ繋がっていそうか。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">お祓い</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 19 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			扉を開くと、むわっと腐臭が鼻を突く。短い廊下があり、向こうの部屋に続く扉が見える。<br>
+			「えっとお、どこいくんすか？」<br>
+			んで、のっそりその背後に来る。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やっぱものおきにいるっぽいね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「いかねぇよ」<br>
+			まだな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まだな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			扉をしめた。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「ふうん。とりあえずご飯食べてってもらわないと、勝者なんすから。」<br>
+			テーブルを指差すくま。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「生肉じゃなくてよぉ。」<br>
+			「焼いてくれ。」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「え。なんで？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			食うことはやぶさかでない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そっちの方がうめぇからに決まってんだろ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かわいいな推し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「動物に言っても分からねぇのか…」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「……………そうかな？まあ勝者がそういうなら………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			動物に肉を調理しろと言う推し<br>
+			えっ　やってくれるの熊
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			熊は鉄板を用意する。熱い鉄板だ。このくらいすぐに用意出来る。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いいとこあるじゃん……………………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			焼くのかよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ラムステーキたべたいですね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			生きたまま鉄板ショー<br>
+			「どの肉がいいっすか？おすすめは、羊。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わかるよおラムステーキ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんの肉があるんだ？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			真面目に食べる気の推し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			鹿、羊、熊、兎、あとは駝鳥あたりもあるな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かわいいがすぎんか？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			熊あるのかよ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ありますよ熊。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さん熊カレーたべたじゃん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いいのかよ。この熊は、それで。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これはうますぎるカレーを食べたわたしたちが見ている幻だな……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			まあ自分じゃねっすから
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			他人事か。<br>
+			熊肉さっき食ったしなぁ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			真面目にどの肉食べようか考えてる推し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ラム」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ラム、じゃねぇよ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			オーダーする推し<br>
+			かわいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			生首が、血走った目であなたをみている
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			羊の生首おいてあんの？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「かしこまりました。ご指名です、よいしょお。」<br>
+			子羊の首を、熱い鉄板に乗せる。じゅう、という音とともに甲高い悲鳴があがった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「羊の脳みそ取り出して、きっちり焼いてくれ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			ありますよ？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんで首焼くの？？？？？たべっとこすくなくない？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「お客さんグルメ？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羊の脳は美味いんだ。<br>
+			スパイスで焼いた羊の脳みそ最高にうまい。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			リブとかのがたべやすいじゃん？？？？<br>
+			リアル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			包丁とか握らないんで。ぐちゃぐちゃと頭に爪を立てて乱暴に脳味噌を取り出す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「丁寧に取り出せよ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			子羊はびくんびくんだ。<br>
+			「無理。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			びくんびくん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			無理<br>
+			丁寧な仕事のできないくま
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			脳味噌を焼く芳しいかおりが、血生臭さに混ざってゆく
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そしてはじまる焼き肉
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			熊の仕事を眺めつつ<br>
+			他のところ探索しようってあたりで〆かね
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			では今回はここまで
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			虚ろな目で、貴方を見ている。一言も発さない。<br>
+			刀を離すなんて愚考もしない。<br>
+			CCB&lt;=99【日本刀】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 38 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「もしもーーーーーーし」<br>
+			CCB&lt;=99【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 25 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほんと回避99ってなんなの？？？<br>
+			ぶん。と、刀を振るう、が、玲子には届かない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			市ヶ谷さんのお荷物になりたくなかったから！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何かに突き動かされるように、働いている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			魔術、魔術かあ。魔術使ってそうな動物いない？<br>
+			叔父さん凝視してるやつとか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふむ。目星かな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			回避99の化け物になぐりかかろうなんて気はしない<br>
+			CCB&lt;=81【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=81) ＞ 63 ＞ 成功</span><br>
+			手番が無駄だもんなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			不自然な動きをしている動物は見当たらない。が、あたりを見回したあなたは、コロシアムの天井付近に浮遊する水晶に気付く。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			紫色のやつな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			紫色のやつだ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんかあれなんかしてんなって思った
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あやしいなあとおもった。しかし投擲か、拳銃でもないと届きそうにない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「こっちにも刀あればちょっとは……<br>
+			　ちょっとくらいは、やってみたいなって思ったのになぁ」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			ちょっとくらいは
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ウン　ちょっとくらいは。<br>
+			だって日本刀99のキレはしてんでしょ？　知らないおじさん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			してるしてる。しらないおじさん。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんと同じくらい腕がたつ叔父さんじゃないひと<br>
+			たたかってみたいじゃん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふふ。だが、ここには日本刀はない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			けち。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			敗者部屋なんで。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どーーせおなかぽよぽよですよーーーだ！<br>
+			べっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あっかんべにも反応しない。まるで自意識を感じない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まさかの回避しないなんて可能性ある？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ではあちらが1R経過したのでこちら。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			一発くらい蹴ってみっか……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			POW＊8
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(18*8) 【POW*8】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=144) ＞ 38 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なにすんだろな下
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			空腹感を耐えることができる。くまは、子羊の頭と脳味噌をおててで分けて、皿に盛り付ける。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			焼かれていく肉にいい匂いがしてくるが<br>
+			テーブルを確認する。<br>
+			なんで胴体じゃなくて頭だけ焼きやがったんだろうなこの熊わ。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			テーブルには、いろんな動物の生首がおいてある。<br>
+			あと探索してないのは棚だね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			それ以外に気になる事はねぇか？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			テーブルは、生首以外気になるポイントはないかな。<br>
+			うごうごしてる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			食えっていうが、皿とか、ナイフとかフォークとかはおいてあるのか？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			水晶どないせえっつうんだろう　上からならとどくのかな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			皿はあるけど、ナイフフォークはない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			相変わらず食べるほうこうに熱心な推しかわいいよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			は？手で食えと？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			手づかみ以外に食べ方あります？<br>
+			くまわかんない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			くまだもんな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			生首は、本当にただの動物だなって思うってことでいいんだな…<br>
+			分かれよ。熊
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			うん。なんかこれで生きてるってすごいなくらいはおもう状態。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			アーモンドボール　うめ　うめ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おかしいだろ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			おかしいねえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			焼かれて悲鳴あげてんじゃねぇよ。<br>
+			とは思うわ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			熱いんだもん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まあいい。探索おわろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			くまかわいいな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			わかりました。皿は出した。はやくたべないと冷めちゃうんですけどお。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まあでも回避Fしたらしぬんだよなあ
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ではこちら。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はいよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99【日本刀】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 16 ＞ スペシャル</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=99【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 54 ＞ 成功</span><br>
+			どうしよっかなぁ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			筋のいい太刀筋で、あなたに挑む。しかし、やはり届かない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いっぱい見たし！<br>
+			えん。　お稽古つけてもらいたくなってきた泣きたい<br>
+			やだあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やだだあ？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やだよ　そういうことおもいたくない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			虚ろな目で、相変わらずあなたをみている。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			蹴ってみよかな一発<br>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 67 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d2 <br>
+			<span class="diceroll">Cthulhu : (1D2) ＞ 1</span><br>
+			回避しない。ダメージどうぞ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はあ　1/2<br>
+			なるほどな<br>
+			1d6+1d4 キックダメージ <br>
+			<span class="diceroll">Cthulhu : (1D6+1D4) ＞ 3[3]+4[4] ＞ 7</span><br>
+			まあまあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=65 【ショックロール】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=65) ＞ 93 ＞ 失敗</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろ<br>
+			オニーサンほんとオニーサン
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ばたん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			しっかり生きてるし上々じゃないの？<br>
+			てくてく。<br>
+			しゃがんでつんつん
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			コロシアムが震えるほどの大歓声が、あがる。<br>
+			ぶっ倒れたおじさんはあいかわらずよくしっていてしらないおじさんだ。<br>
+			白目剥いてるね。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			びっくう（両肩すくんだ）
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			コロシアムにある出入り口の扉を見張っている巨大な牛が、横にそれる。<br>
+			どうぞお通りください。とでも言いたげだ。<br>
+			ただしあなたのお腹は膨れたまま。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えーーー<br>
+			周囲きょろきょろ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			大興奮の動物たちがおのおの拍手してる。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「いやあ素晴らしい！なかなかの熱戦でしたねえ。」<br>
+			「あ、そこの肉、運んどいて。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんぽいおじさんはきっとドナドナになる
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			気絶したよくしっていてしらないおじさんは、牛にずるずる運ばれてく。<br>
+			どなどな～
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「そのおじさんどうなるの？」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「美味しいカレーになります。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………じゃあわたしは？」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「向こうのお部屋にどうぞ？」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………………」そういうもんだいじゃない<br>
+			「部屋行ったらなんなの」
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「敗戦を勝ち越したあなたにも、名誉が与えられます。」<br>
+			「行ってみたらわかりますよ。」<br>
+			「たくさんご飯を食べてくださいね。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぶすっ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			はいさっさといったいった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあ踵かえしていくよ
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			てちてちしてくる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ずかずか。おおまた。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			では玲子は、大股で、塞がれていた扉に向かう。観客席を間に挟んだ階段をのぼって。<br>
+			その先は、血なまぐさい 10 畳程度の部屋だ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			処理施設のよかん
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			巨大なバケツ、部屋の中央にはテーブルがあり、大きなまな板包丁などが置かれている。天井からはいくつか吊り下げられたままの肉があるが、腐臭を放っている。 この部屋で調べられることはとくにない。<br>
+			その向こうにも扉が在る。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おうけい
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			というわけで、メインに合流できます。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんだったんだ<br>
+			なんかなんにも関連しなかったぞ上と下
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			してますけどしてないんだなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この先何かかわるんかな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ではこちら。なんか、窓の外からびりびりと大歓声が沸き起こる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これメインにガチャッ　していいの<br>
+			ちょっとまつか<br>
+			水晶！ねえ！水晶……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			出涸らしさんはPOW*７
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(18*7) 【POW*7】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=126) ＞ 3 ＞ 決定的成功/スペシャル</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			はい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はい。<br>
+			肉を横目に棚を調べる。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			子羊美味しそうなのになあ焼いたのになあ<br>
+			まごまご<br>
+			「あの。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			126でいいっていうのに3を出す男　かじはらゆうじ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「冷めますよ？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？」<br>
+			「脳みそはさめても美味いから気にすんな」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いつでも入っていいよ！好きなタイミングで
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おっけー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「なら焼かなくてよかったのでは？？？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「生で食うもんじゃねぇよ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「勝者の考えることはよくわからん。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうかよ」<br>
+			棚じろじろ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			棚に、【飼育日誌】が 1 冊かかっており、読む事ができる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぺらっ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			●月▼日「今日はシカを仕留めることが出来た。<br>
+			シカカレーなんかどうだろう」<br>
+			●月●日「最近、この周囲の空気がおかしい。<br>
+			何か油っぽいような…この前水晶を拾ってからだろうか」<br>
+			●月▲日「先日拾った水晶をサイロの中に落としてしまった。すまないが見つけたら教えてくれ」<br>
+			●月□日「あの水晶を拾ってから動物達がおかしい。草食の牛が犬を食べたり、羊が馬を襲ったりする。あの水晶を早く見つけて壊さなければ」<br>
+			　ここから文字が突然乱れ始める。<br>
+			●月△日「カレー…カレーはうまい…」<br>
+			●月◯日「ひ、ひひ…」 「人間はカレーという料理が好きらしい。カレーは人を引きつける…」<br>
+			「どうやら、街の方ではジビエというのが流行っている…良い立地を探すのに適当な家畜でも使うか」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			日誌閉じた。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ぱたん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			水晶ってなんかいっぱいキラキラしてるのかとおもってたんだけど<br>
+			ひとつなの？<br>
+			上にあったの
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			がちゃ<br>
+			「　あ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			浮いてますね。ひとつです。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「………ただいま？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なるほどひとつ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「あ、勝ったんすか。子羊焼けてますよ。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………」　細目で叔父さん見てる　本物かなって
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そういや窓の外煩かったな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さんもどきをぶっ倒してきたよ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			もどき
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……クマさんは焼き肉してるの」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「焼かないと食べないって言うんで。」<br>
+			玲子さんはPOW*10どうぞ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=({POW}*10) <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 40</span><br>
+			ぱういれてなかった　いれた
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ファンブル以外は成功だろうから成功扱い
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ねえ熊さん、このおなか元にもどんないの？」<br>
+			ぽっよぽっよ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「戻んないんじゃないすか？」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「えぇーーーー」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			腹……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぽよ……　ってつまんでる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「敗者の証なんで。わかんないす。」<br>
+			「まあ肉がよくついてていいと思いますね。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「歯医者」<br>
+			「歯医者？」　まいっか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			水晶はどのくらいの距離感にあるんだ？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「歯医者？」くまはいぶかしんだ<br>
+			ここからでも遠いね。天井なんで。<br>
+			投擲か拳銃があれば、届くかもしれない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			首投げるか
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			首いっぱいありまあす！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃か…。いつも持ち歩いててもおかしくはねぇんだが……<br>
+			もってきてるかどうか、チョイスふるのはありか？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>かんこ</b>
+			宮脇おじさんはいつも足首に巻いてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			幸運どうぞ。ふたりとも。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90【幸運】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=90) ＞ 3 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ははっ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			意志を感じるわ<br>
+			CCB&lt;=80【幸運】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=80) ＞ 28 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ありますね。なんならライフルとか、あらゆる武器がこの部屋にはあります。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えぇ<br>
+			ライフル25あるじゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃がある。手に取る。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			日本刀もある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			日本刀も手に取る。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やったあ熊をころせってよ叔父さん！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			え？なんすか？そわそわする
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でも水晶は叔父さんにまかせよっかな<br>
+			れーこ本よんでないし<br>
+			「さっき戦えっていわれてぶっ倒してきたひと」<br>
+			「なんかへんだった」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			探索ターン終えてるんで、行動するなら次ターンじゃないかな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「…………あの石に操られてるみたいな、なんかそんな感じ」<br>
+			ってゆって、指差す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうだな」<br>
+			玲子はこのターンで行動可能なんだよな？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			うむ。玲子は行動できる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えっ　まだ調べてないものあった？<br>
+			自分の荷物は回収したい　した。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			熊に斬りかかるとかじゃね？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まじ？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ちなみにこの部屋に調べられるものはもうないす。熊に切りかかってもいいし特に何もしなくてもいい。<br>
+			そしたらPOW判定挟むよ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そしたらそうだなあ　ああ、壊せそうな扉あんだったな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			はい。あります。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			しらないから開けようとしてみよ。がちゃがちゃ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ガチャガチャ。立て付けが悪そうだ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ねえ熊さん、この扉は？」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			では*6が出涸らし、*9が玲子だ。<br>
+			「えっ？開かずの扉です。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「あかずの」<br>
+			「めっちゃあきそうだけど？」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「なんか開かないんで。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ふーん」<br>
+			CCB&lt;=(16*9) <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=144) ＞ 84 ＞ 成功</span><br>
+			あけてみよっておもったぞ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			玲子も空腹感を覚えてきた。ラム肉は冷めてる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ちらっ。日本刀ひろった。<br>
+			自分のじゃないなら扉あけるのに使ってもいいかな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			じー<br>
+			こじ開けるなら、日本刀ロールどうぞ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やったー<br>
+			CCB&lt;=95【日本刀】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=95) ＞ 8 ＞ スペシャル</span><br>
+			えらいこ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			えらいな。ダメージどうぞ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			1d10+1d4 日本刀ダメージ <br>
+			<span class="diceroll">Cthulhu : (1D10+1D4) ＞ 10[10]+2[2] ＞ 12</span><br>
+			＾＾<br>
+			えらいこ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			それは。壊れるな。一発で。木っ端みじんだ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「うん。あいたよ」　善意<br>
+			がちゃ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			出涸らしさんは行動するなら、いまのうち。POW*6で判定してからだ。<br>
+			特に行動しないなら、状況が移行する。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(18*6) 【POW*6】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=108) ＞ 41 ＞ 成功</span><br>
+			そうだろうなと思っていた。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			成功したので行動出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃で、水晶をぶち抜く
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぶちぬけ！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			拳銃ロールどうぞ！
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">お祓い</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			100b100 <br>
+			<span class="diceroll">Cthulhu : (100B100) ＞ 10,4,41,67,75,4,58,15,8,82,92,56,20,80,31,8,93,63,61,43,17,6,55,9,45,71,78,61,43,12,70,25,21,9,89,43,47,6,45,31,32,53,58,16,28,47,88,97,38,36,69,91,99,4,5,72,31,88,47,43,33,8,97,58,7,59,11,82,24,91,22,13,7,6,15,84,91,40,56,8,1,58,84,84,10,40,22,63,99,47,28,97,31,90,82,40,75,53,88,9</span>
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=88【拳銃】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=88) ＞ 4 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんなのほんとうにおまえは
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			なんなん？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近よ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			意思
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			意思を感じる
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">お祓い</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			成長？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			クソかよって意志
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">お祓い</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=88【拳銃】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=88) ＞ 23 ＞ 成功</span><br>
+			だよな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			二倍だな。二倍。<br>
+			えっ一発で壊れちゃうじゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d10 <br>
+			<span class="diceroll">Cthulhu : (2D10) ＞ 10[7,3] ＞ 10</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近よ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			えーーーーーーーーーーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これが　市ヶ谷組だ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			コロシアムの天井に浮かんでいる水晶に攻撃を当てると、コロシアムの観客席で興奮さめやらず騒いでいた動物たちが、ぴたり、動きをとめる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほうほうほう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ただし、水晶は割れたわけではない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			お？<br>
+			割れてない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			水晶は点滅を繰り返し、効力を失ったというよりは早く行動しなければいけないと感じる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ウルトラマンかよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			そして同時に、玲子が扉を破壊した。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			爆発でもするの！？？？！？！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ばぎゃっ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			そこは広大な牧場が広がっていた。脱出には車が必要そうだ。<br>
+			そして聞き耳。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=37【聞き耳】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=37) ＞ 80 ＞ 失敗</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=34【聞き耳】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=34) ＞ 9 ＞ 成功</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えらいな〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			なんなんだろう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんなん？？？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			じゃあ出涸らしさんだけは気付きます。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			聞く気があった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとあなたの側近なんなん？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			廊下の向こう側で、騒ぐ声が聞こえる。その内容はこうだ。
+		</p>
+		<p class="player p7">
+			<b>鹿</b>
+			「逃すな！奴らを逃すとこの牧場の努力が水の泡になる！」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ねえ！！！！！！おなか！！！！！！<br>
+			ダイエットやだーーーーーーーーーーーー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>鹿</b>
+			「起きてる奴全員で向かえ！」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			また、玲子は聞く気はなかったようだが、あなたの身体に異変がある。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おっ？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			水晶に銃弾が当たった瞬間。腹ボテが、瞬時に引いていった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おなか？おなか？？？もどる？？？　ぽよぽよぽよ<br>
+			やったー！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			よかったね放置して扉破壊しないで。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「おなかへこんだ！」<br>
+			ぱあああ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			水晶はだって叔父さんの担当だなっておもったんだもん<br>
+			れーこ銃もったらおこりそうだもん<br>
+			ぷっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			「…………」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「おなかへっこんだよ叔父さん！」みてみて
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			ぷっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			水晶割れてねぇが、あれはもう一発撃ったら割れそうな感じはあるのか？<br>
+			それとほ、点滅放置でよさそうなのか？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そら、動物の会話とかより自分の腹のが気になるわ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			割れない、と、思っていい。必要なダメージは与えたと直感できる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やさしいな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			寧ろ、この部屋に長居するのはまずい、と、聞き耳成功したあなたは感じるね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あの水晶はあーいうもんなんだなと感覚でえた。クリティカルだしな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			オニーサンが盛大に　え〜〜〜〜〜〜〜って言ったからそうなんだとおもった
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			クリティカルしなきゃあ足りなかったんだよ。チッ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近優秀だから……
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おい玲子。行くぞ」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……うん？　うん！」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			CCB&lt;=50 突進 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=50) ＞ 14 ＞ 成功</span><br>
+			choice[玲子,柁原] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[玲子,柁原]) ＞ 玲子</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どっちだどっちだどっちでもいいぞ<br>
+			CCB&lt;=99【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=99) ＞ 21 ＞ 成功</span><br>
+			ｯﾊﾊﾊｰﾝ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			熊が静かに突進してくる。が、あなたはそれを避けることが出来る。<br>
+			「あの。困るんすけど。ほんとに。」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「それこっちのせりふね」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			改めて。目の前には広大な牧場、部屋には武器の他に農具、トラクターがある。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			トラクター乗るの？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「困らねぇで済むように、殺してやろうか？」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			このままここに留まるなら戦闘です。<br>
+			「それはもっと困るんで、抵抗させていただきますね？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			善意でいったんだが、困るのかよ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			食われたいとはおもってないんで。どっちかといえば食いたい。<br>
+			善意？<br>
+			善意とは？くまわかんない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			では、出ていこう。動物と戦う趣味もねぇんで…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			トラクター　大特免許がいる（農耕車に限る）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はやくここ出てぇって気持ちが勝る
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			かしこまりました。玲子も出ていく？よね？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこは叔父さんについてく<br>
+			ウン
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			はい<br>
+			破壊音とともに、部屋に鹿や他、馬などが雪崩れ込んでくる。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「お風呂はいりたいよぉ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「はやくはやく。逃げられちゃう。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうなんだよな　サシなら余裕なんだが複数相手だと回避が枯れる<br>
+			サバンナかよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			動物に追いかけられるとか、流石に初めでだわ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			ここから動物たちとのカーチェイスになります。ただし、あなたたちはトラクターを選択しなかったので、普通に、走るとして処理します。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			トラクターって技能ふれんのかよ？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			相手は馬などです。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗトラクターおっそいじゃん！！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			人間よりも速いとおもってください。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			運転技能で振れますね。トラクター。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まじで？？？？？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			まじまじ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車にふくまれんのかよ……？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			車扱いです！！！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			免許上は大特ってやつになる<br>
+			普通免許では本来のれないが、マニュアル運転できれば動かせる
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			運転技能で振れます（強気）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			トラクターリアルでは走るより遅いがな…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうおもって乗らなかったんだよ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ふふ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そう思って選ばなかったが……知ってたら選んでたが？？？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			同じマス目に動物が追い付いた場合は、戦闘技能を振ることになります。先行は探索者、後攻が動物だ。<br>
+			なんとかなるなる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			推奨技能：目星、運転( もしくは乗馬) 、戦闘技能<br>
+			準推奨：投擲、聞き耳<br>
+			わらった
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			すいしょうぎのうにかいてある
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			戦闘がっていうより、走るの面倒だなと思ってるだけだが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった<br>
+			すいしょうぎのうとか　あんないされてないからな　おれたち
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんなんだ。動物に追いかけられて走ってる状況。サバンナかよ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			サバンナだよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			そうだった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			サバンナだよ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「叔父さん熊きてる熊！！！」　はしる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんも知らずにきたぞ。
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			運転出涸らしちょっともっとるからええかなっておもってたけど
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おう　いま調べて知ったからな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ちょっとしかもってねえな。<br>
+			これ、運転失敗連発するよりDEX判定のがいいわ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「知るかよ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			何匹きてんの　敵は
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いまから描写します
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はーーーい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			追い掛けてくる動物は多種多様だが<br>
+			何頭かの動物がもがき苦しんだかと思うと、首の根元からずるりと背骨が突然引き抜かれていく。<br>
+			＜ SANc 0/1d6 ＞
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=73【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=73) ＞ 84 ＞ 失敗</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=84【SAN値チェック】なんなん？？？？？ <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=84) ＞ 80 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d6 <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 4</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			よかった
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 73 → 69
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			またそこのアイデアマンぶったおさないといけないかとおもった
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			背骨を抜かれた動物たちだけ、追う速度が上がっていく。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほう？？？？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			追ってくる動物だけでも 30 頭近くいる。早く逃げなければそれらに飲まれてしまうだろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			30は狩り取れないわ<br>
+			いやなんでカレー？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			すげぇな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どうしてわたしたちカレー？？？？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			推しをカレーにしたくて・・・・・・・・・・・・・・・・・<br>
+			カレー消された！！！！！！！！！！”””””””””””””””””
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だしたよ　それっぽいの<br>
+			え<br>
+			消してはいないぞ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			カレーどこいった…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			けしてないぞ？？<br>
+			重なり具合で下にいったんでは？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			びっくりした。おった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			下におったな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			しかしこのカレーはお役御免
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なつかしい推しをだしましたが
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			えーんなつかしい推しと懐かしい推しだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			◆初期位置<br>
+			動物たち　1<br>
+			探索者　3<br>
+			は、水晶を壊してるからボーナスある
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やた！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			探索者　4　です
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんえらーーーい
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あそこでクリティカル出すの。ほんと。こわい。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			さっきから抱きつきたいのすごいがまんしてる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			我慢してくれ…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おなかへっこんだの嬉しい
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			では走る場合の説明をします。DEX*5判定です。成功で1マス、失敗で0マス、クリティカルの場合は2マス進める。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとは扉壊す前に水晶こわさないといけなかったんだな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いや普通に運転技能よりDEX*5のが高いじゃん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			また叔父さんひとりで（略）
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			説明しながら真顔なったわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			高いなそりゃ<br>
+			車だとすすめるますが2とかじゃないの？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			・1 ～ 40：2 マス進行<br>
+			・41 ～ 95：1 マス進行<br>
+			・96 ～ 100：0 マス進行<br>
+			これが運転の場合
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はあんなるほど<br>
+			大差ねえな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			大差ないね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			2マスすすめる率がたかいからまあ正しい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうな
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あとはまあ一人が振ればいいってところは利点だけど<br>
+			トラクターのが遅いかもって判断は正しいかもな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ええ、そんなことはないよ<br>
+			れーこはDexそんなたかくない
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			65か
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あそこのひとはc出すからいいけどさあ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			クリティカルだしよったらボーナス考えるよ他にも…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			またおいてかれちゃうのかなあすんすん
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			まじでだしよったらなあ…<br>
+			だしそう。こわい。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だすよ　あなたの側近だもの
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			走るのと戦闘はちがうからな…<br>
+			やろう
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			がんばってくれ<br>
+			ここで死ぬのはやめて
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			御籤のときのF祭りはなんだったの？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			あれは大凶だったからでは？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			では、走ります。まずは探索者からだ。走れ走れ！同時にどうぞ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			それにしたって！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(13*5) <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=65) ＞ 79 ＞ 失敗</span><br>
+			えーん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 64 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 58</span><br>
+			どんどこどんどこ追い掛ける走る。背骨抜かれた熊が。<br>
+			馬肉とか熊肉とか鹿肉とか。肉のオンパレードだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			めのまえに叔父さんのせなかがあればがんばってはしるのでは？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ふうむ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			人参戦法
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			次俺たちかな？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			そうだね！　今ちょっと、かんがえてる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			きぱ　かんがえてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			何か、いつもより早く走れるって提案あるかな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			めのまえに叔父さんの背中があります！（<br>
+			ハイッ！ってげんきよくおててをあげるぞ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			それはわりと通してもいいようにきぱは思う。ので。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			圧倒的優しさ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いいのか…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			柁原が先行してる場合に限り、＋20をあげよう。<br>
+			同列になったらこの補填はなくなります。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だって叔父さんだよ！？！？！？！？<br>
+			ありがとーーーーーーー！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			いやあ玲子ならいいかなって……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おっかけさせてもくれないもん
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ほんとにはやくはしりそうだから。　では、探索者のターンだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 2 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ほんとにだしやがった！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はぁ……走るわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だいすどうやってふるんだ<br>
+			CCB&lt;=(13*5+20)　「おいてかないでーー！」 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 47 ＞ 成功</span><br>
+			kouka
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			かったるそうに走ってるくせに、柁原の足は速い。馬より速いのではないだろうか？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんさ　ほんとさ　えらいよね
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			その背中をなんとか追い掛けているのが、玲子だ。<br>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 69</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふえええええええん
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			そしてのろい動物たち
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でもこれでもうおっつけない！ぞ！いいかたち！
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「いやあいつら速すぎねっすか？？？？？？？？？？？？」<br>
+			「何あれ？」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(13*5+20)　「ふぬぬぬぬぬーー！」 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 100 ＞ 致命的失敗</span><br>
+			？？？？？？？？<br>
+			ころんだ<br>
+			べちゃ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 25 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			玲子の走る足先を、小石が邪魔をする。ずべしゃあ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「最ｯｯｯｯｯ悪！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「立て、玲子！」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			さすがに100Fはダメージも持って行こう。1d2で。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			1d2 <br>
+			<span class="diceroll">Cthulhu : (1D2) ＞ 1</span>
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 母神 玲子 ] HP : 13 → 12
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ちょっとおひざ擦りむいた。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「えぇぇん！！！！！！」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 99</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ええ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			動物…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やさしいじゃん…………<br>
+			きぱのだいす……くうきよむじゃん……
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			つられたように熊が転んで、その熊を障害物に鹿が転んで馬が転ぶ<br>
+			すごい将棋倒しだ！！！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「えっ　なにこれ」
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「いてっ！」「おいデカブツいい加減にしろよ！」「なんだとー！？」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(13*5+20)　「……いまのうち……」 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 33 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 83 ＞ 失敗</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ま、まってる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まっててくれてるううううううう（ちがう）<br>
+			ぜったいちがう<br>
+			ぜったいまってない<br>
+			タバコすってるだけ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			1d100 そうかなあ <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 59</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			速度緩めて待つくれぇはするが…？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			するよなあ？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとに！？！？！？！？！？！？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			起き上がった馬たちがぷりぷりしながら走る。なんか本調子でない。40未満でないが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でなくていいよ！！！！！！！！<br>
+			「叔父さぁぁぁぁーーーーん」はしるはしる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			かわいいなあ<br>
+			かわいい。かわいい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(13*5+20) <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 47 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 97 ＞ 致命的失敗</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はあはあはあはあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p8">
+			<b>熊</b>
+			サバンナで動物とおいかけっこする推し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			待ってくれすぎじゃん
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ホントに待ってない？ねえ？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なにこのいけめん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			速度ゆるめて、ううん、どういう状態だろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんなん？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どういう状況かなぁ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			転ばないとおもうんだよなあ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ころばないよなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			流石に煙草すったりしねぇって思うがｗｗｗ
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			じゃあ、煙草、落とす？拾いに足止めます？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			それはあり得るって思っちまったわ……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらった
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			クソが…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			だよな。ありえるっておもっちゃった。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			推しかわいいな無限に推しがかわいい
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ポケットから、走っていた拍子に煙草が落ちる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぁ”？？？　拾うわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			次しれっと成功してゴールする推し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>熊</b>
+			思わずあなたは、足を止めてしまう。<br>
+			1d100 走るぞうおお <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 1</span><br>
+			あっは
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わらう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			もりあがってまいり　ました
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			「おいあいつら遅くなってきたぞ！」「これだから人間は。」<br>
+			「熊の本領をみせてやるぜー！！！！」
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CCB&lt;=(13*5+20)　「負けないもん！！！」 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 2 ＞ 決定的成功/スペシャル</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			うっそやん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			★
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=(15*5) 【DEX*5】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 16 ＞ 成功</span>
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			えええ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			同時
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			ええええええええええええええええええええええ？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いけめんすぎんか　ダイスが<br>
+			もうこれ叔父さんに抱きついてよくない？
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			なんなの。この。ダイスの。連動具合。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			めっちゃ待っててくれてね？？？？？<br>
+			なんなん？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			煙草……
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			落としましたね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			さっさと煙草すいてぇな…
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			関係ないすけど、普段胸ポケットにいれてるのってケースイン？ナットケース？<br>
+			どっち落ちたんかなっておもった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いや、これはもうどっかで苛々して、腰元のポケット突っ込んだから落としたとかにする
+		</p>
+		<p class="player p8">
+			<b>熊</b>
+			成る程な。とても有り得る。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ではあなたたちは、素早い身のこなしで牧場の敷地内から出ることが出来る。<br>
+			敷地から一歩でも出ると、途端に動物たちの歩みは鈍った。何か、制限でもあるのだろうか。
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			恨めし気にあなたたちを見ているが、牧場に戻らないなら、それ以上手は出してこない。<br>
+			あなたたちは牧場を抜け出すことが出来た。その場所は、カレー屋から20kmほど離れた地点だ。生還です。あとは、帰るもよし、カレー屋を燃やしにいくも良しである。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぜーーぜーーー肩で息して　へよへよだよもう！<br>
+			「もう、こ、ない？」
+		</p>
+		<p class="player p9">
+			<b>羊</b>
+			じー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			燃やしてぇがな…。気持ち。<br>
+			「みてぇだな」<br>
+			しかし、戻りたくねぇ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			ダイスがわかりみすぎてつらい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			燃やすなら後日適当に燃やすんで。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「…………ぁーーーー　つ　……つかれた……」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			は？尊いが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だいぶとうといが？？？<br>
+			かっこよすぎませんかあなたの側近
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			いやもうさ、なんかさあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「ここどこ」　やや涙目
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			アウトな選択もねじ伏せてくるダイスなんなんすかね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ここどこだよな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近よ…………………
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			おそろしい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……おふろ……」<br>
+			「水でもいい……」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……タクシー捕まえるか」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			とんでもないやつを側においたもんですよ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			Googleマップ開けば現在地点はわかるしタクシーも拾える
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			タクシー拾って帰る。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あなたたちはだいぶカレーと血の匂いがする
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「こんなので乗せてくれる？？？」　ちまみれでしたけど？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「仕方ねぇだろ」<br>
+			「歩いきたければ、好きにしろ」
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			詮索しないタクシーを拾える。幸運にも。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「やです」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			俺は歩く気はねぇからな。<br>
+			タクシー捕まえて乗り込む。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			キュッ　って顔でついてく
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			きゅっ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			塩対応だぞ…
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ダイスの、帰りてえの圧
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			玲子乗り込むなら待っててやるが。どうせ方向一緒だしな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			でも動物チェイスは待つ<br>
+			え？かわいいが？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			帰りてぇがやばかった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			…………となりのっていいの　って間があった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もやしに行くとか、殺すとかより、<br>
+			かえりてぇだった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			こっち見てくれたんなら、乗る。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			おいしいかれー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			「……………あのカレー屋さんもういかない」　ぼそっ
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			いつでも待ってるヨー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			では、タクシーで帰る。玲子の家にタクシーでよって、事務所戻る。<br>
+			「一生行かねぇよ」<br>
+			事務所ついたら俺の車があるだろうしな。
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			ありますね。事務所に車。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おふろつかう？って聞くけど断られるやつな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			つかわねぇわな…<br>
+			すぐ車乗り換えて家に帰って風呂だ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			風呂だ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			事務所に顔も出さねぇわ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			お風呂場でハイターにおよふく漬けるわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一生カレー屋いかねぇわ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>店主</b>
+			事務所来たら詮索もんですよ。人間の血の匂いと違うし。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			一生
+		</p>
+		<p class="player p5">
+			<b>店主</b>
+			なんで！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まぁれーこもカレー屋もういかないな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			苛々を抱えながら帰宅し、風呂入って煙草吸いまくった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おうちでつくろ……ってなる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			カレーを食う推しを失ったけどおうちかれーはある
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			あなたたちは各々、日常に戻っていく
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			こんなにツッコミどころあるシナリオなのに、玲子も柁原もつっこみしねぇから……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			タクシーのなかで　さっき待っててくれた？　とか聞こ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			美味しいスパイスの匂いを残して
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			放置されしネタ部分。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			つらい<br>
+			サバンナレース最高だったからいいもん！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原不機嫌なんで、今日は殆ど喋らねぇわ……
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			つっこむべきところ、あった？　って顔してる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			玲子にきかれても、無言が返ってくる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			その後、アンノウンに行くことがあれば、店は無くなっている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あんまりその無言は気にしないな　まあそだろな　って肩すくめたくらいだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			その代わりに別のカレー屋が入っているが、これもなかなか美味しいと評判になる。予定だけど。燃やされてたらこの新しい店はない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			道中ちらちら見る
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			後日糞若に
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			不機嫌な出涸らし。はあっはあっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			軽く事情つたえて、カレー屋一軒潰していいか？って確認いれた後<br>
+			燃やす。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう<br>
+			燃やすんだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			わらうわ<br>
+			好きにしろ、って言うので、燃やせる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なら、始末した。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			車内でぶっすーーーーって顔してる叔父さんかわいいよな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			二度とカレー屋はたたねぇ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			表情はどっちかっつーと
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこはしばらくしたあと　なくなった……　って思う
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			無表情だな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			虚無
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			不機嫌な顔はしてねぇ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			流石に燃えた跡地にカレー屋は出来ない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			れーこがちらちら見てたら目くらいうごく？<br>
+			うごかへん？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			もう一回燃やされたらたまんねえし。暫く更地になったあと、市ヶ谷組が買い取るかもしんねえな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			見る必要があるところなら動く
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			底値で。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			必要ないなら外眺めてるんで
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			（やった）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			▼クリア報酬<br>
+			SAN 回復 2d3<br>
+			＜芸術カレー＞技能 1d6
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d3 <br>
+			<span class="diceroll">Cthulhu : (2D3) ＞ 4[2,2] ＞ 4</span>
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 69 → 73
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんながめほうだいだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d6 <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 6</span>
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだよ。芸術カレー
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			わらうわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			2d3 <br>
+			<span class="diceroll">Cthulhu : (2D3) ＞ 4[1,3] ＞ 4</span><br>
+			1d6 <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 1</span><br>
+			カレーきらい
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			美味しいカレーが作れる技能
+		</p>
+		<p class="player p6">
+			<b>system</b>
+			[ 母神 玲子 ] SAN : 84 → 88
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			鮫くらいの使い道はあるはず。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふつうのカレーでいいもん
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			かわいいなあ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やめて！？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			というわけで、嗚呼！なんて美味いカレーなんだ！二人とも生還ですおめでとうございます！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			BGMで心臓凍ったから
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>GM</b>
+			なにをやめる！？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			おつかれさまでした！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			こ、これは癒しBGMのはず
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			これ芸術カレーは初期値0で1になるの？　初期値1で2になるの？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			お疲れさまでした！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>GM</b>
+			初期値1じゃないかなっておもった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			はぁ～～～～。面白いシナリオだったのに、柁原が虚無すぎてアレだわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあ2
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			虚無な反応しかできねぇ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ギャグみたいなのに作り込みすごくて面白いシナリオだけど虚無だったね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			焼き肉たべたらよかったのに
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			肉食ったらどうなってたんだ？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			分断のところ、どう連携したはずだったの？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			食べると、SANとHPが減る
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			アハハハハ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			わろ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まあ普通は食べないよね　ふつうは
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			食べねぇわ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あれは勝者部屋から、武器を投げ込んだり、水晶を戦闘R中打てば、敗者戦は強制終了なので。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			叔父さんわんちゃん食べそうだったけどな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			肉はね。食べると一瞬正気に戻る（SANが減る）けどまたお腹が空く<br>
+			っていうコンボ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あー　そういう<br>
+			叔父さんれーこに無興味だったもんな<br>
+			じぶん（偽）いるのに
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			たべねーわな。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			一切窓の向こうに関与しない出涸らしほんとっておもった
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			無興味ではなく
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ではなく
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			POW*1くらいいけば食べたかもな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そうだな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あとはまあ、勝者部屋から処理施設いって戦闘乱入も可能だった<br>
+			まあ敗者戦終わってないと、処理施設に敵いるんすけどね。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			探索するところあったからな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			お仕事あったからな
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そっちやってからだわ。探索者視点。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			お仕事だったからな(&#39;_&#39;)<br>
+			探索者の鑑かよ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			悪い方向いく可能性があるからな。<br>
+			えらい探索者だから
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			それは。そう。＞悪い方
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ねえあの1d2はさ、オニーサンが入れた処理？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うん。ほんとはないよ。1d2
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ﾀﾞﾖﾈｰ！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あまりに偽出涸らしが強すぎるので<br>
+			てこ入れの処理です。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			回避あったのか。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			普通は普通に回避振る
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おれたちの回避がふつうじゃないばっかりに
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			シナリオ作者も、まさか回避99探索者は想定してないとおもったんで
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そうだろうなーーーー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			自分のミラーが出てくるタイプのシナリオは無理<br>
+			CFだけでしか勝負にならない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			泥仕合確定なんで。
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			多少アレンジ加えないと、おわんないなっておもったから。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			終わらせること想定してないならいいんだけどね
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うんうん。R経過で処理進むとかね
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			よし明日も早いので一足先にそろそろ眠るね！<br>
+			オニーサン明日以降夜空いてる日に連絡します！ロアスコー！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			無為に勝利部屋のPOW対抗だけ進むのもおもんないやろっておもた！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うんうん　おもた
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			明日はやい！25時までありがとー！<br>
+			ろあすこも大詰めやな。りょーかい！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あ、オニーサン
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			にゃん！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あした昼ひま？
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			あろがとーー。おやすみなさい！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			おやすみーーーーーーーー！！！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おやすみぽかー！叔父さーーん！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			日中はお出掛けしてる！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そか
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			帰って来てからなら大丈夫じゃけど卓はでけんかも<br>
+			おはなしくらいならおっけーてかんじ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			じゃあおしゃべりしよ〜〜<br>
+			んがまだんぎなもどっかで
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			いいよ～～～！甥っこの服を買いに行くのだ<br>
+			んがまだんぎな！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あらまあちびこ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			みきはうすがこっそりセールするよーっていってくれたからミキハウスなんかかう。<br>
+			明日を逃すとセールおわってしまう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			子供服てんしょんあがるよな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あがる。かわいい。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どうしてこんなちいさくてかわいい……ってなるよな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			他人の赤子ならいくらでもかわいがれる<br>
+			いや他人じゃないけど。甥っ子。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			無責任にかわいがれる子供
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ぷにぷになんだよねかわいい。帰ってきたら連絡するでもいい？何時までとかある？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いないんだよな〜〜〜〜〜〜〜〜〜〜〜〜〜〜<br>
+			うんうんなんじでもいーーよ！<br>
+			かんこなんにもない
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			おっけおっけ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だんぎな部屋とか宮脇に腕時計とかかきたしながらおしゃべる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うでどけ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			腕時計してない宮脇は解釈違い
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			じゃあだらっとお話しながら、わたしはなんか・・・なんかやらなければいけないことはある伝助いれなきゃ<br>
+			腕時計してるよね。ごつい。高いやつ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			うん　そこそこの値段のはするよ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ホストがつけてそうなの
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			50万
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			お高い
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ホストかあ……？<br>
+			銀色のごつめのやつってイメージしかなかった<br>
+			時計なら50はそんな……そんなでもないやろ……
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ホストってごついやつつけてる印象<br>
+			そうかなあ50はそこそこぞ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			幹部なら50はかけないといけないだろって思った
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			んふふ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			やっすい時計とやっすい靴はダメっていわれた
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			若は時計興味なさそうだな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なさそう〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			つけてるなーっておもうくらい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そういうとこがガキだっつうんだ　って喋った（宮脇）<br>
+			ふふ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			装飾品に興味がないんだな。ふむ。<br>
+			でもネクタイは高い
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			スーツも高い<br>
+			靴もそこそこだろ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ほんと宮脇と趣味？金の使い方？あわなそう<br>
+			靴も金使ってるね<br>
+			服には使う。装飾品には使わない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あそう？　逆に柁より合いそうとおもってるけどなPLは
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あいつは金の使い方極端だからまあ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			服はピンきりの宮脇さん　いいのもあるし、どうでもいいのもある
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			出涸らしよりは、てつけるなら、そうなんじゃね？っていってる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ウンウン
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			でも時計はいらん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			小綺麗なところはすこしにてるんだよ<br>
+			（顔はさておき）
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			んふふふかおはこゆい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ハコニワたのしみだな〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜<br>
+			な〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			探索者同士やれるねついに！！！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ついに！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ついに宮脇と！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			若様いっしょだよってゆったらすっっっっっっっっげえ嫌な顔するけど！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			はっはっは
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			何で？？？？？？？？？？　って言ってるけどｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			若は悪くねえ楽しそうにしてる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			俺が嫌だから愉しいんだろ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			当たり前だろ<br>
+			いやがんなくなったら同行拒否しそう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そういうポジションに置いた覚えはねえ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			クソ分厚い面の皮用意しときますんで
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			面の皮剥がさずに見透かしてやるわ<br>
+			ケケケ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとそれ嫌いってかおする<br>
+			心理学合戦
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			どの角度からものみてんの？っておもわれていたい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんでバレんだよっておもってる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			なんでだかはおにさんもわからん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			こわいな<br>
+			たのしみだな<br>
+			ふふっ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ふふふーよろしくなたのしみ<br>
+			その頃には繁忙期もおわっとるやろ…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			加賀さんが汚職警官で、宮脇への情報パイプ探索者つくるってゆってて<br>
+			にこにこです
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			にこにこやん！！！<br>
+			ええー汚職警官だいすき
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			設定だけでなくマジでパイプができてしまった
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			市ヶ谷組どんだけひろがんねん
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すごいよな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			わたしももうひとりつくるべきか？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			どうなんだろな、そこ2人は
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			どこポジションをだ？空きポジションがない。もう対抗組織作るしかない。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			手酌が過ぎるｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			さすがにやめとこ<br>
+			そこまでしたらセカンドシーズンだわ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			どこポジがあいてるんだろうな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うーん<br>
+			もう刀鍛冶くらいしか。。。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとに若様の寝首かこうとしてるやつとか？<br>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			それ自分でやるのはちょっと
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			闇医者もいるしなあ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			二人並べられねえし。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ならべられねえ<br>
+			可愛い下っ端いてもいいけどな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			若PL不便だな<br>
+			若と強い関わりもたれると若と並行世界に行けない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			宮脇ほどよく距離あっていい
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そう。距離感大事。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぜんぜんよその顔のがでかい<br>
+			あーーー<br>
+			死体処理！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あーーー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			死体処理屋あいてるよ！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			掃除屋はいないな！<br>
+			死体処理班一匹作るか
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			いいとおもう！距離感的にも！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			若いけないシナリオに行けるやつ！ほしい！<br>
+			サバンナの追いかけっことかぜってーいかねえし
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			掃除屋！よし！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			それゆったら叔父さんだってこないよ（こないよ）<br>
+			罠にかけられたから居たけど
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ぷれいやーのちからでねじこまれるでがらし
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぷれいやーというかKPだよな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ぐいぐい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			推奨技能すらしらぬままつれてこられる<br>
+			信頼
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			推奨がなんであれ連れ込むから
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			くそわらう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			いいかな、って
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まあ、いいよね<br>
+			技能なんてKPがきめたらいいんだ<br>
+			水晶そういえば
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あとなんとなく、こいつらなんとかすんだろって
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			割らなかったらおなかぽよのまま？？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			信頼<br>
+			ぽよのままよー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふえええん<br>
+			よかった　叔父さんありがと
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			わりと、れーこぽよかーってみてた
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ぽよ……………………（ごはんたべたい）
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ちなみに一週間で完治するので問題はない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なあんだ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			自然治癒する
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なーーーーーーーーーんだ<br>
+			やさしい
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			サバンナの追いかけっこで有利になれるのと<br>
+			POW判定が消えるので。<br>
+			そのくらいかな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			POW判定でも部屋からでたらもうないよね？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			別に水晶そのまんまでもクリアできる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうなんだ……
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			うん。へやでたらないよ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まー、投擲も射撃も持ってないひとのがおおいだろうしなあ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そそ。良心的。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうだねえ　そうだねえ<br>
+			やさしいしなりお
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			まさかロストせんやろ出涸らしがいるなら玲子も生き残れるっておもた
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			？？？？？？？？<br>
+			叔父さんの背中があれば＋20です
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			プラス20つけてよかた<br>
+			あんま関係なかったけどね！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			100Fの前には無力
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			つけててもつけてなくてもファンブルはファンブル
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			CはC<br>
+			ダイスだけはなかよしだったなあ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			20補助あったからたすかったね！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ダイスだけは<br>
+			ほんとよ！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			みたいな場面なかった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗ<br>
+			PLのこころもちが<br>
+			ねっ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そうねそこはだいじね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だって叔父さんの背中がまえにある<br>
+			前にあって、おいかけていいんだよ？？？？？？？<br>
+			そんなことある？？？ないです！！！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ほんまにクリティカル二人出すとはおもわんかった<br>
+			追いかけていいんですよ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			すごい！叔父さんを追いかけていい！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			しかもゴール寸前の2回失敗<br>
+			かわいいが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			かわいいがすぎるが？？？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			待ってるが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ふたりしてなんできっちりCFだしてんだよ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			師弟だなー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まっててくれてる………って思っちゃったら、だめ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			本人には違うって言われそうだけど。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だめだぞ　ちがうんだぞ　ってれーこは自分にゆってる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			かわいい<br>
+			これが地獄への序章だったのだ<br>
+			あがると、おちる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			だからあげちゃだめだってゆってる
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			おれ、しってる。ちょっとまえにみた。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ｗｗｗｗｗｗｗｗｗｗｗ<br>
+			ちょっとまえにｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			予想できないこと起こるからな…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			カレーはなんにもおきない　おきようがない
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			ワンチャン起きるかと思ったけどまじでなんもなかった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そんなん起こってたまるか〜〜〜
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			若いなきゃおきないのでは
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうおもう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			だな
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			たぶん
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			三人揃うとなんか起こる<br>
+			二人なら、なんもない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			でも神島はそんなに……なくない？<br>
+			まああれは別枠か
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			いや？？？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			別次元だな
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			神島はシナリオのちからでいろいろあった
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんか単位がちがかったな、神島は
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			別枠だよもう<br>
+			神島は、神島というカテゴリー
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			逆暁ほどの予想外はめったにあってはこまる<br>
+			わかる＜別カテ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			逆暁は、おかしい
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			おかしかった
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			なんで？？？しかない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんで若様ED克服までしてんのほんと<br>
+			逆暁で。<br>
+			謎がすぎんか
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			それはわたしもわかんない
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ハコニワもなにがあるかわかりませんね
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			なんであのシナリオで克服すんだよ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			なんでだよほんとに<br>
+			ほんとなんで
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あーるじゅーはちしなりおでもなんでもないが？
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			まああなたの側近がスケベだからなんですけど
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			そうですね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうですよ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			すけべだからすけべ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ほんとすけべ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			存在がすけべ。ぺろぺろ。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			舐めよう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			舐め回してご利益を得よう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			はーーーーーーーー
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			わたしは出涸らしすけべやなーっておもっても若は思わないから齟齬が生まれる
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			タクシーよっかかって寝たかったなー（？）
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			幸運クリティカルしないと…
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			逆に窓によっかかって叔父さん見てた
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			めっちゃ見られたよ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			幸運cは叔父さんの上に落ちたかったですけどそんなことにはならなかった<br>
+			スンッ
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			空気読むダイスはどこで売ってんだ
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			今日のだいぶ空気読んでたけどな！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			終始読んでた
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			全体的にえらすぎた
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			だよなってダイスが出る。解釈一致ダイスな。
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ころびたくはなかったけど？！？！！？<br>
+			あれは余計だけど！？？！！？！？
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			あのあと熊も転んだから許そう
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			そうだね<br>
+			そっか　みんな1c1fか
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			芸達者ダイス
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			わらう<br>
+			どんだけ出してんだよあんだけしかダイスふってないのに
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			99だして1を出す
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			えらいじゃん
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			たいしてふってないのに！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			あなたの側近さらにC出してんですよおかしい<br>
+			このログの叔父さんのダイス平均値やばそう
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			クリティカル何回出してんのか<br>
+			ファンブルは最後っきりか
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			35くらいいけてんじゃねえの
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			やばいだろね<br>
+			さてそろそろおねむだからねる！ぞ！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			ウン！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			かえったーなったら連絡するね
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			何時でもよい<br>
+			はーい<br>
+			ほなな〜〜〜おやすみ　きぱありがと！
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			よろしく！おやすみーにゃにゃー！
+		</p>
+		<p class="player p2">
+			<b>母神 玲子</b>
+			にゃー
+		</p>
+		<p class="player p0">
+			<b>GM</b>
+			どいたみ！！！
+		</p>
+	</div>
+</body>
+</html>

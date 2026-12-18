@@ -1,0 +1,3640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>ベッドから起きるのめんどくさすぎる！！</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+			background-color: #131212;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+			background-color: #080808;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* 発言者：市ヶ谷 遊 */
+		.p0 { color: #992800; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p0 .diceroll { background-color: #992800; }
+
+		/* 発言者：KP */
+		.p1 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p2 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p2 .diceroll { background-color: #888888; }
+
+		/* 発言者：あけみ */
+		.p3 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p3 .diceroll { background-color: #888888; }
+
+		/* 発言者：浦内 */
+		.p4 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p4 .diceroll { background-color: #888888; }
+
+		/* 発言者：宮脇 */
+		.p5 { color: #890099; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p5 .diceroll { background-color: #890099; }
+
+		/* 発言者：中澤 */
+		.p6 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p6 .diceroll { background-color: #888888; }
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+
+	</style>
+</head>
+<body>
+	<h1>ベッドから起きるのめんどくさすぎる！！</h1>
+	<table border=0 class="site-header">
+		<tr>
+			<td nowrap width="100"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+			<td nowrap><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+			</tr>
+	</table>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あまりに公式設定反映がきつい事態になったらPLがなんかいいます
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よし　ログも掃除した<br>
+			いやわりと大丈夫になってるはず<br>
+			はず
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			では<br>
+			【CoCシナリオ】<br>
+			ベッドから起きるのめんどくさすぎる！！<br>
+			いま絶好調にねむい若様のためにあるようなタイトルです
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はず
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			どうぞよろしくおねがいします
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ねむい。よろしくおねがいします。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			◆導入<br>
+			ここは事務所の三階。あなたはアラームの音で目を覚ます。<br>
+			朝だ。<br>
+			眠気はいっこうに改善されない。<br>
+			アラームを止めようと思い手を伸ばしかけたあなただったが、<br>
+			そこで異常に気付く。<br>
+			……面倒くせェ。<br>
+			アラームをとめるのすら、めんどうくせえ　と思う。<br>
+			その手を伸ばすのすら億劫なのだ。<br>
+			どういうわけだ。そんなはずねえだろ。<br>
+			さすがにそのくらいは、<br>
+			なんで？<br>
+			さすがにねえだろ　ということで　SANｃ　0/1<br>
+			うるささと面倒臭さがガッチガッチにたたかってる。<br>
+			いつもはなんてことなくアラームとめるのに。<br>
+			あまりに場違いな思考に、戸惑いは覚えていい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			目は開けて良いんだよな、五月蠅いアラーム音の原因に手を伸ばす。<br>
+			やべえな<br>
+			面倒臭いが五月蠅い<br>
+			わらうわ　でもわかるわ<br>
+			CCB&lt;=67【SAN値チェック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=67) ＞ 29 ＞ 成功</span><br>
+			「あ゛―――…」　布団から腕を出したい…<br>
+			ごろり<br>
+			「………？？？」　面倒臭いと疑問でぐるぐるしてる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			腕を出した。やっとのおもいで。<br>
+			米袋かついでんじゃねえかってくらいおもたい。<br>
+			パンチふってみよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			まじかよ<br>
+			CCB&lt;=50【こぶし（パンチ）】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=50) ＞ 23 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えらいじゃん　目覚ましとめられた。<br>
+			がちょん！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なんとか、目覚ましの上に手を置く<br>
+			おい腕あげるのがこれで起き上がれるのか俺は
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			腕を動かすのは辛うじて許容範囲内だが、<br>
+			それ以上のことをするのはマジで無理。　って思う。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			まじで無理だがまじでやばい
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんでだ？　どうしてこうなった？　とあなたは思うだろう。<br>
+			このまんまじゃみんな出勤してきちゃう。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「糞…………」<br>
+			ずるずる布団に腕を戻す。やすむ？やすむとかない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			ｗｗｗｗ<br>
+			いもむしんときやすんだんじゃないっけ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			休んだな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んふ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			不貞寝はゆるされる<br>
+			これは不貞寝ではないのでゆるされない
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ふてねはゆるされるくみちょう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			でももうこのまま布団と一体化したい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			毛布にもぞもぞ包まる。<br>
+			「……じゃねえ。」<br>
+			こんなことしてる間にも時間は過ぎる。はやくアラームかけているとはいえ<br>
+			ベッドからどうにか寝返りの要領で落ちたいんだが
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。起きて、着替えて、しなければならない。<br>
+			では1d100をふってみてください
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 97</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ごめんくそほどわらっちゃった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			………　これは。どっちすかね。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたの身体はびたいちもんうごきませんでした<br>
+			寝返りすらむり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「………………………………………………………」<br>
+			寝返りすら面倒臭い。<br>
+			目を閉じそうになる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そのとおり。もうあなたは布団の中にいる葦だ。<br>
+			すやァ…………
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			眠いんだから仕方ねえだろ寝てねえんだ……<br>
+			自分が納得しかけて何とか目を開ける。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			めんどくささの頂点である。<br>
+			どうしてこんなことになってんだ<br>
+			ここんとこひでえのは知ってるが、こんなにじゃなかった。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			むう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			昨日なんかしたか？俺？？？<br>
+			アイデアどうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			昨日。なんかしたのか。<br>
+			CCB&lt;=75【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 57 ＞ 成功</span><br>
+			天井見上げながら。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぼあーーーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぼけえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			昨日は、繁華街の見回りにいった。<br>
+			歩いてた方がマシだろって思ったのかもしれない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			見回りと顔出し。歩いていれば寝ない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しかし途中でうとうととしかけ、貧血ですかとサプリ貰ったりしたかも
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			………………………………………………………………………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			何軒まわったのかすらおぼろげだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			サプリ。誰にだ？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あ、それはね、ただのフレーバー。嬢とかがくれそうっておもって。<br>
+			めいんはつぎです
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			よ、よかった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そろそろ帰るかと思った自分は、誰かに話しかけられたような気がするが
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			気がする………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			具体的に誰かはまったくおもいだせない。<br>
+			男だった気がする。考えるのがめんどくさい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「誰に………………」<br>
+			流石に昨日どこまわって誰に話しかけられたくらいは覚えていてもよさそうなのに思い出すのが面倒くさい。<br>
+			ンな体力使うはなしでもしたんだろうか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			その誰かは組の関係者じゃないってのはわかる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			どうでもいいやつだったのかな……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぼえーーーーー。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぼけえって天井みながら思い出してる。<br>
+			「めんどくせえ。」　ついには口にも出した。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			階下から新聞入れられた音とか聞こえてきていいかね事務所。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			聞こえても良いよ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			郵便物かなにか。刻一刻と時間は過ぎている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			目玉だけが動く。<br>
+			起きなければ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。起きなければ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			寝返り今度こそしてえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ベッドから出たい。でたい。とてもでたい。<br>
+			が、クソめんどくさい。<br>
+			1d100どうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 95</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ねえ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			市ヶ谷組大丈夫？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			組は大丈夫だけど俺が駄目
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			くみちょうの出目大丈夫？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くみちょうのでめがめんどくさがってる<br>
+			「うー………」<br>
+			蹴りで毛布はげねえかな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			くそかわいいのでこのまんまでもいいです
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			いやですおきたい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			脚とかほんとむり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			まじかよ技能すらふれねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じゃあしょうがないな、そういえば腕はなんとか動いたなって思い出す
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			えらい。うで。<br>
+			ずりって腕でベッドのふちとか掴んで落ちたい
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いっぱつ自分シバけば気合でもはいるんじゃねえの
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なるほど？<br>
+			自分の頬を叩くか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぱんちどうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=50【こぶし（パンチ）】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=50) ＞ 20 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やるじゃん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			こっちはでる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だめーじ1d3どうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d3 <br>
+			<span class="diceroll">Cthulhu : (1D3) ＞ 2</span>
+		</p>
+		<p class="player p2">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] HP : 12 → 10
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あっ　だめぼもつくんでしたっけ？（ひどい（うそです
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			わらった
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ばきい！　いいぐあいにはいった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			気合いれろや！　なんとかなぐる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぐわんぐわんと視界がゆれる。<br>
+			痛い。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			痛い。<br>
+			起きられるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			けど、目は覚めた。<br>
+			なんとか上半身を起こす事に成功する。<br>
+			むくり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			よいしょ。<br>
+			「んん、」<br>
+			自分で殴った頬を撫でて、はあと溜め息が出る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			まだベッドに座っている状態だ。<br>
+			だというのに、はちゃめちゃやりきった感がある。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			この調子で足も叩けば起きられるのでは？<br>
+			間違っても横になってはならない。<br>
+			一刻も早くベッドから降りたい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぼんやり足元のほうみると、自分のスマホがころんってしてる<br>
+			あと見知らぬメモがぴらり。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			上半身が動く。なら、取れるよな。メモも取る。<br>
+			昨日書いたか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ペットボトルの水もあった。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			水………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			何からするかい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			とりあえずスマホを見るのが先だな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			スマホ。あなたのスマホだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			時間と、寝てからメール受信履歴になんかめぼしいもんあるかかくにん
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			充電器にささっていなかったせいだろうか、電池　1%　が目に入る。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			………………………<br>
+			挿しとけよ………………………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			画面をつけてロックをはずすと、ブラウザがひらいたままになっている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そもそも昨日はスマホ放り出して寝たのか？<br>
+			ブラウザ。確認する。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			昨日どんなふうにして寝たっけは思い出せない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぼんやり
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ブラウザ見ると、見に覚えのない検索履歴がふたつ。<br>
+			ひとつは「浦内 巧」、もうひとつは「矢梅教」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ああ………？」　名前、か？<br>
+			検索し直してみる、かな。1％でどこまでいけるか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どっちかしか調べられない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			選べってんなら浦内が先。<br>
+			「教……」<br>
+			教って、宗教かよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			浦内に対しては知識もふれる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=90【知識】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=90) ＞ 20 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ふむ。ではあなたは浦内の名前を見た瞬間に、<br>
+			浦内 巧(うらない たくみ)。今メディアで話題の凄腕イケメン占い師だ。とわかる<br>
+			テレビで見たな？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			微塵も興味はないがな。見たな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そういや新宿に店つくったらしい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ふざけた名前だから印象に残ってた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そっちのほうで知ったんだろうな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「なんでンなもん調べてんだ？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やたらと稼いでるらしいってのも聞こえてくるかも。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			新宿……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			この状態からでどっち調べる？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ふうむ<br>
+			ううううううん
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			浦内のほうはわりと出てる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			最初名前なのかと思ったが、教って部分にいやな予感がしたのでそっち調べるわ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			矢梅教(やばいきょう)。<br>
+			なんとも怪しげだが、比較的歴史のある宗教団体であることが分かる。<br>
+			全能神を崇め奉っているようだが、<br>
+			肝心の御神体が過去に紛失しており、<br>
+			現在信者はそれを探し求めているらしい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ふざけた名前してんな。」<br>
+			馬鹿が作ったに違いない
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぷつ。　　　冷酷に電池はきれる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			どこだ充電差し込み口、んー<br>
+			あるにはあるはず
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			充電器をさがせば、ちょいと離れた床にころがってる。<br>
+			ベッドからおりていかなきゃとれない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なるほどな。とりあえずメモ見るか。<br>
+			ベッド降りずにできることからやる。<br>
+			面倒なわけではない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。めんどうだなんてそんな。<br>
+			めんどうです。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ない。そんなことは。<br>
+			めんどくせえなあ<br>
+			水はただの水だよな… 不安になる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			めも
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			めもをみる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おかげで助かった！どうもありがとう！ <br>
+			階段ちゃんと上がれたかな？<br>
+			P.S. 具合がよくなさそうだったから、水くらいは飲んでおいた方がいいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「は？」<br>
+			人助けなんかしたのか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			したっぽい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「水。」<br>
+			覚えねえな、首を捻りながら、ペットボトルは取れるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ちょっとかきたした　とれるよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			取った。ラベルを見る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			スマホ、メモ、水がこう、自分のベッドに放り投げたんだろうな<br>
+			って感じで　ぽすぽすぽすっておいてあった。<br>
+			ふつーのいろはすです
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なにしてんだ寝る前の俺<br>
+			「………」<br>
+			じゃあ、飲む、か…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			べつに封もあいてない<br>
+			ふつうのおみずです。すこしすっきりした。ふーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「あー………」<br>
+			一口飲んだら水かぶりたい気分だ。<br>
+			頭上でひっくり返す。<br>
+			シーツ濡れようが知ったこっちゃない
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			びしゃびしゃ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			足、動くか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			水もしたたるいい若様ありがとうございます
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			びしゃびしゃになった
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは立ちたい。しかししぬほどめんどくさい。<br>
+			1d100をどうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 71</span><br>
+			出目このときだけ高いのやめろ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だめだ。<br>
+			直立二足歩行なんてめんどくさいことをやってられるか。<br>
+			これは這ってベッドから降りるしかない。そう思う。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			二足歩行がめんどくせえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			人類であることをやめたい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「はあ。」<br>
+			スマホ持って、濡れた手をぺたりと床におろして這う。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			這ってベッドから降りる場合は、＜DEX×5＞もしくは＜STR×5＞
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			があ<br>
+			CCB&lt;=14*5 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=70) ＞ 22 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えらい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			降りてやらあ！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そこそこスマートに這い出た
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ずるり<br>
+			充電器に差し込む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぷすっ。　がめんほわーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぺたりとそのまんま座り込むな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			はだし。ぶらぶら。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			じっとスマホをいじる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			浦内を検索しなおす。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			し直すぞ。<br>
+			着替えも、したいんだが…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			生放送番組などで客席からランダムで人を選び、その人の生い立ちや過去をピタリと当てるパフォーマンスの動画ばかりがひっかかる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ふうん。」興味ねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			新宿に構えている彼の店に行けば、誰でも百発百中で言い当てられるとのレビューや評判。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「百発百中なんざあるわけねえだろ。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そして、今日の夜のテレビ番組に生放送出演をするらしいこともわかる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あったとしたらそりゃあイカサマだ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			若様、アイデアふってみよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			き、興味ねえ……が、身に覚えのない検索履歴の主だからなあ<br>
+			CCB&lt;=75【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 94 ＞ 失敗</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			＾＾
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			興味なさすぎる<br>
+			「ふん。」<br>
+			スマホぽい<br>
+			スーツ、着替えたい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			着替えたい　着替えたいねえ<br>
+			1d100ふってみようか
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 44</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			立ち上がれもしないのにお着替え<br>
+			44でもだめなんだなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「あー…」<br>
+			まだ座り込んでる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは吊るしたスーツに手を伸ばした。<br>
+			引っ張ると、スーツは取れたがハンガーも落ちる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			引っ張るくらいはできるか？できた。<br>
+			ぽすぽす
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			自分のスーツ。昨日着ていたやつだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ひでえ有様だなほんと
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ねむたいので。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			目星どうぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=76) ＞ 71 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よかった。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ふう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんかぽっけにはいってんぞ？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			？？？　出す
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			手帳がでてきた。見覚えのない手帳。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			手帳、なんか使わないな<br>
+			「んだこりゃ。」<br>
+			興味本位でぺらぺらまくる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			自分のじゃない。　アイデアふってみよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 71 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			自分はこの手帳を、スったような気がする。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はあ？？？<br>
+			なんでだ……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			てめえこのやろうみたいな気持ちでバレねえように、盗んだような。<br>
+			そしてひらく。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「相当頭きてんな。」<br>
+			頭痛を覚えながら開く。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			予定がたくさん書きこんである。 <br>
+			今日の項目を見れば、<br>
+			「〇〇テレビ　生出演」と、有名テレビ局の名前が書かれている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			………<br>
+			「ふうん。」　ふうん
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			その予定はさっきの浦内のものとおなじだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あの占い師の手帳っぽいなと優秀な探索者は気付けるのでは
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。優秀な探索者なので気付く。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			会ったのか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そんでもって、会ったような気がする男は、浦内だったかもしれないと<br>
+			思う。<br>
+			手帳に対し、目星と図書館がふれます
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=76) ＞ 85 ＞ 失敗</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=40【図書館】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=40) ＞ 53 ＞ 失敗</span><br>
+			はっはっは
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			(*^^*)
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			手帳眺めて、ぺちぺち叩く
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んーじゃあ、アイデアもいいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ごろんとスーツの上に転がった<br>
+			CCB&lt;=75【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 39 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			自分がこんな腐ってんのはあの男が原因なんじゃねえか<br>
+			とおもった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くそやろうじゃねえか<br>
+			殺そう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しかしいまあなたは自分のスーツのうえにねっころがるいもむしだ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			連絡先とかわかんねえかな店の<br>
+			スーツの上でころころしながら
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どこにかいてあるかな　誰か知ってそうなやつとか捻出してもいい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			知ってそうなやつ……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			嬢かな、そしたら
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そんでもいいな　いい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			うちの組にはんなのいねえよ<br>
+			嬢なら占い好きそうなのいるだろ<br>
+			メールで聞く、余計なこと探られたくねえ
+		</p>
+		<p class="player p3">
+			<b>あけみ</b>
+			出番あるとおもってなかった！（きゃぴ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あけみ！
+		</p>
+		<p class="player p3">
+			<b>あけみ</b>
+			若様お久しぶり♡
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「浦内って幅聞かせてる占い屋の連絡先知ってるか。」<br>
+			「店の連絡先でもいい。」
+		</p>
+		<p class="player p3">
+			<b>あけみ</b>
+			『この間ユミちゃんと行ったばっかりのところじゃん！』<br>
+			『ちょーっと営業したらトクベツだよって言って名刺くれたよ』
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			へえ
+		</p>
+		<p class="player p3">
+			<b>あけみ</b>
+			『080-7777-8888』<br>
+			名刺の写真あげるね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「やるじゃねえか。」<br>
+			「営業トーク磨きかけとけ。」
+		</p>
+		<p class="player p3">
+			<b>あけみ</b>
+			『お店あそびきてね♡』
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			宮脇さんとこでもすげえ活躍してくれている嬢。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「はいはい。」<br>
+			今度顔出してやろう色もつけてやろう<br>
+			嬢は強い。<br>
+			よし、名刺のやつに電話かける
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			目星と聞き耳と心理学が職業pでとれる。つよい。<br>
+			てるるるるるるる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ほしいやつしかねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ほんとだよなホステスホストつよい<br>
+			数回のコール音のあとに電話が取られる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			捨てるところがないほすてす！
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「はーーい、もしもしぃー？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「どうも。浦内の携帯だな？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「はいそうでぇす。どちら様かな」<br>
+			「お仕事のお話？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「市ヶ谷だ。っつってもわからねえと思うが、昨日どうやら手前さんと話したらしい。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「あ、あーーーーー！昨日の！」<br>
+			「だいじょーぶでした？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「仕事になるかどうかは続き次第だな。」<br>
+			「大丈夫じゃねえ。」<br>
+			「昨日なにしてくれたんだ？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「眠いんなら無理しないほうがいいっすよ！」<br>
+			「　……………　」<br>
+			ぶつっ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			は？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			電話きれましたね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			は？<br>
+			「いや無理も何もねえんだがなんだこいつあ。」<br>
+			かけ直す！！！<br>
+			どうせ繋がらないだろうがな！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			コール音が鳴るばっかりですね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			だろうよ<br>
+			「確信犯じゃねえか。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			手帳。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			無理するな、か。ははは。<br>
+			手帳見直そう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			めぼしもっかいふっていいよ…………
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			今度こそ…<br>
+			CCB&lt;=76【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=76) ＞ 49 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			図書館のほうはいらない<br>
+			はい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はあ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたはイラチしながら手帳をみなおした。<br>
+			これをスったときもイラチしてた気がする。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「殺す。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			手帳のカバー裏に、いっぷうかわった紙が挟まれている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			へえ。出す。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぴらり。ひらく。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「俺で余計なことしてんじゃねえだろうな。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「水晶占いの窓の創造」という題。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なんだそりゃ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			呪文が書かれているようだ。 <br>
+			どうやら、精神力を犠牲にして水晶玉に魔力を付与することで、<br>
+			それを通して過去の光景が見れるようになるらしい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くそが
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			犠牲にした精神力を戻すことはできないが、<br>
+			人から人へと精神力を移すことも可能らしい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			もしかしていまのおれは精神力がやべえな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			この呪文にあなたは見覚えがある。<br>
+			かしこいね＾＾
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			すんなり理解できるわ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			具体的にいうと、いまのあなたのPOWは1だ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はーっはっはっ<br>
+			「ぶっ殺す。」<br>
+			プチイラがブチイラになった
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは思い出す。<br>
+			眠気でぼんやりしているところに、男の口八丁手八丁で<br>
+			なんだかおかしな術をかけられた直後<br>
+			立ってもいられないような状態になり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			眠気は罪だわなほんと
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あの軽薄な男に「家どこなんです？」と聞かれ<br>
+			事務所の前までつれてこられたのだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はあ…<br>
+			「精神力を移す、ネエ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			もうね、すでにシナリオ規定ルートからははずれているので
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			俺の精神力を取り戻さねえと
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			暴力団の手段と礼儀でもってあいつを連れてきていいです
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			どこからでも取れるのか？そばにいねえとだめなのか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			とりもどさねえと、ぱう１です
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ありがとう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			男、あなたのめのまえで水晶玉だしてたな　っておもいだす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			下っ端に指令出すわ水晶玉つきで連れてこい<br>
+			いやでも下っ端にこの姿みせたくねえ<br>
+			ああーーー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			あはははははは<br>
+			こんな流れになるのはきぱも想定外なので
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ええーーー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			かんこわるくない<br>
+			あははははは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			口硬そうなやつ…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>宮脇</b>
+			呼びます？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			いや逆に使い捨て…られるやつ<br>
+			えええ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>宮脇</b>
+			使い捨ては困るねえ<br>
+			はは
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んふ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			でも誰かに頼まないと無理
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			わらう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			そうだね<br>
+			お外とかほんとむりなぜならぱう１だから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			叔父さんひつようだったかー（棒
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			口硬そうなのに頼む…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			くちかたそうなモブ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くちかたそうな中堅モブ<br>
+			あいつもう辞めたか？
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			前線にゃもう居ませんが使いますか？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			いまひとりひらめいたんだが<br>
+			おう<br>
+			てめーがいい
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			畏まりました。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			使えるやついたーー！！！
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			思い出していただけて恐縮です
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			中澤なら大丈夫、よかった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			頼んだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b>中澤</b>
+			今どんな立ち位置なのでしょうか、俺
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			さて、事務所に…<br>
+			中澤ならいいやもう濡れパジャマで
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			普通に一度お伺いしましょうか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			着替えるくらいならできていいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			着替えは諦める。そうだな。とはいえ3階に来られても困る。<br>
+			いや着替えねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おけ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			その精神力は階段はい降りるのにつかう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ねまき若様……<br>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			着替えで力尽きたら困るからなー<br>
+			効率を選ぶ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			三階を死守する若様<br>
+			なるほど寝間着で２階におりてく<br>
+			ずる……<br>
+			組員いたらSANｃものだわ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そうだな、いまは構想から外れて教育係がおもだ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そこはきぱのちからでたのむなんびとたりとも見るな<br>
+			ずるずる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b>中澤</b>
+			ああ、血の気が多いのに立場ってやつを教育する係ですか
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			幸運は自動成功させてあげよう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			教育係としては信用してる。一度失敗見てるから余計な。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			ずるずる　貞子ばりに三階からおりる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ありがとう落ちない<br>
+			「くっそが……」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b>中澤</b>
+			面目ありません
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぶちぶちしながら事務所のドア開ける
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ああ、じゃあ落ちるかどうかふろうか<br>
+			さっきのベッドとおなじSTRかDEX
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くっっっそ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			*5
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=14*5 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=70) ＞ 70 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぎり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			っっぶねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぎりえらい<br>
+			顔面着地しなかった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			落ちかけて手摺り捕まったな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えらかった<br>
+			あぶないところだった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ずるずる、今日は事務所来んなって他の下っ端には回しとこう<br>
+			ソファに、上がりたい<br>
+			ずる…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ずる…………　横になりたい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「はあ、」　これしきのことで息が上がる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			1d100ふろうか　まあ5c以外失敗なんですけどねぱう１なので
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くっっそが！！！！！<br>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 2</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			は
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じゃあいつもの組長デスク座れてもいいよ<br>
+			すわりたかったら
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			すわれた！！！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			クリティカルは立てるので。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			寝巻きで。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。ねまきで。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			渾身のクリティカルで足も組んでやる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ねまきで。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			外面を守る
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			すげえ可愛いな？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ねまきで。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			いやまもれてないとおもう。<br>
+			かわいい<br>
+			あっはっはっはっははっはあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			ねまきで。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			もう降りれる気がしない
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ねまきで守れる外面　is　何<br>
+			んっふｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			足を組む
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じゃあ中澤くんへはメールかな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			万全だな<br>
+			メールです。連れてこい。<br>
+			中澤以外くんな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			座って足を組んで、くそめんどくせえっておもいながらメール書いて
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			デスクの充電器に繋ぎ直しておく
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤からは
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			畏まりました。ひとまず店から洗います。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			という短文のみが返る。なんでとか聞かない。えらい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「頼んだぞう。」<br>
+			ぶち殺したいがめんどくさい
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そう。めんどくさい。<br>
+			薙刀なんて持ってられっかクソが
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			足組んでだらっと背もたれにもたれてる<br>
+			拳銃…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤くんが店ドヤして連れてくるまで、まあ、1hや2hはかかるわなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			煙草くらいは吸える？ぱういちでも
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			1d100で50割ったらいいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あとさあ。俺の過去を見たのか浦内は。<br>
+			1d100 <br>
+			<span class="diceroll">Cthulhu : (1D100) ＞ 10</span>
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やるやん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			吸いたかった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			たばこはほしかった<br>
+			見てたらあんなことしないんじゃないかな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ジッポ重いなっておもいながら火を点ける<br>
+			ならいい普通に殺せる<br>
+			この間にできることあるかねえ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			おにーさん魔術師の才能ありそう！　とか言ってそう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			殺す
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			とくにない<br>
+			たばこかあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			じゃあだらだら安楽椅子
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぼーっとしてて灰がおちる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぼけえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ほんとまじぱうかえせ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ベッドで待っててもよかったのでは？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			時刻はいつもならもうみんな出勤してくるくらいの時間だ。<br>
+			そうだね？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			って思考が過る
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤に三階見せていいのかどうか
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			今日は事務所立ち入り禁止なんで<br>
+			口硬くてもだめだな３階は。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じゃあやっぱり降りてきたかいあるじゃん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			足も組めたしな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤にはその事務所立入禁止は適用されない旨は伝わってるのかな<br>
+			それとも適用されんのかな<br>
+			連絡とくにきてないなら、電話するな　中澤くん。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			んー<br>
+			してる、かな、してる。<br>
+			適用されない。<br>
+			てめーは来い。<br>
+			今の俺は一人ではやる気起きない。
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			ひとまず私からは、『確保しました。荷物と共にこれから伺います』と
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			偉過ぎる。
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			ある程度のところで一報がはいる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「はあ。」<br>
+			手帳の紙切れ、呪文を反芻する。<br>
+			唱えられんのか俺？？？
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			そしてそれから数十後、事務所の扉がひらかれる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んーーーーーーー　あんまり意味ないかな<br>
+			若様が過去が見られる水晶玉つくりたいなら……<br>
+			とりあえず水晶玉ないと意味ない呪文。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なるほどな。わかった。
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			コンコン。扉をノックする。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「入れ。」<br>
+			ふんぞりかえり直す。寝巻きで。
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			ねまきで。<br>
+			「失礼します。」　がちゃ<br>
+			「　ご同行　というかたちでお連れしましたが」<br>
+			「　…………………………　」　たいへんにラフないでたちですね<br>
+			と思いましたが口にはしません。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「任意だろうが知ったこっちゃねえ。座らせなくて良いぞう。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「　………………　」すごい顔がひきつってる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			勢いで押し通す
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			「へい」　浦内を促すように背中をおす。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			カニかな？？？？？　ってレベルで動きがぎこちない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「よく来たな。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			リュックを抱えて　「　…………ぁは　」<br>
+			「ど、どーーも。昨夜ぶりデスネ」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「さっきはどうも電波の調子が悪かったようだが？」<br>
+			「てめえ分かってんだろうな。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「そ、ソウデスネ　そーなんですよ、新宿ほんと電波が」<br>
+			「ﾊｲｯ！」<br>
+			背筋がのびた。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ここなら電波なんか関係ねえ。良かったじゃねえか。」<br>
+			「で？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>浦内</b>
+			で？？？？　かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「わざわざご足労頂いて？有難うございますで済むと思ってねえわな？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			寝巻きで威厳を保つ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>浦内</b>
+			「いやァすごい才能あふれるヒトだなァとは思ってたんですけど」<br>
+			「はは　　……はは……　」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「そりゃあどうも。」<br>
+			「で？」<br>
+			デスクを、裸足の足でぺたぺたする。<br>
+			ほんとはこつこつしたい。<br>
+			でも靴はくの面倒だからぺたぺたする。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「な、なんのことかなーーー……」　めをそらす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ふうん<br>
+			「中澤。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>浦内</b>
+			ぺたぺた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b>中澤</b>
+			「はい」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「指の一本でも遊んでやれ。思い出したくなるかもナア。」
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			「…………………」　ためいき。<br>
+			浦内をじっと見る。　「御話されたほうがよろしいかと思いますが」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「　………………　」<br>
+			コワモテに指を握られた瞬間、
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「別に、指がなけりゃあ占い出来ねえわけじゃねえだろい？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「やめろやめてって俺今晩テレビ出るしい！！！」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「だからなんだ。」<br>
+			「なんで手前のテレビの都合に俺があわせなきゃなんねえんだ？」<br>
+			「さっさと剥げ。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「ちょーーっとダルいだけでしょ、ねっ、休んだら治るよきっと」<br>
+			「ｱｱｱｱｱｱｱｱｱ」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「殺すぞ？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「やめてってほんと俺痛いのヤだって　ああもうー！」
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			「………………」げんなり　って顔してる
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「わーーーかった、わかったって！」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ちょっと寝たら良くなる、じゃあねんだよ。」<br>
+			「何に手出してんのかわかってんのか手前は。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「さすがにこんなコワい人だとは思ってなかったっすわ……」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			いらいらいらいらいら
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「……俺がなにしたか、わかってるんです？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ちったあ人を選ぶんだな。」<br>
+			「知るかよ。俺の精神力だかなんだかで手前の占いに役立ててんだろうが。」<br>
+			「コストに見合ってもねえことしてんじゃねえよ。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「…………」<br>
+			ちらっ、でかいのを見て<br>
+			ちらっ、寝間着のを見て
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「殺すぞ？」<br>
+			なにみてんだ。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「ひぃっ」<br>
+			「戻したら帰してｸﾚﾏｽ？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「………………」<br>
+			笑顔<br>
+			「最期のことばはそれで良いんだな？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ぴぃっ<br>
+			「だだだだって！はいズドンは嫌だし！」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「………………………」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「わかった、イロのせますって、侘び。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			殺す一択なんだよなあ。マア口ではなんと言っても良いか。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「それでなんとか………」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「誠意が見せられるってんなら、考えてやっても良いが？」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「……うす……」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「精々気張るんだな。」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			水晶玉を取り出す。<br>
+			「……はぁ　」　ためいき。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			それでテレビ失敗するってんなら暫く生かしてもいいかなあ<br>
+			ぼんやりおもった。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ことりと水晶玉をでかいデスクに置いて<br>
+			「……殺さないでくださいヨ」<br>
+			言ったあとに呪文らしきものを呟く。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「………………………………」　嗤ったまんまだ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			するとたちまちあなたの倦怠感は抜け、精神力が漲ってくるのを感じた。<br>
+			反対に浦内の顔色はどんどんと悪くなっていく。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「………………」
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「………ぅぇ、　　　はい。　おわった。　おわったよ。」<br>
+			「ちゃあんとお詫びものせた」　まっさお
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたのPOWが＋１されました
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			へえ<br>
+			へえ………………………
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「……まだ、わかんないかもしれないけど」<br>
+			「けっこういいものあげたとおもうよ」<br>
+			げっそり
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			デスクに肘ついて、かるく首を傾げる。<br>
+			もう立ち上がれそうだが<br>
+			ちょいちょい。指で手招き。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おう。寝間着な以外はいつものあなたです。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			しょぼしょぼした目で呼ばれる。なんすか。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			手招きした指を、浦内の顎に添えて<br>
+			CCB&lt;=50【こぶし（パンチ）】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=50) ＞ 9 ＞ スペシャル</span><br>
+			殴る。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「　ぐぁ　」　自動成功
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d3+1d4 <br>
+			<span class="diceroll">Cthulhu : (1D3+1D4) ＞ 1[1]+1[1] ＞ 2</span>
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			顎が天井むく。　やさしいじゃん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			あいかわらずかわいいダメージしかでねえなダメージボーナスとは？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			相変わらずのそよ風じゃん愛す<br>
+			1d3のがでかいってはなし
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「これで済ませてやるんだ。」<br>
+			「礼はいらねえぞう。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			ほんとうにおれたちの若様はかわいいがすぎるな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>浦内</b>
+			「　ふが　………ぅぅ、　うううー　」<br>
+			顎撫でてる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「中澤。捨てて来い。」<br>
+			「もう用済みだわな。」
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			「……へい」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			寝巻きで椅子から立ち上がる。立ち上がれるな？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そりゃもうすくっと立ち上がれますよ<br>
+			さっきぼろっと落とした灰が散るくらい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ぺちぺち、適当に灰を払う。<br>
+			伸びもする。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いつもよかシャッキリしたなーー！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「はあ、なんか目まで覚めた気いするわ。」<br>
+			ついでに睡眠障害も解消された気がするなー！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤くんはしょぼしょぼ眠そうにしてる浦内の背中を押しやりながら、階段を下っていきました。<br>
+			そうだなーーー！<br>
+			浦内結構いい仕事したんじゃないかなーー！！！<br>
+			今までの眠気もいつの間にか一緒になくなっている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ありゃあ今日のテレビの仕事は駄目だな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			見てみればいいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そう思えば、殺すのももったいない気がしてくる。俺の障害も解消してくれたし、観るわ。<br>
+			めっちゃ観るわ。<br>
+			ケケケ。<br>
+			「………………………」<br>
+			とりあえず着替えてくるか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おきがえ〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			中澤が出てったら三階に戻って、スーツに着替える。<br>
+			事務所訪問禁止の解除も配信する。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しゅっしゅっ。衣擦れの音がいつもより心地よい。<br>
+			最近見ればねむくなってた新聞もめっちゃよめる
+		</p>
+		<p class="player p6">
+			<b>中澤</b>
+			私は　だから事務所訪問禁止……？　とかくびをかしげてる<br>
+			まぁ、私は考える必要のないことですね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			考える必要はねえ。寝巻きだからだ。<br>
+			スーツになったらもう訪問してもいい。<br>
+			ご機嫌に椅子に腰かけて、珈琲だって自分で淹れられるし新聞も読める。<br>
+			「あいつ案外使えんじゃねえか。」<br>
+			掌返した。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いままで眠くてしんどかったのに<br>
+			なんにもなくなってる<br>
+			やったー！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			やったぜ。今日はうきうきで仕事も出来た。拷問だって出来る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			＾＾
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			夜になったら事務所じゃなくて家にも帰るわ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			眠くちゃ拷問できんもんな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			テレビ点けてやろう。<br>
+			眠くてふらふらで拷問出来るかよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中澤くんからは<br>
+			『駅前に捨てました。また、何かあれば。』ってメール。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			「ご苦労さん。手前も仕事に戻って良いぞう。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ほんとうに無駄なことを口にしないいいこだね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			いいこだ。こういうときに使える犬は大事だ。<br>
+			あいつが辞めるまではなんとしてでも手元に残しておきたい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			宮脇絶対若様どうしたんすかとか云うもん<br>
+			片脚義足とかにしとくか、中澤くん。<br>
+			戦闘はできんけど、きっと細々貢献してくれる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			言うよな。宮脇は使えるけど、使えない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			適材適所。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			こういうときに使えるのは中澤。なんかあれからずっと重宝してる。<br>
+			別に戦闘出来ねえでいいんだよ。そういう期待はしてねえ。それこそ適材適所。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だな。よかったな中澤。<br>
+			そしてばりばりお仕事こなして<br>
+			おうちかえって<br>
+			いやーーーーーーーーー<br>
+			久しぶりにこんな清々しい気持ちでキッチン立てるわ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なんか今日はたくさん作ってしまいそう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			最近手抜きばっかりだった<br>
+			なにつくるのわかさま
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			手抜き料理………ばっかりだったからな。うん。<br>
+			面倒なやつがいいな、面倒なやつ・・・
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			好物とか。<br>
+			面倒なやつって選ぶってことは若様面倒なお料理好きなのか
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おう。工程が多い料理が好き。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			へえ〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			炊き込みご飯とかまでやっちまうなこれ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あーーーーーーーかわいい〜〜〜〜〜〜<br>
+			具つくるところからな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			面倒なのってえとタケノコとか。あく抜き面倒。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			きんぴら甘く炒めて、たけのこ煮て
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そうそう。そういう。下処理が面倒なやつ。<br>
+			でた出汁でなんか作る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だしまきつくろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			出汁巻に甘鯛の紅葉蒸し<br>
+			鼻歌も混じる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			酢味噌で烏賊と九条ネギでぬたとか
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			小鉢めっちゃいっぱい出来てしまったな<br>
+			まあ量が食えない分、小鉢が多い<br>
+			個人的には、若は煮浸しとか好き
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あ〜　いいねえ〜<br>
+			おナス〜〜
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おなす～～
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			もみじおろしもそえよう<br>
+			おうちでおさけのむ？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			飲むよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			お〜〜〜　晩酌！うきうきだな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			小鉢の量、テーブルに並べたあたりで我に返る。<br>
+			「やり過ぎたな。」<br>
+			ちょっとご機嫌がすぎた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			かわいい<br>
+			かわいい〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜<br>
+			ごきげんな若様<br>
+			かわ<br>
+			るんたった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			うきうきに料理してしまった
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かわいいが？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			久し振りに料理した～～～ってかんじだろうからね<br>
+			しかたない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だな<br>
+			ッハーーーーーーー！！！！やったーーーーーーーーー<br>
+			って状態だもんないま
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			達成感がすごい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			テーブル見つめてやってしまったとおもいつつ　にこにこ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			炊き込みご飯ちょっとって炊けないし明日の分もあるな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			うん。暫くこれでいける。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			口端がゆるむのはとめられない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			いっかいぶんずつラップするの
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			マアいいだろ誰が見てるわけでもねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だな！至福タイム
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			するなあ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			（ありがとうございます）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			テーブルに並べて、今日は日本酒だな。<br>
+			テレビ！もちろん！つける。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			冷やかな〜〜<br>
+			ぷちっ！てれびつく。<br>
+			普段は見ない下卑たバラエティだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			手を合わせて、頂きますと口の中で呟いてから、煮浸しに口をつける。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			CMの後！噂の占い師がアナタの過去を全暴露！<br>
+			みたいなテロップが入る。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			普段なら絶対みねえ画面を眺めて、食事の味を噛み締めた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			センス皆無のバラエティスタジオセットの脇から出てきたのは<br>
+			たしかにさっきあなたがぶん殴った男、浦内だ。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「　……………どうも、おまねきいただきまして……　」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			顔に　げっそり　って書いてある。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			さすがに頬は腫れてなさそう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うろたえる司会者。顔をこわばらせるコメンテーターたち。<br>
+			殴られたの顎だったしな<br>
+			浦内はテレビだというのに溜息をつきまくりながら水晶玉をのぞいている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			味噌汁に口をつけて、横目に眺める。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「アーーー………」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぼそぼそ。結果を告げる声も聞かせる気あんのかという有様だ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			くっく、咽喉が鳴る。ああ味噌汁が美味い。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうやらその結果はあっていたらしい。<br>
+			あっていたらしいが。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			へえ。やるじゃん。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			水晶玉を乗せた台の上にへこたれるようにして、浦内は<br>
+			テレビ中継中に眠りだした。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			最後のちからを振り絞って占ったのか・・・
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ちょっと！？うらないさん！？？！」<br>
+			ざわつくスタジオ。つっこみをいれる芸人。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			まあうまいんじゃねえの？しらねえけど。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんとかパフォーマンスとして番組上はとりつくろわれた。<br>
+			あれがガチ寝だということを知っているのは<br>
+			あなただけだろう。<br>
+			ということで、おしまい！だよ！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はあ。可笑しい。<br>
+			ちょっといつもより食ってしまったなこれは…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			クリア報酬 <br>
+			SAN値 ＋1d3 <br>
+			POW　＋1(浦内の侘び)<br>
+			だなあ〜〜〜〜おなかいっぱいになっちゃうな〜<br>
+			一口ずつはたべたいもんな〜
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			1d3 <br>
+			<span class="diceroll">Cthulhu : (1D3) ＞ 2</span><br>
+			POWが増えたのめちゃくちゃうれしいんだが？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			せやろ？？？？？？？？？？？？？？？？？？<br>
+			せやろ？？？？？？？？？？？？？<br>
+			ゆるせよ　ってPLはおもう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			若様すでにPOW1どっかであげてきてんだな<br>
+			これはゆるす
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			むしろドプラスなんだわ<br>
+			いいなあ　ぱうあげたい<br>
+			ぱうほちい
+		</p>
+		<p class="player p2">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 67 → 69
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			しゃっきりしたし精神力もあがってMPが増える
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いいことしかねえ
+		</p>
+		<p class="player p2">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] MP : 16 → 17
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かんこえらいなー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			これからは生半可なことでいらいらしなくなるかもしれない<br>
+			ありがとうかんこ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いや　いらいらはいつもしてて<br>
+			かわいいからしてて
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			お、おう<br>
+			まあPOWと生理は別問題<br>
+			あれは生理現象だしな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうです<br>
+			若様の生理は360日
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			浦内気に入ってしまうな・・・<br>
+			おもちゃ・・・
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			えぇ！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ああいう玩具にできる人間すきなんだよな～～～若～～～
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			やめろください！？！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			反応がいいやつほどすき
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			俺は？？？？カタギなので？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			極道に手エだして堅気でいられるとおもってんのか<br>
+			めでてえな
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ちょっと事故っただけですって！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			キャバクラのボーイとかさせようかな
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			なんで！？！？？！？！？！<br>
+			ドウシテ！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			出来そう
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			俺占いで食ってけてるんで！？？！？！？！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			口八丁手八丁<br>
+			呼び込み<br>
+			出来るよな？<br>
+			占いで食ってくだあ？<br>
+			潰そ<br>
+			たのしく潰そう
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			いやいやいやいやいや<br>
+			ナンデ！！！！！！！！！！<br>
+			俺の店！！！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			更地にしてやろう
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ひどない！？？！！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			心配すんなよ<br>
+			ああ？
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			俺そこそこ有名人！<br>
+			テレビいっぱいでてっから！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			へえ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			やめろください！？！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			だから？
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ぴぃ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			テレビにでてるから、なんだ？<br>
+			いってみろよ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			拠点大阪にかえよっかな……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			チッ<br>
+			大阪に引っ越されたら面倒だからやめるが
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			いなくなったら……ファンが悲しむよぉ……って……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			それまではねちねちいびります<br>
+			ふうん<br>
+			俺には関係ねえな
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			いびられる<br>
+			やだぁ<br>
+			もうお詫びしたじゃないっすか！<br>
+			POWですよPOW！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そうだな<br>
+			チャラにはしたな<br>
+			でも、気に行っちゃったので・・・・・・<br>
+			おもちゃ・・・・
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			ひぃん<br>
+			新宿の店はもうだめだ………
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			頑張ったな、新宿の店
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			池袋とかにひっこそ………<br>
+			そうですよぉ<br>
+			店ひらくまで大変だったんですからぁ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そんなの関係ないよな。俺には。<br>
+			新宿、なんとなく事務所は新宿の気がしてんだよな<br>
+			歌舞伎町あるし。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			そう<br>
+			だから俺はもう逃げる<br>
+			やばい教からも追われてんで……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そういえばやばい教ってなんだったんだよ<br>
+			まったく関わってこなかったが
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			全くかかわらないってシナリオにかいてある<br>
+			そいつらも俺の水晶玉がほしい<br>
+			俺はそれから逃げてて、探索者に助けを乞う　のが本来のかたち
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			関わらないのにシナリオに関わってるのわらう<br>
+			なるほど！！？！？！？！？！？？！？？！？<br>
+			で、俺は助けを乞われたのか？
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			助けてくれなそーってきぱおもったから<br>
+			そのへんがさっとなくした
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なるほどな。正しい。<br>
+			助けねえしなんなら関わり合いたくもない
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			俺が残したメモはホント単純に　「POWもらったよありがと♡」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			教って名前のつくもんは大概…<br>
+			ああ、そういう
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			って意味しかない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			殺そう
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			で、若様はきっとそれを理解するだろうから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			水晶玉がそうか。そういうことか。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			圧倒的探索者力と魔術師の素養で<br>
+			何されたかわかるだろうから<br>
+			てめえゆるさねえ　って、手帳をスった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			魔術師の素養で
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			浦内が抱えてあなたを事務所前までつれてきている
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そりゃあ手帳くらいすりますね
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			スるだろ？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			階段は多分がんばった<br>
+			するわ<br>
+			むしろするだけで済ませててえらいわ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			POWもらったありがと、せめておうちまでは運んであげるね！<br>
+			その時点ですでにPOW1なんでなんもできない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			POW1ならしかたねえ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			POW1でスったのがえらい<br>
+			シナリオはそこも、浦内が探索者を自宅（寝てるとこ）まではこぶんだよ<br>
+			手帳はうっかりおとす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ああ、なるほど。それはこまる。<br>
+			それでスることにしてくれたのか
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			そこが叔父さんにいってた3階突破は抗争もんなんだよなぁ<br>
+			そうそう<br>
+			そうした。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			三階まで運ばれてたら理由はどうあれ殺すからな<br>
+			シナリオ始まる前に浦内が死ぬ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			わらう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そして俺のPOWがもどらない
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			そう。なので、事務所前までならゆるされるべ　という
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			POW1で探索者継続は無理だわ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			「ほんとここまでで大丈夫？階段てつだおっか？」<br>
+			「え？いらない？ほんとに？おみずあげるね？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			かわいいな<br>
+			まあ大丈夫って言っちゃうなあ
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			これが前夜の浦内です
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			三階まで這っていった
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			そう　這っていった<br>
+			おきたときスーツにしときゃよかった<br>
+			めっちゃ汚れてるスーツ<br>
+			ちっ　まちがえたな<br>
+			寝間着に着替えられるはずがなかった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そうだな。寝巻着替えられねえよなってちょっとおもった
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			突貫だとこういう齟齬がおきる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ハンガーによくかけたよな。俺。
+		</p>
+		<p class="player p4">
+			<b>浦内</b>
+			本来のシナリオだとそこもたぶん浦内がてつだってる<br>
+			ファンクラブ会員的にゆるされないので<br>
+			シナリオ読んですぐはむりだなこれっておもったんですよね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ファンクラブ会員的に<br>
+			なんかしらないちからで守られてるんだよなあ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			強火のオタクなのでそこはもう<br>
+			若様のお部屋侵入とか無理です<br>
+			AVは出てもいいですが。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			AVはでてもいいのに部屋は入れないのどういうことなんだろうな<br>
+			まあAV出たのは俺じゃないからな・・・
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ソウネ<br>
+			若様のAVが存在して　見たやつがいるだけで<br>
+			若様ではないからな<br>
+			ほんとう天才なんだよなあのシナリオ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			そうだね。あれは齟齬も起きなくてすごいよな。<br>
+			作者が天才の変態。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うむ　ああいうのもっとほしい<br>
+			若様おげんきになられてなによりだわ<br>
+			しばらくおやすみ？おやすみか？若様
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おかげで若は元気だよ。これからはうきうき探索者になれる。<br>
+			お元気にソロシナリオだっていける。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しぬなよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おう。しなねえよ<br>
+			生半可では死なないよこいつは<br>
+			ちょっとKPレスにもたまにはいってこよう。<br>
+			おすすめねえかな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なまはんか……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			起きたら元気になってしまわれて
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			（回避を見る）
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			なんか探索したがってる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わらう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			蛮族
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			れーこはなんにもしらずに　私もいくっ！っていってるけど<br>
+			頭おさえておこう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			れいこ・・・・・・<br>
+			れいこはだめだわ・・・
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おかしいな……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おかしくはない。落ち着け。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			蛮族シなあ<br>
+			あの羅刹なんちゃらってやつ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			蛮族でなくてもいいけどな。<br>
+			羅刹は宮脇といくといいっておもってる<br>
+			若、普通に足かせだからな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うーん　それかね、一本目はわたしよんじゃったけど
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			おう
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			2本目3本目をオニーサンにきぱしてもらうのもたのしいかなって
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ほう？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			宮脇と叔父さんみられるよ<br>
+			っておもって。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			KPとのタイマンシナリオではない？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ただ、ほんとにあれ蛮族がすぎるので、うっかりすると死ぬかもで<br>
+			そのへん手心いいかんじにほしいかもな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			若いねえところで出涸らし死なせたくはないな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あれねえ、二人（片方KPCでもいい）のやつ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			はあん。なるほど。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いや、死ぬのは宮脇のほう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			宮脇
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			回避85っきゃない　あとまあ、叔父さんもわんちゃんあるかな、あるか？くらい<br>
+			まあファンブルは出るので……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			じゃあマホラカルト終わってからだな<br>
+			Fでたら手心だしててもしらねえぞ<br>
+			そのあたりは無慈悲
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			宮脇はまあいっか<br>
+			うーん　ぽか次第だなー<br>
+			宮脇まだいたほうがべんりっていうなら、かんこがまわす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ふむうとりあえず読むか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			まあそうな、どっちにしろオニーサンはいかないだろうから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			若はいかねえつもりでいるから読んではいいかもな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			読んでわらってほしい　クソ蛮族だから<br>
+			はあ？？？？？？？？？？？？？ってくらい蛮族だから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			どういうこっちゃねんだなほんと
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			とりあえず一本目読んで　ばかなん？？？？っておもった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			わらうわ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えっ　時間あるならいまからよもうよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			かんこがおもうくらいか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			喋ろう　笑いながらよもうよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			ん。どこだっけboothだよね<br>
+			おういいぞ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ですこにURLおくるわ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷 遊</b>
+			さんきゅ<br>
+			ちょっとトイレだけいかせて<br>
+			そしたらでぃすこいくわ
+		</p>
+	</div>
+</body>
+</html>

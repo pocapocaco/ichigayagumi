@@ -1,0 +1,9680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>やよい荘の間借人</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+            background-color: #131212;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+            background-color: #080808;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [神社] タブ */
+		.t2 {
+			background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [情報] タブ */
+		.t3 {
+            background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [成長] タブ */
+		.t4 {
+			background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* 発言者：ぽか */
+		.p0 { color: #888888; }
+		.p0 .diceroll { background-color: #888888; }
+
+		/* 発言者：KP */
+		.p1 { color: #888888; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：柁原 侑司 */
+		.p2 { color: #6774be; }
+		.p2 .diceroll { background-color: #6774be; }
+
+		/* 発言者：市ヶ谷 遊 */
+		.p3 { color: #9c27b0; }
+		.p3 .diceroll { background-color: #9c27b0; }
+
+		/* 発言者：柁原 侑司 */
+		.p4 { color: #6774be; }
+		.p4 .diceroll { background-color: #6774be; }
+
+		/* 発言者：オーナー */
+		.p5 { color: #e0e0e0; }
+		.p5 .diceroll { background-color: #e0e0e0; }
+
+		/* 発言者：工事現場の人間 */
+		.p6 { color: #888888; }
+		.p6 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p7 { color: #888888; }
+		.p7 .diceroll { background-color: #888888; }
+
+		/* 発言者：野次馬 */
+		.p8 { color: #888888; }
+		.p8 .diceroll { background-color: #888888; }
+
+		/* 発言者：ホームレス */
+		.p9 { color: #888888; }
+		.p9 .diceroll { background-color: #888888; }
+
+		/* 発言者：グール */
+		.p10 { color: #888888; }
+		.p10 .diceroll { background-color: #888888; }
+
+		/* 発言者：グール(1) */
+		.p11 { color: #888888; }
+		.p11 .diceroll { background-color: #888888; }
+
+		/* 発言者：グール(2) */
+		.p12 { color: #888888; }
+		.p12 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒い子山羊 */
+		.p13 { color: #888888; }
+		.p13 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒水組員 */
+		.p14 { color: #888888; }
+		.p14 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒水組員(1) */
+		.p15 { color: #888888; }
+		.p15 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒水組員(2) */
+		.p16 { color: #888888; }
+		.p16 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒水組員(3) */
+		.p17 { color: #888888; }
+		.p17 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒水組員(4) */
+		.p18 { color: #888888; }
+		.p18 .diceroll { background-color: #888888; }
+		
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>やよい荘の間借人</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="80"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t2" value="t2" onclick="ShowHide(this)" checked>[神社]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t3" value="t3" onclick="ShowHide(this)" checked>[情報]</label></td>
+		<td nowrap><label><input type="checkbox" id="t4" value="t4" onclick="ShowHide(this)" checked>[成長]</label></td>
+		</tr>
+	</table>
+	<img src="img/yayoisou.png" width="80%">
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>ぽか</b>
+			準備おっけー
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			はやーいえらーい！
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			えらい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			最初に質問がありまして
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			はい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			柁原さん。送り迎えの途中で一度自宅に戻るところから始まるんだけど<br>
+			いきがけに絶対に一旦自宅に戻るような忘れ物、ある？<br>
+			これわすれて事務所いけねえわ。ってやつ。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			んんんん〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜<br>
+			財布…？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ああ。たしかに。<br>
+			財布わすれたらさすがに戻るな。ではその線でいこう。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			忘れるなよと言いたいが。<br>
+			はい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			解釈違いにならないよう極力、細かいところは改変します。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			ありがとう……<br>
+			こいつら本当にPCが口うるさいよなｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やさしさ<br>
+			うるせえんだよな～～～～～～～～～～<br>
+			若を連れて柁原が自宅にいくことは絶対有り得ないとおもうんで<br>
+			送っていく途中で忘れ物に気付くって線が一番<br>
+			まあ。まあ。ゆるせるかな。って。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			理由でもないと家にはつれていかんな。<br>
+			いやぁ〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なお若は車においてって良いものとします。ちゃんと。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			財布わすれたっつって、若のっけて家まで取りに戻るのすら<br>
+			はぁ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜　ってなる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			一旦事務所戻ってからいけよとは思うが
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			それやで<br>
+			若のっけてるんかぁ<br>
+			じゃあさぁ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			行きがけに自宅立ち寄るの。理由。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			普段はもってこないものを、若が取りに行けって言うなら行くよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ああ。なるほど。たしかに。ふむ。<br>
+			個人的なものではなく仕事のものがいいな。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			そうだね。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			何か預けてたことにするか。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			若がシノギ関係のもんを預けてた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			シノギ関係で。<br>
+			それをもってこいっていった。ああ。いいね。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			それを、今から急遽必要になった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			解釈にあう。<br>
+			急遽必要になった。いいね。<br>
+			えらい。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			事務所においとけなくて、若もその日事務所にいなくて<br>
+			柁原に持って帰っといてくれっつった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			出涸らしに持ち帰らせたもの。<br>
+			OK<br>
+			それでいこう。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			おｋ。<br>
+			お部屋が1時間で格好良くできあがっててえらい！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			はなしながら作るという新しい業<br>
+			よし。では。はじめてまいりましょう。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			はあい！<br>
+			やりながら作ろｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やりながらつくるｗｗｗｗｗｗｗ<br>
+			終わるころにはキャプチャできる部屋になってるよ
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			やったぜ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			　<br>
+			　「夢は現実の投影であり、 現実は夢の投影である。」<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>ぽか</b>
+			なるほどじゃあ仕事中か。<br>
+			香水どっちにするか迷ってた、<br>
+			仕事じゃねぇが
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んふふ。そうだね。プライベートでってなおのこと理由が思いつかなくて<br>
+			仕事中です。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			とりあえず朝だな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			■あらすじ<br>
+			<br>
+			平穏だったやよい荘で、入居者の一人が昏睡状態で発見された。<br>
+			オーナーは、部外者の人間を入れることなく穏便に解決したいと言う。<br>
+			果たして探索者たちは事件の真相にたどり着くことができるのか？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>ぽか</b>
+			プライベートなら、飯いこうぜ…かな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わりとね。このやよい荘、柁原すめそうなアパートでさ。<br>
+			やよい荘の情報をさきにだします。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			■やよい荘について<br>
+			<br>
+			東京下町にあるレトロなアパート「やよい荘」。年月を感じさせる見た目と<br>
+			その安い賃料が魅力的なこの集合住宅には、おおらかなオーナーのもとに<br>
+			色々な事情を抱えた借主が集まってくる。最近始めた民泊事業も盛況で、<br>
+			短期滞在の宿泊客も増えつつある。<br>
+			安い賃料に引かれて集まるのは一癖も二癖もある個性的な客たち。<br>
+			そこを住まいとしている者、事務所として使用している事業主（探偵事務所やプライベートサロンかもしれない）、住まいとは別にトランクルーム、あるいは別邸として借りている者、宿泊者として数日だけ滞在する者など色々だろう。<br>
+			探索者もそんな借主の一人だ。<br>
+			<br>
+			アングラな雰囲気の漂うこの集合住宅では、お互い事情を抱える仲間として<br>
+			協力するところは協力し、見てほしくないところは見ないふりをし、一定の距離を保ってお互いを尊重しあい配慮しあうことが不文律になっている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>ぽか</b>
+			ありがてぇ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			■やよい荘の構造<br>
+			<br>
+			1階にはフロントとカフェバーがあり、頼めばオーナーが食事を提供してくれる。屋上は喫煙所兼ロビースペースになっており、飲み物やスナックの自販機がある。<br>
+			風呂は共同で予約制になっているが、近所の銭湯を利用する入居者も多い。<br>
+			共用の給湯室が1階にあり冷蔵庫、レンジ、ポットなどが使用可能。<br>
+			部屋は4畳半程度の個室に布団が一組。半畳のクローゼットが設置されている。<br>
+			部屋は2階が201号室～203号室、3階が301号室～303号室。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			どうかな？
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			このやよい荘に普段から柁原が住んでいたの？　それとも、何かの理由で潜入かなにかのために引っ越した？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			解釈困るところないか先に確認。<br>
+			あ、住んでる理由はどっちでもいいんだ。
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			いやつーか家に風呂はあったんだが。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			つーと潜入のがいいか
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			なるほどじゃあ、何かの理由で一時的に借りた。<br>
+			風呂と台所があったからなぁ。芋虫で。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			アングラな住居だからね
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			解釈はこまらない！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おけおけ！じゃあその方向で考える
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			はあい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			（考え中）<br>
+			ん。いけるな。OK
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			　<br>
+			とある朝。<br>
+			いつも通り、事務所に若を送るルーチンワークから始まる。<br>
+			さて事務所に辿り着こうってところで、携帯に着信がある。<br>
+			二言三言、助手席で話していた男が口火を開いた。
+		</p>
+		<p class="player p2">
+			<b>柁原 侑司</b>
+			着信は若のスマホか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう。そうさな。<br>
+			「おい。手前に預からせたブツ、いま持ってるか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？……アレか。持ってねーよ。家に置いてある」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………そうか。必要になった、取って来い、」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この場合の家＝やよい荘？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			YES<br>
+			そっちに保管しといてくれ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なにかの理由で一時的に借りたのは若もしっている。<br>
+			おｋ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう。しってる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			セキュリティもガバガバのボロアパートだ。<br>
+			「……おう。テメェはどうするよ。事務所先によるか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「いんや。時間の無駄だ、このまま行け。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			返事の代わりに、ルートからそれた道へと曲がる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			煙草をくゆらせて、
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			黙ったまま車を転がせば、数十分もせずにボロアパートにつくだろう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			必要もねえので、助手席に残るつもりだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何も言わず、ひとりで部屋に戻ろう。何号室だ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			201号室以外ならどこでもだいじょうぶだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			303号室。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では、303号室。<br>
+			諸事情により一時的に間借りしているぼろい部屋。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ボロいなりに、角部屋を借りた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			金ならある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			金はある。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ブツは問題なく持ってくることは出来る、が、部屋を出るところでここのオーナーに声をかけられる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			玄関の扉をひらけば、殺風景な部屋だ。<br>
+			オーナー……
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「あ、柁原さん。いいところに。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			書類を手にしたまま、オーナーの全身を視線で舐める。<br>
+			「なんだよ。」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			オーナーの名前は、中野　まりえ（なかの　まりえ）60歳<br>
+			気さくでおしゃべりな女性だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			女か………
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「いやちょっと困っちゃってて。201号室の足立さんが倒れちゃってさ。」<br>
+			「さっき病院に荷物持って行ったんだけどね…」<br>
+			足立に関する事件で大変だ、と少々オーバーな身振りで説明してくれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			足立ってぇのは顔しってるやつだろうか。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			○足立は今日朝から車を使う約束をしていた。時間になっても出てこないので部屋に行くと返事がなく、入ってみると足立は部屋で倒れていた。全く反応が無いので救急車を呼んだらそのまま入院になってしまった。親族がいないことから、中野が部屋に入り着替えなどを病院に持ち込んだ。<br>
+			面識はあっていい。<br>
+			足立　渡（あだち　わたる）　３６歳　昏睡状態で入院したやよい荘の住人<br>
+			２０１号室を借りて住んでいる男性。工事現場で働いている。<br>
+			PCは彼と面識があるが、挨拶する程度で特に親しいわけではない。<br>
+			挨拶すらしなくても良い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」<br>
+			「それが何だ。ソイツとは関わりがねぇぜ。」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「それでねえ。足立さんが使う予定だった車、まだそこにあるのよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若に！！！！！！！足立さんとこ行っていい？　って、言わないといけないのかｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			「ここに置いておいても困るだろうから、仕事場まで持って行ってくれないかしら。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			おねがいねえ♡
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？仕事場？どこだよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			解釈違いだろ！！！！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			「工事現場はね。東京Sツリーのすぐそばよ。」<br>
+			教えてくれる。<br>
+			東京Sツリーのすぐそばの川沿いの工事現場。やよい荘からは高速を使えば30分、下道だと橋を渡ったり複雑な道を通る必要があるので1時間以上かかりそうだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……テメェの仕事だろ。俺は今から用がある。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			ここに潜入してる関係で断れない。ことにしよう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			「そう言わずにお願いよう。柁原さんしか今頼れないの。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」<br>
+			「車ってぇのは、足立が仕事で使うブツなのかよ。」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「ううん。共有車よ。柁原さんは使ったことないと思うけど。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「それが何で、工事現場に必要があるってんだ。足立が私用で使うつもりだったんじゃねぇのか？」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「そうかもしれないわねえ。私もどこに向かうつもりだったかは聞いてないし……」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			このボロアパートの近くに、BMW7シリーズと、レディZとめてるんだよなぁ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			「ただ。ここに置いておきたくないの。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			不釣り合い
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>オーナー</b>
+			「とりあえず職場においておいたら、無碍に出来ないでしょう？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ここに潜入してる関係で、やよい荘オーナーから頼まれた事は断れない。なにかの手がかりになる可能性がある。それは若からも言われている。ということにしよう。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			そうだね。言われている。<br>
+			オーナーからは出来るだけ信用されていた方が良い。<br>
+			断ると後々のシノギに影響が出るかもしれない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………鍵かせ。」承諾の意。<br>
+			このゆかいなおばちゃんがか？
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「助かるわあ！ありがとう！」<br>
+			鍵を渡す。<br>
+			そうだなあ。そうだな。ヤクザだからな。<br>
+			知っていることにしよう。<br>
+			このオーナー、裏社会に関わりがある可能性がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほど？
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			ただ、具体的にどこの所属、とかはわかっていない。<br>
+			そもそもやよい荘じたいがそういうアングラな住人とオーナーの集まりだ。<br>
+			ということは柁原も知っている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			201号室って見ていけるんか？
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			はやくもっていってってオーナーは言って来るよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………<br>
+			とりあえず、部屋の鍵をかける。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「助かるわあ。」<br>
+			あとはおねがいね！ってして、中野は離れる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………チッ」舌打ちをして、鉄が錆びて塗装が剥がれた階段を降りていく。<br>
+			カンカンカン<br>
+			車に乗り込もう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			何本目かの煙草を消費してる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………若。 あの中野ババァから依頼……いや、なんだ？ アイツ俺をなんだと思ってやがる。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あ゛？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ともかく、此処の供用車を東京Sツリーまで持っていけと。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………………」　携帯電話で時間を見る<br>
+			「仕方ねえな。早くしろよ。」<br>
+			助手席から降りる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若もその車でついてくるんだな………。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			当然だろ。<br>
+			なんで手前が戻って来るまで車で待ってなきゃいけねえんだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			事務所まで先に送っていいのでは？　ってめちゃくちゃ柁原が真っ当に思うんだが。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「仕事道具か何かか？」<br>
+			普通にブツを気にする。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ブツ？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			足立の荷物のことだよ。<br>
+			何を運べってんだか。しかも柁原に。という、まっとうな疑問。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			足立の荷物は、ババァが足立に届けたやつだよな？<br>
+			ともかくBMWを駐車場に止め直して、車を変える。<br>
+			PLはこの供用車なら爆発していいって思ってる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中野が届けたのは、入院着とかだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃあ、ブツってなんのはなしだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車にはさわってない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			車を変える。また助手席に乗る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うん。ブツのはなしはなにもきかなかったことにしよう。<br>
+			なんもないなんもない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………<br>
+			とにかく車に乗り込んで、取りに行った書類を渡す。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			共有車って喫煙禁止だったりすんのか？気にしねえけど。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			気にしねぇよ。知らんけど。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「どうも。」　受け取り、懐に突っ込む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車に乗り込んだ。目星をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だいたいの場所を地図で確認して、車を出そう。<br>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 8 ＞ スペシャル
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			99見ると笑っちゃうんだよな。<br>
+			後部座席に、銀色のクーラーボックスのようなものが複数積まれている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………なんだアレ」後部座席を見る。<br>
+			こんなもん、目星成功せんでも見えるやろが！！！！！！！！
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			はははははははは<br>
+			「あ？それを運ぶんじゃねえの？」<br>
+			何を頼まれたかしらねえが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			勝手にそっちで目星成功してんじゃねぇよ！！！！　俺だってわかるわ。目星失敗で見えないって、箱が透明になってるとかだよ！！！<br>
+			「あけてみるか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………」<br>
+			眉を寄せてる。俺は自動成功だふらねー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			こんなもん自動成功にしろ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ははは
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「途中で爆発されちゃあ困る。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「それもそうさな。」<br>
+			特に止める必要性を感じない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車を降りて、クーラーボックスを外に出して中を確認する。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			持つとわかるが、妙に重い。<br>
+			そしてナンバーロックがかかっている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぁ”？<br>
+			聞き耳していいか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうぞ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			特に臭いは感じない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			音は？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			傾けたり振ったりした、ということかな？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うん。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なるほど。では、ガサガサって音がした。<br>
+			何か入っていることは確実だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ガサガサ…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			生き物っぽくはない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			時限爆弾っぽい音もしない<br>
+			ナンバーロックってどんな感じのだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			数字をあわせて開けるタイプだね。厳重。<br>
+			時限爆弾っぽい音もしない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何桁？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			4桁だ。なお《鍵開け》に挑戦することは出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			4桁か………鍵開けしてみよう<br>
+			CCB&lt;=10 【鍵開け】 (1D100&lt;=10) ＞ 51 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			開かない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車の周りには特になにもないよな？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			周り。そうだね。<br>
+			なにもない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どんな車なん。なんでもええんか。ボロい車か？<br>
+			とりあえず、車の中にもどして出発しよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車種に指定はない。が、さすがにBMWではないな。<br>
+			ワンボックスかな。<br>
+			に、にあわねえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ワンボックスカー　でかい。<br>
+			にあわねぇ。業者か？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ワンボックスカーにあわねえ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「なんだったんだ？」<br>
+			出発したら口を開く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「分からん。鍵がかかってた。4桁だ。」<br>
+			「重かったぜ。拳銃でも入ってるのかね。」<br>
+			ああ、そうだ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ふうん。鍵ねい………」<br>
+			胡散臭そうに後部座席を見た。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			別にいらんかもしれんが、当然刀は持ってきている。車の中にいれていたやつ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ああ。構わないよ。持ち込める。<br>
+			高速を使えば30分、下町を使うなら一時間以上かかる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			当然のように高速に乗る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだろうな。<br>
+			では高速を飛ばして、工事現場に辿り着く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何事もなく。爆発もせず。<br>
+			場所はちゃんと聞いてるんだよな。とりあえず、言われてる住所の工場まで行って駐車場にとめよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			爆発もしない。<br>
+			駐車場に止めると、STRの高そうな複数人の男が歩み寄って来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今刀って言ったばっかりだが、この場所なんで手をかけるのは拳銃だ。ポケットからいつでも抜き出せるようにするが、拳銃を持っていることはバレないようにする。<br>
+			窓をあけよう。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			運転席の窓に一人寄って来る。<br>
+			「足立はどうした？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「やよい荘のもんだ。」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「……………」　じろじろ見る
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「足立は、部屋で倒れてたらしい。っつっても俺は見てねぇが、やよい荘のオーナーが発見して、救急車を呼んだんだと」<br>
+			「車を持っていけと、野暮用だけ押し付けられたんでな。」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「成る程………」<br>
+			男が顔を見合わせている。<br>
+			「荷物の中身は見たか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「荷物って後ろのか？ いや。鍵がかかってたぜ。」<br>
+			「アレはなんだ？」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「知る必要はない。見てないんだな？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………おう」へぇ、まずいもんか。そりゃそうだろうな。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「………荷物を下ろせ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「自分で降ろせばいいだろ……」<br>
+			とりあえず、車を届けに来ただけだ。車を降りよう。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「足立の代わりなんだろう？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「誰が足立の代わりだ。」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「違うのか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「俺ぁ車を運べと言われただけだ。」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「…………」<br>
+			男たちは顔を見合わせてから、後部座席を開けて荷物を下ろし始める。<br>
+			「車は持ち帰って構わない。必要ない。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			トランクにまで入っていたようで、少し時間がかかる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			大量じゃねぇか。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			大量です。<br>
+			男は数を数えている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			こんなもん、運転してるだけでアクセル重ぇ〜〜〜ってなるわな。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			高速走っててもスピードでなかったね。きっと。<br>
+			「全部だな。もう行っていいぞ。」<br>
+			「…やよい荘の人間、だったな。名前は？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「柁原だ」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「柁原。」　頷く。<br>
+			「ご苦労だった。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………なんなんだコイツら。後ろから鉛ぶち込みてぇ。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			送り出そうとしたところで、別の男が口を開く。<br>
+			「おい。本当に中身を見てないんだな？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……馬鹿か？ その中身を気にしてくれって、アピールかよそりゃ。」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「……………」<br>
+			「本当に見ていないなら良い。はやく行け。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「その中に、拳銃が入ってようが、刀が入ってようが気にしねぇよ。」<br>
+			「ヤクだったら殺してやりてぇが」
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「………………………………………………」<br>
+			それ以上口を開かずに、顎をしゃくる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若様はぼーっと車乗ってらっしゃる？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ぼおっとはしてねえが………<br>
+			特に口を挟むことはしねえよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃ、車乗りこむ前に、後部座席とトランクがもう一度空っぽか確認しよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			確認する。ちゃんと全部下ろされたようだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なにも問題がなけりゃ、車乗り込む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			問題なさそうだね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			帰るか………　はぁ<br>
+			とりあえず、ヤベェブツが運ばれる場所は覚えた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では、あなたが工事現場を立ち去ろうとアクセルを踏み込んだ瞬間<br>
+			怒鳴り声が聞こえる。
+		</p>
+		<p class="player p6">
+			<b>工事現場の人間</b>
+			「馬鹿野郎！！あの荷物から足がついたらどうする！！！！捕まえて連れて来い！！！！！！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			笑っちまうが？？？？？？？？？？<br>
+			若と視線を合わせた。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			呆れてものも言えない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「迂闊すぎるだろ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「馬鹿の相手ほど疲れるもんはねえな………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ここで降りて全員ぶっ殺すのではなく、カーチェイスをするのがこのシナリオの趣旨っぽさを感じているPL。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			そうなのだ。<br>
+			なので、若はさっさと車出せって指で合図するよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			発進。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車を出す。<br>
+			すぐに、工事現場から二台の車が追いかけてくる。<br>
+			s1d5 (1D5) ＞ 5<br>
+			では追いつかれずに逃げ切れるかどうか。<br>
+			運転技能を振る必要がある。ナビゲートに成功した場合、補助がつく。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=20 【ナビゲート】 (1D100&lt;=20) ＞ 88 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 20 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 76 ＞ 失敗<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 55 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 69 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			ではプラス補助はない。あ、一応若様もふっときますか。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 46 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 94 ＞ 失敗<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 27 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 40 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 67 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=10 【ナビゲート】 (1D100&lt;=10) ＞ 10 ＞ 成功<br>
+			おいおいおいおい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらいｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			じゃあ、柁原の運転技能に＋10の補助がつきますまじかよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			神社で乱数調整しました。えらい。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 17 ＞ 成功<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 97 ＞ 致命的失敗<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 100 ＞ 致命的失敗<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 11 ＞ スペシャル<br>
+			CCB&lt;=61 【運転(車)】 (1D100&lt;=61) ＞ 11 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			デバフに乗せてんのに。役に立った………だと………
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 22 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			高速を走る。<br>
+			もう重たい荷物の乗っていないワンボックスはそれなりにスピードが出る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			みせてやるぜ………乱数調整の実力ってやつを
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			追いすがって来る車は追いつけない。<br>
+			だがまだ振り切れもしない。<br>
+			再度運転技能をどうぞ。<br>
+			カーチェイスの間はずっと＋10の修正がつきますナビに成功しちゃったから…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			後ろを確認してやる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 33 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若様が仕事を…
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ファンブル二回だしてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			仕事を・・・してやるよ・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			右斜線寄るとちょうど障害になる車が割り込んでくる。<br>
+			「なんなんだ一体。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			高速を降りるまでもう少しだ。運転技能をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「知るかよ………」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ま。さっさと振り切れや。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ワンボックスカーでカーチェイスか。まぁ爆発してもいいのは良いが、小回りがきかねぇ。<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 9 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			やるじゃねえか………<br>
+			全然追いつけないな。徐々に離していく。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			カーチェイスに似合わねぇ車のアクセルを踏み込む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			高速を降りる。<br>
+			あとは連続で良いだろう。二回振れ。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 39 ＞ 成功<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 86 ＞ 失敗<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 64 ＞ 成功<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 17 ＞ 成功<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 74 ＞ 失敗<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 9 ＞ スペシャル<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 41 ＞ 成功<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 83 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 98 ＞ 致命的失敗<br>
+			CCB&lt;=61+10 【運転(車)】 (1D100&lt;=71) ＞ 63 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ははあ。では、ハンドルを切る際に、しくって壁を擦ってしまう。<br>
+			1d3どうぞ。これは車の装甲を減らす。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車体に嫌な音が響いたが。知ったこっちゃねえ<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			結構な具合に擦ったな。<br>
+			とはいえ、振り切ることは出来た。<br>
+			やよい荘の傍に戻るころには、追手の車はない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………」<br>
+			やよい荘に車乗り捨てて、BMW乗って事務所か？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだね。事務所に行ける。<br>
+			なお探索としては今日出来ることはない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あの中身がなんなのか、調べてやるかぁ。」<br>
+			オーナーの部屋に車の鍵だけいれにいこう。新聞用のポストにつっこむ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ケケケ。首突っ込んでやっても構いやしねえよ。」<br>
+			俺は、この書類が必要になった山場があるんで。今日のところは分かれるが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「上手く脅せりゃ、金になるしな。」<br>
+			とりあえず事務所向かうぜ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ちゃんと顔見てから喧嘩売るんだってなア。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			BMW乗り換えて、事務所へ向かう。<br>
+			若送り届けりゃ、工場について調べたりなんぞしよう。<br>
+			情報でないってことだが、フレーバーだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			工事現場について調べる。<br>
+			これといって目立った情報は出てこない。道路工事とかそういう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地道にやるかぁっつーかんじで、あとはシノギでもして、飯食って寝よう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おう。飯食って寝られる。<br>
+			あ、夜帰って来たところで中野に出くわして感謝されるよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そりゃよかった………
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「ありがとねえ！これ、たいしたもんじゃないけど！」<br>
+			夕飯のお惣菜とかくれる。やったね。ごはんだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			このババァもグルか？ しかし、グルならそんな危ねぇもんを運ばせねぇか。<br>
+			……………飯は有り難く貰っておく。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			にくじゃがとか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			めっちゃ出汁しみたやつ
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「おおごとにならないうちに、なんとか自分たちの手で解決したいところね。」<br>
+			足立の部屋の方角をみながら、おばちゃんは溜め息をついた。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「で。足立はどうなってんだ」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「それがねえ。まだ目覚めないらしいのよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「倒れてた理由も分からねぇのか。」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「私も肉親じゃないし、詳しくは聞けてないんだけど……」<br>
+			「事件じゃないといいわねえ。」<br>
+			警察には頼りたくない様子だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「部屋は荒れてなかったのか？」<br>
+			警察は俺も御免だ。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「そうね。荒れてる………ということはなかったわ。」<br>
+			「男の一人暮らしっていったらあのくらいよね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あのくらい？」どのくらいだ。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「多少汚いってことよ。」　うふふ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………そうだな」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「柁原さんも足立さんのこと、気になるのかしら。」<br>
+			「隣人だものねえお互い助け合わなきゃね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そりゃあ、多少は。」<br>
+			「事件にゃ巻き込まれたくないもんだな」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「当然よ。内内で済むに越したことはないわ。」<br>
+			ううん。ちょっと悩んで<br>
+			「そうよねえ。男性同士の方がいいわよね。」<br>
+			「私があんまり介入するより。柁原さん、良ければこれ預かってくれないかしら。」<br>
+			そういって、足立の部屋の合鍵を差し出す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			怪訝な顔でババァの手をみる。タッパー以外にも鍵まで持ってたのか。<br>
+			「……あぁ」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「何かあったら、足立さんのこと。よろしくね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「よろしくって………まぁ、預かるくれぇはいいけどよ。」<br>
+			不用心すぎるオーナー。<br>
+			この顔に鍵預けるオーナー。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「私も暇じゃないし。」<br>
+			そのかおに鍵を預けるオーナー。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			めっちゃ肉じゃがとか作る時間あるのに暇じゃない。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			車もってってくれたから。実はいいひとっておもってる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………そうか。」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「いっぱいたべていっぱい寝るのよ！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			ばしばし背中を叩くおばちゃんパワー。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車めっちゃこすったが、文句言われなかったからいいか。<br>
+			今何時ごろ？<br>
+			今日は探索できねーなら、とりあえず寝るか。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			夜だねえ。仕事帰りの時間だ。<br>
+			できないくらいの時間。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			寝よう。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			肉じゃがくってねた。<br>
+			くった？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			肉じゃがは……明日朝食うわ。<br>
+			夜は食べてきたんで。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			ＯＫ　明日の朝に食べる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは就寝する。<br>
+			　<br>
+			　そして、夢を見る。<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			肉じゃが食ってないのに夢をみせられた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは大いなる喜びに満ち溢れている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			肉じゃがの所為にされてる。ひどい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			眼下には逃げ惑う無数の人間の悲鳴が溢れ、いたるところから煙が上がり、失われゆく都市の最後の光景が広がっているが、それらはあなたに何の感慨ももたらさない。<br>
+			むしろ小気味いいとすら思う。<br>
+			あなたの両腕は、ゴムのような膜で覆われた大きな翼に変わっている。<br>
+			多くの同朋たちとともに喜びの演舞を赤紫色の空に描く。<br>
+			異形のダンスの輪の中央には天まで届く高い塔。<br>
+			こここそが約束の地。<br>
+			今日こそ大いなる母がこの惑星に顕現する約束の日なのだ。<br>
+			もうすぐ、あの黒い満月が天に昇れば。<br>
+			《POW*5で判定》
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=18*5 【POW*5】 (1D100&lt;=90) ＞ 93 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			　<br>
+			　いあ！いあ！××××××××！<br>
+			<br>
+			あなたは何の疑念も覚えずに叫ぶ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			肝心なとこが聞き取れない……！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			異形の探索者は次々に町中に出現した巨大な縦穴に飛び込んでいく。<br>
+			高速道路のトンネルに入っては鞭のようにしなる尾で車を飛ばしてはビリヤードの玉のように互いにぶつかりながら飛んでいく車を追いかけて遊ぶ。<br>
+			地下鉄のトンネルに移動すると前から突っ込んでくる地下鉄をからかうようにギリギリでかわし、客車の窓にとりついては恐怖に顔を引きつらせる人間を見てあざ笑う。<br>
+			もうすぐ、母の元へ行ける…<br>
+			<br>
+			停車する邪魔な列車をよけて、凍り付く乗客をすり抜けながら地下鉄のホームを通り抜け、再びトンネルの闇を進む。トンネルに開いた通気口の中に歓喜の鳴き声を上げて飛び込んだ。<br>
+			温い闇が全身を包み込み<br>
+			<br>
+			　　　　　　　　　　　　　　　　　　　　そこで目が覚めた。<br>
+			SANチェック　成功0/1D6
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=65 【SAN値チェック】 (1D100&lt;=65) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じっとりとした脂汗が気持ち悪い。<br>
+			最悪の目覚めだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			目を覚ます。朝か？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			朝だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今って季節は冬でいいのか？1月。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだね。冬。にしよう。<br>
+			寒いね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぼんやりと、塔があっただとか、空を飛んでいただとか思い出せるが、どうせ夢だ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			両腕の翼が空気を掴む感触、赤紫色の空、焦燥感にも似た大いなる歓び。<br>
+			まさに自分は異形の姿となってこの東京の上空を飛んでいたのだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………」手のひらを見て、ぐーぱーを数度繰り返す。<br>
+			ため息。立ち上がって、シャワーを浴びて、飯をくおう。肉じゃがだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			指先は、あなたの強靭な意志に関わらず微かに震えている。<br>
+			肉じゃが。<br>
+			濃い目の味付けです。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			濃いめで丁度いい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			ここで区切ろうかね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はい！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			二日目探索から再開。区切りよし。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぽけーっとした後輩からの、治安の悪さの温度差がすごい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			すごいよ落差が
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			再開時間あわせるよー
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだな。んー<br>
+			残りの日程を確認
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			夜と終日がある。はず。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			余裕に過ぎるな。<br>
+			21時にしよう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			21時！了解。余裕あるなら、23時とかに終わって早寝健康してもいいしな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			終日あるからな何しろ。早寝健康よい！だいじ！<br>
+			区切り良いところでまた区切ろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			早寝しよ！明日も終日卓よー！<br>
+			うん！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうよ明日も終日よ！<br>
+			リアルと遊びを平行して大事に！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			健康しよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			健康が一番だ。では21時にまた！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ご飯たべてくるー！<br>
+			ノシ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ノシ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ノ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ノノ<br>
+			柁原がおててあげてる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			……
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			20分後くらいに洗濯機がとまったら5分ほどお時間欲しい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			けけけ<br>
+			いいよー！
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			準備はおっけーだ！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よし。ではのんびり二日目から再開です。<br>
+			肉じゃが美味しい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			食った…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よかったね…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			仕度して今日も迎え行く。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>ぽか</b>
+			このさー、ボロアパートで黒スーツきてナンバーワン香水ふるのかって思うと。<br>
+			性癖〜〜〜〜〜〜　ってなるな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			助手席に乗り込む。すこし顔色が悪い。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			わかる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………具合悪ぃか？」一応聞く。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			音楽がまだ夢のまんまだった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………少しな。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「何かあったかよ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			こめかみを揉む。<br>
+			「あ゛ーーー………」<br>
+			口を開けて閉じる。あー。うーん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			シナリオ上特に支障がないので言わなくても良いんだよな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			言えよ……。<br>
+			話す流れだと思って聞いてんだよ！！！！
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ははっ<br>
+			「………夢見がな。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だよなぁ<br>
+			「悪ぃか」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「悪い。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「悪ぃよな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「俺の嫌いなタイプの夢だ。」<br>
+			吐き捨てる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうだな……。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「…………、………？」<br>
+			「手前もか。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			自然に同調しちまうこの感じだ……<br>
+			眉間に皺。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………だろうなア。」<br>
+			はあ～～～～～～～～～～～～～～～～～～～～～
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はぁ………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………あれか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あれなぁ……」どれだよ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「原因だよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			分かってるわ‥‥<br>
+			はぁ〜〜〜〜〜〜〜<br>
+			「いや、どのみち脅してやろうくれぇには思ってたんだわ」<br>
+			「それがぶっ潰すに変わっただけだ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………」　こめかみをぐりぐり揉む<br>
+			あ～～～～～～～～～～～～～～～～～～<br>
+			「糞が。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			PLが鍵貰ったことを飯たべて忘れてしまって、お迎え先きてしまったわ。糞が。<br>
+			「糞だ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			はははは<br>
+			「………何か調べついてんのかよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ない。ただ、足立の部屋の鍵はある。」<br>
+			「テメェ送り届けたら調べようかと思うが……。どうするよ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「足立の………ネエ。」<br>
+			「行くしかねえだろ。」<br>
+			「放っておいてよくなる試しがねえ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			くそでかため息ついて、事務所へのルートを外れた。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			苛々している。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			糞が
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			またかよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あだち荘へ戻る。<br>
+			今の所夢だけだからまだマシだが……嫌な予感しかしねぇからな<br>
+			車とめて、201号室へ。<br>
+			鍵開けて、中へ入る。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			当然のようについてくる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			部屋はPCの部屋と同じく4畳半の個室に布団が一組。半畳のクローゼットには主に作業服が収められている。家具はちゃぶ台程度。食事は基本外食で済ませていたようで、寝るための部屋、という感じ。生活感はあるが、それほど乱れた様子はない。<br>
+			スマホ、財布など貴重品は中野が病院に持って行っているので部屋にはない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			部屋の中漁る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			目星をどうぞ。ごそごそ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 85 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【目星】まあやっとくか (1D100&lt;=81) ＞ 94 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			出目が高ぇんだわぁ〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			近所の図書館の利用者カードとレシートが見つかる。<br>
+			貸出資料欄には下記の書名がある。<br>
+			・イングランドの民話<br>
+			・世界の土着宗教の痕跡
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			他人の部屋で煙草を吸い始める。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………」<br>
+			本は見つからねぇのか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			本そのものは見つからない。<br>
+			また、近所の大病院の薬の袋などがみつかる。《薬学》がふれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=13 【医学】 (1D100&lt;=13) ＞ 74 ＞ 失敗<br>
+			間違えた<br>
+			CCB&lt;=1 【薬学】 (1D100&lt;=1) ＞ 30 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=1 【薬学】やっとくか (1D100&lt;=1) ＞ 81 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			無理やろ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			むりむり。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃあよ、薬の袋にはなんてかいてある？<br>
+			袋の中は薬は入っている？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			洗濯機とまった。ちょいといってくる！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			一日三回、毎食後と書いてあるね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			薬の名前は…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			いってこい！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			薬の名前書いてある紙は、入ってない。捨てたようだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もどり
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			薬も入っていない？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			おかえり～
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			まだ中身はいくつかのこってる。<br>
+			白い錠剤だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			薬のアルミ部分に名前は書いていないだろうか。<br>
+			なけりゃ、しゃーねーから、ヤブに写メとって送る。この薬はなんだっつって。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			アルミ部分に薬の名前は載ってるね。<br>
+			名前を見ただけでは分からないだろうが。薬の名前で検索してみる？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			検索するぜ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			抗うつ剤と睡眠導入剤だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なんだぁ？」<br>
+			若にも見せておく。全部。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			覗き込む。　「ふうん？」<br>
+			若も携帯で検索して、眉尻を持ち上げてる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			部屋間違い探しみたいに変わってる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………運び屋が抗うつ剤飲んでるたあ、」<br>
+			「たいしたことねえな。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			やりながら部屋を作るスタイル。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この部屋は他になにか見れるとこあるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ないね。以上です。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「本はねえのか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ねぇんだわ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			返却しちまったのか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「どうするよ。買ってみるか？」<br>
+			&nbsp;
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			図書カードで、該当の図書館はわかったが…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			図書館にいくっつー発想をしたくねぇという拒み。故に、買うという発想に至る。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「二度と読まねえ本なんざ買う必要ねえよ。借りるで十分だろ。」<br>
+			行った先の本屋にあるという保証ねえだろって考え。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「行くのかよ。図書館。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「行きたくはねえが。」<br>
+			「……………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……………」はぁ　
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……仕方ねえだろ……」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			せめて、ジャージに着替えて行きてぇわ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「本屋はしごするなんざごめんだぜ。」<br>
+			良いぜ着替えろよ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			家ここだしよ……<br>
+			じゃあ、上だけシャツの上からジャージ着た。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			俺はスーツのまんまだ。<br>
+			さっさと車に戻る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			行くか………　図書館へ向かう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			図書館………<br>
+			はあ。上着脱いで、いや寒いな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			走り屋シナリオで図書館いくことになるとは思わなんだわ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			だろうよ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まぁ、ジャージなら胡散臭くてガラ悪いおっさん程度だ。<br>
+			入ろう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			昔ながらのスチールの本棚に暗めの照明。埃っぽいような紙のにおいがする。床は木のタイルでできていて、へたれた3人掛けの赤いソファーでは小汚い老人が居眠りしていたり、学習用の大きな机では自習している学生がいたりと、静かだが人は多い雰囲気。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			場違い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず本を探す……　
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			何を探す？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			・イングランドの民話<br>
+			・世界の土着宗教の痕跡
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では《図書館》をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			検索したら出てくるだろ糞がッッッ<br>
+			CCB&lt;=83 【図書館】 (1D100&lt;=83) ＞ 10 ＞ スペシャル
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			検索しても探すの大変だからね～
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			図書館にある本も見つけ出せねぇ大人いやだ。なけりゃ聞け。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			文句が多い柁原。<br>
+			では、「イングランドの民話」を見付けられる。<br>
+			イングランドの田舎の不思議な話、怖い話が数話掲載されている。<br>
+			その中の一つに「ゴーツウッドの怪物」という話がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			読むわ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p1">
+			<b>KP</b>
+			・ゴーツウッドの怪物（概要）<br>
+			<br>
+			これはとある町医者の書いたカルテを元に語られた話である。<br>
+			<br>
+			その日、町医者の元に自分を殺してほしい、という精神病の患者が訪れた。曰く、自分はある古い村に行って呪わしい存在になってしまった。だから殺して欲しい、という。医者は、自ら死を選ぶべきではないとたしなめ、患者を落ち着かせるため、その古い村で起きた出来事を話してほしい、と患者に言った。患者はとつとつとその寒村で何があったかを語り始めた。<br>
+			<br>
+			その不運な患者は古く邪悪な祭りの日に村を訪れた。村の広場には中央に凸レンズと複数の鏡を備えた不思議な鉄塔があった。彼が宿に泊まり眠っていると、深夜、村の広場が騒がしい。宿の部屋から広場を見るとローブ姿の村人たちが何やら詠唱している。山羊の頭蓋骨を被ったリーダーらしき人物がレンズと周囲の鏡を用いて満月の光を集めると、黒々とした触手の怪物が広場に現れた。驚いて逃げ出すも、怪物の触手に捕らえられ彼は怪物に飲み込まれてしまう。獲物の胎内で必死に暴れ、なんとか獲物からも村からも逃げ出した彼は、しかし邪神の影響を受けて呪わしい体に変わってしまっていた。<br>
+			<br>
+			そんな患者の話を聞いてにわかには信じがたい医者は、それが本当なら見せてほしいと患者に頼み、逡巡しながらも応じる。<br>
+			<br>
+			町医者の悲鳴が病院に響き、看護師たちが駆け付けると目を見開いた町医者が倒れていた。患者の行方は分からない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			その間に俺も探そう。<br>
+			CCB&lt;=59 【図書館】一回成功につき一冊 (1D100&lt;=59) ＞ 13 ＞ 成功<br>
+			世界の土着宗教の痕跡の方は若が見付けた。<br>
+			洋書を日本語に訳した書籍で、現在のキリスト教圏の地域におけるアニミズム的な土着の宗教について書かれている。<br>
+			その中に、「イングランドの民話」の中で触れられていたゴーツウッドについて記述がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらい。まだ情報欄よめきれてない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ゆっくりどうぞ。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			・世界の土着宗教の痕跡<br>
+			<br>
+			（略）<br>
+			ゴーツウッドにある通称「ムーン・レンズ」は儀式のための鉄塔である。<br>
+			これは古代ローマ人達がブリテン島に侵攻した際、塔や地下洞窟を建設してこれを祭った。<br>
+			鉄塔の先端に複数枚の鏡と大きな凸レンズが備わっている。<br>
+			月光の力によって恐ろしくも慈悲深いマグナ・マター（太母）とつながるようになっている。<br>
+			<br>
+			この装置はみだりに母を煩わせることのないよう、日頃は旧神の星型の結界により封印されている。母に懇願する際は血と生贄と母の子供たちを用意して満月の夜にレンズに月光を集めると母とつながることができる。<br>
+			<br>
+			レンズは曇りや汚れることの無いよう常に清められ、地母神との道を繋がりやすくしている。19XX年に落雷によりレンズが割れて以来、その威徳は弱まっていたが、近年再建されたという噂もある。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず、若の見つけ出した本もみる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			目を通してから、無言で柁原に渡す。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			めちゃくちゃ読みづらい文章で死ぬほど読むの時間かかってる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう。いいぜ。ゆっくり読め…<br>
+			読みづらい本だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まず、山羊ってところで、眉間に皺。<br>
+			「………おい。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………」<br>
+			視線だけ向ける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			山羊できたのって、スナッフビデオだけだっけ？？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ああ。そうだな。スナッフビデオ。<br>
+			出てきたナア…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			他には出てきてないっけ。記憶…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			パスワード系で出てきたのがそこで。それだけのはず。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			パスワード系？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			確か、ああパスワードじゃねえな。暗喩だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………ぁ”〜　なんつったっけなぁ、シュブなんたらぁ〜っていうやつだな。」<br>
+			名前まではっきりと、知ってたんだよなぁ……<br>
+			スラァは元気かねぇ……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「…………」　確かその辺り、俺は理解しちまってんだっけ<br>
+			ゆっくりと目を細める。<br>
+			「……………シュブニグラス。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「黒水が絡んでんじゃねぇだろうな…………」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			苦々し気に顔を歪める。<br>
+			「否定するほどの情報もねえな。」<br>
+			だとしたら徹底的に潰すまでだが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			頭が痛ぇな<br>
+			「ぁ”〜……他に調べるもんはあるかね。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「…………」　少し考えてる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			図書館、あるいは目星どうぞ。出てくる情報は同じです。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 46 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			図書館に置かれている、ニュース映像が目についた。<br>
+			音は出ないが字幕で流れてる。<br>
+			東京の空撮の映像が映っており、<br>
+			「東京Sタワー付近の工事現場で陥没」というテロップが流れている。<br>
+			本日未明、東京S区の工事現場で地面が陥没しているという通報が近くを通りかかった人から警察にありました。警察や消防が現場に駆け付けたところ、建物の基礎工事を行っている工事現場で地面の一部が陥没して大きな穴が開いているのが見つかったということです。<br>
+			穴の大きさは直径およそ７メートル、深さは現在計測中で、現場周辺は立ち入り禁止になっています。事故があったのは深夜であることから、工事を請け負っている会社によるとその時間、現場は無人だったということです。<br>
+			現場は東京Sタワーに近いことから、区は2次災害のおそれがないか周辺の安全を確認するとともに、陥没の原因を詳しく調べています。<br>
+			この影響で、東京Sタワーでは安全確認のため、本日臨時休業とすることを発表しています。<br>
+			音声とともに画面に流れるその空撮の映像は、まさに今朝見た夢の中で異形となって空を舞う自身の目で見たものと全く同じだった。<br>
+			あの夢はただの夢ではない。<br>
+			そんな嫌な予感がPCの胸に広がる。＜正気度＞0/1D3
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			CCB&lt;=65 【SAN値チェック】 (1D100&lt;=65) ＞ 90 ＞ 失敗<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【SAN値チェック】 (1D100&lt;=81) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 65 → 62
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			嫌な予感なんざとっくにしている糞ッッッ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「工事現場………」<br>
+			「昨日の、あれだわなあ。」<br>
+			テレビを眺めながら、ぽつり。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「アレだろうなぁ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………何を運んだんだ？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだかは知らねぇがよ……………　<br>
+			「知りたくはねぇがな……」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「頭痛エ………」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			図書館で得られる情報は以上です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………こりゃ、東京Sタワー行ってみたほうがいいのか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「臨時休業だそうだが？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「人が居ねぇなら良いだろ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「…………、それもそうか。」<br>
+			顎をしゃくる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			行けるのか。行こう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう。行けるぜ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車走らせてタワーへ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			高速を走る。<br>
+			東京Sタワーは臨時休業している。入れそうにない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			（情報があるとは言ってない）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ねぇのかよ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			Sタワーはないね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			侵入できなさそうか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			出来そうにない。<br>
+			臨時休業とはいえ、Sタワー周辺は人通りが多い。<br>
+			野次馬らしき人間も目立つ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			工場の方は行けるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			もちろん行くことが出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのまま、工場へ走らせる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			事故現場に行くと立ち入り禁止のテープが貼られており、人だかりができている。中に入るのは難しい。<br>
+			野次馬に話を聞くことが出来そうだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜〜〜〜〜〜　<br>
+			野次馬に近づいていく。<br>
+			車は適当に停車させとく。
+		</p>
+		<p class="player p8">
+			<b>野次馬</b>
+			ざわざわしてる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず、現場を目で確かめよう。<br>
+			話しって何を聞くってんだ………<br>
+			何があったかなんざニュースでみたしなぁ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地面の一部が陥没しているのは、遠目に見える。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”ー……これぁどういう状況だ？ 」適当に気弱そうな奴捕まえて話しかける。
+		</p>
+		<p class="player p8">
+			<b>野次馬</b>
+			「ヒイッ。」　人相にビビり散らす。<br>
+			「え。な、なんか、ここで爆発？があった？らしいすよお。」<br>
+			「報道されていないが死体も数人出てる、とかあ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「爆発？……あの穴は爆発が原因だったのか」<br>
+			「ビビんじゃねぇ。取って喰いやしねぇからよ」<br>
+			「ちと知ってる事を教えてくれや」
+		</p>
+		<p class="player p8">
+			<b>野次馬</b>
+			「俺も直接見たわけじゃないすけどお……そんな噂を聞いたみたいなあ……」<br>
+			「東京Sタワーも暫く閉鎖するみたいですしい……」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだな。ここで、目星、どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 48 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			視線を感じる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			振り向く。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ホームレスらしき風貌の男が、あなたたちを遠巻きに見ている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おい」　隣にいるよな？糞若。視線で伝える。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			目を細める。捕まえろって目で返す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そっちに近づいて行こう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			野次馬は放っておいて、ホームレスの男に近付く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………何かようかぁ？」　ホームレスへ。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「へへへ………」<br>
+			脂下がった表情をして、あなたたちを見て嗤う。<br>
+			「あんたら昨日来てたろ。関係者かい？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「関係はねぇが、関係はねぇこともねぇな。」<br>
+			「テメェらは関係者か？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「ふうん………」<br>
+			じろじろと二人の服装、というか主に若の服装見るかなあ。<br>
+			金もってそう。<br>
+			「さっき週刊誌の記者に売ったとっておきの情報があるんだよ。聞いていかないかい？もちろん、タダとは言わないがね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なるほどな」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「俺はただの情報屋だよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			糞若へ視線。金出していいよなぁ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			当然。財布から経費で出そう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			財布から数万。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			手前が出すなら、あとで口座に戻ってるよ。経費。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			要らねぇよ。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「へっへっへっへっへ。」<br>
+			情報屋、とはいうがどう見てもホームレスなので。<br>
+			「情報通のホームレス」というのが正しい認識だろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「で、どんなネタ持ってるって？」<br>
+			詰め寄ろう。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「いやああんたたち金払いが良いなあ。」<br>
+			ひいふうみい。万札数えてから、ポケットに捻じ込む。<br>
+			「俺は、近くの川沿いに棲んでるんだがね。」<br>
+			「今朝、でけえ地響きで目が覚めたわけさ。」<br>
+			「工事現場で何かあったんじゃねえかとそっちを見るとよう。カラスみてえな大きな黒い鳥がよう。たくさん飛んでるじゃねえか。」<br>
+			「そいつらは急降下してそれっきり見えなくなっちまったがね。」<br>
+			そこで一度口を噤む。まだ何かありそうだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			ポケットから追加マネーを渡す。<br>
+			「で」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			情報屋より金汚エなって見てる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			生活かかってるからかね…
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「へっへっへ。話が分かる旦那で助かりやす。」<br>
+			脂下がる。<br>
+			「それからしばらくして救急車がたくさん来たわけよ。おそらく死者を運んで行ったようだが、担架の上はぺっしゃんこでさあ。」<br>
+			「爆発でつぶされた人の死体、ってところかねえ？」<br>
+			「このあたりは地下鉄H線S駅が近いが、地下鉄のトンネルの崩落の可能性もある。地下鉄には野犬が住み着いていて危ないってよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……爆発音は聞いたのか？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「いいや？」　首を振る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「じゃあ爆発ってぇなんで分かる」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「はっはっは。いやだなあ。それは旦那、俺の予想だよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「どっからの予想だ。根拠はあるのかよ」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「根拠？そもそも、穴が開くなんざ、爆発に決まってるじゃないですか。」<br>
+			アイデアどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 47 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			この情報通のホームレス。ところどころ情報に主観が入っている。<br>
+			信ぴょう性については若干心もとない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「俺がみたのは以上でさあ。」<br>
+			「ご馳走さんです。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「地下鉄は今、止まってんのか？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「いや？特にそういう話はきかないねえ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そんじゃあ崩落の可能性ってのは、ねぇんじゃないか？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「可能性の話でさあ。俺は前から、あの地下鉄は怪しいと思ってんのさ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「地下鉄はこの下か。」<br>
+			「怪しい？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「そうさね。旦那、乗ったことねえんかい？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………普段車だからな。滅多にのらねぇ」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「夜になるとさあ。野犬がうろつくんだ。あそこに行ったきり帰ってこねえ仲間もいます。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「その仲間ってぇのは何しに夜の地下鉄へ行ったんだ。そりゃ、終電後の話しだろ？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「ゴミ漁りに決まってるでしょう。地下鉄のゴミ箱は穴場なんで。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……改札の手前までしか入れねぇだろ。」<br>
+			「帰ってこれなかったのか。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「これがねえ。行けちゃうんですよ。あそこの監視カメラ、死角があってさあ………」<br>
+			「ゴミ漁りにいって帰ってこねえヤツもいますねえ。どこまでいったんだか。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」<br>
+			「そうか。」<br>
+			「その仲間らが消えたのはいつ頃からの話しだ？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「ここひと月ふた月のはなしですねえ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「最近だな」<br>
+			「どうも、ありがとよ。また何か分かったら教えてくれや。情報買ってやるからよ。」<br>
+			紙切れに、電話番号でも書いて渡そう。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「へっへっへっへ。ここいらのことなら任せてくださいよう。」<br>
+			大事にその紙を受け取る。はあ。金持ちだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			金ならある
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			金ならある<br>
+			財布だそうとして止めたから、目でなんとなく金額を把握してた。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			その場を離れながら、若へ話しかける。<br>
+			「………あのよぅ、夢に地下鉄が出てきたんだわ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………」<br>
+			夢を思い返すように視線を持ち上げる。　「列車………を、」<br>
+			「見た、覚えがあるねい。」<br>
+			「ありゃあそういえば。地下鉄だったな。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「トンネルの奥までぶっ飛んでったな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「…関係があると思うか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「穴に飛び込んだ夢の記憶もあるんでなぁ」<br>
+			「高い塔……ってぇのは、タワーのことか」<br>
+			「確かあの夢は……満月がどうとか思っててよ……」<br>
+			満月の日を、調べるか………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「東京Sタワーか………」<br>
+			調べると。明後日だな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「塔はど真ん中にあった気がするんだが……工場からの位置関係はどうなる」<br>
+			明後日かぁ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「正直。そこまでちゃんと覚えてねえわ。夢だぞう？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			グーグルマップひらいて、工場とタワーとの位置関係から、円になるように調べたら何かわかるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			現時点ではわからんかな。曖昧で。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほど。現時点では。<br>
+			「今後、明後日までに他にも穴が開く場所があるかもしれねぇな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ぞっとしねえな………」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			ああそうだ。旦那方。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだ。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			お金いっぱいもらったんで。<br>
+			救急車の行き先の大病院教えますよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あとから出てきたｗ
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			そこは、足立が入院している病院だと。薬を見付けたあなたたちはわかりますね。<br>
+			わすれてた。てへ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			次の探索場所、地下鉄かとおもいきや、そこクライマックスっぽいしなぁ〜〜〜って思いつつ行くかぁ〜ってしようと思ったら病院でてきた。<br>
+			「ありがとよ。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ちなみに両方とも探索場所として選択可能です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			クライマックスはタワーかなぁ
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			揉み手しながら離れていった。もうほんとにない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……どうする。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下鉄はクライマックス前に何かでけーの出てくるのかなぁと思ってたが。<br>
+			病院は近いのか？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			どっちもちけえね。<br>
+			車があるんで。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まぁ状況を考えて、地下鉄はここに車止めたまま行けそうなんだよなぁ<br>
+			地下鉄いくか………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			入り口ちけえね。<br>
+			地下鉄。ついていく。<br>
+			あー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下鉄まで歩く。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			流石に地下鉄に刀は持ち込めねえですが<br>
+			《隠す》に成功したら許しますよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			袋にいれて肩からかけるが。なくても拳銃がある。<br>
+			CCB&lt;=16 【隠す】 (1D100&lt;=16) ＞ 91 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			駅員が目を光らせてる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いけるとおもうんだよなぁ。木刀みてぇにして。<br>
+			拳銃でいいがな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じゃあ幸運で。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 72 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			木刀だと思われましたね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			https://www.amazon.co.jp/%E6%9C%A8%E5%88%80-%E7%AB%B9%E5%88%80-%E3%82%B1%E3%83%BC%E3%82%B9-%E3%83%90%E3%83%83%E3%82%B0-%E6%A7%98%E3%80%85%E3%81%AA%E9%95%B7%E7%89%A9%E3%81%AE%E6%8C%81%E9%81%8B%E3%81%B3%E3%81%AB%E4%BE%BF%E5%88%A9/dp/B08N123WTM<br>
+			こんなの。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			駅のホームは時間帯のせいか、人はそれほど多くいない。監視カメラはあるが、人が来るまでには時間がかかる。今なら職員に見とがめられず線路に降りることが可能だろう。<br>
+			《DEX*5》や《隠れる》で、見咎められず線路におりられる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			ああたしかにこれは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=16*5 【DEX*5】 (1D100&lt;=80) ＞ 55 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			木刀だとおもうが・・・・<br>
+			人相・・・・・・・
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ジャージだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=60 【隠れる】 (1D100&lt;=60) ＞ 24 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			剣道やってるやつに見えろ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			二人とも気付かれずに線路に降りることが出来た。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			線路を歩くのは思ったより難しい、足の幅に合わない枕木、唐突な路面のでっぱりやへこみなど、鉄道に乗っている時は気にもしない障害物が意外と多い。<br>
+			蛍光灯はついているので、明るさは問題ないが、足元、そして一番は電車に気を付けなければならない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			壁沿いに歩いていく。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			端を歩く。時々、缶塵とかが落ちてるので誰か歩いてんだなっておもう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			夢では一瞬で飛び去った距離、どこか見覚えがある。<br>
+			夢の通りならこの先に脇道があったはずだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」見覚え………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ある………
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			脇道を探す。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			眉を寄せながら、視線を夢で脇道があった場所に向ける。<br>
+			―――と、不思議なことに、そこには脇道がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あるのかよ。あるわなぁ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「………はあ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			脇道へ入ろう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			後に続く。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			脇道を進むと、通気口があった。<br>
+			しかし、その上に垂直に開いた縦穴は、翼の無い今のあなたたちには入りようがない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			見上げる。<br>
+			「ここを上がったんだわな。」<br>
+			夢では。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうだなぁ…上がったっつーか、突っ込んだっつーか」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………今は無理だな。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ここでお二人は《聞き耳》をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 54 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76 【聞き耳】 (1D100&lt;=76) ＞ 86 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若様本当に聞き耳増えたな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			柁原は、闇の奥から早口で泣くような、空気の抜けるような荒い息遣いが複数聞こえる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんでか上がると失敗率もあがる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			早口で泣く…？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			気付いた様子もなく通気口を見てる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よくわからねえがそう表現が書いてある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この方の、表現方法が分かりづらくて解読に時間がかかるね。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			独特な書き口だよな.
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……誰か居るようだ。泣き声が聞こえる」ということでいいのかね。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あん？」<br>
+			そういうことで良いんだろう。闇の奥に視線を向ける。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			近づいてくるそれらは、一見野犬のように見えた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			◯◯のような◯◯が、◯◯のように◯◯して　みたいな文が続くから………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			しかし、犬というには体毛が疎らで、2本の足にはひづめがついていた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			余裕があったら書き直しながら打つよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ローカルで打ち直しながら読んでいる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			前かがみで、左右に身体を揺する。<br>
+			歩くさまは、恐ろしく猫背の貧相な人間のようにも見えた。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「犬……じゃねぇな？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			金色に光る目と視線が合った。<br>
+			口の部分が裂け、鋭く疎らな牙と赤い舌が見えた。<br>
+			それはまさに愚かな獲物をあざけるような不快な笑みだった。<br>
+			＜正気度＞0/1D6
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【SAN値チェック】 (1D100&lt;=81) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 17 ＞ 成功<br>
+			よかった……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			解釈一致。<br>
+			無言で懐に手を突っ込み。拳銃を取り出す。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			次回、グール三体と戦闘から再開しよう。<br>
+			とっても区切りが良い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はあい！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			進みがえらいこ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若様が拳銃うつの久しぶりにみる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			薙刀もってきてねえから。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			長いから……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			長いからさ………<br>
+			ちょっと日常生活で持ち歩くのは無理があんだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだね……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 74 ＞ 失敗<br>
+			頼りにはすんなよ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			グール三体なんて瞬殺だろうなあ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだといいな……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			強化するか。<br>
+			いや。三体なんて甘いのでは？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			数の利。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			まだメインで三体ってかいてない<br>
+			増やしますね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			回避が足りるかってあたりだ。<br>
+			あと若、拳銃だから受け流しできねぇので。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			それはそう<br>
+			じゃあ柁原さん。1d5振ってください。<br>
+			4未満なら3体にします。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			グールが4回以上成功してきたら確定でダメージ。<br>
+			1d5 (1D5) ＞ 3
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えらすぎかよ。<br>
+			なんだよ～～～～～～～～～～～～～～～<br>
+			しかたねえな………　はい。三体です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			バフかけるのはいいと思うが　強さ知らんのでなんともいえない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			キャプチャできる程度の状態に戻す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			お部屋完成！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			強化具合きめとく。お部屋完成！！！！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			きゃぷる〜〜〜〜<br>
+			柁原は探索ってなるとまじでサクッサクやな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんかこの二人並んでんのすげえ久し振りな気がする。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			RPのターンってなったら、時間かかるくせに。<br>
+			な。久々な気がする。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうなんだよな。探索はさくさくする。<br>
+			大体の会話「………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何も言うことがない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			必要なことしか相変わらず話さない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」にしかならない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			RPターンは話すんですけどね。。。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			必要な情報の共有のみ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			情報共有てきぱき<br>
+			ただただ溜め息。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			RPのターンでしか話さないの何………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わかんない。。。。。です。。。。。。。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いや、RPのターンで話すようになったのが偉いんだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだよ！！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			成長だよ！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			本人らのなかでは探索ターンとRPターンがなんか棲み分けあるっぽいけど
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			RPのターンでも話さなかったのが、話すようになっているから！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わたしにはよくわかりません。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			探す時は頭の中でしか喋らん。何。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんだろうな。<br>
+			そのターンがわりと一致してるかんじだから<br>
+			違和感はねえけど。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			よっぽど、先輩後輩の方が無駄話するな。<br>
+			違和感ないよな……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			無駄話の具合は<br>
+			中華＞先輩後輩＞＞＞＞＞＞＞＞＞＞＞＞＞市ヶ谷組
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			せやな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			中華がいっちばん無駄話多い
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			中華は無駄話しかしてないｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			無駄話と余計なことしかしないｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			探索しろあいつらｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんなら大事な場面でも無駄話してる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほんとだよ！！！！！！！！！！<br>
+			探索者の本分すら忘れてる
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			一番優秀なのが先輩後輩なんだよな。中間地点。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そう。先輩後輩は探索者として偉い。<br>
+			さすが、都市伝説課。お仕事。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			探索者としてえらい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほどほどに無駄話もする。おなかがすきました〜〜　みたいな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			いや若と出涸らしも探索者としてはえらいんですが<br>
+			無駄話がなさ過ぎて。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			優秀すぎるんだよ……<br>
+			くだらない話しをもっとしろ。<br>
+			PLはそれがみたいのに。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			RPターンになったとPCが思ったら…<br>
+			するんじゃないかな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			話すことねぇなって　スンっとする。<br>
+			RPのお時間です　ってテロップがいるか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			いる。<br>
+			いや<br>
+			テロップで判断はしねえ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			エンディングになったら話す。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			エンディングになるまで気を抜かない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一段落ついてからしか話さない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			無駄は無駄なんだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			無駄だな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			というはなしだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			中華は無駄じゃないけど？？？？　って顔する。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			困ります。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あいつらは無駄をしている。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中華は、全部必要だが？？？？？？？てかおをする。<br>
+			無駄がたのしいんじゃん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほんとだよ。<br>
+			柁原のスマートさ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			仲良くできねえなあ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			仲良くできなさそうだなぁ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			見習ってくれ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほんとだよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よし。明日はさくらきれいだねに切り替えだ。<br>
+			健康～～～～～～～～～～～～～～～～
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			都市伝説課も誰とも仲良く出来無さそう。<br>
+			寝よう！！！！<br>
+			明日12時！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			都市伝説課。人間じゃないから<br>
+			その時点で若様判定がアウトでてる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あいつらが地味に一番つよいのでは。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			つよいよ。人外だもん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だよなぁ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			都市伝説だぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			中華もある意味最強だが。あいつらは人間。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			所詮人間なんだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうなんだよ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			人間の悪い部分の塊。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			悪いことしている意識すらない。<br>
+			柁原のほうが悪の意識がまだある。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ないなあ。こいつらはあるんだよな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一番人らしい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			その時点で全然ちがう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			弱いから、強くなろうとするもんな。こいつら。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			人間がちっぽけだってわかってる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			泥臭くていい。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			だから強くなるんだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			気づきをえた……。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			精神的には・・・・・・・要努力だな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだな・・・・・・・・・・・・・・・
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			がんばろう・・・・・・・・・・・・・
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			がんばろうな・・・
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			次回もやよい荘をよろしく。<br>
+			シナリオ適正はあるだろ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜〜〜　そうだな。<br>
+			車運転かと思いきや、普通にめっちゃ探索している！！！！！
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			首都高も走る。が、正しかった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			首都高バトルかと思ってたｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			いやあキャプション読んだらそうおもったんだけどよ<br>
+			読んだら普通に探索だった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いつもどおりのクトゥルフしているなｗｗｗｗｗｗｗｗ<br>
+			適正はある。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			いつもどおりのクトゥルフだったわ。<br>
+			悪夢をみたら探索者になる。こいつらは。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羊ってみるだけで、シュブニグラスが浮かぶ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ははは…<br>
+			シュブニグラス……………　なのかねえ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうでしょうね！　おたのしみに。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			さあな………<br>
+			また来週だな！！！！！<br>
+			明日は桜で餓鬼をする。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			また来週！木曜日！　明日はさくらきれいをする！<br>
+			終日卓は体力消費するからしっかり寝ような。<br>
+			おやすみ～！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			続き楽しみにしているPLは！！！<br>
+			早寝しよう。おやすみ〜〜〜〜〜〜〜〜！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			お。とりなおそう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もっとでかくする？<br>
+			立ち絵サイズ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			んーそうだな。<br>
+			もうちっとでかくするか。<br>
+			お。いいねいいね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いいね！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんか準備した部屋っぽくなってる。ははは。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			すごい！！えらい！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よかったよかった・・・・・・<br>
+			よ～～～～～し　ＴＬに流して寝よう今度こそ<br>
+			おやすみ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おやすみ〜〜〜〜〜〜〜〜！！！！
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			入ったものの、すまない、10分ください！！<br>
+			戻りましたーーー！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おかえりーーー！！！
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			ノノ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ノノ
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			準備ばっちりです！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よいしょっと。よし。<br>
+			戦闘からだったな
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			そうなのかなって思ってた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ではのんびり再開しておこう終わったら秘密をくばること＞オニーサン<br>
+			宜しくお願いします！
+		</p>
+		<p class="player p0">
+			<b>ぽか</b>
+			はあい！！<br>
+			よろしくおねがいしゃす！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			俺は抜刀の構えだ。<br>
+			先に袋から出すんだけどな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			案外素早いグールだった。<br>
+			獲物として二人を見据えて襲い掛かる。戦闘開始だ。<br>
+			柁原＞グール三体＞市ヶ谷の順番です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			もっと戦闘っぽいかっこいい曲がいい<br>
+			まだこっちのほうがいいな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず1体目に斬りかかる。<br>
+			CCB&lt;=98 【居合】 (1D100&lt;=98) ＞ 98 ＞ 成功<br>
+			ｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			それをひとはファンブルと呼ぶ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			出ファンした。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			抜刀ファンブル。抜刀ファンブル。攻撃Fと一緒の処理か。<br>
+			つうことは反撃か。え～あたんねえ。
+		</p>
+		<p class="player p10">
+			<b>グール</b>
+			s1d100 噛みつき (1D100) ＞ 39<br>
+			成功です。回避どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 36 ＞ 成功
+		</p>
+		<p class="player p10">
+			<b>グール</b>
+			知ってた。噛み付こうと力いっぱい口をおっぴらいたが<br>
+			ではこっちですね。一気にいきます。<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 52 ＞ 失敗
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 14 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 12 ＞ 成功<br>
+			二人成功。対象を決めます。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			s1d2 (1D2) ＞ 1
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			s1d2 (1D2) ＞ 1<br>
+			あー
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			いや。ゆるせ。ええと全員柁原に一斉に襲い掛かる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			受け流しする。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			どうぞ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 62 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			なら、俺だけがぶりと、肩にいくぜ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			太刀への耐久ダメージもどうぞ。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			ああそうか。受け流しだもんな。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			1d4+1d4 刀に噛み付くダメージ (1D4+1D4) ＞ 2[2]+4[4] ＞ 6
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] 太刀 : 30 → 24
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			1d4+1d4 こっちは、直接がぶり (1D4+1D4) ＞ 2[2]+3[3] ＞ 5
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 14 → 9
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			眉を寄せる反応。一体を撃つ。<br>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 20 ＞ 成功<br>
+			1d8 拳銃ダメージ (1D8) ＞ 7
+		</p>
+		<p class="player p10">
+			<b>グール</b>
+			ショックとかないが。派手に撃ち抜かれてよろめく。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では、2R目
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			火器先制はある？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			火器先制あると強いかな、という。KP的な
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なしか。OK
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なしだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 27 ＞ 成功<br>
+			回避はしないか。
+		</p>
+		<p class="player p10">
+			<b>グール</b>
+			sCCB&lt;=65 【回避】 (1D100&lt;=65) ＞ 66 ＞ 失敗<br>
+			失敗。ダメージどうぞ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 9[6,3]+3[3] ＞ 12
+		</p>
+		<p class="player p10">
+			<b>グール</b>
+			待ってくれ。<br>
+			死んだ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			良かったな……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p10">
+			<b>グール</b>
+			やっぱり強化したほうがよかったのではー！？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p10">
+			<b>グール</b>
+			一刀両断。絞り出す程度の血で汚して、倒れる。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 33 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 57 ＞ 失敗
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			s1d2 (1D2) ＞ 2<br>
+			成功。市ヶ谷に噛み付き。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】 (1D100&lt;=58) ＞ 11 ＞ スペシャル<br>
+			ふん。<br>
+			CCB&lt;=47 【拳銃】＞グール1 (1D100&lt;=47) ＞ 16 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらいえらい
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんかえらいな。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 46 ＞ 成功<br>
+			避ける。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ちっ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 37 ＞ 成功
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 16 ＞ 成功<br>
+			回避成功。<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 66 ＞ 失敗
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 60 ＞ 失敗<br>
+			があああああ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=47 【拳銃】＞グール1　回避なし (1D100&lt;=47) ＞ 43 ＞ 成功<br>
+			1d8 拳銃ダメージ (1D8) ＞ 3
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			今なんかしたか？と、頭を揺らす。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ディレイはできる？
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			できる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃあディレイだ
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			………<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 79 ＞ 失敗
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 13 ＞ 成功<br>
+			s1d2 (1D2) ＞ 2<br>
+			市ヶ谷に噛み付き<br>
+			1d4+1d4 噛みつき (1D4+1D4) ＞ 2[2]+4[4] ＞ 6<br>
+			ああちがうちがう
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】なんか失敗しそう (1D100&lt;=58) ＞ 42 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらい
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			しなかった。なんだ？<br>
+			「…………？」<br>
+			調子が良い。<br>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 69 ＞ 失敗<br>
+			が、流石にそろそろ弾が外れる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ディレイした意味がなくなった<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 32 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ディレイの手番だ。やれや。わるいな…
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 14 ＞ 成功<br>
+			華麗に避ける。あらあらおほほ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			拳銃の弾数を数える。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			弾どんな感じ？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			6発だな。まだ残っちゃあいるが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ディレイ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			当たることを祈れ
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 53 ＞ 失敗
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 51 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			当てろ
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			こっちはあたんねえ。襲い掛かっちゃあいるんだ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 66 ＞ 失敗<br>
+			………
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			チッ<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 89 ＞ 成功
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 28 ＞ 成功<br>
+			回避成功。素早いグールだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			泥仕合だ…<br>
+			ディレイ
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			ンな回避たかくないんですけどね。<br>
+			そこの若様と同じくらいだぞ。<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 93 ＞ 失敗
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 36 ＞ 成功<br>
+			s1d2 (1D2) ＞ 2
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】 (1D100&lt;=58) ＞ 24 ＞ 成功<br>
+			はあ～～～～～～～～　当たれよ<br>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらい！
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 87 ＞ 失敗<br>
+			くそっ避けきれねえ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			1d8 拳銃ダメージ (1D8) ＞ 4
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			足を撃ち抜かれた。足がもつれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 33 ＞ 成功<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 7[3,4]+2[2] ＞ 9<br>
+			もつれたところへ斬りかかる。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			あ゛ァ………　うめき声が最期だった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ディレイ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「これが最後だ。」　六発目です。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 18 ＞ 成功<br>
+			s1d2 (1D2) ＞ 1
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			目で頷く。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			柁原に噛み付く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 15 ＞ スペシャル
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			…………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=47 【拳銃】 (1D100&lt;=47) ＞ 1 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えらいえらい！
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			必中orダメージ2倍<br>
+			必中だよな？　柁原を見る
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			必中でいいのでは
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			回避削れねえんだよ必中だと
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あ、そうなのか？<br>
+			じゃあダメ2倍のがおいしいのでは。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			回避しねえよな。あれ、する扱いなのか
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			当たったらなお美味しい。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ＯＫ　ダメージ二倍を選択
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 73 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			1d8 拳銃ダメージ二倍 (1D8) ＞ 2<br>
+			………
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2倍…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			二倍……だな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 98 ＞ 致命的失敗<br>
+			あっ<br>
+			本日2回目の
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			転ぶ、日本刀を落とす、などで良いぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			反撃ではなく、落とすんだっけか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ああ命中Ｆか<br>
+			すまない。反撃だ！
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 71 ＞ 失敗<br>
+			もったいねえ。食えなかった。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんとなく弾切れの拳銃を出涸らしに投げる<br>
+			なにやってんだてめー
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			知るかよ。<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 91 ＞ 成功<br>
+			出目が高いんだよなぁ
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 33 ＞ 成功<br>
+			避ける。なんだこいつは調子が悪いのか、という目<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 74 ＞ 失敗<br>
+			だが当たらない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=40 【キック】 (1D100&lt;=40) ＞ 83 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			sCCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 10 ＞ スペシャル<br>
+			こいつすごく俊敏だ。<br>
+			sCCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 4 ＞ 決定的成功/スペシャル<br>
+			s1d2 (1D2) ＞ 2
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もうオープンダイスでやったほうが早いのでは
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			対象市ヶ谷、必中を選択。クリティカル<br>
+			1d4+1d4 噛みつき (1D4+1D4) ＞ 3[3]+4[4] ＞ 7
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			かばえるはずだが。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			必中もそうだ。庇えるな。どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=16*5 【DEX*5】 (1D100&lt;=80) ＞ 53 ＞ 成功<br>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 76 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			ん。必中は必中だ。<br>
+			なので、必中ダメージを柁原が受けることになる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだっけ？おｋ。
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 9 → 2
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			自動気絶だな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「……………」<br>
+			あ゛？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これ避けれると思ってたんだが、避けれないんならかばわなうほうが良かったのでは感あるな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			必中はえらいみたいなイメージあるんだが、避けられる？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			分からないｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そもそも必中じたいがハウスルールだしなｗ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だなｗ　廃島見直してきてもいいがｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			廃島みてこよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			お。みつけた<br>
+			【必中】からのかばう成功の場合、受け流しのみ可能。<br>
+			受け流し可能となっている。受け流ししていい？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			さんきゅー！いいよ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 85 ＞ 成功
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 2 → 9
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			出目がたけえが成功は成功だ。刀で受けてくれ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。太刀へのダメージどうぞ。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			1d4+1d4 噛みつき (1D4+1D4) ＞ 4[4]+1[1] ＞ 5
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] 太刀 : 24 → 19
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			刀。おいしい。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			舌打ち。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			俺か<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 7 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			そうだ。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			CCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 10 ＞ スペシャル<br>
+			CCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 81 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=40 【キック】 (1D100&lt;=40) ＞ 75 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 94 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			刀もってくればよかった。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			CCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 9 ＞ 成功<br>
+			ちがうちがう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ほんとだなｗ
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			CCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 62 ＞ 成功<br>
+			CCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 9 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			回避高いな。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			1d2 対象選択 (1D2) ＞ 1<br>
+			柁原に噛み付く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 87 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=40 【キック】そろそろあたれよ (1D100&lt;=40) ＞ 6 ＞ スペシャル<br>
+			1d6+1d4 キックダメージ (1D6+1D4) ＞ 5[5]+3[3] ＞ 8
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃よりよいダメージだよな。ダメボあると。バグだ。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			ごきゃ。と、首が折れる音がしたが、ぶらあ、ぶらあ、まだ動ける。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 24 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			CCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 28 ＞ 成功<br>
+			CCB&lt;=40 【噛みつき】 (1D100&lt;=40) ＞ 79 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=40 【キック】 (1D100&lt;=40) ＞ 51 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 30 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			CCB&lt;=40 【噛みつき】俺はDEXが13ある (1D100&lt;=40) ＞ 49 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 10[6,4]+2[2] ＞ 12<br>
+			あれ？違うな。<br>
+			回避しろ。
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			間違えた。ふりなおしで対応します。<br>
+			CCB&lt;=65 【回避】  (1D100&lt;=65) ＞ 84 ＞ 失敗<br>
+			あたってやるよその12をよお！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			死んでくれ！！！！！！！！！
+		</p>
+		<p class="player p12">
+			<b>グール(2)</b>
+			最後の抵抗をしていた一匹が倒れる。こいつは本当に優秀であった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			―――静寂が戻る。<br>
+			空を飛べない君たちにとって、今ここは行き止まりだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			登れそうにもないってことだよな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだな。今は登れそうにない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下鉄はこれくれぇか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=55 【応急手当】 (1D100&lt;=55) ＞ 56 ＞ 失敗<br>
+			足りろよ…
+		</p>
+	</div>
+
+	<div class="tab t4">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=47 【拳銃】成長忘れてた (1D100&lt;=47) ＞ 16 ＞ 成功<br>
+			チッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			びっくりしわ…手当される気が皆無だった。<br>
+			CCB&lt;=86 【応急手当】 (1D100&lt;=86) ＞ 82 ＞ 成功<br>
+			自分にする。<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 9 → 12
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			しらっとしてる。<br>
+			「どうする。」<br>
+			投げつけた拳銃を拾って、懐にいれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「病院……、行くか」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「おう。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では、二人は線路からホームに戻り、病院に向かう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車を苛々ぶっ飛ばしている。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			近所にある大きめの総合病院だ。<br>
+			足立が入院しているらしい、と、小耳にはさんでいる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			足立の病室番号を確認するしかないな……<br>
+			他何かできる？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうだな。では聞き耳をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 82 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76 【聞き耳】 (1D100&lt;=76) ＞ 78 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふたりして……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			特に気になるものはねえな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃあ足立の部屋向かう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			&nbsp;<br>
+			辺りを見回して、<br>
+			「病室聞いてねえのか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			聞いてねぇよな？ 聞いてねぇなら受付で聞いていく。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			聞いてないだろうな。<br>
+			オーナーに尋ねれば教えてくれたかもしれないが<br>
+			ナースが戦々恐々応対してくれる。<br>
+			「えっと、ご関係は……？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………知人だ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「…………」<br>
+			s1d100 (1D100) ＞ 63
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「見舞いに来たんで。病室を教えてくれ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「わかりました。」<br>
+			すこし訝し気にしてたが、教えてくれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			頷いて、足立の病室へいこう。<br>
+			何号室とかって決まってるのか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			特に決まってはいないね。個室だってことだけ。<br>
+			では、病室をがらりと開けると、ちょうどいたらしい担当医と鉢合わせる。<br>
+			「ああ、御見舞いですか。どうぞ。ごゆっくり。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」軽く頷く。<br>
+			この医者は普通の医者なんだよな？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			普通の医者に見えるね。白衣の。<br>
+			足立は眠っているように見える。<br>
+			傍に、オーナーが持ち込んだのだろう荷物がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			具体的には柁原は声かける理由はないが、PLはこいつに何か聞けるんでは？って思っての質問だ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わざわざ出てきたからな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			眠っている………<br>
+			「なぁ、足立の容態はどうだ？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ああ、はい。」　医者が足を止める。<br>
+			特に容貌で判断するタイプの医者ではないようだ。幸運なことに。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			良かったよ…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「昏睡状態です。以前、睡眠外来に通われていた頃はここまでではなかったんですが。」<br>
+			「もしかしたら病状が進むとそうなってしまうのかもしれません。原因が、わからないんですよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そういえば、抗うつ薬を飲んでいたな。どういう病状だったんだ？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「脅迫的な悪夢を見る、と。」<br>
+			「それで眠れないのだ。と、話していましたね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「夢。………そうだったのか。他に何か言っていたことは無いかね。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「夢以外のことは特に。」　首を振る。<br>
+			「怖がらせるつもりはないのですが、私が考えていた以上に深刻な症状なのかもしれないです。」<br>
+			「最近。ね。睡眠外来の患者が増えてるんですよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「変な夢を見るってか……？」若と視線合わせる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「はい。」　頷く。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			渋い面で、柁原と顔を見合わせる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「足立は、起こしても起きねぇんだよな。どうするよ…。」若へ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			医者はそれだけ言うと立ち去ってしまう。<br>
+			その後ろ背が見えなくなってから、扉を閉める。じっと足立の荷物を見る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず中へ入るか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「本人がいねえなら、良いんじゃねえか。」<br>
+			荷物漁ってもよ。いても気にしねえけど。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「目ぇ覚まさねぇなら、それくらいしかすることねぇしな」<br>
+			漁ろう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			荷物を漁る。着替えとかと一緒に、日記らしき冊子が出てくる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			日記を読む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうやら夢日記、と言えるもののようだ。<br>
+			医者に言われて書き記すことにした、と前置きとして書かれている。<br>
+			夢の中で、自分は異形の怪物に変身して東京の街で暴れている。生きた人を切り裂いて、醜悪な呪詛の言葉をまき散らしている。血の匂いや、嚙みついた肉の味、切り裂いた背骨の感触が手に残っている気がする。<br>
+			<br>
+			だんだん、どちらが夢なのかわからなくなってきた。自分の本性は怪物なのかもしれない。次に眠ったら、もう向こうの現実（夢）から帰ってこられない気がする。<br>
+			でも、それは再生なのだ。喜ばしいことだ。<br>
+			柁原がそれに目を通していると―――<br>
+			むくり、と、病室のベッドで眠っていた足立が起き上がる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………ぁ”？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			全身を戦慄かせ、みち、みち、肉が。皮膚が剥ける音が。<br>
+			その姿を表現することばがあるなら&quot;脱皮&quot;が近い。<br>
+			あなたたちが止める暇もなく―――<br>
+			足立は、ゴムのような膜に覆われた皮膚に身を包む。異様な化け物に変貌する。ぬらりと濡れた翼を広げて、窓に飛び込んだ。<br>
+			がしゃん！！！　と、硝子の割れる音が響く。<br>
+			ベッドの上には、皮膚の抜け殻だけが残った。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……っ、オイ　足立テメェ……っ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			SANチェック　1/1D4+1
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 12 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【SAN値チェック】 (1D100&lt;=81) ＞ 95 ＞ 失敗<br>
+			1d4+1 (1D4+1) ＞ 4[4]+1 ＞ 5
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”〜〜〜〜〜クソッ」
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 81 → 76
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 55 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若……
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			2d6 (2D6) ＞ 9[4,5] ＞ 9<br>
+			4-5:対話障害。人と会話をすることが恐怖であり、極度に避けるようになる。人と会話をしようとすると緊張して言葉が出ず、酷い動悸に立っていられなくなるなど。一言二言は発せても、それ以上話をすることも話を聞くことも難しい。<br>
+			「………………」　茫然と窓硝子の方を見て固まる。<br>
+			喋らなければ……良い……
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一言二言以上に会話することが、EDくらいしかねぇから…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			1d10+4 ラウンド (1D10+4) ＞ 5[5]+4 ＞ 9<br>
+			この病室にいる間。くらいだな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では、若は発狂してるので無理として、柁原アイデアどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 51 ＞ 成功<br>
+			足立の飛んでいった方向確認してぇな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			飛び去った足立の奇妙な姿が、夢で見た異形の同胞と重なる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			せやな…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			方角。そうだな。工事現場の方角ですね。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だよな…<br>
+			荷物やら部屋で見れる所はあるか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そして、物音に気付いて担当医が戻って来る。<br>
+			慌てた様子だ。<br>
+			部屋で見られる場所はもうない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………出よう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			担当医は、ベッドの上の抜け殻を見て、全身を震わせる。<br>
+			「また、皮だけの死体か！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「また、か。他にもいるのか。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			慌ててシーツで、抜け殻をくるんでいる。<br>
+			「すまないが、ここで見たことは他言無用で頼みたい。」<br>
+			「……………」<br>
+			「何か、見たのかい？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なんでだ？理由次第では黙っててやるが‥」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「騒ぎになるのは避けたい。ただでさえ看護婦も怯えているんだ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「見たな。脱皮の瞬間までばっちりと。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「脱皮………　そんな病気は聞いたことがない。特殊な病原体か…」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「俺らは、この件をどうにか解決してぇと思ってんだわ。なんせ俺らも妙な夢を見ちまったもんでな。」<br>
+			「他に知っている事はねぇか。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「………弱ったな。」<br>
+			医者は考え込んでいる風だ。守秘義務もあるからね。<br>
+			いいくるめや説得に＋20でどうぞ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			（もってたかこいつ？ってかお）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=19+20 【言いくるめ】 (1D100&lt;=39) ＞ 49 ＞ 失敗<br>
+			もってねぇよ？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=24+20 【説得】 (1D100&lt;=44) ＞ 61 ＞ 失敗<br>
+			ヤクザがもってるわきゃねえわな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「……………」<br>
+			暫く悩んだ風だったが、首を振る。　「申し訳ないが、私から口を滑らせるわけにはいかない。それこそ問題になる。」　そういって出て行く。<br>
+			アイデアどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 40 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			担当医より地位の低い、看護師や看護婦であれば口を割るのではなかろうか。<br>
+			看護婦たちも怯えていると言っていたので、事情を知っている者はいるだろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			適当に、廊下ですれ違う看護師に声をかけよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			足を止める。おどおどびくびくした看護師だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なぁ、今俺の知人が脱皮みてぇな事して飛んでいっちまったんだが……、何か知ってる事はねぇか。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ひえッッッ、またですかあ……！？」<br>
+			「もう。工事現場から運ばれて来た死体がみんなそんなで。こっちはいっぱいいっぱいなんですよう。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「工場現場……ってぇと、爆破だの何だの騒がれていた件か。」<br>
+			「なんで、そんな事になってんだ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「そうそう。担架で運ばれて来たぺしゃんこな死体……」<br>
+			「僕。ぞっとしちゃいました……」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぺしゃんこ……？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「皮だけなので。野次馬が気付いてないと良いんですけど。」<br>
+			「アッ。オフレコですよ。これ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あぁ……」<br>
+			「他に何か、そいつらの共通点なんかはないか？」<br>
+			「夢だの何だの、知ってることでいい。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ゆ、夢エ？」<br>
+			「えっと、最近睡眠外来の患者さんが増えてますけどお、」<br>
+			「悪夢を見るってえ、皆さん言ってますね。」<br>
+			「……………　じ、じつは。僕も。」　こいつも睡眠障害を患ってるらしい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「はは、俺もだ。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ひええええええあなたも！？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「だからなぁ、なんとかしてぇと思ってんだよ」<br>
+			「手がかりが欲しいんだわ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「やっぱり流行ってるんですかねえ。何だろう。伝染鬱……？」<br>
+			「手掛かり………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「鬱で脱皮するかよ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「そりゃそうですけどお。実際運ばれてきているわけで。というか、え？脱皮？」<br>
+			脱皮の瞬間を見たことはないらしい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「脱皮だ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「特に、他に気になることは、ないですが………」<br>
+			「急に患者が増えた、ことは、確かですね。」<br>
+			「おかげで外来はパンクですよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……そうだろうな」<br>
+			何かこれといった情報を得られそうにはねぇのかな。<br>
+			次どこいきゃ良い的な手掛かりが無い。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「あなたも気を付けてくださいね。お大事に。」<br>
+			今日出来ることはこれで全部ですね。<br>
+			あとは帰って寝るっきゃない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今もう夜か…？<br>
+			「帰るか……。」帰ってる場合かって話しだが。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			もうすぐ夜。という良い時間ではあるだろう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			もう一時的狂気は解除出来てるな。<br>
+			ずっと押し黙ってた。<br>
+			「………おう。」<br>
+			「ここに泊まるわけにもいかねえしな。あとは、明日か…」<br>
+			「つっても、明日、どうするかねい。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「知るかよ。帰ってる場合じゃねぇがよ。」KPが帰れっていうんでな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			KPが帰れって圧をかけてくるな。<br>
+			「………はあ………」<br>
+			「いい加減、寝るのが厭っつう騒ぎは勘弁願いてえな。」<br>
+			「パフォーマンスが落ちる。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」パフォーマンス………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			あ゛？文句あるかよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			後頭部をガシガシと掻きながら、駐車場へ向かおう。<br>
+			帰るぜ。若を送っていく。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			苛々しながら助手席に乗って、送り届けられる。<br>
+			シナリオ三回に一回は妙な夢見るからよう…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう………<br>
+			夢見が悪すぎるんだよな<br>
+			俺ら
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			別にだからっつって寝ないこたあねえが<br>
+			夢に敏感にゃあなってんな<br>
+			CCB&lt;=1 【夢世界の知識】 (1D100&lt;=1) ＞ 9 ＞ 失敗<br>
+			折角だから振ってみた。良い出目を出すな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			敏感になっちゃいねぇが。……何ふってんだ……<br>
+			そういえば
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			【魔術”夢の映像”】とかももってたな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ああ～～～～～～～～もってんな。<br>
+			もってんね。<br>
+			あ、あああ<br>
+			まあ許可しても。いいですよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いや………　<br>
+			これ以上見たくねぇんで
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おう。俺も、思い出しても使わねえな…<br>
+			魔術だし…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			つかったらよいことはあるかもしれない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あるのか……<br>
+			じゃあ使ってみるか……………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かしこまりました。使うタイミングは？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			寝る時にかねぇ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かしこまりました。では、その反映まで今日はやろう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			夢っぽいきょく<br>
+			やっぱこれかな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			……………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] MP : 18 → 15
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			柁原は、就寝の際に。<br>
+			どんな想いでか。”夢の映像”を用いる。<br>
+			ねむる。ふかく。ふかく。沈む。<br>
+			白い霧が、夢を優しく包む。<br>
+			断片的に映像が過ぎる。<br>
+			<br>
+			脂下がったホームレスの顔が、見える。<br>
+			傍には川が流れている。ここを根城にしているようだ。<br>
+			会話の内容は聞き取れない。どこかを指差している。川の先だ。<br>
+			ずるり　と　黒い大きな影が見える。<br>
+			見覚えがある――――気がする。黒水組と相対したときに。<br>
+			”黒”　”山羊”<br>
+			霧に深く包まれる。それ以上は見えない。<br>
+			場面が切り替わる。<br>
+			極度に濁った水の中を泳いでいる。<br>
+			―――恐れることはない。あなたの両腕にはヒレがついている。<br>
+			視界がなくとも全身のうろこで水中を把握することが出来る。<br>
+			河口付近の広い川を仲間たちと並んで遡上していく。<br>
+			気持ちが高揚し、水面を跳ねる。<br>
+			　<br>
+			　今日は祝いの日だ。約束の日だ。<br>
+			　<br>
+			ざば、と前方の仲間たちが陸上に上がったことを水中で感じる。<br>
+			あなたも倣って水から顔を出す。<br>
+			仲間のなかに、見知ったかおもいることだろう。<br>
+			空を見上げると、紫色の空を突くように天高く聳える塔が見える。<br>
+			その周囲を歓びを表すように空を飛ぶ兄弟達が乱れ舞う。<br>
+			塔の真下で川から上がる。近くに小さな橋が見える。<br>
+			薄汚れた建物の隙間に入口があり、暗い入口が口を開けている。<br>
+			濡れたうろこを震わせ、あなたたちは温い闇の中へ入っていった。<br>
+			《　POW*5　》
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=18*5 【POW*5】 (1D100&lt;=90) ＞ 23 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			&quot;夢だ&quot;　とあなたは認識する。<br>
+			高揚感がすっと冷える。<br>
+			地下では母の仔が出入口を守っている。<br>
+			見上げるほど大きな巨体と太い触腕は母を彷彿とさせる。<br>
+			マグナ・マターの玉座に繋がる門の前で様々な姿の同胞たちが踊り狂っている。<br>
+			ああ、満月が昇る。母が来るのだ。<br>
+			―――　そこで、目が覚めた。<br>
+			＜正気度＞0/1D2
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			&nbsp;<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 26 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あなたは夢を、夢と認識していた。<br>
+			だからこそだろう。あの夢の光景がどこか理解出来る。<br>
+			あれは工事現場の傍、ホームレスのたまり場になっている川原だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			目覚める<br>
+			ベッドに座ったまま、しばらく目をつむり、頭を抱えた。<br>
+			ため息だ。いいから早くこの曲をやめるんだ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ひどい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………はぁ」起き上がる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			しかたない…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			起き上がる。冷や汗で背中が冷たい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どうも。<br>
+			あの曲きいてると柁原がまったりとしだすだろ……　<br>
+			ベッドから起き上がる気力が奪われる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			まったりするの？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			豚汁たべるまったりさ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あれは記憶がないから・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			準備をして、出よう。太刀はやや刃こぼれを起こしているが、たいしたことはない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			関係ありませんな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			でもあの世界夢世界っぽいからな<br>
+			今日はここまでにしよう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はあい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			良い夢も見たね！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羊…………<br>
+			はああ〜〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			今回の敵がわかった<br>
+			というボーナスドリーム
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			……………<br>
+			ボーナス？？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ちゃんと若連れてってくれよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どう考えても羊だっただろうが〜〜〜〜〜〜<br>
+			はぁ〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんだかんだ2年目くらいぶり<br>
+			意外と会わなかったな山羊
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだなぁ〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			頑張ってくれ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			蒸し返される山羊<br>
+			はぁ〜〜〜〜〜<br>
+			がんばる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			黒水といえば山羊<br>
+			ということで改変からめていきますね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			改変………<br>
+			はい。<br>
+			黒水な
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			黒水を介入させます
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうするほうが面白いわな。<br>
+			KP的に。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんかやりやすいなと<br>
+			シナリオ読んで思った<br>
+			ヤクザ絡んでるし<br>
+			名前出てないし。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぶっ倒してくれ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			黒水が都合よく使われている。ぶっ潰そう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			因縁の相手だからな<br>
+			ゴキブリ並みの生命力よ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			勝手に因縁にしているなｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			スナッフビデオが悪い
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			せやな。<br>
+			スナッフが悪い。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			全てはあそこから始まる<br>
+			一応半分は過ぎてるが<br>
+			あとは駆け抜けるだけだ<br>
+			頑張ろう！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう…！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			今日もありがとな！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			駆け抜け……？満月は、翌日か。<br>
+			こちらこそありがとなぁ〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そうそう。明後日、が、今夜
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			0時が過ぎたら明後日。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			土曜日もよろしく。イエス！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			土曜日！駆け抜けよう！！！<br>
+			ありがと〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			シュラスコの秘密を配るううう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うん！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			というわけでおやすみ！いまから配ってくる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おやすみなさーい！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ふひー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ノノ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			フルメイクできなかった
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			オニーサン昨日は大丈夫だったか〜〜〜〜！！？？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			大丈夫ー！！！手術することにはなったけど！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うぉぉ手術、うまいこといくといいね。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そんな難しい手術じゃないみたい？だって。心筋梗塞だた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そか。よかった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			コロナ禍だから見舞いも厳禁。ぬぐー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			心筋梗塞……チェアポーズとか、腿を使ってパンピングするのを日常的にやってるとわりと予防できるんだけど、コロナでお外あまりできなくて運動量へったりしてたのかなぁ。<br>
+			お見舞いいけないの！？<br>
+			そかそか、電話とかはできるのかな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			めっっっちゃ減ってるね運動量！コロナ流行ってからずっとお外お出かけもしなくなっちゃって<br>
+			電話はできる！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ああ〜〜〜それ結構あるかもね。腿って血流のポンプにめっちゃ大事だから、日常的に動かしたり鍛えてるの大事で、予防になるからこれからちょっと意識するといいかも……？？？<br>
+			電話できた、よかった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			腿って座る寝る起きる食べるしかしてない生活だと鍛える余地なさそう・・・わたしも気を付けよう・・・<br>
+			幸い軽度の心筋梗塞で意識もいまははっきりしてて
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ね。私も運動量へってるけど、腿だけはたまにうごかさないとそれこそ心筋梗塞になりやすいっておもって、たまにチェアポーズなどしている。<br>
+			ああ〜〜〜よかった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ただカテーテル？だっけ？なんかそんな手術はしたほうがいいよ～って<br>
+			お医者さんにいわれたからすることになった！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほど……。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			チェアポーズって、椅子に座るポーズ？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			軽度ですんでよかった！！<br>
+			チェアポーズって、空気椅子みたいなポーズ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ほほー。わたしもやろう。<br>
+			オニーサンは運動を機械任せにしている
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			腿に効く。背骨そらしたら腰痛なるから気をつけるのと、膝をできるだけ後ろにひいて、かかとと膝の位置をできるだけ垂直にするの。膝を前にだしすぎると膝をいためる
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			足幅は？開いた方がいいのかしらん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			背骨まっすぐ。かかとの上に膝。　足幅は腰幅。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			腰幅ね。おっけおっけ。今日からやろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これをきっちりまもったら、痛くなくできるはず。どっか痛くなったら間違えているから、痛くなったら教えて。<br>
+			腿だけが痛い（つらい）が正解。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			腿以外がつらかったら間違い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうそう！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			勉強になる！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			足のつま先の位置も、膝の方向とそろえてまっすぐ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			短時間で出来る階下を気にしなくて良い運動はいつだって知りたい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			チェアポーズめっちゃ地味につらいｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地味につらい運動すきげへへ<br>
+			他にもあったら教えてもらおっっっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			心筋梗塞にとっても効くスクワットみたいなのがあるんだけど、それ今度あったときにお伝えする<br>
+			これを毎日やってたら心筋梗塞にならないよって言われているやつがある。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			！！！！！聞く！！！！！！<br>
+			やっぱり血流ってだいじなんねえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			予防のためだから、なってからではどうしようもないけど…今後のために！！<br>
+			腿の心臓への血流ポンプめっちゃ大事！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わたしも全然運動してないちゃんだから私のためにやろう<br>
+			今度会うときにでも～！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			私もめっっっっちゃ運動ぶそく。<br>
+			がんばろう。動こう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぽかちゃんの運動不足とオニーサンの運動不足はレベルが違うっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いやいや最近まじでやばいので、やらないとなって思ってる。通勤しているオニーサンのほうがうごいてるのでは。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わたしはぜいぜい、出勤してるからってくらいだよお<br>
+			週四で会社いってるからなコロナだというのに
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			出勤大事だよ！！！！運動には。<br>
+			コロナなのにっ………<br>
+			気をつけるのだよ………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しかたない決算期だからってあきらめてる<br>
+			決算期終わると半年は暇なんだよね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほどな。みんな忙しそうだもんな。<br>
+			そこまでがんばろ…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			がんばる・・・がんばる・・・センセイ方を呪いながら<br>
+			駆け込んでくるんじゃねえ～～～～～
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗｗｗ<br>
+			がんばってくれ……だいがくのせんせいたち。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			大半は良い先生だから、良い先生に癒されてる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			よかった。いい先生もいるんだな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いい先生いないとやってらんないねやっぱりこの仕事<br>
+			さて。そろそろのんびり再開しよう<br>
+			明日アメ横いくからなんかこれ買っといてってのあったらオニーサンにあとでメモください
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はっ！！<br>
+			なにかお願いしたいものがあったきがします！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			気がします！！！明日の朝までに思い出して！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			思い出したら連絡する！！<br>
+			がんばる！！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんだったら帰りに渡しに立ち寄ってもいいし<br>
+			渡したらすぐかえるやつ（多分冷凍ものもってるから）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わーーい。大崎で受け取ればいいんだな！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うむ！なんなら大崎駅に受け取り迎えにきてくれてもいい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うん大崎駅にいく！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おっけーーー！アメ横すっかりはまってる！！！<br>
+			お散歩にちょうどよき
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			明日卓やってるんだけど、加賀さんとタイマンなので、大崎駅いくくらいの休憩時間はもらえる！！<br>
+			アメ横またいきたい！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おっよかった！じゃあ散歩休憩みたいな気持ちで！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わーーーい思い出したら連絡をする。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なのでがんばっておもいだしてくれ・・・！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			準備をすることが出来るし、持ち歩くことも出来る。<br>
+			さて。まずはどこに行こう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若様お迎えしたげて、って言われてた記憶があるんで…………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			お願いします。<br>
+			お役に立てるKPCかはわかりませんが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			迎え行く……<br>
+			（お役にたてるとは思いますとPLは思う。）
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			日本刀と薙刀を見比べて日本刀を選んだ。拳銃も持って行く。<br>
+			無言で車の助手席に乗り込む。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃だけじゃ糞だって気づいたんだな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			後悔したからな昨日。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………さてと、……で、今日はどこから行くよ。」<br>
+			事務所じゃねぇんだろって、当たり前のように。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			すこし顔色が悪い。煙草を咥えて、<br>
+			CCB&lt;=85 【POW * 5】 (1D100&lt;=85) ＞ 30 ＞ 成功<br>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 98 ＞ 致命的失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			………<br>
+			「………………どこだろうな。」<br>
+			思い出せねえ…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのPOW何だ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			柁原も夢でやってたやつだな。夢だとは気づけたってやつだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ああ。それか。<br>
+			は？<br>
+			若も夢の魔術つかったってこと？？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			いや。そっちは使わねえな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			普通の夢をみたのか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			だからただ悪夢の内容を、ちゃんと記憶してるだけだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふぅん。魔術つかわなくてもある程度夢はみるんだな。<br>
+			「ま、そんじゃあ工場付近の川原までいくか。」<br>
+			「また情報屋が何か仕入れてるかもしれねぇしな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			柁原が見てる一部を見てない、とは、思った方が良いな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほどな。<br>
+			黒羊とかかなぁ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「川原。………ああ、そういや川を見たな。あの工事現場の近くか。」<br>
+			「車出せ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………、見たのかよ。」煙草を咥えて、車を出した。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「手前もどうせ見ただろ。」　煙を吐く
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」無言を返す。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車は高速を走る。高速を選ぶだろうきっと。<br>
+			大体30分程度で、工事現場近くの川原に辿り着ける。<br>
+			ホームレスの家があちこちに点在している。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ホームレスの家＝ダンボールってことか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			その通り。段ボールハウス。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			駐車して、ブラブラと河川敷を歩く。例の情報屋とかもいるかな。何か知ってそうなやつとか。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			柁原と市ヶ谷の姿を見付けると、脂下がった顔を引っ提げて近づいてくる。例の情報屋だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「よぉ。新しい情報は入ってないかい？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「よく会うな、あんたら。ここが気に入ったのか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ああ。昨日知人がこっち方面へ飛んでったのを見たからな。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			夢の記憶を頼りに調べると東京Sツリーのすぐそばに川の橋であり、事故のあった工事現場のすぐ近くだということが分かる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			飛んでいったとしか言いようがない。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			夢の中で異形となった自分たちが入ったと思しき入口が対岸にあるのが見つかる。<br>
+			しかし、周囲を建物で囲われており、陸上からはアクセスができない。<br>
+			「知人が飛んで？あんたの友達は鴉かい？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……あぁ、そうだ。」入り口をみて、またホームレスへ視線を戻した。<br>
+			「鴉？」<br>
+			「いや。なんだあれは。」<br>
+			「昨日何かが飛んでこなかったか？」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「飛ぶといえば鴉に決まってる。ここらは特に多くてな。」<br>
+			ゴミが多いからかね、と、首を捻っている。<br>
+			「あれ。ってのは？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうか。鴉だか何だか分からねぇ何かだ。」<br>
+			「鴉ってのは脱皮しないよなぁ」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「……………脱皮？脱皮といやあ蛇だろう。」<br>
+			不思議そうにしてる。どうやた見ていないようだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ま、そうだよな。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「それで。やっこさん、向こうに気になるものでも？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あぁ。あっこに穴…？入り口があるだろ。」川の先を指差す。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			向こう岸をホームレスを見る。ははあん。笑みを深めた。<br>
+			「そうだねえ。あそこは………おっと、この先は有料だ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あの入り口は何なのか、知ってるのか？……フン。」<br>
+			財布から諭吉を数枚渡す。<br>
+			1d10 (1D10) ＞ 10<br>
+			10枚だ。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			多いな<br>
+			「うひょう！」　飛びつく　「金払いの良い兄さん方だ。」<br>
+			「あっこにはねえ。川からしか入り口のない地下道があるのさ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？地下道？どこへ続いてるんだ。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「知らんよ。入ったことはない。あんたらが入りたいと言うなら、船を出してやろう。」<br>
+			「そのくらいの金は受け取ったからね。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「へぇ、船は持ってるのか。丁度いい。連れてってくれよ。」<br>
+			ああ、ちなみに今工場の方がどうなってるかは見えるのか？
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			工場。営業してる様子はないね。煙が出てない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まだ野次馬もいる？
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			「俺の持ちモンではないが……おおい、北さん！」<br>
+			別のホームレスを呼ぶ。どうやら船持ちらしい。<br>
+			野次馬はもういないね。<br>
+			「北さん、この人ら船に乗りたいんだって。動かしてやってくんないか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			多分このまま地下に入る流れでいいんだろうけども、工場に持っていった謎のブツを探さなくていいのかなぁとも思っている。<br>
+			とはいえ、パスワード分からないんだがな。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			北さんと呼ばれた、仏頂面のホームレスは無言で頷く。<br>
+			柁原賢い。しかし相変わらず封鎖されてるので正面から入るのは難しい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なぁ、あの工場って裏口やらで侵入することはできるのか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			船……
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ホームレスなら知っていそうだ。<br>
+			船、運転できるな。俺ら。ちょっとくらいなら。
+		</p>
+		<p class="player p5">
+			<b>オーナー</b>
+			「裏口？さてねえ、たまにおかしな奴らが出入りしてるようだが、」<br>
+			「裏口みてえなもんは知らないね。」<br>
+			ないらしい。<br>
+			（普通ありそうだけど）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうか。」無いというのなら、無いんだろう。<br>
+			じゃー今は船に乗るしかなさそうだな。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			ないというからにはないのだ。ところで俺はホームレスだ。<br>
+			北さんが、漕ぐタイプの船を川原に寄せて待っている。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			北さんと呼ばれた男に近づいていこう。<br>
+			「柁原だ。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			乗りな。って、顎をくいっとする。<br>
+			名乗りには、頷くだけだ。名乗り返さない。北さんです。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			名乗って、船に乗り込む。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「邪魔するぜ。」　乗り込む。
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			ぎい、ぎい、船を漕ぐ。<br>
+			対岸まで特に波があるわけでもなく、たどり着くことが出来る。<br>
+			「………帰りは電話をかけてくれ。」<br>
+			皺がれた低い声で、電話番号の書かれた紙を柁原に渡す。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			受け取る。「おう。あんがとよ。」
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			頷く。二人を下ろせば、ぎいぎい、船は帰って行った。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			入り口が目の前にあるのかね。扉開いてみよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			扉のない地下の入口は温い闇で満たされていた。<br>
+			あんぐりと口を開けている。《目星》が振れる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 75 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ちかちかと、闇の奥で、鱗が光っているのが見えた。<br>
+			また、使われていない地下道のため、中には光源が無い。<br>
+			光源になるようなものがないと侵入が難しそうだ。携帯のライトでも良いだろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			スマホつけるぜ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ぱっと光る。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			日本刀を手に、柁原の後ろに立つ。ついていくつもりだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			奥へと進もう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			明かりを頼りに、進む。<br>
+			鱗の光がちらついた気もするが、入って早々に何かにぶつかることもない。地下道は直線ではなく、ゆるくカーブしながら坂になっていたり、数段の段差があったりと、歩くには苦労する。<br>
+			頼りなげな手元のあかりでは方向感覚が分からなくなる。<br>
+			―――何分歩いただろうか。<br>
+			突然、コンクリートの一角が現れ、よくあるそっけない鉄の扉に行き当たった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			糞若と視線合わせた後、扉に手をかける。<br>
+			開けるか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			鍵はかかっていないようだ。開く。<br>
+			扉を開けるとそこは、天井が見えないほど縦に長い円形の空間だ。<br>
+			中央には上から吊るされた灰色の円筒が口を開けており、天井からの光が地下空間に降り注いでいた。<br>
+			その光の真下に直径１メートル程度の円形の台座があり、マンホールのふたのような巨大な凸レンズがはめ込まれていた。<br>
+			聞き耳をどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 11 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76 【聞き耳】 (1D100&lt;=76) ＞ 45 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			二人は、墓場を開いたときのような強烈な臭気に気付く。<br>
+			光が差す台座の奥の暗がりに、なにやらのたうつロープのようなものが見える。<br>
+			カツ、カツ、<br>
+			コンクリートを蹄叩く音がし、シューシュー、ぼたぼた、と緑色の液体がこぼれ、床に染みを作る。それは膨らんだ胴体を3本の蹄のある足で支え、上部は無数に枝分かれした黒い触腕が蠢いていた。例えるなら、陸上を足で動き回る巨大な黒いイソギンチャクのように思えた。<br>
+			――――　見たことがあるだろう。どこかで。<br>
+			＜正気度＞　1D3/1D10
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 36 ＞ 成功<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 80 ＞ 失敗<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 23 ＞ 成功<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 32 ＞ 成功<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 59 ＞ 成功<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 8 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76 【SAN値チェック】 (1D100&lt;=76) ＞ 1 ＞ 決定的成功/スペシャル
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 16 ＞ 成功<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 88 ＞ 失敗<br>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 34 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=62 【SAN値チェック】 (1D100&lt;=62) ＞ 30 ＞ 成功<br>
+			わらう<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 62 → 61
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			クリティカルだから最小値…
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 76 → 75
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あいつか。」<br>
+			動揺も少ない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ずるり、ずるり、レンズの傍に黒い子山羊はへつらう。<br>
+			特に攻撃する意志は見受けられない。いまの段階では。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			難しい顔をして、レンズと、柁原を見比べる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………ぁ”〜〜……」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「放っておけるといえば、放っておけるが…」<br>
+			「あのレンズ。どう思う。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			面倒くさぇ顔で、周囲をもう一度見渡した。<br>
+			「どう……　儀式するつもりにしか見えねぇが」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			&quot;祭壇&quot;に見えるだろうな。あなたには。<br>
+			それはどこか、以前警備会社で見たものを彷彿とさせた。<br>
+			あの時はレンズはなかったが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「なんだっけか、満月の夜になるとヤベェって話しだよな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			真上を見上げる。<br>
+			「満月の光を浴びるとどうこう、って寸法かねい。」<br>
+			「ご丁寧に穴が空いてるしよ。」<br>
+			「しっかし。行き止まりか。連中の姿もみえねえな。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「これ、壊しちまってもいいか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			足立改めたちがわんさかいると思っていた様子で、周囲を窺う。<br>
+			「あ゛？ああ……」<br>
+			何か考えている様子で、腕を組む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			二人とも《アイデア》どうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 82 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 31 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			文献で読んだ「ムーン・レンズ」を思い出す。<br>
+			月光の力によって恐ろしくも慈悲深いマグナ・マター（太母）とつながるようになっている。太母、目の前の見覚えのある異形。<br>
+			マグナ・マターとは何を指し示すか。思い当っても良い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			良い……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			放っておいたらマグナ・マターは目を覚ますだろう。<br>
+			今夜にでも。約束の日に。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「多分だがよぅ、今回もこれぁ黒水の奴らの仕業じゃねぇかと思うんだが」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			眉間に皺を寄せる。思っても口にしなかったのだろう反応だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちなみに、旧神の星型の結界ってあるのか？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			見当たらねえな。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふぅん<br>
+			「………壊すしかねぇな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「だとしたら、壊すっきゃねえねい。」<br>
+			「あいつらマザコンか？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「だろうよ」<br>
+			レンズ近づいていって、ぶっ壊す。出来るか？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「余程母が恋しいらしいなア。」<br>
+			日本刀の鞘を包んでいた袋を剥ぎ、放り投げる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			破壊を目論むと、黒い子山羊は襲い掛かって来る。<br>
+			処理としては戦闘の扱いとなる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			立ち絵きもかわいいな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かわいいこやぎちゃん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			柁原＞子山羊＞市ヶ谷の順番だ。<br>
+			攻撃対象にムーン・レンズを選択することは出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。ムーンレンズ行くぜ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうぞ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羊は1体か？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			一体だ。ただ、警備会社で見た時より大きい。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			んーーーーじゃあディレイして様子見をしたい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あのときより強いかもしれない――――と、気付いて良い。<br>
+			様子見。了解しました。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			2d5 攻撃内容選択 (2D5) ＞ 10[5,5] ＞ 10<br>
+			5d2 逆だな。こっちだ。 (5D2) ＞ 8[1,2,2,1,2] ＞ 8<br>
+			にゅるりと、触手を広げ。突進する。<br>
+			黒い子山羊は1Rに5回行動します。自ターンで一気に処理します。<br>
+			5d2 攻撃対象（1：柁原　2：市ヶ谷） (5D2) ＞ 8[2,1,1,2,2] ＞ 8
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			5回行動………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			め。めんどくせえ。いや厳密にやろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			あ。2番目行動は1R一回か。では踏みつけを柁原に。<br>
+			CCB&lt;=40 【踏みつけ】＞柁原 (1D100&lt;=40) ＞ 39 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 81 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			どすん！柁原のいた場所を踏みつける。が、対象はいない。<br>
+			では二人に二回ずつ。触手攻撃。<br>
+			CCB&lt;=50 【触手】 (1D100&lt;=50) ＞ 29 ＞ 成功<br>
+			CCB&lt;=50 【触手】 (1D100&lt;=50) ＞ 87 ＞ 失敗<br>
+			CCB&lt;=50 【触手】 (1D100&lt;=50) ＞ 80 ＞ 失敗<br>
+			CCB&lt;=50 【触手】 (1D100&lt;=50) ＞ 3 ＞ 決定的成功/スペシャル<br>
+			出涸らし、若に一回ずつ成功、若にはクリティカル<br>
+			ダメージ二倍にしてやるか。やさしいから。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】 (1D100&lt;=58) ＞ 2 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんやねｎ<br>
+			「のろま。」　くらうかよ。避ける。
+		</p>
+	</div>
+
+	<div class="tab t4">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】 (1D100&lt;=58) ＞ 67 ＞ 失敗<br>
+			やめろ成長するｎa<br>
+			1d10 (1D10) ＞ 2<br>
+			ああああいやあああああああああああああ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぴったり60かぁ〜〜〜〜〜〜
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			下げてえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そろそろ、技能吸収するか
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			60代は解釈違いですね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			市ヶ谷を捕らえることは出来なかったが、柁原はにゅるりと。捕まえる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若の処理をみてから、俺は処理をする。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			これは受け流し出来ません。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			は？
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			爪とかの攻撃ではないから受け流し出来ねえとおもってるが<br>
+			あ、でも、こぶしならいけるか<br>
+			いや。無理だな。無理です。何を軽減するというのか。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			はあはあはあはあ<br>
+			祈る。祈る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			触手って受け流せないの？？<br>
+			手だし、素手扱いじゃなく？
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			STR吸収攻撃だから<br>
+			受け流しはちょっと違うかなあと。ダメージなら出来るとおもうけど
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			STR吸収！？
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			STR吸収（こくり）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			STR吸収されるの……
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			はい………その筋肉、いただきますね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			触手が柁原に巻き付き、吸いつく。<br>
+			手足の力が吸い取られているように感じる。いや、感じる、ではない。何か、吸い取られている。確実に。<br>
+			1d5 STR一時的喪失 (1D5) ＞ 4
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			一時的か………よかった。永久かと思った………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			もしこの処理でダメージボーナスを失う場合は、ダメボが一時的に消えます
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まだダメボある
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			（ほんとは永久だったってかおをしてる）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			まじかよ。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			（改変した）<br>
+			なんだったら1d10+5 STR<br>
+			永久喪失だからな。鬼。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			5回攻撃とかで受け流し不可だったら、無理では？？？？<br>
+			攻撃あたるか吸われるかの二択にしからなんでは？
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			踏みつけは出来るとおもうけど、STR攻撃の受け流し処理よくわからんなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あ、いや。無理っていうのは<br>
+			だいたいこのシナリオした人みんな吸われるかダメージいくでは？って。5回攻撃でしょ？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うんうん。いくとおもう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			えげつないなｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やさきぱだったら1R寝てたってことにしていいよと書いてあって<br>
+			わたしはやさきぱではないので起こす<br>
+			ちょっとダッシュトイレ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若の回避クリティカル反撃はある？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はい！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おっとそうだった。戻ったらやる！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ところで吸い取られるえっちなロールはねえのか？<br>
+			ただいま
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おかえる！<br>
+			えっちろーる？？？？？？？？？？？？？？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			STRを吸われるロールをよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なあ？？？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			つつく
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			トイレに行きながら、ご褒美は？って気づいた
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何のご褒美だ……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			オニーサンにたいしての…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………っ、クソが。おい糞若。」<br>
+			触手から逃れようと身体を捩らせながら、繭をひそめた。<br>
+			「この野郎、何かを体内から吸い取ってやがる気がするぜ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			避けながら、抜刀の構えを見せ。<br>
+			柁原に視線を向ける。　「……………」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「体力的なもんが奪われていく感じだ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=70 【居合】 (1D100&lt;=70) ＞ 78 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若、そういえば触手プレイ経験済だったな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ッ、糞が、」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			思い出したってことにすんのか？いやだぞ<br>
+			やだやだ<br>
+			はい。<br>
+			いやですね。わかりました。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だだっこ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ムーンレンズに向かおうとした刀が反射的に、柁原を包む触手を向いた所為で。結果的に手付きがブレる。<br>
+			今のは反撃なので、ここから攻撃。抜刀は出来たものとして。<br>
+			「抜け出せるかよ。」
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			ずるん。ちゅるちゅる。美味しかった。<br>
+			ちゃんと解放してくれます。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………おう、ぁ”あ”ッ　糞、気持ちわりぃ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】＞ムーン・レンズ (1D100&lt;=81) ＞ 84 ＞ 失敗<br>
+			動揺　を　するな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=98 【居合】 (1D100&lt;=98) ＞ 73 ＞ 成功<br>
+			ムーンレンズへだ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			レンズは回避しない。即ダメージどうぞ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 8[1,7]+4[4] ＞ 12
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			一撃だ！がしゃん！と、派手な音をたててレンズが割れる。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			ずる、ずるずるずる、ずる、<br>
+			嘆くようにその場で触手が暴れる。全員、回避どうぞ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=60 【回避】 (1D100&lt;=60) ＞ 33 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 55 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			無作為に暴れる触手が二人に届くことはなかった。<br>
+			何か―――黒いぽっかりとした穴が、<br>
+			ずるりと、吸い寄せられて還る。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			その場に静寂が戻る。<br>
+			割れたレンズ、壊れた祭壇、陰謀を阻止出来たのだろう。<br>
+			何か持ち帰りたいものがあれば持ち帰ることが出来る。<br>
+			アーティファクトとして使えるものはないが。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「おい。大丈夫か。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ここには、他に何がある？<br>
+			「ぁ”？　あぁ大丈夫だ」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			レンズの欠片と、ロック式の鞄がある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			レンズの破片は、ただのレンズの破片でしかねぇのかな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			壊れたので。いまはただの凹凸レンズの破片だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえず、ロック式の鞄持って帰るか……　<br>
+			工場侵入しなくても手に入った…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			レンズの前にしゃがみこんで、一個拾う。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			工場潜入、想定されてないようなんだよな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほどな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			表裏ひっくり返して、ポケットにいれた。<br>
+			「埋めるか。此処。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう。埋めちまおうぜ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ンな便利な場所、再利用されねえとも限らねえしよ。」<br>
+			頷く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「レンズなんて持って帰る意味あんのか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「わからねえが。あいつらが利用したもんなら調べる価値もあんだろ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”〜……そうかよ。なら俺も1個持ってかえるかね。調べられそうな奴に渡してみよう。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			欠片はいっぱいある。もちろん持ち帰ることが出来る。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			今後の為に1つ、ハンカチに包んでポケットにいれた。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「調べたら捨てろよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ったりめぇだ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ケケケ。」<br>
+			刀をしまって、背負う。あとは帰るだけだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			帰るぜ。<br>
+			北さんに電話をいれよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			北さん。「……もうお帰りか。」と、応対して船を寄せてくれる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう。船を頼む」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ギイギイ。船漕ぐ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			船上って禁煙なんだろうか。気にせず吸う。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			気にしねぇでいいんじゃね？ 吸うわ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地下道が離れていく。二人はアイデアをどうぞ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 78 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 32 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			では柁原だけ、その野生の勘で気付きます。<br>
+			ぐるぐる回って方向感覚を失っていたが。<br>
+			あの地下道の終着点は、Sタワーの真下であったことを。<br>
+			儀式が、電波塔の電波に乗り、市民の夢に介入していたであろう事実に気付く。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			船上からタワーを見上げて、眉をしかめる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「どうしたよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「タワーの真下だ。」<br>
+			「意図して作ったとしか思えねぇな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あ゛？」<br>
+			「………」<br>
+			「糞だな。」<br>
+			「よくやるねい。やっこさんらも。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「マザコン共が…」<br>
+			「黒水の奴らも懲りねぇな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「表立って動いちゃアばれると考えてる分、成長してんじゃねえの。」<br>
+			「悪い方によう。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…‥‥フン」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「マザコンにゃあろくな奴がいねえ。」<br>
+			「ま。黒水の連中一匹捕まえられもしなかったのが心残りだわな。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「あぁ、足立はどこいったよ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「さあねい。」　目を細めて<br>
+			「………足立以外も。な。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下道に死体はなかったんだよなぁ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なかったな。ひとつもなかった。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			この後まだどっかいけんの？<br>
+			今って何時頃だろうか。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どれだけ探しても、足立たちが見付かることはありません。<br>
+			なぜならシナリオクリアだからだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			糞が……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いまは夕方といったところですね。<br>
+			ははっ<br>
+			阻止はしたが、解決は出来ない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			解決できてねぇ。<br>
+			「地下鉄の穴は、結局どこ繋がってんだろうな。」<br>
+			本当にクリアしてんのか？？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なるほど。それを考えるなら、アイデアどうぞ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 60 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あの地下鉄の穴も、地理的にはSタワー近くだ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下道に続いてるでいいのかね。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そのあたりでいまも息を潜めているかもしれない。地下道とはちなみに繋がってない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地下道、はしごもって行きてぇな…<br>
+			で、その前に鞄の中も確認してぇ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			バレるだろうがな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			車戻ったら開けてえな。鞄。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			柁原が信じてくれねえけどほんとにシナリオクリアなんだわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ひとまず、北さんにもチップ払って、車に戻って鞄をあけよう。<br>
+			鍵かかってるのかね
+		</p>
+		<p class="player p9">
+			<b>ホームレス</b>
+			北さん。ほんのり嬉しそうにチップ受け取った。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原まだヤれるって思ってるのわらうから
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			相変わらず鍵がかかってる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=10 【鍵開け】 (1D100&lt;=10) ＞ 92 ＞ 失敗<br>
+			ぶっ壊そう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			徹底的に潰したいのわかるよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			拳銃で。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どうぞ。ダメージまで振って良い。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【拳銃】 (1D100&lt;=90) ＞ 89 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あぶな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1D10 【拳銃ダメージ】 (1D10) ＞ 10
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			銃声が空に響き渡る。本気かよ。<br>
+			鍵一発で壊せる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			開こう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			中身は、パックがぎゅうぎゅうに詰まっている。その色には見覚えがあるだろう。全部、血だ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………………」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			舌打ち<br>
+			「病院からでも盗んだのかねい。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「かもな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「これでなんかやらかしたんだろうよ。」<br>
+			持ち帰っても仕方ねえな。腐るし。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「生贄っつって、まるごと生きた人間ごと持って来ねぇ分、頭が働いてんな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「生贄代わりってことかい。」<br>
+			「狡賢くなりやがって。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「知らんがな。」<br>
+			「………どうするよ。」Sタワーは今日も休みか？<br>
+			まぁ休みだろうな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「儀式について俺たちが知っても仕方ねえよ。」<br>
+			まだ休みだが、行くことはできる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			Sタワーすげー意味深なのに、使わないとかある？？？？？<br>
+			行こうぜ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			あるんだなこれが…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			絶対黒水の奴らがいて、抗争できるって。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			Sタワーまで車を寄せることが出来る。<br>
+			血液パックはどうするんだい？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とりあえずトランクに積んでおいて、後々捨てる。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ではトランクに積まれた。どすん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			海に流すにも今は人目につくからな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			違うもん寄ってきそうだしな。血。<br>
+			休業中のSタワーを見上げる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			中に入れそうか？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			人通りは少なからずある。難しいだろうが…<br>
+			入らないと柁原が満足しなそうだな。いいよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗｗｗｗｗｗ<br>
+			裏口から侵入しよう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			裏口。当然鍵がかかっている。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=1 【鍵開け】 (1D100&lt;=1) ＞ 75 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=10 【鍵開け】 (1D100&lt;=10) ＞ 9 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ちょっと触ってすぐやめた。<br>
+			おい<br>
+			おいｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			本気
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			本気やん
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			柁原の本気の指さばきで、開錠できる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何食わぬ顔で、侵入する。<br>
+			信者やら黒水のやつがいたらぶっ潰すつもりで。<br>
+			いいから諦めろ柁原。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			柁原がかわいいから、ここから即興で<br>
+			黒水を出してやろうかな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			わらうわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			何食わぬ顔で後に続く。<br>
+			EVは動いていない。階段であがることは出来そうだ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			階段でタワーを登っていく。<br>
+			タワーを階段でとか本気かよ‥‥‥
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			本気だ。体力ならある。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			絶対地下にいくためのエレベーターとかあるって思ってる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ケケケ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			最上階に近付くと、なにやらひとの気配がする。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………」覗き込む。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			黒服の男たちが数人、たむろしてる。<br>
+			落ちる夕陽を眺めてにやにやしているね。<br>
+			儀式の現場が荒らされていることには気付いてないのだろう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もう、儀式の邪魔はしたのに、それだけじゃ物足りない男。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かわいいな…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			太刀片手に、野郎共に近づいていく。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			CCB&lt;=40 【目星】 (1D100&lt;=40) ＞ 72 ＞ 失敗<br>
+			気付かない。不意打ち出来ます。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 66 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			そのままダメージどうぞ！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			背後から斬りかかる。それは音も無く。<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 10[7,3]+3[3] ＞ 13
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			一人、一撃で背後から切り伏せる。<br>
+			血飛沫が散ったところで、他の黒服が異常事態に気付いたようだ。<br>
+			「誰だ！？」「どこから入った！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			何人にしようかな<br>
+			二人だからな～でも少ないのもおかしい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「よぅ。お盛んだな。」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「どこに首突っ込んでんのかわかってんのか手前！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「テメェらこそ、誰に手ぇ出してんのか分かってんのか？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			平然のシナリオつづけていってるのわらうから。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			「は？」<br>
+			「おいこいつらを早く締め出せ。」<br>
+			「どっちにせよ今日までの命だ。」　げらげら
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			クリアしたっつってんだろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			終わってねぇよ<br>
+			終わってるが？？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ははははは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「崇拝だの儀式だの、ヤるなら俺らの手ぇ届かねぇところでしてろ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			なんか良い戦闘曲ないですかぽかさん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			お。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			黒水組との抗争に相応しいやつ。<br>
+			いま探してんだが良いのがない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			「さっきからゴチャゴチャ五月蠅エなあ！？」<br>
+			「この不信論者め！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			治安悪そうな奴
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			「太母の前では全てが平伏すんだよ馬鹿め。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			ありがとう！！！！<br>
+			対神話生物っぽいのならあるんだけど<br>
+			治安悪そうな曲って難しい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「…………コレがか？」 叩き割った粉々のレンズの破片を取り出す。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「……………！！！？？？」<br>
+			「て、手前、ナニしたのかわかって、」<br>
+			「いやはったりに決まってんだろ。あそこは誰にもバレルわきゃねえんだ。」<br>
+			「そうだそうだ。」<br>
+			殺せ！と、黒服どもが拳銃を構える。戦闘です。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			反応がかわいいな……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しねー！しねー！っころすぞおらー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ニンマリして、嗤った。「おう。そう来なくちゃなぁ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			めっちゃいるやん。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			五人くらいで満足いただけますでしょうか柁原さん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			十分だ…………（自信のないPLと余裕ぶってる柁原との差
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わらう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			出目がなぁ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p14">
+			<b>黒水組員</b>
+			「二人で来るとは余程死にてえみてえだなあ！？」<br>
+			DEX負けてるので。そちらさんから。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 28 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			CCB&lt;=40 【回避】 (1D100&lt;=40) ＞ 62 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 2[1,1]+2[2] ＞ 4<br>
+			優しい。
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			切り伏せるには至らない。<br>
+			「ッてえ！！！手前らどこのもんだ！」<br>
+			さすがに一般市民とはおもわない。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=70 【居合】 (1D100&lt;=70) ＞ 28 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………なんだ。テメェらそれも知らずに手ぇ出してきやがったか？」<br>
+			「雑魚だな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			1d8+1d4 日本刀ダメージ (1D8+1D4) ＞ 1[1]+3[3] ＞ 4
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			ぎゃう！連続で斬りかかられた。ショックロール<br>
+			1d100&lt;=50 (1D100&lt;=50) ＞ 68 ＞ 失敗<br>
+			ばたんきゅう…<br>
+			「やっちゃん！！！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ヤッチャン
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			適当に。<br>
+			「それも知らずに？？？？？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			チンピラ感があってかわいい。
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			「と、とにかく、袋叩きだ！死ね！」<br>
+			2d4 対象 (2D4) ＞ 7[4,3] ＞ 7<br>
+			4d2 こっちだわ (4D2) ＞ 5[1,2,1,1] ＞ 5<br>
+			柁原狙いすぎ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p14">
+			<b>黒水組員</b>
+			連続ふりってどうやるんだっけ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			xだよ<br>
+			x2 CCB&lt;=90  #1<br>
+			(1D100&lt;=90) ＞ 20 ＞ 成功<br>
+			<br>
+			#2<br>
+			(1D100&lt;=90) ＞ 60 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>黒水組員</b>
+			x3 CCB&lt;=40 【拳銃】 #1<br>
+			(1D100&lt;=40) ＞ 95 ＞ 失敗<br>
+			<br>
+			#2<br>
+			(1D100&lt;=40) ＞ 52 ＞ 失敗<br>
+			<br>
+			#3<br>
+			(1D100&lt;=40) ＞ 78 ＞ 失敗<br>
+			こうか。うわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p14">
+			<b>黒水組員</b>
+			x3 CCB&lt;=40 【拳銃】＞柁原 #1<br>
+			(1D100&lt;=40) ＞ 86 ＞ 失敗<br>
+			<br>
+			#2<br>
+			(1D100&lt;=40) ＞ 25 ＞ 成功<br>
+			<br>
+			#3<br>
+			(1D100&lt;=40) ＞ 9 ＞ 成功<br>
+			わらう。<br>
+			CCB&lt;=40 【拳銃】＞市ヶ谷 (1D100&lt;=40) ＞ 68 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 39 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			………<br>
+			CCB&lt;=55 庇う (1D100&lt;=55) ＞ 81 ＞ 失敗<br>
+			チッ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やるんじゃねぇよ…
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			1d8+1d8 拳銃ダメージ二人分 (1D8+1D8) ＞ 1[1]+4[4] ＞ 5
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 12 → 7
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ふたりぶん？？
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			三人で、一人回避出来たから、二人分一気ぶりだな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			(1D100&lt;=40) ＞ 86 ＞ 失敗<br>
+			失敗しても青色になる。
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			あ、ほんとだ！！！<br>
+			失敗してんじゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なので1人分。
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			すいません最初だけ適用で。1ダメージです。
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 7 → 11
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			雑魚じゃん。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			掠めただけだった。
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			「ほ、ほら、チャカだぞびびったろう。」<br>
+			「今更泣いて詫びても遅いがなあ！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			かわいい（PLの声<br>
+			「………？」何を言っているのか分からない顔をする柁原
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			びびれやくそが！ってかお
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			斬りかかっていく。<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 47 ＞ 成功
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			CCB&lt;=40 【回避】 (1D100&lt;=40) ＞ 63 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 13[6,7]+2[2] ＞ 15
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			おいおいおいおい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はぁ………　
+		</p>
+		<p class="player p15">
+			<b>黒水組員(1)</b>
+			フラストレーションか？溜まってんのか？<br>
+			茶化していた組員が、そのまま真っ二つに割れる。<br>
+			笑った顔のまま。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			溜まったのかもしれない
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 45 ＞ 成功
+		</p>
+		<p class="player p16">
+			<b>黒水組員(2)</b>
+			CCB&lt;=40 【回避】 (1D100&lt;=40) ＞ 52 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 73 ＞ 成功<br>
+			違う<br>
+			1d8+1d4 日本刀ダメージ (1D8+1D4) ＞ 8[8]+1[1] ＞ 9
+		</p>
+		<p class="player p16">
+			<b>黒水組員(2)</b>
+			1d100&lt;=50 ショックロール (1D100&lt;=50) ＞ 30 ＞ 成功<br>
+			いや、自動気絶のダメージだ。きゅう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			きゅう…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ぎりぎり殺さない。<br>
+			「一人くらい一緒に帰るか？あ？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「拷問しがいの有る奴はいるか？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「どいつもこいつも半端にしか見えねえなア。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「締らねぇな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「殺して良いぜ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ジジイでもいりゃあ話は別だったんだがよう。」
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			奥歯を鳴らしながら銃を構える。<br>
+			2d2 対象 (2D2) ＞ 2[1,1] ＞ 2
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「所詮は乳くせぇマザコン共だな」
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			どうして二人とも柁原を狙うのか。<br>
+			x2 CCB&lt;=40 【拳銃】 #1<br>
+			(1D100&lt;=40) ＞ 32 ＞ 成功<br>
+			<br>
+			#2<br>
+			(1D100&lt;=40) ＞ 36 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			顔が怖いからか…？<br>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 54 ＞ 成功
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			1d8 拳銃ダメージ (1D8) ＞ 2
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 11 → 9
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			「しッッッ死ね死ね死ね、あいつが死ねばあのひょっとこなんざすぐ殺せる！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			弾が掠めるくれぇじゃ顔色ひとつ変えずに、迫る
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			「ひいいいい！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ひょっとこ………
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			ひょっとこ。ひょろおとこ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ひょろおとこ…。
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			お前に比べたらひょろちいせえよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 60 ＞ 成功
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			CCB&lt;=40 【回避】 (1D100&lt;=40) ＞ 19 ＞ 成功<br>
+			ひいひいひい　死の危機
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「糞若、殺してやれ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ひょっとこ。ねえ。」<br>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 41 ＞ 成功<br>
+			1d8+1d4 日本刀ダメージ (1D8+1D4) ＞ 1[1]+2[2] ＞ 3<br>
+			「ふうん………」<br>
+			薄皮をずばっと剥いだ程度だ。
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			やっぱあいつはあの顔恐いヤツよりよわい！<br>
+			2d2 対象 (2D2) ＞ 3[1,2] ＞ 3<br>
+			CCB&lt;=40 【拳銃】＞柁原 (1D100&lt;=40) ＞ 13 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 94 ＞ 成功
+		</p>
+		<p class="player p18">
+			<b>黒水組員(4)</b>
+			CCB&lt;=40 【拳銃】＞市ヶ谷 (1D100&lt;=40) ＞ 40 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=60 【回避】 (1D100&lt;=60) ＞ 13 ＞ 成功
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 73 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「当たるかよ。」
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			CCB&lt;=40 【回避】 (1D100&lt;=40) ＞ 68 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 8[7,1]+2[2] ＞ 10
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			どうして一撃で殺すんですかあー！？！？！？！？！？！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			顔が怖いからだな
+		</p>
+		<p class="player p17">
+			<b>黒水組員(3)</b>
+			顔が怖いひとは中身もこわいんだな。<br>
+			怯えながら、怯えたまんま、切り伏せられた。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 94 ＞ 失敗<br>
+			「もうあと一人かよ………」<br>
+			肩を日本刀でトントンする。<br>
+			チャンスをやろう。<br>
+			（失敗してませんがって面で）
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			格好良く失敗した…
+		</p>
+		<p class="player p18">
+			<b>黒水組員(4)</b>
+			1d2 対象 (1D2) ＞ 2<br>
+			CCB&lt;=40 【拳銃】＞チャンスをくれたやつ (1D100&lt;=40) ＞ 44 ＞ 失敗<br>
+			「皆、どうしちまったんだよう……！ママのところに一緒に還るんだろうが！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ママ………<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 59 ＞ 成功
+		</p>
+		<p class="player p18">
+			<b>黒水組員(4)</b>
+			CCB&lt;=40 【回避】いやだー！！！かえるんだ！！！ (1D100&lt;=40) ＞ 75 ＞ 失敗
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そんなに帰りてぇなら、早く帰りな」<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 11[6,5]+2[2] ＞ 13
+		</p>
+		<p class="player p18">
+			<b>黒水組員(4)</b>
+			だからどうして
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「イかせてやるよ」
+		</p>
+		<p class="player p18">
+			<b>黒水組員(4)</b>
+			「い、いやだ、そういう意味じゃ………」<br>
+			最後の一人も血だまりに落ちる。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			気絶してるやつも切るか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			刃の尖端で、ぐりぐりと腹を刳り、内臓を引っ張り出す。<br>
+			そうだな。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 86 ＞ 失敗<br>
+			しまらねえなあ！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 100 ＞ 致命的失敗
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			おい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			くたばってるから………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			死にかけじゃ燃えない<br>
+			放っておいても死ぬっちゃ死ぬ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			もはや、薄皮をはごうとして、失敗して心臓さしてしまったくらいのファンブル………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			そうだな。そうしよう。<br>
+			もっと遊ぶ心算だったのに、刺し貫いてしまう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”？糞っ、愉しむつもりだったのに殺しちまった。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あ゛？折角虫一匹残してやったろうがよ。」<br>
+			自販機の方に向かい、缶コーヒーを二本買う。<br>
+			夕陽に沈む町を一望できるスポットだ。<br>
+			コーヒー、出涸らしに投げる。<br>
+			俺は黒水組の死体を椅子にして眺めてよう。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			受け取った。<br>
+			CCB&lt;=95 【太刀】 (1D100&lt;=95) ＞ 74 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			缶コーヒー切ったのか！？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2匹いるよな？<br>
+			気絶してやつ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			チッ　目ざといな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			若がやらねぇのかと思ってよ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			どうせ死ぬだろってかおだな。<br>
+			コーヒー飲みながら眺めてる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 11[4,7]+1[1] ＞ 12
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			死にかけに出すダメージじゃない
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">神社</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 9[1,8]+3[3] ＞ 12<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 9[7,2]+2[2] ＞ 11<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 4[3,1]+3[3] ＞ 7<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 15[8,7]+4[4] ＞ 19<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 4[3,1]+3[3] ＞ 7<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 7[5,2]+3[3] ＞ 10<br>
+			2d8+1d4 【太刀ダメージ】 (2D8+1D4) ＞ 5[3,2]+2[2] ＞ 7<br>
+			10以上そんなでねえよなー？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だらしなく股かっぴらいてくたばってる奴に近づいていく。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			にやにや見てる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			最後のひとりなんでなぁ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			俺、死んでますってかおでくたばってる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			スーツの前を剥いで、頭から胴体へ、縦一直線に刃を滑らせた。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			「ギッ……！！！」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			横へも、何本か刃をスライドさせて、切り刻んでいく。<br>
+			「はぁ………もう、懲りたなら二度とすんなよなぁ？？」
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			じたばた暴れてる。何枚おろしになるかわからんが。<br>
+			「しませんッ！じまぜん！」　と、泣き叫び、最後は母の名を呼びながら絶命する。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「全員殺したらそのおねがいも意味ねえだろ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「ぁ”ー……そうだったなぁ」ニヤニヤと嗤った
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ケケケケケ。ま、良い手土産になったわな。」<br>
+			「天狗になったつもりかねい。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「さてと、処理は業者に任せて、帰るかぁ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「満足したかよ。」<br>
+			「あいつらの母とやらが来なくて泣き叫ぶんでも見ものだったと思うぞう。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう。まだ溝鼠は潜んでやがるだろうがな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			死体を蹴って立ち上がる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			死体処理を業者に依頼して、立ち去ろう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			Sタワーに…<br>
+			立ち去る。車に乗り込んで。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			シャワー浴びてぇよなぁ。一旦家に送り届けるか？<br>
+			「事務所か、自宅どっちが良い。他のアテでも良いが。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「事務所で良い。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			じゃ、事務所へ向かおう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「予備のスーツぐれえ置いてある。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「おう」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			事務所の三階でシャワーを浴びるか。<br>
+			「手前はどうする。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのシャワーは柁原も使えるんだよな？<br>
+			「俺ぁ適当でいい」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			二階にもあるぜ。<br>
+			手前はそっち使え。構成員用。<br>
+			「そうかよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			…………<br>
+			煙草を咥えて、車を走らせた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんだよあの無言
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			事務所に服置いてんのか？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			いんや？
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			だよなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「……黒水のやつら、しぶてぇ奴らだなぁ。」<br>
+			「そのうちぜってーぶっ潰すがよ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ゴキブリだからよ。」<br>
+			「頭潰さねえと、手足なんざ生えてくる。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「トップに会うべきだな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「あてはあんのか。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「テメェの方が有んだろ。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			拠点も点在してんだろうなあ<br>
+			「隠れるのがうまいもんでよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そのうち獲物泳がせて、たどり着いてやろうぜ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「尻尾を捕まえたと思ったら雲隠れだ。」<br>
+			「ケケケ。母親でも人質にとるか。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「そうだなぁ………　フン」<br>
+			「召喚以外ぇの方法でな」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「余程焦がれてるみてえだしよマザコンどもが。」<br>
+			「当たり前だ。」<br>
+			手始めに、粉々にしたレンズでも届けるか。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだなぁ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			きちんと贈り主を明確にしてなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そもそも、あの場所にいたのが雑魚ばっかりだったから上がどれだけ関与してるかだな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			雑魚だけで動いてる可能性もある<br>
+			規模が読めねえ<br>
+			「ま、管理も頭の役割だ。」<br>
+			「下にケツ拭わせるクソやろうでないことを祈るかねい。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「地道に拠点潰していきゃそのうち上まで上り詰めるだろ」<br>
+			事務所前で車をとめて、煙草をもみ消す。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「手始めにあの地下道か。」<br>
+			煙草を咥えて助手席から降りる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「何が出るかねぇ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「さあねい。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「俺ぁ、このまま車走らせるんで。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「シャワー浴びるんじゃねえのかよ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「はは、着替えがねぇしよ」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「ケケケケケ。それもそうだ。」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「じゃあな。」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			「お疲れさん。」<br>
+			労いに、懐から煙草を取り出す。<br>
+			ピースだ。投げる。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			「………」赤マルじゃねぇのか。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			赤丸じゃないねい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			受け取り、嗤う。「いつからピースを？」
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			助手席を閉める途中で、嗤う。<br>
+			「さあ？」
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			返事にゃ期待してねぇし、質問したのも気まぐれだ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ばたんと扉を閉める。シャワー浴びに行くわ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのまま、発車させる。<br>
+			色々やることがあるんでな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			やること
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんだろうねい
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちゃんと家でシャワーも浴びるしよ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			着替えもする
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車が血で汚れてんでな。<br>
+			車のシートがな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			きちゃない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そのままって訳にもいかんしよ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			染み込むからな<br>
+			他人の血だ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			車洗ってくるわ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			車洗う出涸らし
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			自分で洗うわけじゃねぇよ<br>
+			金払って頼むんで。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			自分で洗うの可愛いと思ったのに<br>
+			経費<br>
+			出涸らしが出してた金、今回どうすんだ若
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			見てたけどなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			何もしないだろ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			なんもしねえんだよなあ<br>
+			今回は…
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			帰り、若を送るときには、血はきれいになってる。<br>
+			シートに血ぃついてたら、若も嫌がるだろ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			特にそれに対して何も言わないが<br>
+			よくわかったな。いやだよ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			普通に考えて嫌だわ。血まみれのシート。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ちらっと座面とか見てにやっとする<br>
+			わかってんじゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			良かったよ<br>
+			服かえねぇまま洗っても、意味ねぇからな
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			出涸らしとか若の血で汚れることもあろうが<br>
+			それも染みてたらいやだな<br>
+			車は綺麗であれ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			汚れるたびに綺麗にしてるわ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ベッドシーツと一緒だ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おう。<br>
+			ようやく柁原も終わった感を感じてくれている。よかった。<br>
+			ネタバレを聞きたい。あの地下鉄の穴はどこへ続いてるんだ。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			それを分かってて特に汚さないように座るケチ臭いこともしない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			しない。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よかった柁原が満足してくれて<br>
+			エピローグでやることじゃねえんだよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ははは<br>
+			刀も研ぎにだす。<br>
+			刃こぼれしたからなぁ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地下鉄の穴。特に明記はないんだよな。多分あの脱皮どもの暮らす狢
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			刃こぼれしたねえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うまかったかよ。
+		</p>
+		<p class="player p11">
+			<b>グール(1)</b>
+			かたなおいしいれす
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地下鉄トンネルはグールの住処だが<br>
+			あの地下道は月光が入るから近寄らない<br>
+			あぶねえのいるし
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			へえ。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			ママ<br>
+			こいつ倒す想定のステータスしてない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだろうな。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			しのいでレンズを壊す<br>
+			レンズは10だからすぐ壊せる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			10かぁ〜〜〜〜
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			1R寝てたら速攻無傷で行けるんだろうが<br>
+			それは私が見たくない<br>
+			出涸らし。怪我をしろ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			全部しのぐの無理感ある。<br>
+			怪我はしたなぁ<br>
+			ああ。SAN報酬などあるんだろうか。
+		</p>
+		<p class="player p13">
+			<b>黒い子山羊</b>
+			ちゅーちゅー<br>
+			あっ！報酬を出そうね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			鍵の4ケタも結局何も設定ないの？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			カーチェイスで逃げ切った<br>
+			ドライバー＜運転技能（自動車）＞1D10/同乗者＜ナビゲート＞1D10<br>
+			グールから逃げ切った　正気度回復1D10<br>
+			ムーン・レンズを停止させた　正気度回復1D10
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ない。なんもない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なかったｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			結構ないところに突っ込まれて焦ったｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2d10 回復いっぱいだな！？ (2D10) ＞ 4[3,1] ＞ 4<br>
+			あ。ちょっとだったわ。
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 61 → 65
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			2d10 SAN (2D10) ＞ 9[7,2] ＞ 9
+		</p>
+		<p class="player p7">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 75 → 84
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			元に戻っただけだった。
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			1d10 ナビゲートこれはうれしい (1D10) ＞ 4
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			1d10 自動車 (1D10) ＞ 10
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			うわ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			黒字だ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			鍵とか言われたら開くものって思ってるところある
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ヤクザすげえこうぐいぐいいくからさ<br>
+			多分普通は開けることもねえし突っ込むこともねえんだろうな<br>
+			という。あれ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ヤクザだからか…？<br>
+			鍵のかかった鞄なんてあけろって言われてるって思うってｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ちゃんと中身想定はされてたけど<br>
+			パスワードはしらん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほどなぁ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			これ以上車伸びなくていい感ちょっとある。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>KP</b>
+			輸血パック、しかもたくさん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>KP</b>
+			若の回避と一緒に下げよう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			どっちかというとナビゲートとかのほうが良いな。使わんけど。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ナビは助手席なんだよなあうれしい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			あれは生贄用？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			出てくるやつチンピラが基本頭悪くて笑った<br>
+			生贄用だね<br>
+			工事現場で儀式に使われた<br>
+			そんで。あいつらは脱皮
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			脱皮……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ずるっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			羽はえるやつ、あれは何になってんの？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			よくわかんないんだよねあれ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			分からないものだった。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			何を想定された生き物なんだろう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			脱皮するし空とぶし
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			調べてみた。いやシャンタクは違うやろ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			シャンタク…………<br>
+			脱皮してシャンタクに………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			でもシャンタク、忌まわしき狩人くらいしかないよな。あんま人間から化ける印象ない生物どもだが。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なんだろうなぁ<br>
+			謎生物
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			どっちも母を崇拝してるイメージがない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだねぇ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			創作生物なのかな。気になるからあとでもちょっと調べておく<br>
+			このシナリオは、解決はできないんよね。阻止するだけ。<br>
+			悪夢は見なくなるけど、またもしあの場所で儀式をされなら同じことになるだろうみたいな締めくくり<br>
+			普通は埋まるとかできねえ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			埋まる？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			埋める！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ああｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ずぶずぶ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			穴うめよう
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			やーーーおわったな。なんなら2時間前には終わってた。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			シナリオクリアっつってんだるぉうが！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			柁原にEDですよって言っても黒水どっかにいるだろって言うて…
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			かわいいな
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			本来は潰せねえんだよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			おかげで、スッキリできた。<br>
+			本体潰せなかったけど、終わった感かんじてくれた
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			首謀者ほったらかし
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そこは諦めてくれた<br>
+			Sタワーにいたのが首謀者と思うしかない
+		</p>
+		<p class="player p3">
+			<b>市ヶ谷 遊</b>
+			ありがとう柁原
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かわいいやっちゃな<br>
+			罪のない組員が死んだ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			罪はあるが？？？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			Sタワーで見守るだけなのに
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			Sタワーの中身もシナリオに何もないんだよね？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あれはいいことなので<br>
+			ない。なんもない。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だよな……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			休業中です。だけ。
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うちの柁原がご迷惑をおかけして………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			工事現場の穴にも行けないが<br>
+			多分あれと地下鉄トンネルが繋がってる。たぶん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			だよなぁ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			嫌いじゃないよ<br>
+			ほったらかしでのこのこ帰るのいやなんだなあ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			探索者として優秀すぎたあまりに………<br>
+			（ポジティブ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			優秀過ぎるわ<br>
+			五体組員出しても勝てないし
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			2発撃たれたがな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			掠っただけじゃん！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			びー<br>
+			あっまだシナリオでてないけど柁原さん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はい！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			今度地獄行こうよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地獄？どれ？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			えっとね
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだオニーサンさん、ずっと前（去年に）半年後くらいにやりたいって言ってたシナリオってどうなっている？寝かせる？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			https://twitter.com/__x_i_o__/status/1485039757579423746?s=21<br>
+			あれかーあれもう少し寝かせたい<br>
+			同窓会より後が良い<br>
+			理由はある
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			なるほど？<br>
+			地獄……
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			具体的に言うと、身体的になにかが変わる可能性のあるシナリオなんだよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			怖いなぁ〜〜〜〜！！？？
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			同窓会の前は良くないかなって
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだね…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なので夏以降！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			地獄にくらすの、二人で？<br>
+			地獄のトレーラーめっちゃ怖いな
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地獄なら暮らせる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			日常では無理だがこれなら2人暮らしてても解釈いけるなって
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ぽかが読むか、オニーサンが読むか。出てから相談しよ。かんこにお願いするか
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			あとロスト率そこそこあるのがよい<br>
+			そうだね！出たら、かんこまじえてそうだんしよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			うん！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			かんこのスケジュール次第
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			継続祭りでたら、色々みてみよう。シナリオ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			継続祭りめっちゃたのしみなんだよ<br>
+			継続のやつらが出動できる！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ね！！継続ありがたい。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			地獄がいわゆるエモシだったらあきらめる<br>
+			エモシにいきたいわけではない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			めちゃくちゃトレーラーホラーだがｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			だから期待してる！ホラー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			たのしみにしておこ！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			しよー！！！いろいろよもっ<br>
+			確か最初の一週間だけ無料だったかな？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			お。そうなのか！<br>
+			読めるだけがんばろう。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			たしかそんな規約だったはず。一週間たつと有料になったり非公開になったり
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			私は夜あいたから、毒を喰らえどのお部屋つくる！！<br>
+			毒なんだが、戦闘技能が推奨にはいってるんですよ………
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			無事夜空いて良かった！！！毒！！！<br>
+			せん、とう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			・ 推奨技能：目星・図書館・戦闘技能<br>
+			・ 準推奨技能：医学・薬学<br>
+			がんばってほしい…………………　まじで。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			準推奨ですらない<br>
+			確実に戦うじゃん
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			推奨…
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			戦闘とりそうなひと
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちょっとこれみて、技能変更しようかなって思ったらキャラシかえてもうて。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			いやとってねえわ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			とってねぇんだわ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なんか代用で許してもらいたい<br>
+			戦闘にふる余裕ねえんよ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			はは
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			毒でこう。ぐさっと<br>
+			が、がんば、ろう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			がんばってくれ……<br>
+			頼んだぞ。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			加賀さんがきっとやってくれる
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			回避くらいちょっと取る余裕はねぇのか<br>
+			加賀さんも戦闘技能皆無です
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			回避。うーん<br>
+			なんかもう切り捨てる技能がないんよね<br>
+			やるならあれや。きぱれすいく<br>
+			成長に期待しよう
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			オニーサンちょっとだけ拳銃はとってるんだな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			一応な。必要ぽかったから<br>
+			完全に任せてもいいけど。拳銃を回避に変えるか？
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			Dlmaには必要だったな。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			うむっ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちょっともう一度シナリオよんで、どっちがいいかお知らせする。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			わかったー！それ次第では変えます
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ありがとう！！！<br>
+			死なれたら困るｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おう！死んだら元も子もない
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			調整はする気ある。
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			最悪後遺症で許してもろて
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			そうだなｗ<br>
+			戦闘シナリオではないから
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			宮脇みたいに
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ｗ<br>
+			いっぱいRPして情操教育しよう。PCたちの
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			標本室行くまでは死なん！<br>
+			だな。情操これから育つ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ちゃんと情を積む！！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			たのしみだなー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			がんばるぞーー！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			おう！では十七時だからこちらはこのあたりでお開く！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			やよいそう、ありがとう！！！！カーチェイスシナリオではなかった！！！<br>
+			柁原のわがままにつきあってもろて、ありがとうｗ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			やよいそう！開いてみたらちっともカーチェイスなかった<br>
+			いいんだよ柁原が満足してくれれば
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ではまた、次回！シュラスコで〜〜！！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			明日の買い出しおもいだしてねー！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			明日は思い出したら連絡するが。何もないかもしれない！<br>
+			ありがとーー！！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			なかったらそれはそれ！<br>
+			ありがとうー！！！
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ノシノシ
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			ノシノシ
+		</p>
+		<p class="player p4">
+			<b>柁原 侑司</b>
+			ログだけください！
+		</p>
+		<p class="player p1">
+			<b>KP</b>
+			はい！
+		</p>
+	</div>
+</body>
+</html>

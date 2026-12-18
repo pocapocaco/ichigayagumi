@@ -1,0 +1,5406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>DTF後日談（シガーケース受け渡し）</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+			background-color: #131212;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+			background-color: #080808;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* 発言者：市ヶ谷　遊 */
+		.p0 { color: #992800; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p0 .diceroll { background-color: #992800; }
+
+		/* 発言者：柁原 侑司 */
+		.p1 { color: #007bbb; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p1 .diceroll { background-color: #007bbb; }
+
+		/* 発言者：れーこ */
+		.p2 { color: #2ca4a1; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p2 .diceroll { background-color: #2ca4a1; }
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+
+	</style>
+</head>
+<body>
+	<h1>DTF後日談（シガーケース受け渡し）</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="100"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		</tr>
+	</table>
+
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			（シューッ）<br>
+			事務所になってて噎せた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			しゅ<br>
+			事務所にした。なんならBGMも変えた。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わらった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			俺あの偉そうな席が良い
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			えっ　いいなこのスチル　ください
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			真っ白な部屋いやだ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			もう夢から醒めた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			事務所イメージこれが近かったから<br>
+			フリーソザイさがしてきた。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			観葉植物、あるかなーあるだろうな<br>
+			スッ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どうかねぇー。<br>
+			座ってる…<br>
+			めっちゃ綺麗に収まってるじゃん…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ぴったり座れてびっくり
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			すげーぴったりサイズでびびる。<br>
+			何事もなかったかのように座ってやがる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			（&#39;_&#39;）<br>
+			今日は押し付けるためにきた、押し付けないと帰らない<br>
+			シュッシュッ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			これは、夢から覚めた数日後？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだな、数日後くらいの。せっかくスチルが夜っぽいし夜
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			素材は朝もあったんだけどさ、
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すげえすわりっぷりだ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あさいち、仕事の前に渡される気はしなかった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだな、行きがてらより帰り際なんじゃねえかとは<br>
+			おもう。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			仕事終わってからのほうがイメージだったんで<br>
+			空気を読んで夜にしました
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			朝渡したら返すタイミングありすぎる<br>
+			ありがとう！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			仕事前に渡したら仕事にならねー可能性あるだろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そのまま殴り合いになりそうでこえーから<br>
+			仕事響かない夜にしよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			せやろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ヒャヒャヒャ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なぐりあわないで？？？？？？？<br>
+			シガーケースでけんかしないで？？？？？？？<br>
+			おとなでしょ？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			殴り合ってもいいけどね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			多分、仕事終わって送るために事務所きたところだな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			喧嘩上等
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			上等
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			大人だって喧嘩しますう<br>
+			時間軸おっけおっけ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			大人なんで喧嘩するんだよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			今日はお酒飲まない。スンッ<br>
+			いつでも良いぜBGMがなんかほんとに喧嘩おっぱじめそうなんだよなあ……　回避回避
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			喧嘩する気で選んだんじゃないよ…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			渡せれば別に殴られても良いや（&#39;_&#39;）
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			街の音入ってていいかなと思っただけだ…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			クライマックス音っぽいけど……？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			だいぶおっぱじまりそうだよね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			仕事が終わった後、夜もいい時間。<br>
+			事務所の階段を登り、ノックもせずに扉を開いた。<br>
+			<br>
+			「よお。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			唐突にはじめました。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いつでも良いよ→ヒッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			糞若の仕事がまだ終わってなきゃソファで煙草吸うし、終わってんならそのまま出るつもりで、様子伺う。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			もっとむーでぃーなBGMにします？？鬼のやつとか、まだ残っているよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			順調に捌いた仕事、財源たる書類を束ねてるところだ。もうすぐ終わる。<br>
+			「よお。」<br>
+			煙草一本分、ってところだ。ひらひら手を振って、待ってろって合図をする。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			むーでーなやつ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どのみち煙草は吸いたかった。その場で１本取り出し火を付ける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやいいよこれで<br>
+			むーでーなやつにされたほうが困る！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あれはむーでぃーっていうより、重いって感じだけどな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			吸っている導火線はもう短い。今日の何本目だかもわかんねえけど、書類にだけは小火おこさねえようにして引き出しにしまう。鍵もかける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ええ〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			灰皿に、煙草押し付けたところで
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			むーでーなやつ…………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ぽん、と胸ポケを叩き、ア゛？ってなる。<br>
+			「煙草。」　トントン、机をたたいた。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……ぁ”？……なんだよ切らしたのかよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「そうみてえだな。」　ここ数日はコンビニにも、事務所の自販機にも寄ってねえ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			別に文句はない。<br>
+			面倒くさそうな口調になるのは通常運営だ。<br>
+			デスクまで近づいて煙草を１本差し出す。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			わかったわかった……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			素でか？煙草の箱は手のなかか？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			素じゃねえ。箱で。<br>
+			箱から１本、先端だけを取り出しやすいようにして渡した。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			オーケイそうかよ。じゃあ箱ごとひったくるわ。<br>
+			「どうも。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「あ”？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			傾けて一本咥えて、火を点ける。そういやあコッチの煙草を吸うことはあんまねえな。<br>
+			そのまま胸ポケに突っ込む。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………。」<br>
+			「箱ごと渡したつもりはねえが？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「一本で済むわきゃあねえだろ。」<br>
+			「テメー、ストック持ってねえのかい。」<br>
+			んー？って頬杖ついてわらう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			若かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……………チッ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どこが？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			舌打ちだけして、それ以上は言わない。<br>
+			何か見返りでも求めてやろうかと思ったが、欲しいものなんて１つもなかった。<br>
+			だいたい、何が楽しいんだか分からん。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ええっ　煙草買う気ないとこ？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。」　その反応ににやにや笑って、席を立つ。　「おら、吸い終わったら戸締りしろ。」<br>
+			戸棚の鍵とかも締める。こういうことは、いつも自分でやらなきゃ気が済まねえ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			若もうちょっと椅子のうえだよな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			今BGM変える準備している……むーでぃー…かは分からんが。今よりは。<br>
+			つって用意したけど、変えるタイミング見失う。<br>
+			唐突にむーでぃーになるじゃねえか
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わくわくまつ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			自販機まで行くのめんどうらしい。<br>
+			唐突のムーディ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かんこがかえてほしそうだったから・・・<br>
+			唐突にかえていいの？これ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			車乗ったタイミングとかで良いんじゃねえ？わかんねえ。どの曲なのかわかんねえけど！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			わからねえ<br>
+			車のったらにしよう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おっけおっけ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			戸締まりって、窓とかか？いつも俺はどこを戸締まりしてるんだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			とじまり出涸らしかわいいな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			別にしてねえと思うよ。わかってて言ってる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			全然戸締まるイメージねえもんな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ないな。あまりにもない。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			短くなった煙草を灰皿に押し付けて、戸締まりなるものをしている若を待つ。<br>
+			戸締まる気はない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんなら窓あけるどころかシェードさがったままでしょ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			煙たそうではある。<br>
+			煙たいイメージ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			この事務所にカーテンがあるのだろうか、と考えたがなさそうだな、と判断した。窓の鍵は閉めた。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ポケットに手ぇ突っ込んで、突っ立っているだけだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			二本目を灰皿に転がして、顎をしゃくる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			シェードあんのかなー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			糞若の仕草を確認すれば、事務所から出た。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あるんじゃね？<br>
+			なかったら暑いだろ。<br>
+			直射日光。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			特に持ち物はない、精々上着くらいだ。<br>
+			階段を下りたら、車に向かう前に自販機立ち寄るよ。先に行ってろって目で言う。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			下に降り、車のエンジンをかけて待つ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			つうか窓の向こうちゃんと景色なんかな。ほら、隣接してる隣ビルしか見えねえみたいな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			自販機で煙草買う。ちゃりんちゃりん。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			あの、ふるくさーい　ぼこぼこしたぶあつい磨りガラスのちっさい窓とかでもクラシックにほこりっぽくていいな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出てきたもんを手に持って、助手席に乗り込む。「安全運転な。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いいな、いいなそういうの
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……いつも安全運転だろうがよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			くるまのった<br>
+			のったぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いらないと判断したとこはわりと維持費ケチってるとおもう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			すげーBGM変えたそうなのなんなんだ・・・・<br>
+			よくわからねえ、BGM変えてほしそうなの・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「事故ったことねえって主張通すならなア。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ひゃーーーーーーーーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おれもよくわからねえけどかんこがよろこんでるから良いかな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			よろこんでます
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かんこがよろこんでるからいいわ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……ねえだろ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ねえな。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			狙われたことはあっても、事故はねえよ多分。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ポリ公に掴まんなよう。」　そういやあ愛車の修理終わってんのかね。って車体を内側からチラ見しながら、煙草、三本目。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんだ車のるなら、車からのカットも用意しとくんだったな。素材…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			アクセルを踏んで車を発進させる、徐々に広い道に出ればスピードを上げていく。<br>
+			修理は…<br>
+			終わったと思いたい。スナッフからの、芸術の前には修理終わっていたい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			給料も弾んだし、時間があれば出来てんだろ。きらきらの愛人。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ぶっ壊されたままの車放置はしねえんで。給料入ったら速攻修理だした。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			窓をすこし開けて、馴染まない煙を吐く。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なあ、今吸ってる煙草って新しく買ったほうか？それとも、俺が渡したほう？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			テメーから貰った方。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			じゃ、助手席へ向けて手を伸ばそう。一本寄越せと。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			…………<br>
+			「ケケケ。」　いやあなかんじに笑って、一本乗せてやるよ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんで微妙に渋るんだよ。新しいの封破るの面倒だろうが。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			渋ってねえよ。やるやる。<br>
+			なんならライターもつけてやる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			手に乗せられた１本、ポケットから取り出したライターで火をつけた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			エッチだなあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いらねえ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			用意がいいねい<br>
+			じゃあ煙草一本だけな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			相変わらずの安もんライターだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ジッポのひとつでも買えよ。」<br>
+			安もんのライター見て。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……………テメェに言われたくねえよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ア゛？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「フン…。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			若のア゛？かわいいよね<br>
+			わかる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「消耗品に大枚はたくヤツの気が知れねー。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………テメェの金銭感覚で言われても共感はできねぇわ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ジッポなんて、権力の誇示みてえなもんだ。ぷかー。と、煙をくゆらす。<br>
+			「なら、テメーの金銭感覚で叩けや。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			赤に変わった信号の前で、車体を揺らしながら車を止めた。<br>
+			窓を少しあけて、街へと煙を吐き出す。<br>
+			「……俺の金銭感覚だと、これで十分だがな。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			走行している間に、滑り込んできた風がとまる。赤信号。<br>
+			「そうかよ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ポケットに左手を突っ込んで、ライターのラインを親指で撫でた。これっぽっちも重みのない、軽いライターだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			言って、先ほど買ったマルボロを、ごそっと内ポケットに突っ込み。<br>
+			で。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺の命みてぇに軽い。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			隣に放る。<br>
+			なぜかシガ―ケースに入っている。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			マルボロが？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			マルボロ入りのシガ―ケース。鰐皮。<br>
+			俺のシガ―ケースじゃないから安心しろ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………ぁ”？」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「借・り。これで帳消しな。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「なんの真似だ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			胸ポケを叩く。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「ぁ”？」理解出来ずに、思わずミラー越しに糞若の顔をガン見する。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「青。」<br>
+			信号機が変わったので指摘する。前を見てる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			わっかーーーーーーーーーーー（えっち
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「借りって、どれだよ。」イライラと車を発進させて、一気にスピードを上げていく。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			片手で蓋を開き中を確認する。マルボロだ。<br>
+			「……こりゃ、テメェの煙草だろ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「思い出せねえなら、そのまんまで良いだろ。帳消しなんだからよ。」<br>
+			「おう。吸うなり捨てるなり好きにしろ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「貸してるつもりもないものを、返されたところで気持ちが悪ぃだろが。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何色の皮なんだ…。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「そうか。」　にやにや笑うまんま、取り合わない面だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			黒？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ワニなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			青がかった黒だよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いいぐあいにテカってそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			煙草ケースからマルボロの箱を取り出す。<br>
+			中身がマルボロなもの、嫌がらせとしか思えねぇ。<br>
+			<br>
+			「……………おい。テメェの使ってるケース。あれは防水だろ。……………そっちを寄越しやがれ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「………………」<br>
+			「それじゃあ釣り合わねえなあ。預かりモンよりたけえぞう？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何皮かは分からねぇが、触っただけで本皮だと分かる。やけに重く、分厚いケースだった。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			嫌がらせのように重い。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………そうかよ。なら、貸しってことにすりゃいい。……テメェの好きなやつだろ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			…………　ふうん。鼻で笑って、煙をひといき大きく吸う。<br>
+			テメーの銘の煙を、運転席に吐いて<br>
+			「返せんのか？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			どうしても出涸らしに非防水ケースを渡したい若<br>
+			かわいいなあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………………。」眉をしかめて、窓の外を見る。サイドミラーに、糞若がうつる。<br>
+			「当然だろ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ウーン<br>
+			いやがらせと天秤が揺れる<br>
+			防水………
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			貸しをつくるか、嫌がらせをするかで、天秤がゆれてる……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			前しか見ていない。サイドミラーとも視線は合わない。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			例え、貸しがどれだけ膨れ上がろうが知ったこっちゃない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「タマで返すつもりなら殺すぞ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			このケースは、貸しをつくるより重くなっちまう気がした。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			渡したシガ―ケースは、タマより余程安もんだ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……あー。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「そういう切り売りする心算だってんなら、」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			煙を吐き出すついでに、適当に相槌をうつ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「破産野郎に渡すブツはねえなあ。」<br>
+			適当っぽいいらえに、このはなしは終わり、って手を振る。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……俺に、ほしいブツなんてねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。知ってらあよ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………そっちを、寄越しやがれ。テメェの方が、この皮を持ちゃあいい。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「いらねえよそんな悪趣味なモン。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いつも以上に、開く口が重く感じられる。<br>
+			「悪趣味だと分かってんなら、渡すんじゃねえよ。……どういうつもりか知らねえが。」<br>
+			嫌がらせなら、他に方法もあるだろうに。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「どういう理由も何も、言っただろうが。忘れてんならそれで良い、覚えてねえなら穿り返しても良い思い出来ねえぞう？」<br>
+			「それに、」<br>
+			「質にいれたら良い金になる。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だいたい何だ。まじで分からねえ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			吸い終わった煙草は灰皿にまた転がす。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			言われなくとも高級品だと分かる。良い金になるもんを、寄越すんじゃねえよ。気持ちが悪いのは、これが高級品だからというだけでない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			別にどうなろうと知ったこっちゃねえし、余程気に入らねえなら窓の外にさっさと投げ捨てれば済む話だ。なら質にしれろよ、くらいは思うだろうが。<br>
+			いやそうな様子に、とかく満足している。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「覚えておけ。俺は、貸しを作ったりはしねえんだよ。……これからもな。」<br>
+			<br>
+			貸したら、返されなきゃいけねえ。そんな面倒な生き方は望まねえ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ア？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……聞こえなかったのなら、それでいい。」なんで聞き返されるんだ。<br>
+			同じことを、二度言うつもりもない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			聞き返したんじゃねえ、意外だったわけでもねえが。<br>
+			「………　別に、貸しのつもりじゃねえんだが？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「貸しも、借りも、面倒だっつってんだ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「貸しも借りも、脅しには憑きもんだぞう。」<br>
+			「換金出来るもんは、自分でもこさえとけ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「なんで俺がテメェに脅されなきゃいけねえんだよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。」<br>
+			「そういう小石を残しとくのは、良いもんだ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………気持ちわりー。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「気持ち良いもんなんざねえよ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			これ以上、モノなんて増やす気はなかったってんだ。<br>
+			「ああそうかよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			めちゃくちゃ機嫌が良くなる、目が笑う。<br>
+			「鉱山でも掘り当てりゃあ、換金してやるよ。」<br>
+			防水性と。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			とっくに消えていた煙草を灰皿に投げて、マルボロから一本取り出した。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			また咥え直すのは、味の違う煙草だ。あと一本くらいはあるだろ。火を点ける。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………いらねえ。」てめぇの持ちモンが欲しいわけじゃねえよ。糞が。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「その悪趣味なやつと一緒に換金してやるって言ってんだよ。」<br>
+			シガ―ケース二個持つほど酔狂じゃねえし、出涸らしがそうとも思わない。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「鉱山を掘り当てればか？………馬鹿かよ。」<br>
+			俺の仕事をなんだと思ってやがる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「鉄は駄目だぞう、金にしろ。」<br>
+			「宝石の類は駄目だなア。加工すんのに金がかかる。」<br>
+			冗談ごと、煙を吐く。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			咥えたままの煙草に火つけると、口の中がマルボロの煙で上書きされる。隣から、俺の煙草の匂いがする。<br>
+			「………てめぇの悪趣味に付き合う気はねぇ。」<br>
+			「テメェはとっとと金に埋もれて死にやがれ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			煙が籠もれば、どうせいつもの車内の匂いだ。<br>
+			「なんだよ、乗らねえの？金は良いぞう。そのまま売れる。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「生憎、俺ぁタマのやり取りしてるほうが性に合ってんだ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「アー………　どうせ死ぬなら、とびきり稼いだもんに囲まれて死んでやったらイイ気分だろうねい。」<br>
+			「ケケケ。」<br>
+			「テメーにゃあ、そっちの方がお似合いだよ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			金に埋もれてしにてぇなんて、微塵も思わねぇ<br>
+			「鉱山を掘り当てるのは、俺の仕事じゃねえからなぁ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「なら、人材でも掘り当てろ。金の卵なら、テメーの仕事も楽になんじゃねえの？」<br>
+			目に適うなら、別に組にいれても構わねえ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……人材ねぇ。」考えてみるが、興味はわかなかった。人材という言い方が気に食わないのかもしれない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			組員なんて勝手に増えて勝手に減っていくもんだが、子分が出来るのは別段悪いもんでもねえだろう。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			子分？俺に？テメェのじゃなくて？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			俺にはいらねえよ、テメーのだよ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺もいらねぇよ。もう十分なんだよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			仕事のしかた下手だな、古いな、くらいは思ってる。口に出したのは今が初めてだろうが。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			十分なんだよ糞が。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「いい加減、下でも作れよ。」<br>
+			なにが十分なんだかちっともわかんねえ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………昔はいたなぁ。そういうのも。」<br>
+			いい加減も糞もねぇ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「要らねえってことはねえだろうが。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「要らねえさ。わざわざ探してまで、欲しいと思えねえなぁ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			昔、の部分はあまりよく知らない。古い名簿で名前くらいは見掛けたかねい。<br>
+			「寄ってこねえのかよ。」<br>
+			解せん、って面。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「寄ってくるかよ。」何を言ってやがる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「……………？」　解せん、という顔を続行する。思わずモクを吸うのを忘れるくらいだ。<br>
+			「マア、仕事が出来んなら良いけどねい。後進育てんのも年上のお役目だぞう。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			テメェ側の人間なんざ欲しいとは思えねぇし、元々俺側だった奴と仲が悪くなったわけじゃねぇが、今の俺にわざわざ近寄りたくはねぇだろう。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どんなに有能でも俺側のヤツ連れてきたら切る
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「後釜？ぁ”？……………いるもんか。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			それに、派閥の他に、昔を知らねえ下っ端もいるはずだ。事実として。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何故糞若を護る立場に収まってやがるんだ。幹部ですらないというのに。寝返ったか、などと言われてるっつー話だ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「組の金産めるヤツは育てとけって言ってんだ。」<br>
+			そこはうまいとこ否定したりしてんだろうなって勝手に俺は思ってる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「そういう目で、俺は人を選ばねぇもんで。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「わっかんねえなあ。」<br>
+			古い、って鼻で笑って。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			マルボロ、２本目に火を付ける。<br>
+			「その古い人間をこき使っておいて何いいやがる。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ケケケ、咥えたところを前歯で潰す。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺の煙草は隣に座る奴が持っている。わけがわからねぇ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「古参が、良い具合に働いてくれてるもんでなあ。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「だったら文句言うんじゃねえよ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「アー？　偉くなったもんじゃねえか。」<br>
+			なんだあその言い草はよ、って言いはするが、<br>
+			言うだけだ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…ふん、偉いだと？　地位も、今の場所も望んだ事はねぇさ。」<br>
+			「いつの間にか、いる。……俺は、それがいい。……それでいい。」<br>
+			「だから、……わざわざ探しはしねえ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「なら、すっぽり抜け出せるように精々頑張るんだなあ。」<br>
+			「生半可で抜けられると思うなよう。」<br>
+			立場に執着がない、と言っているなら、それで良い。すこし目を細めて。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「いつの間にかいる場所ってのは、なぁ。<br>
+			わざわざ抜けようなんざ、思わねぇもんだ。<br>
+			<br>
+			抜けるときも、自然に抜ける。<br>
+			もしくは、相手が抜ける。<br>
+			<br>
+			……その時だけだ。」<br>
+			<br>
+			車を、マンションのビル前で止めると、若へ向けて手を伸ばした。<br>
+			若が咥えていた煙草を、奪い取ろうとする。<br>
+			「コイツは俺のだ。」<br>
+			代わりに俺が咥えていたマルボロを、若の口元へ。<br>
+			「……今日の俺の仕事は、ここまでだ。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			「……………、気が長いもんだな。」<br>
+			<br>
+			妙に間を空けて、笑い飛ばすみたいな呼気と一緒に、それだけ返した。それで、車が留まれば、自然とドアに手をかける。が。<br>
+			煙草を取られて、入れ替わりにマルボロが収まる。<br>
+			「はっ、」　今度はまじで笑う。<br>
+			「ご苦労さん。」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いつまでも、マルボロを口の中へ残しておきたいとは思わなかった。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			言ってから手を伸ばして、テメーの手首を掴む。テメーのもんならさっさと吸えよなくなるぞ。って、押し付けさせてやる。<br>
+			自動成功しときたいところだね。<br>
+			そんで、ドアを開けて出ていく。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			まって
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			……何を押し付けられたんだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ちょっとみてないうちに<br>
+			えっ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			テメーが摘んだ煙草だよ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			はいはいはいはい（きんのたまごげんきに挙手
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			吸い殻になる前に一息くらい吸っとけ？　親切心。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			日本刀85ですっ！<br>
+			わだいにのりおくれた感がすごい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			挙手かわいいな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どっち。マルボロ？は？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			たまごいらねえんで…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			マルボロじゃないよ俺が吸ってたテメーの煙草ですう。<br>
+			俺の口はマルボロで埋まったんで。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			はぁ……。<br>
+			俺の煙草の味だ。<br>
+			なんで手首掴まれたんだよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だって摘んだだけだろ。吸ってなかったんだろ。って思いまして。なんだよもうお口の中だったかよ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			糞っ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おら吸え。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			はぁ………。<br>
+			そのつもりだったのに、何故か強制的に吸わされる形になった。<br>
+			意味がわからねぇ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そのまま灰皿行きにすんのかと思ったんだよ。吸う前に吸わせるね。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			自分の煙草すら糞若に強要されるつもりはねぇよ糞が。<br>
+			煙を吸い込んで、糞若へむけて吐き出した。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			チッ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			はらたつぅ～～～～<br>
+			「煙草くれぇ勝手に吸わせろ糞が。」
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			さっきまで吸ってたもんに噎せはしねえので、<br>
+			「こちとら気が短いもんで？」<br>
+			上書きされたマルボロの煙を、お返しに吹いてやってから、今度こそ車を降りる。あとは寝に帰るだけだ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………。」マルボロになんか文句でもあるかよ。ねえだろ。糞が。<br>
+			結局、煙同士が混じり合う。眉を顰めて、睨みつける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ねえ表何がおきたのねえちょっと
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			今すぐマルボロを消してしまいたかった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			出涸らし、吸いかけ若にあげたの？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			睨む眼光に返すのは、わらう三白眼のそれだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			こうかんこしたの？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			返品しただけだよ！！！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			散るに任せるそれに背を向けて、マンションに消えていく。仕事上がりだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			かんせつちゅーーーーーなの！？？！？！？！！？！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			これさ<br>
+			車出るときに煙草返してやろうとおもってたのに<br>
+			先にやられて目が点になった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			マンションに吸い込まれていく背中を、細めた目で睨みつけたまま見送る。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			あんな、RPずっとしてると　そうなるで
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			仕事終わったんだよ。俺は自分の煙草がすいたい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			若の性格的にわかれよ最後に一本恵まれるって
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			糞若が出ていった後、車の窓を全開にして、シートに沈み込んだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いらねぇんで。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かんせつちゅーーーーーしたんですね？？？？？？？？？？？（限界オタクの顔
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			やってること同じなんだよな～～～～～～～～～～～～～～<br>
+			なんでだ～～～～～～～？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんでだ・・・・？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			間接とか考えるほど子どもではなくなっている
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			鰐側のケースと、マルボロ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出涸らしに睨まれるのすき（限界オタクのかお）
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いいんだよ　かんこのこころの小学生が騒いでるだけだから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			よーしよしよし小学生を撫でよう<br>
+			かんこはピュア……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			きゃっきゃ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			眉間に皺を寄せながら、でかい溜息をついた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ねえねえちゃんと押し付けられたよヤッター！！！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			きんのたまごそだててよ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何故、こんなモンが残っちまったのか。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			やったねーーーーー==!!!!!!<br>
+			キャッホウ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこは金の卵だけど組員はちょっと・・・<br>
+			まじで強制返品にずっと怯えながら怯えてた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			やたら重い。そういうモンは不要だというのに。面倒くせぇ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			青い筋の入った鰐皮、地の色を生かしてるのか染色ではない色ムラがある業物だ。長持ちするような加工もされているのか、指障りが良いし光沢もある。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			（お納めください）
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			(´・ω・`)<br>
+			ぶんぶん（にほんとうふる）
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			日本刀85はほんと強いんだけどねえ<br>
+			師範になれよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			アイツのせいで、またひとつ、重くなっていく。<br>
+			何度目だ。これは。腹が立つ。<br>
+			<br>
+			「タマで返せるのは、いつになるだろうなぁ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			ひとごろしの？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			道場に決まってるだろ！？<br>
+			タマで返すなって言ってんだろーーーーーーーーーが<br>
+			（火山）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………………ぁ”ー。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			たまでかえすのが仕事だっつーーーーーーーーーーーーーーの<br>
+			あんだすたん？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………。」<br>
+			<br>
+			口の中で、言葉を殺す。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どっかで言ったんだが、出涸らしのタマの価値は俺が決めるんで！！！勝手に換算して！！！返そうとすんじゃねえ！！！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			叔父さん仕込みの剣が道場できるわけないとおもうの
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			まあひとを傷つける刀の使い方しかできないよね。れーこちゃん。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			めんどくせえ　って聞こえた<br>
+			うん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			くそが、って聞こえた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			先代が亡くなって、重みがなくなっちまった筈のタマだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			くそが
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			これからも命を重たくしていこう………<br>
+			それが俺の仕事………
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			道場しなよ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			はーーーーーーーー<br>
+			やだよ　組員してもらうって夢が
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			望んじゃいないのに、増していく。<br>
+			抜け出せるのなら、とっくに抜け出していた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			道場で習い直したらまじで表世界の達人になれるよ。素質なきゃ85にならん。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			組員……は……なぁ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			叔父さんがKAWAII
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			組員に女いれねえんだよなあ。全くではないけども。あんまり。<br>
+			出涸らしかわいい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			スンッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			たっぷりシートに沈み込んだ後、座り直してアクセルを踏んだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>れーこ</b>
+			どうするんだろうなあ　れーこ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あんま叫んでないけどずっと、ヒッて言ってる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこの未来…<br>
+			シートに沈む出涸らしかわいいなああああ<br>
+			かわいいなあーーーーー<br>
+			ふう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ずぶずぶ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			アイツを送り届けて、夜の街をひとりで走る。<br>
+			そして、今日も一日は終わる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どぼどぼ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			未来そうぞうできないから　やっぱてきとうなとこで<br>
+			役に立ちたい（意訳）
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこ<br>
+			シナリオのどっかでなんか分岐点できるかもしんねえじゃんいきていこ<br>
+			業の深い探索者になろ<br>
+			はー汚く死にたい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			もしかすると、この時間かもしれない。<br>
+			生きていると一番実感できる時間は。<br>
+			まだ、生きている。<br>
+			この時間、俺はまだ、生きていた。*
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			汚く死にてぇ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			はーーーーーーーーー出涸らしは生きろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			てめぇだよその役目は
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			魂に鉛詰め込んでいきたい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			てめえだなあ<br>
+			生き恥もいいとこだろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いや俺はちょっとちゃんとどこかで死にたいよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺が死んだあとでな。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			切腹コースしかみえないでしょ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			せっかく自分が死んだ後の組の行方についてしっかり考えてあるので<br>
+			出涸らしより先に死ぬのーーーーーーーーーー
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若はさいごね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			やだーーーーーーーーーーーーー
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			だめ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			最後はいやだーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だめ<br>
+			てめぇは最後だよ！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんでだよ！！！！！！！！！！！！！！！！！！！<br>
+			おかしいだろ！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若頭だからだよ！！！！！！！！！！！！！<br>
+			冷静になれ！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			若頭なんて、次の頭が決まるまでのクッションなんだよ！！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			てめぇが一番自分の命軽く見積もってんじゃねーーーかよ！！！！！！！！！！！！！<br>
+			糞が！！！！！！！！！！！！！！<br>
+			おかしいだろ！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだが？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			しれっと言うんじゃねえよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若頭なのったんだから　生きて<br>
+			それがえらいひとの責任
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			責任もって生きろよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ここだけは叔父さんと意見があうんだから
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ほんとにな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おかしい<br>
+			若はずっと、次の代がやりやすいような若頭をしてる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこは（いまのところ）その冷静な判断できるっておもってるからね<br>
+			市ヶ谷さんはデキるひとだっておもってるからな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			絶対に生かす。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			若だって冷静です<br>
+			最後の一人になるつもりイチミリもない
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺は、そのために神島いくまでにできる準備全部していってやる。<br>
+			生かすためになんでもやってやる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こわい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だから生きろ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやだ<br>
+			俺に出来るのは
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			３人でいきるんだろ？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこと出涸らしの魂を重たくすることです
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			３人でいきるんだろーがよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			う、うん・・・・・・・・・・・
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			しっかりしやがれ。生かしてやる。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かっこ<br>
+			かっこい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そのために出来ることなんだってやってやる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやだなあ………　誰かが死ぬ前に死にたいなあ………
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すき……………………………<br>
+			だめ<br>
+			ゆるさん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			びえ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いきるって言ってんだよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ほんとだな？生きるんだな？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺が死ぬわけねぇだろ。<br>
+			全部避けてやる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			死にたくないって二人に思ってもらえるなら<br>
+			何でもする。<br>
+			そうだな回避80だもんな　ア　ア
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			神島いくまでにまだ時間はある……予定にもあきはある……。<br>
+			なんかで、成長……できるといいですね回避……。<br>
+			（弱気
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			回避、成長出来んのかね。80からの成長って結構大変だぞ！？<br>
+			いや、クリティカルだしてファンブルすればええんや
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			せやで。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			うちに80の目星を94にしたやつならいる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			もしくは幕間成長で
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			すげえ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何かで、とにかくがんばれば<br>
+			１くらい…増えたい？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いや幕間は他の二
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あとは図書館。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			他のにしよ！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			任せとけよ……やってやる……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			運転成長しようって言わない辺りの成長っぷり<br>
+			生きる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			運転は島から帰った後だ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			死なせねーーーーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そこに運転のロマンをつめこむ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだ島から帰るんだ！！！！！！！！！！！！！！！！！！！！！！！！！！<br>
+			そのときおれは経理を育てる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まだ成長はできる！！！！！！！！！<br>
+			若だって成長したしな。<br>
+			回避１とか。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			はー　出涸らしが　かわいい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			回避な
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まだ望みはある。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			1かァ…………………<br>
+			っておもったよね<br>
+			さすが若だなっておもった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			80と81はでも、ほら、ちがうぞ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			回避は育てないで
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			エッ　はい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			1/10で1出す
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若の回避はそのままでいてね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			1は大きい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこがちゅーできなくなるのさみしいもん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			まあ32と33は全然違いますよ<br>
+			だから80と81も違う
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			実質１違いますよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			1も違う
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			100回やったら１回成功ふえるもん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			1/3未満から1/3になｒ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だから俺の回避だって成長できるかもしれないから、頑張るわ。<br>
+			望みを捨てない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			強い。<br>
+			どうした出涸らしが<br>
+			すげえかっこいいな！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺はいつだってダサイんですーーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだったかなあ<br>
+			今日の出涸らしだいぶかわいかったけどね<br>
+			だささ0
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			絶対生かす。<br>
+			誰のせいだと思ってんだよ<br>
+			鰐皮のせいだよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			鰐皮喜んでもらえたのかなーーーー<br>
+			ちゃんと選んだんだぞう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			よろ・・・・・・よろ・・・・・こ・・・・・・？<br>
+			それ、な<br>
+			それやねん。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若の趣味はいいからなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出涸らしなら青かなっておもてん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ちゃんと選んで買った感が、すげーあって、それが、解せぬ。の一言だわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			絶対に防水じゃないやつってのもちゃんと選んだ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			だいじにされてるじゃん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			大事にしてるよ？当たり前だろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			解せぬしかねぇわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			勝手に死のうとしそうだから、<br>
+			鉛、作るしかねえじゃん。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			喜ぶもなにも、理解が及ばなくて、気持ちわりぃーー解せぬーーーしかないわ……。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			気持ちわりーって言ってる出涸らしイズ可愛いしかない
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どこに、喜びを見い出せばいいのか……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			喜べよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ちょっとワカリマセン。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			質に入れたら目玉出るぞ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			こええよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこも叔父さんの靴におまもりとかかくそうかな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			やめろ？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いれよいれよ<br>
+			札仕込もう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			呪いみたいだからやめろ？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ひどい！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			分かりづらく靴底とかに。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			未だになんだろう。これ。この皮。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			髪の毛なんていれないよ！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まじで実感わいてねぇ、どうすれば……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ワニつたわってない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいな。鰐だよー鰐だぞー本革だぞー
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			それ日常使いするの<br>
+			つかわなそう<br>
+			また観葉雑貨がふえちゃうの？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			普通に、こう持ち運び不便だとおもうよ。使いやすいかどうかもわからん。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			うぅん………使わないことはない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			やったーまじで<br>
+			つかってくれんの！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いや、置いとくのも変だろ。<br>
+			いっとくけど、使ったらすぐぼろぼろになる。<br>
+			それくらい動いてるんで…。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			イイヨッ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			革じょうぶだから<br>
+			だいじょうぶ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			普通の使い方しないからなヤクザは。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			擦り切れたくらいがかっこいいもんな革
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			すぐ色かわっていきそう。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			えー使ってもらえんと思ってた<br>
+			やったーうれしいな。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			置いとくほうが気持ち悪いって思うんや…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうかなあ？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ねえねえそれ誰からもらったの？　って
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			持て余してんじゃねーよって腹たつ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ニコニコ顔で聞く
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			貰ったんじゃねぇ<br>
+			押し付けられたんだ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうそう。押し付けられたんだよなあ。<br>
+			イヒヒ。<br>
+			かわいいなあ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			押し付けられて、使ってるんだ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			早くよれよれの皮になればいい……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ふーん<br>
+			ってニコニコするな<br>
+			可愛いねそのケース。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			個人的に、自分が使ってる防水性のやつあげるってのは若のこころが拒否したので、やはり鰐皮になった。けど、使い込まれてぼろぼろになったらとても機嫌よくなる。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かわいいなあ！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			機嫌よくなる理由もわからん…
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			てゆかまあふつうにうれしいよね<br>
+			なんで？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			機嫌よくなるよな<br>
+			わかれよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			よくなるでしょ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんでって、
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わかれよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			借りを返した気になっているのか？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いいなあいいなあれーこもなにかあげたい　ごろごろ　ってしてる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			借りなんて返されたつもりねえけど。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			んふふ<br>
+			出涸らしの持ち物を増やそう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			勝手に返した気になるんじゃねーよ。<br>
+			増やすな。これ以上はいらねぇ。まじでいらねぇ！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			返した気になるのが大事なんだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			貸し借りはしねえってんだろ！！！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			神島行く前にどうしても渡したかった<br>
+			ケケケ<br>
+			そうだなーしない主義だもんなー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺は、若から借りることしかしねぇんだよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいなー
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			たまで返すからな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あいつそういうことすぐしようとするから<br>
+			意趣返しのひとつもしたくなるだろ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			貸す？何を？意味がわからん。<br>
+			何いってんだ。すぐ貸しつくろうとするくせに。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だいたい受け取んねえじゃん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			俺は借りてやってんだよ。<br>
+			受け取ってるさ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			はーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいなあ……　ほっこりする
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			っはーーーーーーーーーーーーーーーーーーーーーーーーーーーー<br>
+			たいへんにかわいいな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいよねえ……　ウウッ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			けっこう受け取ってくれてるとおもうけどなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだ　っけ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			めちゃくちゃ叔父さん若にあまいじゃん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうかあ？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そうだよお！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若には、なぁ・・・・・・
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ほら
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			受け取らないように、みせるから。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			甘い、？？？？？？？？？？？？か？？？？？？？？？？？？？<br>
+			拒否してる、よな、あれ？　そうなのか。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			してるよ。拒否。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だよな？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			うん。してる。分かりやすいところでしてる。<br>
+			見える範囲で拒否しているから。拒否してんのはあってる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だから安心してる部分あるんだよなあ、若
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			してるけど最終的にうけとってない？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			でもそれは押し付けだからさ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			最終的にも受け取ってないもんは受け取ってない。<br>
+			別のとこだなぁ…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			渡した、とは、あまり思ってないんだよなあ。俺が俺の理由で我儘に押し付けてるだけって、おもってる・・・・
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あそう………
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若が勝手にやったところで、俺も勝手にやってるんで…
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこもおしつけたい<br>
+			むー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいい<br>
+			押し付けていこう。<br>
+			我儘に生きよう。そんくらいじゃないと、あいつ、受け取らない
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこがなにあげる　って考えてまず思いついたもの言っていい？いいよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それ以上我儘な女になってどうすんだよ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			靴下
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			我儘な女って表現、ほんとどうかとおもうぞ！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それ、父の日にパパにあげるやつじゃん？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんで？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			靴下かわいいな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんでくつしたなのれーこ？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			サンタクロースかな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			やっぱりおとうさんがほしいのかなあ<br>
+			わかんないなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ネクタイでもいいのでは
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			しないじゃん！！！！！！！！！！！！！！！！！！！！！<br>
+			するの！？？！？！？！？！？！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			しねぇ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あげたらするかも　しねえのかよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			でしょ！！？！？！？！？？！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いや、どうだろうな。<br>
+			そりゃあさ、何か大事な組の集まりではするさ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すげえ畏まった席のときはするよね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			それにさ、葬儀のときとかはさ、するじゃん？幹部が死んだとかあるじゃん。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あああああああああああああああああああああああああ<br>
+			しぬほどかっこいいいいいいいいいいいいいいいいいい<br>
+			しぬ<br>
+			かんこがしぬ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いきてかんこ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			出涸らしのネクタイ（致死<br>
+			無理無理無理無理無理無理<br>
+			性癖が服着て歩いてる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いきなりの盛り上がりにびっくりした……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だからまったくもってねえのは、無理じゃん？っておもうんだよな。立場的に。<br>
+			普段するしないはともかくとしてさ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いや、持ってるよ。黒１本くらいは。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そんで若の隣に立ってさあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			さすがに、必要なんで。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			もってねーとたいへんよな。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あの絵みてーな顔で周囲睨んでんでしょ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			会合があるんで…
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			さいこうじゃｎ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			にっこり<br>
+			ほらネクタイもありだぞう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			むり
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			その時は流石に白シャツもきるし……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			でもぜったいしてくれない　ってれーこ言ってる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そういうところはちゃんとするよなぁ柁原は。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だよなあ。古い人間だもんな。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			するだろうなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			黒１本あれば十分だ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			逆に、俺はいつも通りでいきそう。通用する格好だし。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			靴下のほうがまだ使用される可能性はあるな……。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			その黒一本だめにすればいいんだな　よしっ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			よしっ<br>
+			靴下もいいけど、靴下？？？？？っておもうけど<br>
+			靴下あげるれーこちゃんはかわいい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			たぶん靴下ならわんちゃんあるかもしれないってやつな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			靴下は……まあなぁ……毎日使うし、すぐぼろぼろになりそうだし……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			はーーーーーー　にっこりしちゃうなあ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんてことなく使って穴開けてすてるよね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若みてぇに馬鹿高いもんじゃないだろうから<br>
+			若のはいちいち高級品になるのが余計嫌なんだわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			100円ライターは安もんだが？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			６万しましたが？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			6万にねあげしたのはてめーですう<br>
+			俺は時価って言った
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かわいいなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			時価ほど高いもんはねぇ<br>
+			100円で受け取ってみろよ。<br>
+			あとがどうなったかしれん。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだな。ははは。<br>
+			1000円くらいかなとはおもってたよ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そんな値段で買うほうが嫌だわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どう買ってもイヤなんじゃねえか
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			中途半端でリアルで、腹がたつ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいなほんと<br>
+			ほんとかわいい。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			６万は、必要経費なんだよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			大事に使えよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			………。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			にっこにっこ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いつ無くなるんだろうな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そして使い切ったら捨てろ<br>
+			使わないとなくならないぞ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			さすがに分解して補充しようとかはねえから。<br>
+			無くなれば捨てる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			しねえだろ。消耗品にそんなことするとは思ってねえし<br>
+			なんなら若はもうとっくに捨ててるとおもってる・・・<br>
+			目の前に出てきてもわかんねえんだよな100円ライターだから。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いつ使ってるのかすら分からんだろう。例え目の前でつかっても。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そこ目星成功しようよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうなんだよ。目の前で使っててもわかんねえ。<br>
+			CCB&lt;=79【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=79) ＞ 9 ＞ スペシャル</span>
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			わらう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			気付くらしい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それ、相当見てるで。気持ち悪いわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだな？？？？？俺もそうおもう。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ただの100円ライターだ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			え、喫煙シーンそんなガン見してる？してねえとおもう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ライターガン見しねーだろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだなただの100円ライター<br>
+			しねえなあ。その分、シガ―ケースはいいな<br>
+			すぐわかる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			………。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まぁ、使うけどなぁ<br>
+			煙草入れ替えるの面倒だなぁ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			擦り切れていくのがたのしみだ<br>
+			その面倒を楽しむんだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			楽しめるような代物だったらよかったがな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんだよ<br>
+			楽しめよ！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこはにこにこするなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			防水なら楽しんだかもなぁ～～～～？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこちゃんはなんで笑顔なんだろうって実際見たら思いそう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若のとこちょちょちょって行ったら　あれ可愛いね　ってほめる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			防水にはしねえなあ～～～～～～～～～～<br>
+			それだけはしねえわ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かたくな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わらう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			んあ？そうだな、褒められていい気はする<br>
+			だって防水だぞ？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			すぐにバレてんじゃねーか。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			しねえだろ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若が押し付けたって一瞬でばれる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			うーん、でも即バレするのは<br>
+			それはそれで恥ずかしいな。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あんな皮送るやつ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			だって若以外いないでしょ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			（&#39;_&#39;）
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若くらいかなぁ……あとは………まぁ、
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いるかもしれねえじゃん………
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			うん……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いるかもしんねえじゃん………！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			カノジョはつくらないし
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いるけはいをさっした
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			えっ　ほんとに
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			彼女はいねぇよ？？？？？？？？？？？？？<br>
+			びっくりするわ。どこの気配だよ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かかえてるおんながいるのね！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いなかった。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いや、仕事なんで・・・・・<br>
+			普通に世話しなきゃいけない島の
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			片恋はされるやつだなこれ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			みずっちゃんワニ選ばない<br>
+			ワニは選ばない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わにいいじゃん<br>
+			高くて。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			店の女とかは、普通に繋がりがあるからな……。<br>
+			わに……は……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			蛇より鰐だよな～～～～～
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			鰐の方が丈夫だなぁ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そうだね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			丈夫な方が良い、ヤクザの常識
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いっぱい片思いされてそう<br>
+			ｯﾊｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰｰ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ねーーーーーーーーされてそう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			されてねぇよ……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			気付いてねえだけだろ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			だろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			な
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			うん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			普通に裏社会のオンナにはもてそうなんだよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あっちもわかってるから一夜でいいやつな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わかるーそういうのあるー<br>
+			寧ろ　あれ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			どれ<br>
+			若は高嶺の花だから寄ってこなさそう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			普段飲みにいく店、おばちゃんママやってるか、おっさんがやってるところがいい…。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あるーじゃなくて、在れ！って意味の。あれ。<br>
+			おっさんにもモテる。<br>
+			知ってる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おっさんにモテたくねぇな？？？？？？普通に仲いいおっさんはほしいな？？？？酒飲みの。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			俺は面白いくらい浮いた話出てこない枠組み。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若は、あんま現場でむかなさそうで、<br>
+			なんだろうなぁ。謎。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			仲良いおっさんから片恋される出涸らし
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だって女買ったりしなさそうだし。どこで遊んでるんだ？ってくらい、匂いがしない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだなー　だって遊ぶためには金払わないとだろ<br>
+			しねえわ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おっさんはホモじゃねえんじゃねーーかな？？？？そこにモブおじさんはいらねぇ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			モブおじさんいつでもはやしたい<br>
+			ニュッ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			酒飲み仲間がいい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			残念だ…<br>
+			テメーはゆきずりのおんなに片恋されてろ……＞＜
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若、彼女は？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いなさそう
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			答えるよりさきに回答されてた
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんでこのひとこんなに女のにおいがしないんだろう<br>
+			って思って若みてる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんで女のにおいより、男のにおいのほうがするんだろう。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どっちもしねえよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			下僕いっぱいいるじゃん
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			性的衝動無い部類のひと
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			下僕じゃなくて下っ端な？？？　言い方？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			恋愛とかの匂いがしない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			＞性的衝動無い部類のひと<br>
+			<br>
+			<br>
+			<br>
+			<br>
+			正解
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わーい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そういうあれで動いてたからわかられるとうれしい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			健康のために定期的にオナニーするたいぷのやつ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			仕方ないからする、みたいなやつ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そうそう　作業
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			定例会
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			おかずなしたいへんそう<br>
+			定例会わらってしまう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そういう奴のほうが、えっちの部屋につっこみたくなるけどな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			定例会オナニー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おかずはあったほうが楽だよ……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			馬鹿っぽいな単語にすると。<br>
+			そうだな……おかずないから大変だとおもうよ。考えたこともねえけど。<br>
+			まじで若に関してそういうのイチミリも考えたことなさすぎて<br>
+			宇宙猫になってしまう。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すんごいめんどくさそうな顔で抜いててほしい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			むしろ勃つのかな……
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			生理現象……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			作業過ぎる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			色気はこんなにあるのにな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ないだろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			こんなにえっちな色気出しといて、オナニーは作業。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			宇宙猫にまたなってしまう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			本人は自分の色気に気づいてなくていい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			うん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いや、だって、性的なにおいまったくしないじゃん若<br>
+			だろ？<br>
+			そういう立ち位置で生きていきたい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			色気はある
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それと色気は別。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			違うの？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			それと本人に性的衝動があるのかどうかは別
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			別なの？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			別です
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			べつでしょ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうなん？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			（握手）
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうなんだよ握手
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			え、色気とそういうのってセットじゃねえの
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そりゃだって　若に色気があるなあって思うのは外側だもん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			外野だもんな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			外見か<br>
+			外見はしゃあねえな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			外野がむらむらするんだもん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			外見じゃねえよ。外野だよ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			外見ってわけじゃない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			上っ面だけは良く生まれてきました<br>
+			？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ぽかと握手がとまらない
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			上っ面は別に色気はどっちでもいいわ。<br>
+			握手するわ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わかんねえ<br>
+			なんでわかりあってんの<br>
+			こわい！！！！！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若はスケベだぞ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			フォロモン放ってるやつが、性的衝動強いとは限らない。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そりゃもう触手があんなにはりきるくらいに
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			APP14の力だから<br>
+			それは。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			まあ、広い意味でね、APPはね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そこはもう、作られし色気だ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いろんなものの総合値だからAPPも、色気も<br>
+			外見のよさ＋（　　　　　　　　　）　だから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だめだスペキャ顔がとまらんから出涸らし可愛い話をしよう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若は、変態に好かれそうな感じはある。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやだ！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			変質者に付け狙われそう。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			叔父さんはさいしょっからわかりやすくドスケベだからなあ<br>
+			それわかる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だよね～～～～～～～～～～～～～出涸らしはスケベ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			変態受けいいからきをつけてほしい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ドスケベ？？？？？？？いや？？？？？？？<br>
+			柁原のスケベさは皆無だぞ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいいんだよな～～～～～～～～～～～<br>
+			空気感がすけべなんだよ。良い意味だよ。かわいい。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かんこに出涸らしのスケベを語らせると朝になるから
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			こんなにもスケベを醸し出してない。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			やめておいたほうがいい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かんこ？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			じゃあ原稿用紙に書き溜めておいて<br>
+			◆出涸らしのここがスケベ！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			とりあえずまずそのうっすそうな幸薄い唇
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			という表題で一冊書ける
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			書ける<br>
+			よゆうすぎる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わかる～～～～～～～～～～～～～～<br>
+			苦労人はスケベだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			見た目……立ち絵……立ち絵は……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ね〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			立ち絵はしかたねぇわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ね～～～～～～～～～～～～～～～～～～～～～～<br>
+			咽喉と鎖骨の部分もすけべ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			女に誘われてくちのはしっこに口紅つけられても表情ひとつかわんねーとこ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			はいすけべ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そんなシーンなかったけど？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			喉仏影できるくらい筋張って浮いてるよね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わかる～～～～～～～<br>
+			あるんだよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あるんだよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そんなシーンは幕外でありました
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どこに？？？？？？？？？？？？？記憶にねぇな？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			シンクロ率が2000000%だわ<br>
+			ぼくらのなかにはある
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			シーンがすべてじゃねえんだ！！！！！！！！！！<br>
+			おれたちのなかにある
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何言ってるんだろう………記憶にねぇ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			（くもりなきまなこ）
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			見た見た<br>
+			そういうシーン見たし。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ねぇな？？？？？？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			見た見た（夢で）
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あったんだよ<br>
+			（ゆめで）
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			たまに現場見回って、出涸らしファンの商品が　きゃー！柁原さんどうしたの〜〜〜！　って店の奥からでてくるところも<br>
+			みたもん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			一夜の夢がまたひとつ～～～～～～～～～
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			実際されても、うぜぇなって不機嫌になるだけだわ……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そういうところすけべなんだよなあ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すんごい邪魔そうなかおするおじさん　居るよね〜〜〜〜〜<br>
+			そうなんだよなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			スケベなことしてねえよ。むしろしてねぇよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			邪魔そうにする出涸らしかわいいんだよなあ<br>
+			鬱陶しがられたい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			スケベから遠ざかろうとすらしてるわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			駄目だね<br>
+			すけべはテメーの後ろに
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			むりだね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ついてくる<br>
+			逃れられない
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			さすがにオニーサンいまのはすごいわ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			＾＾
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			声でた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いまのシンクロこわかったわ・・・
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			すけべはテメーの後ろについてくる<br>
+			あっはっはっはっは
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			逃げようとしても無駄だぞー
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			出涸らしは好意向けられて　うざ……　ってしてるのがいちばんかわいいんだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若の後ろにいる変質者と同じみたいに言うんじゃねーよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わかる……　心底うざってかおしてるのが分かるからよりかわいい<br>
+			変質者はいねえよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			変質者はいる。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			れーこはうざがられたくないから、（あれでも）遠慮してるけど
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いたとしても仕事しろ<br>
+			だいいち何しにくるんだよ変質者……盗撮？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若のとうさつぶろまいど
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			うざがられたくないれーこちゃんかわいい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			盗撮なんかじゃねえよ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ちょっとお財布だしちゃった<br>
+			ステイステイ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			金数えてるところでも撮っててくれ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若の後ろについて、若から流れてくる空気を吸い込もうとしているんだわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			それは<br>
+			きもちが<br>
+			わるいな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そういうタイプの変態に好かれるんだって
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやふつーにこええな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かんこは若をどうこうするなら監禁したいです
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			狂人かよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			監禁したいはわかる。<br>
+			めっちゃ分かる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			監禁されたら仕事できないんで困る
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			鎖につないで飼いたい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			飼いたい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いやだ<br>
+			金数える仕事が待ってるんでちょっと
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんにもさせない　かわいいかわいいだけする
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			発狂する
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			それみてにっこりする
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんにもできないとほんと発狂するから、したから、無理！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			靴下の匂いを嗅がせてもらえるだけでいいよ。変態さんは。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こわい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わらった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ちょっと想像してた変態とちがう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わたしのそうぞうともちがった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			足元に這いつくばらせるのは好きだけど
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			気持ちの悪い変態にすかれるタイプは絶対ある
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			それで喜ばれるとぞっとする。<br>
+			出涸らしに排除してもらおう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それはそれで、監禁したい系も絶対いる<br>
+			普通にいる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			俺の周りにそういう変態いねえから。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若FCのひとは若の靴くんかくんかしてシコってるよね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なにしろ若頭なんで！！！！！！！！！！！！！！！！<br>
+			いやだ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			してるしてる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			やだ<br>
+			潰す
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わかる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こわい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			靴とか舐めてる。<br>
+			靴下とか全部手洗いだよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			FCってもっとアットホームじゃねえの
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あっとほーむ？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あっとほーむ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あっとほーむだよ。あっとほーむな変態だよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			駄目だ。この世に生かしておいていい人種じゃねえ<br>
+			生憎駆逐する力が俺にはある<br>
+			潰そう…
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若は変態にすかれる想像余裕だから
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			想像できなさすぎてリアルにぞっとしたからいま！？！？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			余裕だよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			この鳥肌見て
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かわいい鳥肌ですね。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だめだこわい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ぽかの中の変態が、すごく嗅覚察知してるから。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			わろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			やめてやれよ怯えてかわいそうだろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			柁原が変態のタイプのPCじゃなくてよかったね。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若をいじめたいきもちはわかる<br>
+			よかったね<br>
+			れーこもちがうよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			耳の裏のアカとかコシコシしてあげたくなる。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			良かったねというかそうだったとしたらこういう関係になってなかったよ<br>
+			れーこ　良かった　信じてる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			それ　れーこ　叔父さんにしたい＜こしこし
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ねえ<br>
+			この鳥肌見て
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			わらう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			鳥肌の数を数えたい。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こころのなかの若がほんとに鳥肌たててる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ぞわァ<br>
+			若ののみおわった缶コーヒーぺろぺろされてるだろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			鳥肌とかめっちゃ見せて欲しい。ありがとう。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんか、そういう変態に遭ったことないんだよな、きっと<br>
+			耐性がないんだ若に。きっとそうだ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かわいいね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			軽くあしらえるように精進しよう。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			缶コーヒーはぺろぺろするんじゃなくて、ジッパー保存です。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんで・・・・・・？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			たばこの灰はいってそうじゃん？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			エッ　うん、　おう、？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かんしょうよう。<br>
+			これ飲んでたんだなって想像するだけでイけるから。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			市ヶ谷組たいへんだな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			だいじょうぶかなこの組。大丈夫だろ。大丈夫な人員集めてるから。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あ、そういう奴、市ヶ谷組にはいてほしくない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			変態とかいないから。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			お外でおねがいします。<br>
+			柁原もいやだわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			お外にもいねーよ！！！！！！！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			まもんなきゃいけないんでしょ　たいへんじゃん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			お外でおねがいします。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			鳥肌たててる出涸らしかわいい<br>
+			出涸らしもきっと鳥肌たててくれる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			たつかな……
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			え、ぞっとしてくれるんじゃねえの
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いやだなって思うが、
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんか叔父さん虚無ってそう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			鳥肌とかはない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			虚無顔
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			虚無。だし、
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいい。<br>
+			シンとした目をしている
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そういう変態へいっぱいいるから。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			理解できん　みたいな冷静さかんじる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			理解はできんが、慣れている。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あー　そうな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			一生理解しなくていいし慣れなくても良いです。なぜなら存在しないから。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			場数だ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			場数（なんの）
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			見てきた変態の
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			変態の店
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			慣れてる慣れてる。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			プレイのおみせとかいけばいっぱいいるもんな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ヤクザの世界も、変な奴いっぱいだから。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだなあ本物が来るもんな、客で
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ラップにまかれたい人とかさ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			くるくる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ラップは良いよ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ここにいたわ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ラップあったかそう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			布団圧縮袋のAVとかあったよね
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			あったかそう、なのかな<br>
+			でもあのゴーってやつはきっとあったかい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ラップあついだろうな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あれで、本当に人死んでるんで、素人したら怖い。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ひええ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			プロの技よな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			プロだよね…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			縄師みたいなもんかあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうだね……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若はビジネスとしてそいつらを見てるからあんまり視界にはいらないんだろうなあっておもってる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			柁原はそういう店も色々見てきてもおかしくないんで…なれている。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだなあビジネスとして昇華出来るもんには敬意払うよ<br>
+			出涸らし、いろんな店に連れてかれてそうだなあ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			で、どこに並べば出涸らしの耳の後ろこしこしできますか？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ここに並べば<br>
+			すぐ順番だぞ！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ﾔｯﾀｰｰｰｰｰｰｰｰｰ！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ｽﾝｯ　
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			スンッとする出涸らし<br>
+			あまりにもかわいい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			かんわいいな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こしこしされてきてね・・・
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あーーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			毎日洗ってるわ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			怪我して入院してる叔父さんの耳の後ろあったかタオルで合法的にこしこししてえーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			まあまあ手の届かない部分もあるしな<br>
+			わかる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若の耳はこしこししてーけど。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			これは若はできないやつだぞ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			俺は遠慮する<br>
+			出涸らしにしてこい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			するう！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出来ねえしやらないだろうな、トイトレならしてやるけど
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若はさ、玲子にあったかタオル持ってこられたら避ける？？<br>
+			回避ふる？？？<br>
+			トイトレやめろ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			どういう質問だそれ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			それ回避できる状況じゃなくね？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			怪我してて身動き取れない状況？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			個人的な質問です。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			うーーーーーーーーーーーーーーーーーーん<br>
+			回避はふれねえけど、やめとけ、とは言うかなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			はぁかわいい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あんまり若にそういうことしにいくれーこは想像できん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			自分の意図してないところで誰かに触られるのはあんま好きじゃないんだよな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それは柁原もですけど？？？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			れーこじゃなくても避けるとおもう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			てめぇ、めっちゃ顔触ってくるけど？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうか大変だな
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			お見舞いはいくけど、そゆことはしないなあ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			触るのはいいんだって<br>
+			意図しかねーし。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			叔父さんにはしたい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出涸らしにはしたい<br>
+			わかりみ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			自分にされてやなことを相手にしちゃいけないって法はだいぶむかしに滅びたよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			絶対嫌がられるって分かってて玲子はするんだろうか…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだな。廃案だ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			絶対嫌がられる　うーん　うーーーーーん<br>
+			必要なことだなって思ったら、　我慢しなさい　って言うぞ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			たぶん、そうだなぁ……したら………、<br>
+			うーん、避けておわれるなら避けて終わるが
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			（にっこりする準備）
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			（蒸しタオルを両手でぽふぽふしている）
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			我慢しなさいってなると……、<br>
+			うーーん・・・
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ってしてる間に拭く
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			それ見てニヤニヤしてるの想像あまりに余裕
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あまりに余裕わらった
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			容易すぎる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			手首掴むのは確定しているんだが……。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ふんすふんす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんでこんな、いやそうにしてる出涸らしは心が和むんだろう<br>
+			罪
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			蒸しタオルさっぱりして気持ち良いでしょ　って<br>
+			ふんすふんす
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうだなあ気持ち良いだろうな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まあ善意だとは分かっているのだが、<br>
+			手首掴んで、「触るんじゃねぇ、…………貸せ。」<br>
+			とは、なるな。<br>
+			自分でふけるっつーの。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			押し付けていこう<br>
+			れーこ、なら、やれる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なにその後押し
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			嫌がるところ見たくて
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			まあ、怪我の具合によるけどもな〜
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			腕は自由なんだな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			拭けるつーの。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			チッ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			おかーさんみたいなムーブはしたくない。けど、<br>
+			「なら怪我しなきゃいいでしょ」<br>
+			っていじめるかもしれない
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おかーさんムーブだ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ちょっと怒ってたらむりくりふくかも
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			かわいい<br>
+			つうか怪我してたら普通に心配するよな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			いやけどなぁ、拭かれるのはなぁ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			心配っていうか〜〜うーん　
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			言語化！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			顔だけちょっとぐいぐいやって憂さ晴らししたい感じ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			憂さ晴らし
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			見えてるところ以外はしない<br>
+			心配もちろんあるけど、他の感情もけっこういっぱいある
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			複雑そうだな……かわいいなあ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんだろうこれ　本人に言わせるとバカ！ってなるんだけどな<br>
+			きっと自分いないとこでのあれそれだろうから、くやしいとかもあるかもしれない
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			自分のせいでもない限りそういうことはしねえだろから、なんか、れーこちゃんのそういうとこ微笑ましいし偉いなっておもう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ママムーブされるとなぁ…うーーん…
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そわそわ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ままじゃねーし！<br>
+			まあでも、うん、怒ってて、むいむいふいて、八つ当たりだなあって自覚したら、タオル渡すよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			尊かった
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			手首掴んでダメなら、顎掴んで「怪我なんざ、どうってことねぇ。」って言ったあと、<br>
+			今すぐ帰されたくなかったら、ヤメロ。って睨むなぁ<br>
+			善意だとは分かっているのだが。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ほわーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			分かっちゃいるがなぁ……
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			どーってことないひとはーーーーー<br>
+			入院しませんーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			入院するわけねぇだろ。<br>
+			なんだその入院妄想は。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			二人とも頑固だった。入院は、するんだよ！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			え　入院想定でした　お見舞いっていってたから
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			今すぐ帰るわ。退院します。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こら
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			声上げてわろた
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			こらこらこら
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ほら看護師さんにめちゃくちゃ迷惑かけるタイプの出涸らし
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どうせあれだろ。そういう病院じゃなくて、闇医者んとこ放り込まれてる程度だろ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			止められる出涸らし
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			藪さんとこ！？<br>
+			きらきらした目
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			10分で帰るわ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			つばさをさずかってかえってくる叔父さん
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			闇医者はすべての程度を受け入れるので<br>
+			一日入院したら莫大な請求きそうでこわいな<br>
+			請求書がこわいわ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんでテメェが出す気です、みたいな怖がり方するんだよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			自分で出せるわけねーだろテメーが入院する案件で<br>
+			仕事じゃないところで怪我したなら知らん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そういうとこだよ。<br>
+			自分で払うわ。糞が。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			プライベートで怪我したなら払え
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			プライベートで怪我することなんてある？<br>
+			ねぇよ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ないだろ？<br>
+			じゃあ払うじゃん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			………。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			払うじゃん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あ。明日！？明日から過去？？？？？？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ってかなあねよう
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そうだよな！？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			明日は出涸らしとれーこちゃん卓でしょ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			明日から
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			明日は3年前
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			過去に飛ばす。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			三年前
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			心を。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			見学にゆったりお邪魔する～～～ゆったりガヤになる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何時からだっけ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			正午！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			廃島なかった時代に戻る
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			正午ね！おけーー！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			オニーサンNPCしたかったらしてもいいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			もしかしたらちょっと見に行くの遅れるかもだが見る見る
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ってぶんなげたりするかも<br>
+			あら
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			廃島より前・・・・・・
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おう、わたしがいるときだったらモブやります！<br>
+			12時ってことだよね、正午
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			出番あるとこまでにまにあうといいな<br>
+			うん<br>
+			なんかどのくらい時間かかるかわかんないんだけど<br>
+			さいしょがいちばんたのしいから<br>
+			開始13時にする？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まあ３年前なら、うん。なんとか。大丈夫だろ。<br>
+			１２時で平気<br>
+			何時にねても、そんなに遅くにはならねぇ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			明日そのくらいに弟夫婦がきそうだからもしかしたらNPCが出来ないかもだけど、いることはできるとおもう！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			3年前、　若はもう若頭<br>
+			なるなるおっけー
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おれ　わかがしら<br>
+			見学する～～～～～～～たのちみ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			３年前ぇ～～～～～～玲子が誘拐・・・
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			三年前の出涸らしどんなんなんだろな～～～
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			がんばろ<br>
+			俺はそんなに変わってねぇな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			はじまったらできるよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			でもれーこへのスタンスはそんなにかわんないよね<br>
+			きっと
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			変わってないのかな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若がいないのなら、変わらない。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			そうなの～～～～～～～～～～～～～？<br>
+			疑いのまなざししていこ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			嫌われたらやだなあ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ウヒヒ　正午　お部屋案内まってる
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あ、さっきDMた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			組に対する感情は同じなんで
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			なんと！<br>
+			さんきゅさんきゅ！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			若とは出会わないから、柁原はそんなに変わらないなぁ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			いまならチラ見していいよ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わ、きれい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			きれい
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			なんにもおいてないけどね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			かわいいんだけど、だいじょうぶなのか。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			わ～～～～～～～～～～たのしみだなああああああ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			この世界にいって
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			いいんだよ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			＾＾
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			テメーがいないとはじまりません
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうだ。キャラシは
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あ！じむしょがぞう！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			成長前、SANも初期値。<br>
+			でいいよね。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			あ〜〜　なんでもいいよお？
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			三年前だから反映しないんだっけ？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			SANｃするけど減少とかは引き継がないし
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おっけおっけ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			そのかわし成長もなしかな〜っておもってる
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			成長…<br>
+			回避…
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			では……初期値でいこう。全部初期値……。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ほんとその場で発狂するかどうかのSANｃだとおもっていい
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			じゃあおれも初期値にしとこっと
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			32
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			32
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			32「
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			若もじゃああれか　薙刀か
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			成長……。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			成長チャンスが逃げてく
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まあ成長は別でしておくんで。<br>
+			大丈夫時間はある。任せとけ…
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			成長だけちゃっかり加算もってく？＾＾
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			出涸らしやる気がすげえ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			成長っていうのは、C、F？
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			Cのみかな
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ふむふむ<br>
+			だしゃあいいんだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まあそれなら、過去で実は成長してた、とかありなのかな。<br>
+			出る気がしないが
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			でるでる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			くそ、出そうじゃねえか。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			つよいきもちで。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			じゃあｃのみ成長採用　1d10
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			Cのみならまあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			つよいこころ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			確率くそひくいしいいかな<br>
+			100ならいくらでもだせるんだけど。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			100はでるのにな。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			同じ確率なのになあ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			戦闘系のルールはだいたい廃島準拠<br>
+			火器について加筆があるくらいかな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			がんばるわ……。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ふんふん。戦闘……？って気持ちでゆくね
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			よしほんとに寝る！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			しなりおにかいてるからな<br>
+			本シナリオでは避けられない戦闘が発生する可能性がある<br>
+			て<br>
+			ほなほな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おやすみなさい。えっと、事務所カットインがいるんだっけ。かんこ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			寝坊したらまずいからな。今日はありがとう～～～～～二行なんて目じゃないログをもらえた。大事に業抱えてこ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ほちい！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			また明日にでも渡すわ。
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			可能性がある！
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			うんうん　若の日につかうやつだから<br>
+			あとで！<br>
+			さんきゅーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			オニーサンもお付き合いありがとう…<br>
+			またあした！！
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			ほあ、まじか。もう事務所このイメージで固定してこ。
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			シガーケース抱えて寝ろ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			我儘につきあってもらった。<br>
+			さんきゅ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			お付き合い感謝………<br>
+			受け取ってくれてありがとな！<br>
+			れーこ見守ってくれてありがとう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			う・・・うけとっちまった・・・<br>
+			おやすみ・・・
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			にひひ
+		</p>
+		<p class="player p2">
+			<b>れーこ</b>
+			ﾉﾉ
+		</p>
+		<p class="player p0">
+			<b>市ヶ谷　遊</b>
+			おやすみー！
+		</p>
+	</div>
+</body>
+</html>

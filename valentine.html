@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>バレンタイン2022</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+            background-color: #131212;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+            background-color: #080808;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* 発言者：母神玲子 */
+		.p0 { color: #00bcd4; }
+		.p0 .diceroll { background-color: #00bcd4; }
+
+		/* 発言者：柁原 侑司 */
+		.p1 { color: #6774be; }
+		.p1 .diceroll { background-color: #6774be; }
+
+		/* 発言者：宮脇一路 */
+		.p2 { color: #888888; }
+		.p2 .diceroll { background-color: #888888; }
+		
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>バレンタイン2022</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="80"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		</tr>
+	</table>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			（ざぶとんをかぶる）<br>
+			ひいっ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おまたせ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			心臓でるかとおもった<br>
+			ｳｳｳｳｳｳｳｳｳｳｳｳｳｳｳｳ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			顔の圧が強いから……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			久しぶりすぎてめちゃくちゃうろうろしている
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そんな久々か……？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			同居人は玲子動かしてる気でいないからさ……
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			柁原家に来たあたりからやればええんやろか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			うん！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			宮脇とはあってたな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いますごい緊張してる<br>
+			手に人人人ってかいてる<br>
+			うううううううう<br>
+			久しぶりだよこの感じ！！！！！うわあん！<br>
+			お、おじ、叔父さん　いる<br>
+			はわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			夜。<br>
+			玲子に、生活費を渡す日だ。<br>
+			月1度。特に日程も決めてねぇが、都合のつく日に向かっている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			はわあああああああああ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			すっかり慣れ親しんでしまった安いアパートの階段を登って、チャイムを慣らした。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			時間てきとうでいい？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おう。夜なら何時でも。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			時間は20時すぎたころ。<br>
+			夕飯はとうに終わってて、テレビの前に座って<br>
+			久しぶりに刀を抜いてぼんやり見ていた。<br>
+			普通のおんなのこは持ってないものだ。<br>
+			家庭科室で一緒にお料理つくる子たちは<br>
+			包丁はよく使うけど、これは持ってない。<br>
+			視界のはしっこに茶色いクラフトの紙袋が見える。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			都会ど真ん中とはいえ、安アパートが並ぶ細道の住宅街に入ってしまえばそれなりに夜も暗い。満月に近い形をした月が、それなりに明るく見えた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			明後日満月。日程ほんまに今日のこの時間くらいを想定しよう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			キッチンでヤカンが　ピーーー　って言ったのと<br>
+			同時にインタホンが聞こえて、　　「　わ！　」　とびっくりした。<br>
+			両手で日本刀持ったまま顔は玄関を向く。<br>
+			そお……っと収めて、背中側にあるベッドの上へ刀を置き<br>
+			どたどたっ、と走っていった。<br>
+			のぞき窓も見ずに鍵をあけて、そおっと扉をひっぱる。<br>
+			後ろでは、まだヤカンが鳴ってる。　ぴーーーー。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			アパートの薄い壁のせいで、ヤカンの音くらいは筒抜けに聞こえてくる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「………………きた　」　はわ……　って顔してる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………」きたってなんだ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　……あ、えっと、　　ヤカン！」　くるっとターン。<br>
+			長い髪を拡げながらすぐ近くのキッチンへ火を止めに行った。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「よぉ……、忙しそうだな。」<br>
+			取り立て屋の雑魚がピィピィ鳴いてるみてぇな音が煩ぇ。<br>
+			「金を渡しに来ただけだ。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「しってる」<br>
+			ヤカンからでっかいマグカップにお湯を濯ぎつつ<br>
+			叔父さんを見て口をとんがらした。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			玄関につったったまま、胸ポケットから封筒を取り出す。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……10分くらいお話しようよ」<br>
+			「ほうじ茶、いれたし」<br>
+			湯気たつマグを持ったまま玄関にもどってくる。<br>
+			「きのうね、クラブでいつも作らないものつくったの」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			玲子の不服そうな様子は見て取れるが、気にはしない。<br>
+			忙しいようならとっとと帰ろうかと思ったが。<br>
+			「話してぇ話題でも、あんのか？」<br>
+			どうやら、駄目みてぇだ……。学校の話しは聞くことになっている。<br>
+			仕方ねぇ……上がろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			袖を引こうかな、どうしようかな。って<br>
+			封筒持ってる手を見ていた。<br>
+			足が靴を脱ぐ動きにかわったのを見て、また顔が上がった。<br>
+			わあい。　って書いてある。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			靴を脱げば、夏頃に玲子から渡された黒い靴下をたまたま履いていた。<br>
+			「…………10分な。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ばか！<br>
+			すき！<br>
+			気付く？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			覚えている靴下を。ちゃんと。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			遊園地のくそださロゴ入り
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			目星？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88 目星 (1D100&lt;=88) ＞ 86 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ロゴなんざ隠れるからよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			せふ………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			隠れるなあ<br>
+			座ってあぐらかいたらわんちゃん見えるんじゃね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ロゴはいってるの、外側だろ……あぐらかいたら見えないのでは？？<br>
+			まぁ目星成功したから……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あぐらかく動作のときだよ<br>
+			よっこいせ、って片方立膝するじゃん？<br>
+			した！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			こまけぇｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			仕草オタクとよんで
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いつもなら　やった〜　って言うんだけど<br>
+			今日は口から出てこない。<br>
+			そのかわり、顔がへにょってわらった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			気付くのは叔父さんすわったときにしよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			部屋に入ればベッドに置かれた刀が目に入った。<br>
+			何かしてたのかね、くれぇは思うが何も言わない。<br>
+			「で。何を作ったって？」<br>
+			テーブルの前に座って、湯呑に手を付ける。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「はい。おざぶ。　お茶は飲んでものまなくてもいいよ」<br>
+			叔父さんのお茶はテーブルに置いた。<br>
+			「………………」　くつしたにきづいた<br>
+			えん。　うれしい。　不自然にだまる。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			茶は普通に飲むわ。湯気がたつくれぇ今はまだ熱いだろうから、ずずっとひとくち。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かみしめてる　んーー！　「　っはー！」　かみしめた<br>
+			叔父さんのとなりに体育座りして、「あのね、」とはなしはじめた。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんだその声は………。ビール飲んだ後のオッサンの声だが。<br>
+			「おう」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			うれしいとか言ったら嫌がるかなとおもって<br>
+			靴下はマグを持ちながらちらちら見るだけにする。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			柁原の靴下なんざ、きっと寿命1年もたなさそうだから、履くなら今しかないって思う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「料理部ね、いつもはおかず作ったり、栄養の勉強したりなんだけど」<br>
+			「2月でしょ」<br>
+			「きのう、バレンタインで」<br>
+			「はじめてお菓子つくった」　えへ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………はぁ、そうか。良かったな。」<br>
+			2月でしょという問いには、2月だなとしか思わなかったが。<br>
+			なんだそりゃ。そういえば玲子は菓子を作ったことがないのか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			となりの人へうれしそうに報告する。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			その様子だと「上手くできたってことか。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			作らないなあっておもった　生きるためにはいらなかったし<br>
+			お菓子、買うもの　だった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……うん。たぶんだけど」<br>
+			御船くんはどんなでもおいしかったよって言ってくれそうだし<br>
+			ほのちゃんもそんな気がするから、やや不安はのこるが
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「食ったんだろ？ 食って美味かったんなら良いじゃねぇか」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「たべた。けど……」<br>
+			「自分でつくったものって、よくわかんない」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「ぁ”？……飯と一緒だろ。飯もよく分からず食ってんのか？」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「うーん。　自分のごはんは、あんまり気にしたことなかった。<br>
+			　ふつうにおいしい。」<br>
+			「わたしの班はチョコバナナマフィンにしたんだけど」<br>
+			「隣の班は生チョコつくってて」<br>
+			「……生チョコのがおいしかった」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんだてめぇは味覚障害か？とか素で思うからあかんのや、柁原は。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「でもね、生チョコ作ってた子たちは、マフィンのがおいしかったって」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………はぁ」相槌のしようがない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			はあ　　　こころの宮脇が　おつかれ柁　って言ってて草はえる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「なら美味かったんだろ。」知らねぇが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			草
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子はいっしょうけんめいである
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			PLは玲子にわかるよって言える
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……………」畳んだ足の指先がモニョモニョうごく。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なんなんだ。好きな男でも出来て、食わせたら不味いとか言われたのか？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			テレビの横に置いてる棚の上（玲子の祭壇）に、<br>
+			市ヶ谷さんがくれた叔父さんとの自撮り写真とか<br>
+			ミモザの髪留めとかおいてあるんだけど<br>
+			そこの上にチョコマフィンひとつ乗ってる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			祭壇にマフィン
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「でね　　……そのう、」<br>
+			言いづらそうにしたあと、テーブルの上にマグを置いて<br>
+			ベッド脇に置いたままの学生鞄のとなりにある<br>
+			茶色い紙袋をよつん這いで取りに行く。<br>
+			のそのそ。　　紙袋持ったあとは立膝でもどってくる。<br>
+			のそのそ。　　また、おんなじように叔父さんの隣にすわって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			おい、そのミニスカで四つん這いはパンツが見える。<br>
+			隣に座ってたんか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すわってたよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			となりに体育座り
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			部屋着でこの季節だからねえ、たぶんモコモコしたなにかはいてるよ<br>
+			隣に体育座り。（うなずく
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			よかった。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			七分とかのモコモコしたなにか＋モコモコした靴下<br>
+			上はかぶるパーカーとかなんかじゃないかなあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……………………」　紙袋の中から出す。<br>
+			透明な袋に入って、金色のヒネヒネ針金で留まってて<br>
+			既製品のリボンシール（Happy Valentine!って書いてある）がぺったりついてる<br>
+			焦げ茶色のマフィン。<br>
+			ふたつ。<br>
+			あぐらかいてる叔父さんの足の上に、ちょんちょんてならべた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			足の上。<br>
+			「………………………」真顔で見下ろすわ。何してんだよ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すねとか太腿とか　どこでもいい<br>
+			「叔父さんのぶんと、　………渡してくれるなら、市ヶ谷さんに」<br>
+			「だめ？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「なんだ。味見をしろって話しじゃねぇのか。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「あじみはしたよ」<br>
+			「友達にあげるまえに、食べた」<br>
+			「あれは先代さんのぶん」　祭壇ゆびさす<br>
+			「あとでたべます」　わたしが。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「別にいいがよ。」頑なに断る理由もねぇし。………なんで玲子が先代の分まで作ってんだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おせわになってるなあっておもってるからだよ！
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			PLはわかってるよ！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ほんとに！」<br>
+			ぱあああああああああ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「ぁ”ー……」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「市ヶ谷さんがイラナイって言ったら叔父さんたべて」<br>
+			「……市ヶ谷さんのが料理うまそうだし……」<br>
+			「バナナきらいかもしれないし……」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんはきらいなものないって思ってるふしある
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			面倒くせぇなぁとは思うが、断る方が面倒くせぇ。<br>
+			「…………そうだな。」アイツ、そういやお菓子も作るのかか？知らねぇ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			少なくともパンプキンパウンドケーキは焼いたし<br>
+			プリンも焼いたよ<br>
+			じつに恐怖することに
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうなんだよな。パンケーキも焼いた。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子は知らんがよ<br>
+			恐ろしい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「朝ごはんになるといいな」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あんなところで焼くってことは、日常的に作ってねぇとできないんだが<br>
+			そんな事柁原が知る由もない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			慣れないキッチンで　お菓子
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			オーブンの温度まで覚えているくらいには。<br>
+			なんで覚えとんねん〜〜〜〜〜〜〜！！！？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			朝飯？？？？？？これがか？？？？と思ったが、糞若になら朝飯になるかもしれねぇ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いまたべてもいいよって言おうかなやんでる<br>
+			なやんでるけど、持って帰ってほしい気持ちもあって<br>
+			結果　じーーーってマフィン見てる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こわ<br>
+			こっわ<br>
+			180度予熱とかおぼえてんねんぞ　こわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………なんだ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			こわいよなｗ　卵と牛乳の比率とか、小麦粉との割合とか覚えてんねんぞ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「おいしかったら教えて」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こっわ<br>
+			しかも型の大きさから逆算してんだろ　こわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「わかった…………」感想…………。感想なんて上手いか普通か不味いくれぇしか言えねぇが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			この　わかった…………って言う柁原　10000億KAWAII
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「やったー」<br>
+			ばんざーい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			もう脳死で答えることにした柁原。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「そろそろ来るかなあって思ってたけど」<br>
+			「明日になったら諦めて食べちゃおうかと思ってたから」<br>
+			「よかった」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			電源　OFF
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			明後日に来りゃよかった………誰がバレンタインなんざ気にするか。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			打たれ強くなったじゃん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			気にしないよね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			受け流し成功してるんや。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			スンッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「紙袋いる？」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「これ、明日になったら賞味期限か。紙袋、いらねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「うーん。賞味期限はよくわかんないけど<br>
+			　早く食べたほうがおいしいよ。時間たつとパサパサになってく」<br>
+			紙袋はたたんでベッドにぽいっ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「……そうか」<br>
+			「ま、あんがとよ。」包み紙を持って立ち上がろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「売ってるのみたいに長持ちしないのは、そう」<br>
+			えへ<br>
+			「……叔父さんも、ありがと」　座ったまま見上げて言った。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			金のことか？「おう」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			くつしただよ「うん」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			気づかねぇ〜〜〜〜〜〜
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いいんだよ〜〜〜〜〜〜〜〜<br>
+			よいしょって立ち上がる。<br>
+			「残念ながら本命はまだいないけど」<br>
+			「がんばる」
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「………そうか。いい男を見つけろよ。<br>
+			そんじゃ、また来月な。」<br>
+			靴を履きながら、玲子を振り返った。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　………　またね　」　ふわふわ。にこにこ。
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ひと目だけ見て、扉を開いた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ラッピングマフィンふたっつ、手で上んとこ持ってんのかな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			やけに嬉しそうな顔をしている理由はよく分からねぇが、玲子の機嫌が良いのは気が楽でいい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぐわし
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			普通につまんでるわ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぶらぶら
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			握りつぶさねぇよｗ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			車のどこにおくんだろ<br>
+			玲子は15日に叔父さんをよこしてくれたかみさま（コウペンちゃんぬいぐるみ）を抱きしめて感謝してる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			扉を閉じれば、玲子の家の匂いが消える。<br>
+			夜の匂いを吸い込んで、階段をおりていく。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			マフィン3つくらい余裕ですけどね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			これ、どうすっかなぁ……、飯を先に食ってから、家で食うか。<br>
+			早いほうが上手いらしいしなぁ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			食うタイミングなやむ柁原も100000000億KAWAIIですね
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜<br>
+			捨てねぇから安心しろ。<br>
+			不味いと思ったら若には渡さねぇよ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			捨てられるとはおもってない！　えへへ<br>
+			捨てられる心配しなくなったくらいには情操が育った
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			よかったよかった。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			昔は捨てられるっておもってたもんなあ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			高校で育ってるといいな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんだろね、こうしたい、って言ったら結構な確率で受け入れられるんだって<br>
+			まなんでる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どれくらい上手いか判定とかしたほうがいいんだろうか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えっ<br>
+			じゃあかんこがふるよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			がんばってくれ！！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			50+1d50 点 (50+1D50) ＞ 50+5[5] ＞ 55<br>
+			おい<br>
+			出目がいいんだよ💢
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			まぁまぁか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			まぁまぁだ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			学校の料理部だしな。まぁまぁだｗ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			55点のチョコバナナマフィン
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			　<br>
+			家に帰って、ラッピングを解くとやたらと甘い匂いがした。<br>
+			マフィンを齧る。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			がぶ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			「…………まーまーだな。」少し時間が経っちまったせいか？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			手作りの劣化の速度はすごいからな<br>
+			焼き立て補正もすごいけど
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			とは言え、まぁまぁで食えるんなら問題はない。少なくとも俺にとっては。<br>
+			確実に玲子より料理のうめぇ糞若がどう思うかは知らねぇが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「牛乳と一緒にたべたらおいしいよって言えばよかった？」<br>
+			ベッドにごろんしながら独り言いった
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			長く持つ作り方を研究するかどうかってあたりだ。<br>
+			バターのかたさ、小麦粉の種類ですら変わるからよ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			菓子はこわいな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			とりあえず、明日朝イチで糞若に渡すしかねぇなぁ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			小麦粉はほんとそれな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			砂糖の分量とか乳化の仕方でも変わってくるしよ……繊細。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			若様のマフィンはきっと70+1d30
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうだなｗ<br>
+			若は研究してそうｗ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			きもちわりいが？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あまりのことにおじさんでてきちゃった<br>
+			マフィン研究してる若頭
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ぽかは今日いま、アップルパイと、パルミエを仕込みました。<br>
+			若様あまり甘いものお好きじゃないらしいですが。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			さくさく
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			どうして覚えているんでしょうね。レシピを。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			どうしてですかね……
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			本当に謎なんですよ。<br>
+			携帯つかえねぇ山奥でよ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あの眼鏡のおじさん　頭痛えっていってどっかいった
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ｗｗｗｗ<br>
+			頭はいたいわな。<br>
+			現実離れした料理スキルが怖い。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子、料理部入ってすぐのときからずーーーーーーーーーーーっと<br>
+			この2月「チョコレートのお菓子」を見つめて
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			何も見ずに作れるって、相当だからな。主婦でも無理だわ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぐぬぬ……　ってしてたから<br>
+			むりだよ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			玲子はかわいいな………
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			入ってすぐのころは、渡すの怖いからラッピングして持って帰ってきても<br>
+			じぶんですぐ食べちゃうなって思ってた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			そうかそうかぁ。柁原なんて最もバレンタイン渡しがいのない男の頂点に立つからよ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そう？？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			え、違う？？？？？？？<br>
+			この、反応の薄さ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			無言で受け取って無言で食いそう
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それが渡しがいないっていうんだ……<br>
+			玲子がいるから、リアリティを保てているところある。柁原。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子だからか　十分では？？？？　ってかおしてる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			玲子………
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だめ？なの？かな？
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			礼儀はもってるから、礼はいう。<br>
+			もっと欲を持ってもいいのにと思うPLと、そっちの方向に欲持たれちゃ面倒だっていう柁原がいる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			去年のれーこは　クソガキの作ったのなんか要るかよ　って<br>
+			言われると思ってたからな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			高校効果だな
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いまのれーこは　いらねぇよ　とは言われるかなって思ってたけど<br>
+			ヤダー！持って帰って！　って言ったらしぶしぶ持って帰ってくれるかなって
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			反抗期を覚えたか……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ごねることを覚えた<br>
+			高校行ってそういう方面が伸びた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			だめでは？？？？？？？？（柁原<br>
+			いいのでは？（ぽか
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			伝えようとがんばれば伝わる成功体験と<br>
+			したいこと、自分の欲求、口に出していいんだって安心を得つつある<br>
+			ラーメンたべたいなって言えたのもそれ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			なるほど………………<br>
+			育っているな情操が。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そだっている<br>
+			怯えてた前よりだいぶ健全に
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			よかよか。高校シナリオいったかいがあるし、もう1つくらい何かできるといいね。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			神島のときとか怖がってばっかりだったもんな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			確かに。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			特に叔父さんに嫌われるのがこわかった
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			今は？そうでもなくなってきたか？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			今はちょっとくらいしたいこと言っても嫌われないっておもってる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			あぁ…………
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だから　ヤダー持って帰って！って言える
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			子供らしくなった。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ウン
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ぽかは良い事だなぁと思います。柁原は面倒臭がるが、良い傾向ですよ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あとはなんだろな<br>
+			高校出るまでなんだろうな　って<br>
+			ちょっとずつ納得しつつあるから
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			地道に進んでいってる……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			その玲子のうっすらとした自覚を柁原も感じ取って、<br>
+			前よりいろいろ付き合ってくれてるのかなって思ったりもしてる
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			それはそう。柁原無自覚かもしれないが。<br>
+			そうした方が良いんだろうなとは思ってるはず。<br>
+			一般的な生き方として。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			前より叔父さん甘やかしてくれるようになったとおもうもん
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			柁原にとっては甘やかしではないんだがなぁ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子は恐る恐る甘えることができるようになってきた
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ある程度許容して自由にしてやらねぇとコイツ大人にならねぇなって感じはある。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えへ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			お。もう21時半だ！<br>
+			そろそろ次の準備をする。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			卓か<br>
+			うんうん<br>
+			今日はなんだい
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			シュラスコインセイン……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あはははははは<br>
+			オニーサンに玲子から若へもバレンタインあるよって
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			今壮絶なクライマックス中だ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そうぜつな
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			伝えておくね！！！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			うん！<br>
+			わーい<br>
+			じゃあがんばってスコってきて
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ありがとう！！！！柁原がチョコをもらった………<br>
+			いってきます！！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ﾉﾉ
+		</p>
+		<p class="player p1">
+			<b>柁原 侑司</b>
+			ノシ
+		</p>
+	</div>
+</body>
+</html>

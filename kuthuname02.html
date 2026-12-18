@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>柁原・宮脇居酒屋</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+			background-color: #131212;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+			background-color: #080808;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* 発言者：柁原 侑司 */
+		.p0 { color: #007bbb; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p0 .diceroll { background-color: #007bbb; }
+
+		/* 発言者：宮脇 一路 */
+		.p1 { color: #890099; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p1 .diceroll { background-color: #890099; }
+
+		/* 発言者：かんこ */
+		.p2 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p2 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p3 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p3 .diceroll { background-color: #888888; }
+
+		/* 発言者：市ヶ谷　遊 */
+		.p4 { color: #992800; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p4 .diceroll { background-color: #992800; }
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+
+	</style>
+</head>
+<body>
+	<h1>柁原・宮脇居酒屋</h1>
+	<table border=0 class="site-header">
+		<tr>
+			<td nowrap width="100"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+			<td nowrap><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+			</tr>
+	</table>
+	<img src="img/kuthuname02.png" width="80%">
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			移動した！
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			よっす
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			若のHP1になってんの笑うな。<br>
+			瀕死じゃん。
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			靴部屋のコピーだからな
+		</p>
+		<p class="player p3">
+			<b>system</b>
+			[ 市ヶ谷　遊 ] HP : 1 → 12
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			よいしょ
+		</p>
+		<p class="player p3">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 11 → 10<br>
+			[ 柁原 侑司 ] HP : 10 → 12
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			（うわァ若頭がいやがる）って顔をした
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			あ゛？
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			居酒屋に合いそうな音楽がないの<br>
+			なんかないっすか
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			それはわたしもないな…
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			昭和歌謡曲系…
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			歌謡曲<br>
+			この曲でもいいのでは、いやだめか
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			おい、顔に年齢追いつかすなよ柁
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			この曲でもいいと思うよ。<br>
+			けど、まあ、こんな不穏ではないよなきっと。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			そうなんだよなァ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			https://www.hurtrecord.com/bgm/76/<br>
+			このあたりどっすかね
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			どっすかね。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			外は涙雨～悲しきはしご酒
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			おっ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			オニーサンはげらげらわらいながら選曲している
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ｗｗｗｗ<br>
+			あははははははははは
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			英語の方がいいかなって思って、ローカルにあったやつ持ってきた。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			サンキューサンキュー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ははははっ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			日本語の歌謡曲だと頭もってかれるから。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			それな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			かっこいいやん<br>
+			（足を組んで眺める）<br>
+			はしござけもいいのに・・・
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			てめ、飲みにこねーくせに。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			若の前のブラインドを閉めた
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いくわきゃねーだろ<br>
+			こら！！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			これって、もともと宮脇と飲みに行く約束してた日だったってことでいいんだよな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			いいじゃねえすか、若様送った後の話だろう？<br>
+			おう、そのつもりだ<br>
+			まさか前夜そんなことになってるとはな（白々しい）
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ほんとにな…
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まさかな～～～
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			前夜でも前前夜でもいいけどよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			俺も知らんわそんな予定
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			俺もしらねーわ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺も知らねェわ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			わらうわ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			宮脇が先に飲んでるところに、俺が若送ってから向かうって感じでおｋ？
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺App15だったんだなァ<br>
+			いいぜ<br>
+			じゃあメイン出るか
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			APP15はあとからついてきたんだろ…<br>
+			しらねーわ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ほんとだよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ハハッ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			対人スキルってことにしといてくれ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			彫りの深い顔立ちなんだろうね
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			飲むのは久しぶり？
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			東南アジア系の見た目。<br>
+			んー、どうだろうな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			どんくらいの頻度なんだろうか<br>
+			月2は多い？少ない？
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			それは多いんじゃねぇか？
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			オッケー　月イチあるかないかってくらいかね
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			二ヶ月ぶりくらいにしようぜ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ちょっと空いた　くらいがいいな
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ちょっと間開いたが、事務所でもあてるしな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			二か月…
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			まあな、　そんで煙草一服するくらいはちょくちょくありそう
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			うん、そんな感じで。<br>
+			あと、いろいろと組絡みんこととかも話すだろうし。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			なんだかんだ、あいつが若様のお抱えになってからも続いている<br>
+			月イチあるかないかの約束。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			約束っつーか、なんとなくそんな縁くらいの。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「行くか」　と送るだけのメールの後に日付を連ねて決めてるかね
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			頃合いを見て、数ヶ月に一度くらいはどっちかが飲みに誘う。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			よりによって今日行くなよ……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			事務所ではしづらい話しとかもあるしな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			もともと決まってたんだろ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			店もいつもんとこだな。数件ある行きつけのうちのひとつ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			予定ずらせ…
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			そんな感じで。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ズラすほうが疾しい感じだろうが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			キープボトルの焼酎もあるな。でも今日の気分は日本酒だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はあ～～～～～～～～～～～～～～～～～～～～～
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			先にちびちびやっている。冷だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			きにしてねぇ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			きにしろよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はは
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			宮脇相手に、なにをきにしろと？<br>
+			きにしてねぇ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			まァそうだわな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はあ～～～～～～～～～～～～～～～～～～～～
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			若様のお抱えんなって半年？一年はまだ経ってねえよな？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			数十分おくれて、居酒屋の扉を開く。探さなくとも、宮脇の濃い顔は一発でみつかる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			経ってるな。<br>
+			だいたいスナッフからだから経ってるはず。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			カウンターで頬杖ついてるわ。<br>
+			金色頭の俺より老けてる顔が見えりゃァ、片手を揺らす。<br>
+			「お疲れさん」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			なるほどもう一年か〜〜〜
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そうだな。まあ経ってるだろ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			顔の話しをすりゃ、どっちもどっちだ。<br>
+			「よぉ。お疲れ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			じゃあもう話題にゃしねえなあ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			今日は、ーーーー特に。<br>
+			<br>
+			顔も、首も、蚯蚓腫れだ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			CCB&lt;=75【目星】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 21 ＞ 成功</span>
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			目星失敗したら気付かねえの？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			気にすることは……、少なくとも表情にはださず、隣へと腰掛けた。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			普段であれば『今日は？』と、一杯目の機嫌を伺うのが　常だ。<br>
+			常なのだが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はあ～～～～～～～～～～～～～～～～～<br>
+			ファンブルしろよ～～～～～～～～～～～～～～
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			店の入口で柁の顔を見た瞬間から、俺の色眼鏡の後ろにある目が
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			一杯目、とりあえず生中を頼む。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			めっっっっっっっっっっっっっっっっっっちゃ細くなった。<br>
+			思わず隣に座るやつを無言で凝視した。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			入店即気づくかどうか目星だわ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			なるほどな…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			視線はガン無視だ、知らん顔してカウンター越しに渡された生中を受け取った。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はは‥
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「………………　おい。」　いやいいけどよ。俺も猪口は持つわ。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「ぁ”？　……　おつかれ。」軽く中ジョッキ持ち上げて、ビールを流し込む。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「………………お疲れ？」　ふは、と流石に笑いがはみ出る。<br>
+			猪口を軽く持ち上げて口をつけたけれど、<br>
+			ビールを煽る喉まで真っ赤で<br>
+			吹き出しそうだから口に含むのは諦めた。<br>
+			「なァ、　柁よう。」　肩が揺れてる。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………　何も言うな。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「それ以上は、言うんじゃねぇ。」<br>
+			言いたいことは顔面に書いてある。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はやくころさなきゃ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			CCB&lt;=90【アイデア】　どうせ成功だ。 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=90) ＞ 57 ＞ 成功</span>
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「…………っく、　っははははははは」　久方ぶりの大笑いだわ<br>
+			（お前にそこまでする女、一体どこの店のどいつだよ）
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			宮脇の笑い声を聞いて渋い顔をになり、不味そうにビールを飲む。<br>
+			女だったら、よっぽど気が楽だっただろうが。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「お前、今日いちんちそれで若様の隣に居たワケか」<br>
+			「蹴られなかったか？」　くっくっく、って笑ってる。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………　それがどーした。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			・・・・・・・・・・・・・・・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………………………………。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			若様だとは？？？？？？？？？露ほども？？？？？？？思ってねェので？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ケケケケ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			中ジョッキを置いて、溜息を吐き出した。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			若様って言うだけだもんなあ宮脇<br>
+			気に入ってるよそういうとこ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………　若様は、お陰様で今日１日ご機嫌斜めだ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			まあ、礼儀はよろしくしますよ？　御前では。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			その若様が、原因の傷だが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ハハッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			さすがに、言えねぇし、言わねぇ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「っはっはっはは、そりゃァそうだろうよ」<br>
+			　やべえな、今日の酒は美味い予感しかしない。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			その若様の顔面やら何やら、殴っちまった手前もある。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「あん人そういうのはお嫌いそうだと思ったが、そうかい」　まだ笑ってる
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………　そういうの、ねぇ。……どういうのだよ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			頬杖ついて、柁の顔をまじまじ見つつ<br>
+			一本、二本、　と数えながら元からにやけた口の端っこを斜めに開く。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			かわいいなあ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「　してきました　って空気。」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「……………。」　してねぇ。少なくとも、昨晩は。<br>
+			「そんな空気になってんのかよ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「そんな空気じゃなかったら何なんだよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			（そういう空気に見える傷なのか？？？）<br>
+			わっかんねえ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「……………　俺がききてぇわ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「……チェンジすりゃァいいのによお」　女をな
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「フンッ、こんな見える所に傷つけやがる商売女なんざ、二度と願い下げだな。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「の割には随分と好き勝手させたもんだわ」<br>
+			それだけ上玉だったのか、それともそっちに目醒め……るのはやめてほしい。友人として。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「……………。」<br>
+			「はぁ…………。<br>
+			これぁ……女じゃねぇよ。なんつーか、……　なんだ、<br>
+			<br>
+			野良猫に引掻かれた、だけだ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「　はァ？！　」　うっそだろって声が出た。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「…………　そういうモンだと、思っておいてくれ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			怪訝な顔した。<br>
+			CCB&lt;=60【アイデア】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=60) ＞ 83 ＞ 失敗</span>
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「女も、猫も、引っかき傷にゃ変わんねぇだろ。どっちでもいいじゃねぇか。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺のアイデアが低くてよかったな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ほんまやな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「虫の居所が悪かった猫か女みてぇな何かの仕業だ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「っははは、てめェの身長に届く野良猫ねえ」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「彼奴等は、木にだって登れる。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「そいつは災難だったなァ」<br>
+			「機嫌悪ィときの若様とどっちが厄介かね」<br>
+			ふっくっくく　　俺は上機嫌に冷を干す。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「…………どっちもどっちだな。お前も一度、相手をみてみりゃ分かる。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「相手？」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「ご機嫌斜めな猫の相手。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			おこ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「流石に相手が商売女なら、ここまで顔に傷つけられて黙ってねぇだろうよ………。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			シャッターおろす
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「悪いが俺は先にご機嫌取ってから相手するタイプなんでなァ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ガリガリガリガリガリガリガリガリガリガリガリガリガリガリ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「お前の新しい趣味ってワケじゃなさそうで安心したわ」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「そんな趣味ぁねぇ！」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			わぁかってるって、と笑いながら手の甲でトントンと。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			二杯目、吟醸酒の冷を頼んで、注いだ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「お前が黙ってそれをつけられてやる相手　ねェ」<br>
+			ふ〜〜〜〜〜〜〜〜ん？？？？？？？　とニヤケ顔が深まっていく。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「どっちかってぇと、テメェの方が黙って傷付けられてるタイプじゃねぇのかよ。」<br>
+			「それに俺ぁ、ご機嫌取りはてめぇみてーにうまくねぇよ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「その方が穏便に済むならそうするわな」<br>
+			「傷も処世術のひとつってね」<br>
+			「……………………でもよォ……」　また顔をじっと見て<br>
+			「そんな見事なのはこしらえたことねえなあ」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「…………　もういいだろうがよ、ほっときやがれ。」<br>
+			日本酒を、宮脇の空になった猪口に注ぐ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「柁にそんだけ好き勝手するたあ、たいした奴だね」
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「猫だからな。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「俺でももうちょっと遠慮するわ」　冗句だ。<br>
+			　酒を受けたなら、煽る。<br>
+			　そして俺も柁の徳利を持ち上げる。　いつものことだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリガリ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「この程度なら一週間もすりゃ、治るだろうよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			いよう若様ご機嫌麗しゅう
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			発情期の猫みてぇになってんぞ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			殺す
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「長ェなあ〜〜」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			背中の毛、全部立ってますよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			シャー！！！！！！！！！！！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			柁ほんとおまえ毎日あんなのの相手してんのな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			大変だね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「そーかよ。加減の知らねぇ野良猫相手に、怒ることもねぇさ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ちょっと感服したわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			女相手と言われるより、猫と言われる方が、幾分気分もマシだった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			大丈夫だ、結婚式は人前にでるから、その頃には人間に戻るだろ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「……………誰か、は　お前の顔に免じて考えないでおくわ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			借りてきた猫ってやつな<br>
+			ウチのだけども。<br>
+			ウチの神輿のてっぺんだけども。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「………猫だっつってんだろ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			＾＾
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			猫を飼った覚えはねぇし<br>
+			野良猫っつったが、本当は、あまりに気品高すぎて神経質な家猫だな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			（神輿の天辺で足を組む）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「猫なァ。」　にまにま。<br>
+			俺は今、まーさか、まじもんの女でもできたかね　ってチラっと思ったからな。<br>
+			どうしても女固定だわ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			長年、特定の女は作らねぇと言ってたのにな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			言ってたのは知ってっけどよお、黙って引っかかれる理由がなァ。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			理由がなぁ……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			理由なんて天辺だからに決まってんだろ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			その主義を反してまで、と思われてんだな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			野良猫って言われた最初の一瞬、あの子供かねとかも思ったが<br>
+			反して、っつーか　気に入ったのでも居たのかな　くらいだな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			玲子にもおとなしく引っ掻かれてくれそ……いや引っ掻かねえか
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺はそのてっぺんが柁とキャットファイトしたとは<br>
+			ちょっと………
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「……それ以上は、勝手に想像でも何でもしてろ。」<br>
+			どうせ、全部ハズレだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>かんこ</b>
+			れーこが錯乱して自傷うんぬんしそうになったら、叔父さんは引っかかれても止めてくれるっておもってるけど<br>
+			引っかかれるのを耐えるのとはちがうよ……ははっ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			………<br>
+			耐えるっつーか、あれは………　なぁ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			あれは思考停止してただけでは・・・
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			（困惑）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「今日は鬱憤晴らしてけ」　まあ、女以外にねえよその傷はって思ってるからな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			何してんだ？コイツ。<br>
+			っていう。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			おこ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			まァ、俺もあんな若様居たら凍るわ　リアルに3分くらい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			好きに妄想されて、困るもんでもねぇ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			だろ？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			（&#39;_&#39;）
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺は回避80っきゃねェので当たりますよ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			あの程度なら可愛いモンだ。で済むけどな。<br>
+			夢ならな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「ぁ”ー……、　そうだな。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「そんじゃ　よおやっと何時もの話をすっかね」<br>
+			俺もこれ以降は、その見事な顔には触れない。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			「あぁそうだった、宮脇。一軒調べもんを頼むわ。」
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「アーーー？　昔みてえに安かねえぞ」　煙草取り出す。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			宮脇の煙草決まってたっけか<br>
+			知ってんだろ　で返した記憶しかない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			夢で部屋に閉じ込められ、要求を聞き届けるまで出られねぇっつー、噂の情報収集などを頼み。その後は、細かいシマのいざこざについてだとか、いつもの話しに戻った。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			決まってねぇな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あっはっはっはっはっは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ひとっつめには　なんだそりゃ　と明らかに怪訝な顔をしたけども
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			何吸ってんだ？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			「聞いたことねえわ期待すんなよ」一応受けるにゃ受ける。<br>
+			まあ、俺にその話が舞い込むことはない。なぜならまだ探索者じゃねェからだ（メタ）
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			探索者の運命から、逃れている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			何が良いよ。俺の中身はLARKって言った。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			じゃあLARKでいいんじゃね…？<br>
+			パーラメントとかセッタとか、そのあたりでも。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ラッキーストライクもそれっぽい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ははは　いいだろ？<br>
+			平和だぞォ、こっちは。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			らきすとわかる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			後のことは適当に任せて、その後はちびちびと酒を煽り続ける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あ〜〜〜〜〜LARK昔のパケのイメージなんだよな〜〜〜〜<br>
+			https://www.tabako-sakuranbo.co.jp/goods/goods-3310.php<br>
+			これ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			明日も、猫………ではなく、糞若の迎えから１日が始まる。<br>
+			深夜には、帰路につくだろう。<br>
+			それまでは暫し、酒と煙草だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			あ～～～<br>
+			わかる。お洒落ってより、THEたばこ！っての吸ってそう
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			うん　どこまでいってもパケイメージでしかないから、ラキストもとてもわかる<br>
+			柁のピース相変わらずおもってぇの吸ってんなって思って見てる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ラークはちょっと甘い？んだっけなあ<br>
+			そして匂いがたいへん強い<br>
+			もうめちゃくちゃ匂い残る
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ラークの……メンソールのにおい……めちゃくちゃ……きらい……
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ラーク吸ってるひとのにおい、俺ラーク吸ってまあす↑↑↑↑↑みたいな匂いする
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			鼻につく…。<br>
+			ラーク吸ってまあす↑↑↑↑↑
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			自己主張激しい
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ラークすうなら、くっせぇの吸ってんな、って思う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			別れ際に「またな」と言って別れる。<br>
+			また、が危ういもんだとわかっているからこそ口にする。<br>
+			それはそれとして。<br>
+			今日の酒はいつになく笑えて、悪くねえもんだった。*
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			へえ〜〜〜〜〜〜〜〜〜〜〜<br>
+			でもこいつ顔はそのくらいくせえよなあ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			つーか、柁原っつーより、ぽかが思うだけ。<br>
+			だが、
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			LARKのにおいすら知らないかんこ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			嗅いでみたらわかる<br>
+			わたしは、無理・・・
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			わたしも、ムリ。<br>
+			沼さんが吸ってる。むり。<br>
+			宮脇の主張の激しさ、煙草にあらわれる？？？
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			PLふたりから無理っていわれるLARKわらってしまう<br>
+			ｗｗｗｗｗｗｗ<br>
+			PLはラキストでもいいんだぞ　パケしかわからんからな！<br>
+			ああいう　煙草！　っつうだっさいパケのイメージ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			すごい近しいひとが吸ってた<br>
+			宮脇の主張、ラークで現れんのはむしろいいよ<br>
+			ラキストもくせーことはくせーし
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			顔だけでエラぶなら、この顔している。（煙草っていうパケじゃなくて、顔のこさ）<br>
+			https://www.tabako-sakuranbo.co.jp/goods/goods-2631.php
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まああっちのが、純粋の煙草っぽいにおいかな。ラークは不純物の匂いなんだわ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			お前俺を何だと思ってんだ<br>
+			葉っぱのにおいっていみ？＜純粋
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			葉っぱの匂い<br>
+			ラークはチョコで、なんだっけな、バニラ混ぜてるのもあったはず
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			タール33mg…………
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			カカオっぽいじゃん宮脇
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			そういうフレーバーはちょっと…………
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ラークのはなしやで
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			＞＞＞カカオっぽい＜＜＜
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			顔が、カカオっぽい。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			かおがカカオっぽい
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			？？？？？？？？？？？？？？？？？？？？？？<br>
+			バレンタインにはモテたい42歳。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			https://www.tabako-sakuranbo.co.jp/goods/goods-2941.php<br>
+			こっちの方がいい？<br>
+			どうしても、南の方へいってしまう。あたたかい地。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			バレンタイン………
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			パケイメージは前の<br>
+			きんきらのほうがあうな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			嬢にもらうんかな
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			南はわかる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			金マルもあります
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あつくるしいかおはしている
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			宮脇の顔、作った瞬間、コレ！！！！！！！！！って思ったもんな。一瞬で決まった。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			うさんくせー<br>
+			目立つだろうな、居酒屋に２人、この顔並ぶの。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			じゃあやっぱ煙草もくっせーのにしとくよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いいねいいね
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			目立つからいつもの店になるんだろうよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			自己主張の塊
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			LARK…。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			二人揃ってあまりに堅気じゃねえんだわ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			くせぇ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			出涸らしはくせえっておもわねえだろ…
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あまりにな。くせぇよ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			しらんけど。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			くせぇ、は俺は思わねぇが。<br>
+			ピースとは、全然ちがうからなぁ…。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			PLはしらねえわたしもくせえっておもう……<br>
+			でもくせえ煙草してそう宮脇
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			くさそうな顔はしてるよな……
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			宮脇、香水つけてんのかな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			正直柁よりつけてそうな顔とは思うぞ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			インド人にも、東南アジア系にも、スリランカ系にも、見える。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			スリランカ笑った
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			香水つけてそうな顔してる。<br>
+			宮脇の顔で、インド映画で踊りだしても違和感ねぇもん。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ひげ、これ保ってるだけでけっこうマメだもんよ俺
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			バーフバリ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			バーフバリ！バーフバリ！
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			DEX18なんで任せてほしい＜踊り
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			踊りうめぇｗｗｗｗｗ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			すげえ軽快な踊りする<br>
+			嬢に人気ありそうだなそういうの！
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ありそうだな………………ｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			アングラ系のクラブとかも一緒に行ってたりしたかもな。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あの手この手でひとの内側にするっといくのは得意な奴<br>
+			というところを目指している<br>
+			ほーう？　どんなよ、アングラって。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			どんな、そうだなぁけど、うちはクスリはしねぇんで……
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			アングラ系倶楽部、どうしてもヤクっぽいイメージついてんよな
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			だろ？　なんだよ、ラップに巻かれんの？　しばかれんの？
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			はは<br>
+			踊ってんのみてるわ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			半裸のダンサーと一緒に踊る宮脇
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			バーレスクくらいなら普通に行くが
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			普通に見える
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			あ〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ポールダンスとかな
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ステージに誘われちゃうタイプ　わかる
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ポールダンスすんのｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			くっそわらうんだがｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			踊り子に誘われたら上がるぜ？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ぬるぬるぬる～ん
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			それみて笑ってるわ、柁原。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			笑ってるのかわいいな。二人してかわいいな。<br>
+			男が遊んでるってかんじでイイ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			席もどってきたら　どーよ。　って自慢気にするわ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			ははっ、どーよって聞かれてもしらねーわ。わろてる。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			（宮脇は　今度がありゃァこいつの尻蹴り上げて　舞台乗せてやろ　とおもった）
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			見たい<br>
+			俺はいかないからPLに見せてやりたい
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			たりめーだわ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			（審議）　………店には行くが、踊らねぇで酒のんで眺めてるタイプだわ、やっぱりな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			チッ<br>
+			頑張って宮脇
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			しゃーねぇなあーーーって交代する
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			場が盛り下がるだろうが踊れや～～～～
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺のグラス持ってろよ　って頭に乗せるわ。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			盛り上げねぇといけねー相手といってねぇもんな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			見たかった……　チッ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			どっちかっつーと、VIP入って、酒奢ったりはしてる。<br>
+			金は出すからな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まあポールダンスってほぼ全裸みたいなんで踊ってるしアングラ<br>
+			チャンネーの下着に札挟むやつ
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺はめっちゃ挟むほうな気がしてる
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			挟むのはしねぇわ。宮脇に任せるわ。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			ひとしきり遊んだら柁のいるVIPに帰る
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			キャー気前イイ♡
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			人の居る場所は人脈の宝庫だと思ってっからなァ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			情報収集は宮脇の方が得意そうだからな、だから頼むんだろうな。収集。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			店にも、時には客にも顔は売っていく。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			俺の収集方法は、また別だからなぁ。そっちは店に顔だけきかせておくが。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			有能…
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			言いくるめと心理学と目星で食ってるなたぶん
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			実際幹部としても有能だろうし敵に回すと厄介そう<br>
+			人脈的に。
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			そうだな。そういや、宮脇も結婚式くんの？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			つーか宮脇蛮族婚いるのでは？
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			そうさな、敵側になるとじわじわ面倒だろうよ<br>
+			はァ？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			このかんじ、いてもおかしくない
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			いねえわ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いねーの
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			若様と側近だけで十分だ
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			うちの組の式じゃなかったっけな。<br>
+			そろそろ、一度休憩挟んで結婚式やろか。
+		</p>
+		<p class="player p1">
+			<b>宮脇 一路</b>
+			俺は唯のいち幹部なんで（両手挙げ）
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			いんや
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			お呼ばれだっけ
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			他組です。なのでふたりだけでおいで
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			はい。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			あーそんならいねえか…<br>
+			休憩おっけ、小腹すいたから軽くなんかいれてくる
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			他組の、まあ、そこまで交流はねえが昔世話になってた頃があるとか<br>
+			そのくらいにしておいたほうが後が面倒じゃない<br>
+			きゅうけい〜〜〜どしよか　何時にしよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			昔世話にね。ならいいかおしてこ。
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			15時？
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			14時半とかで、大丈夫だよ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			20分あれば十分
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			今はあんま交流ない位置とかにしといたほうがいい＜結婚式<br>
+			じゃあ45分
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ほほーん<br>
+			おっけー！
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			はあい。45分に！
+		</p>
+		<p class="player p2">
+			<b>かんこ</b>
+			1445、結婚式場で。<br>
+			ログはまたですこに投げとくわ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			式場で会おう
+		</p>
+		<p class="player p0">
+			<b>柁原 侑司</b>
+			さんきゅぅー！
+		</p>
+	</div>
+</body>
+</html>

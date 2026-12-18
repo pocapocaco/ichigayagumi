@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+	<title>【市ヶ谷組】水の女</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #f7f7f7;position: relative;}
+a{color: #666666;}
+a:hover{color: #CD0000;}
+h1{font-size: 21px;color: #666666;margin: 0px;padding: 0px;border-bottom: 1px solid #CCCCCC;}
+h2{font-size: 16px;color: #666666;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #CCCCCC;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #EFEFEF;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 30px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #FFFFFF;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#f7f7f7;border-left:1px solid #CCCCCC;}
+.other{background-color:#fff7ef;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #CCCCCC;}
+.group{background:#f9f9f9;border-left:1px solid #CCCCCC;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+<style>
+.tab_0{}
+.tab_0.selected{display: none;}
+
+</style>
+</head>
+<body>
+<label for="toggle" id="label_toggle">表示/非表示</label>
+<input type="checkbox" name="toggle" id="toggle">
+<header>
+<label>▽ 非表示にするタブ</label>
+<label for="main"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="main">メイン</label>
+<label for="zatsudan"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="zatsudan">雑談</label>
+<label for="tab_0"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="tab_0">info</label>
+</header>
+<div class="wrapper">
+			<img src="img/mizunoonna.png" width="80%">
+<h2 id="day1">【市ヶ谷組】水の女</h2>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今にも死にそうな音楽と見た目と和装だな！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    お待たせー！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    がはは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ノノ   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    多分大丈夫   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    多分…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    和装に良い思い出がない（ある）   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    和装の良い思い出どれや   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あったかなー……   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    ないとおもうぜ、！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLとしては全部良い思い出なんだけど、柁原には良い思い出がない   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    わかる（わかる）   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    あ、いっこだしわすれてるや   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    よし！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    広がってるじゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    死が   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    ひろげってるよ   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    逝っていこう　殺っていこう   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    よろしくおねがいします   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今にも死にそうっつったけど、すでに広がってるやんか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    よろしくお願いします……   </dd></dl>
+<dl style="color:#9e9e9e" class="zatsudan"><dt>オニーサン</dt><dd>    おう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　<br>　CoC「水の女」<br>『ただ死のみが広がっている』<br>　   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    しばしおまちください　描写おわったら、ここから動けるよって言う   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    閉じかけた蛇口から、規則的に水が落ちて、反響する。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは、見知らぬ浴室に立っていた。<br>手にはシャワーヘッドを持っているが、着衣のままだった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーい   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    タイル張りの床は冷たく、自分の足裏を冷やした。<br>見渡せば、ガラス張りの小窓と、鏡があった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    視点を下げれば、白いバスタブがある。<br>そこには青白い肌をした市ヶ谷が浸かっていた。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    探索箇所<br>浴槽、自分、KPC、シャワーヘッド、小窓、鏡、浴室から出る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ここから探索が可能。気付けば此処にいた、慣れたことでしょう。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………ァ”ー 」握りしめたシャワーヘッドを見たまま、唸る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    どこだよ。一瞬ラブホにでもいる錯覚を覚えたが、次の瞬間にはそんな記憶はないことに思い至る。周囲を見渡す視界の端に、嫌なものを捉えた。バスタブに浸かる糞若だった。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若を確認する。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おい、起きろ。」ひとまず触って生存を確かめつつ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ・KPC<br>冷たい水に浸かる彼は、着物を着たままだ。その肌は死人のような色であった。<br>揺さぶれば、水嚢のようにゆらりゆらりと揺れるのみ。反応はない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………。」何が起きてこうなったのか。突然死だとすりゃ相当にダセェ死に方だと思うが、経験則で考えるとそんな筈がねぇ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    脈を確かめるならば、脈はない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    一旦湯船から出すことは出来るか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    可能。タイルに横たえることが出来る。<br>これによって、〈目星〉〈アイデア〉が可能   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=79 目星 (1D100&lt;=79) ＞ 51 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 61 ＞ 成功  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    頭頂部に打撲痕があり、血が滲んでいた。<br>目を凝らしてみれば、彼は一度、ゆっくりと瞬きをした。<br>正気度ロール0/1   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=59 正気度ロール (1D100&lt;=59) ＞ 9 ＞ 成功  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    強いな   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    〈医学〉〈知識1/2〉も可能   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    SAN59かよ……？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    並べてるときは情報一緒！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=65/2 知識 (1D100&lt;=32) ＞ 84 ＞ 失敗  </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    低いわね　どうした   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    失敗したらもういっこ振っても良いよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    SAN回復したはずよな。前回のアレで。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全回復したはず。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ような気がする　これでちょっと平気よねって思った記憶が   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    もしかして神話技能？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    多分変え忘れだな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    86のはず。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    13なら全然あれやね   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    増やして増やして   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    増やす！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=13 医学 (1D100&lt;=13) ＞ 90 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    だめだな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    それ以上のことは分からない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……おい。」瞬きしたよなぁ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    もう一度揺すってみる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ………………　瞬く。ただ、それだけだ。ゆっくり。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    脈はねーが、瞬きはするってことか。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    そういうことだ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    人形みてーだな…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    服脱がしてタオルか何かで包んでやりてーが……、先に自分を見るか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・自分<br>腕や手はかなり濡れている。浴槽の中に腕を入れればこのように濡れるだろう。<br>服には水が跳ねているが、水を頭から被ったような濡れ方ではない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ともかく普通の死とは違ぇてことは明確だので、やりようはあるんだろうが……。俺は生きてるんだよなぁ。脈はあるし体温もある。よな   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    柁原には体温も、脈もある。特に痛いところもない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    シャワーヘッドを見る。水出てたか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    水はとまっている。シャワーヘッドの先端に水に流されかけた血が残っている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    状況からして、自ら彼に手をかけたと考えるのが自然である。<br>正気度ロール0/1   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=86 正気度ロール (1D100&lt;=86) ＞ 46 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    自然？ァ”？なんでだよ。糞が。そんなわけねーだろ。という気持ち。＜正気度ロール成功   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ははは　そうだねえ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    つまりこれは、シャワーヘッドで殴ったとでも言いたいのか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぁ”？ねーよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    浴槽を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・浴槽<br>白く真新しい足つきの浴槽。閉じかけた蛇口から水が落ちている。<br>浴槽を満たす水は冷たく、汚れはない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ちなみに、湯は出るのか？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    確認中   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    湯を出そうとする柁原。寒ぃから。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    特に記載がないので、出ると判断します。お湯出る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんなら水を抜いてお湯をためる。冷えてるとよくねーんで。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    のんびりお風呂にしてんじゃねーよ！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ずずずずずず、お水が抜けていく。代わりに湯が満たされる。<br>入るの？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    と、おもったｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    入らねーよ。糞若を入れる。寒いだろと思ってな。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ざぶ…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    もっかい湯船につっこんだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    よし、小窓を見る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    熟練探索者すぎだろ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・小窓<br>外には霧が立ち込めており、ここが何処なのか分からない。<br>薄靄の中に刺すように木々が並んでいる様子から、森の中だとは理解できた。<br>〈アイデア〉   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    死体をあっためてる…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    風呂だけ森の中にあんのかよ……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア  (1D100&lt;=90) ＞ 54 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    瞬きしたんで……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    市ヶ谷と共にこのような場所に来た記憶はない。<br>自分が連れ出した覚えもなければ、死体を運んだ記憶もない。<br>それは事実である。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    瞬きはしたな…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あー、ねーよ。事実だ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    んふふ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    鏡………仕方ねぇから見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・鏡<br>浴室に設置されるような長い鏡。<br>自分の姿が映っている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    …………。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    浴室内、何も置いてねーの？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    タオルとかよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    浴室内にはないかな。書いてないものはあるけど、シャンプーとか。<br>でもタオルはない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    浴室から出る。つーか開くのか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    部屋を出ようとした際、あなたは市ヶ谷の死体を今一度見る。<br>すると、彼はもう一度、ゆっくりと瞬きをした。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そして、ゆるりと、手を伸ばす。<br>市ヶ谷の腕は硬直しており、真っ直ぐ上に向かうのみだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……何だ？」一応、上を見てみる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは、この手は自分に向けて伸ばされていると理解する。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………なんだ。」糞若を見る。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    また、ゆっくりと瞬きをした。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何が言いてぇんだ。ここで待ってろ。と思ったんだが……一緒に行きてえのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    瞬きを、ゆっくり二回した。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「分かんねー……チッ。仕方ねぇ、連れてくか。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若を湯船から出して担ぐ。あったまったか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたが彼に触れようとした時、全身から何かが解き放たれるような気がした。<br>これ以上はいけない。<br>自身の体から意思が突き抜ける。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    理性か本能か、あなたは咄嗟に彼から離れ、浴室を出る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんだよwwwwwwwwwww   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    がははｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原が、アナウンスより先に動く   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いきなりの厨二病みたいな行動にびっくりしたわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    野生かよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    何かって何だ。解き放たれ……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    なんだろうな。魂とかかな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    結局置いていくことになったわけだが……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すごいなんだ、若からみたら思わせぶりな態度とりやがって…（連れてってくれるかと思ったら置くのかよ）みたいになった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【脱衣所】<br>棚にはタオルや洗剤が置いてある。<br>市ヶ谷の着替えは置いていない。<br>廊下に出られる。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なんだこいつ………   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ってなってるかもしれない　笑う   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ああ小窓からは森が見えるが、普通にドアがあって家らしきもんがあるんだな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだねえ。家っぽい間取りだね今のところ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    タオルがあるなら糞若を脱がせて巻いてやりたいが………。何故か今は触れなかったんだよなぁ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。何でか、触りたくない。忌避感がある。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ……温かい風呂だし寒くねーな。お湯は溺れない水量でとめとく。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    優しい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    戻ってきて溺れ死んでたら笑えねーからな   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    じ………　と、眼球が柁原の方を見ている気がする   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    死んでても存在が煩ぇやつだな……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    廊下に出る。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    失礼な   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    失礼だな！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【廊下】<br>出た先には脱衣所があり、その先は廊下だった。<br>ここはコンクリート造りの白と灰の空間だった。<br>廊下を進めば扉があり、リビングへと続いているのが分かる。<br>リビングからはテレビの音声が漏れていた。<br>廊下を逆に行けば、物置や玄関があるようだ。<br>この場所に見覚えはない。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    探索箇所<br>浴室(最初の部屋)、リビング、寝室、書斎、私室、物置、玄関   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    その感想わらっちゃうんだよね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    コンクリート造りの白と灰の廊下……？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    音のする方へ向かった。リビングだ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういう配色なんじゃないかな！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【リビング】<br>薄暗いリビング。開いた扉の近くにはキッチンがある。<br>部屋の奥にある窓の外には霧が立ち込めていた。<br>ソファには市ヶ谷が座り、テレビを見ていた。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    探索箇所<br>KPC、テレビ、キッチン   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………おい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なんでだよ。なんでだよ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    配色。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………何してんだ。」つーか誰だ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「辛気臭エ顔だな。テレビでも観るか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「見りゃ何してるかわかんだろ。」　テレビ観てんだよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「なんでこんな場所でテレビなんざ見てんだってんだ。どういう経緯で此処に来たんだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………？」　首を捻る。答えない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ここショックロール無いのびっくりする。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なにが「？」だよトボケんな糞が   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ないです（ないです）   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    別にしてもいいけどな自主的に   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原はなくていい。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    わはは   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「観ねえのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    と言いつつテレビも見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・テレビ<br>B級のホラー映画が映し出されている。まだ始まったばかりのようだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……ホラーなんざ興味あんのか？」どう考えても趣味じゃなさそうなんだが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「他にやることねえからなア。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………」暇かよ。コイツからは事務所に戻る意思を感じねぇな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    忘れてんのか、帰れねぇ事情があるのも確かだが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「観ねえならソレでも良いが。何かあったかよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「帰らねぇのかと思ってな。事務所に。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    俺は帰る気はねーが。コイツの思考を知りてぇ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「事務所にイ？　………帰らなきゃいけねえのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「帰りたくねーのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「殺しあってりゃどうせこの部屋にずっといられるのによ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「別に。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「殺しあって……どういうことだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「どうもこうも。だから手前さんも此処にいるんだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    眉間に皺。「スマンが、何も覚えてねぇんだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ふうん？」　じいっと柁原を見た。　「成る程。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「悪ぃが、俺に答えられるこたあ、この家から出ねえほうが良いってことだけだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「それだけぁ経験則から理解してるつもりだ。異常だからな。どうせまた糞みてーな事情だろうが。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    キッチンも見よう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・キッチン<br>調理器具が一式揃えてあるキッチン。棚には皿が入っている。<br>ガスコンロや水道は問題なく使える。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「何か作んのか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ついてくる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺が作れると思うか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「はは。」　作れねえわな   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 14 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    強いな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    成功すんのかよ　何に耐えたんだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    彼の言葉を聞いて、猛烈な「空腹感」に襲われる。<br>確かにそうだ。これは食べなければおさまらない。<br>さて、何を作ろうか。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    何を作ろう、じゃねーんだわ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「腹減った。」糞若を見た。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………　何食いてえんだよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「なんでも良い。食えりゃ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「それが一番困るんだがなア……」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    冷蔵庫を確かめる。肉も魚も入っている。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「リクエスト。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原、「何だったとしても、テメェが作るもんは美味ぇってことを知ってる」って顔で若を見てます。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「肉。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    可愛いのやめろ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    可愛いのやめろ？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    信頼感。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    飯への信頼。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    表で書こうとして、（何なら言おうとして）やめました。恥ずかしいから。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「肉ねえ………　唐揚げで良いか。」　自分じゃあんま揚げねえし。でも腹は満たせそう。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………腹減った。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「わあったわあった。糞がよ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    この状況で（バスタブに若の死体放置して）飯食えるの強すぎねぇ？？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    てきぱき鶏肉切って揚げてやる。面倒くさがるわりに下に敷くレタスとかも剥いたりするし、ご飯は炊けている。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ほんとうにな   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「運べ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    食器棚。皿出すなら、食器の数が二人分だって気付ける。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    運ぶのはやる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ご飯を盛るのは自分でやる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    大皿持って、柁原の皿に唐揚げ盛ってやる。おらよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    こんな状況何度目だ？って感じだしなぁ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    知らねぇ家、記憶曖昧な状態で糞若の飯食ってる。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    三度目かな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おう。美味そうだ。」ガツガツ食う。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    芋虫カウントすると増える   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだな………………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    またかよ案件ではある。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ふん。　鼻を鳴らす。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おかけで落ち着いて飯を食える（食うな）   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    唐揚げは熱々で美味い。味変に塩とかレモン汁とかも出してくる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    正気度回復1   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 86 → 87   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    増えるのか…？増えねぇか   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ああ、そっか。上限か。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    じゃあ気持ちだけ正気度が回復した。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 87 → 86   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「誰ん家だ、此処。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「知らねえ。」　唐揚げを小さく摘まむ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「自分の家みてーに寛いでるじゃねーか……。」俺もだが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    寛ぐな……！！！！寛ぐな……！！！！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………やることがねえからな。だったら寛ぐしかねえだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……風呂に、テメェの身体が沈んでるんだが。　アレは置いといて良いのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「身体？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺ア此処にいるが？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    箸をとめる。はて。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「死体っつーのか？瞬きはするが。脈はない。テメェの身体がある。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    百戦錬磨すぎて直接聞く。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「何言ってんだ手前。死んでねえだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「身体が水に浸かってて寒そうだったので、湯にしといたぜ。」報告。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「死体なんだよな……………？あっためてどうすんだよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「瞬きしやがるんで。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ただの電気反応じゃねえの。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「腕も持ち上がったが……」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「それは…………　気持ち悪ぃな？？？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「寒いよりマシだろ。本当に死んでりゃ、今更腐るだ何だと言っても仕方ねぇし、だだの死体とも思えねぇからな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そういえば、KPC見てなくね？見る。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前の感性のが腐ってんな。」　また唐揚げを食べ始める。<br>「ンな気持ち悪ぃもん。ほっときゃ良いだろ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・KPC<br>市ヶ谷を見た時に、「"彼女"は自分の恋人である」と思い出す。<br>そう自覚してから、違和感を覚える。<br>彼は女性ではないし、ましてや恋人でもない。<br>自分はなぜ今そう思ったのだろう。<br>だが、彼が生きていることに奇妙な安堵を感じたのは事実だった。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「生き返った後で、冷たかっただの何だの文句言いそうだったんでな。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    彼女？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    気持ち悪ぃ情報が出てきやがった   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「死人が生き返って文句を言う、ねエ………」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね　気持ち悪いよねこれ～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちゃんと違和感覚えられるよよかったね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ほんとだよ！！！！！！！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    嫌な思考がよぎり、一瞬吐き気を覚えた。<br>唐揚げと共に飲み込む。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    違和感どころの騒ぎじゃねぇ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そんときゃあ言わせときゃ良いだろ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「死んだほうが悪い。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    確実に、俺も気が狂っているか可怪しい事態に巻き込まれているんだろう。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………テメェのことだが？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そう簡単に死ぬんじゃねぇと思ってるから、湯に浸けたっつー事だな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「簡単に死ぬもなにも、俺アいま飯食ってるだろうが。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「湯船に沈んでるテメェの事だ。目の前のテメェに記憶がねぇなら気にすんな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    唐揚げも、サラダも飯も、一粒残さず食い尽くした。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    がちゃん、と荒く皿をテーブルに置いて立ち上がる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「風呂、見に行くか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    そのまま柁原の傍によって手を差し出した。<br>「行かねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「風呂場がどうだかしらねえが。生きてるか確かめりゃ良いだろ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 79 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    その一瞬で、あなたの頭の中を猛烈な感情が支配する。<br>これは例えるならば、いや間違いなく、「純粋な殺意」だった。<br>あなたは彼に対するその欲望に耐えきれない。<br><br>KPCを殺害してください。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    POW、ハラヘリのPOWじゃねーーかーーー。そうかーーーー。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    はい”””   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ごちそうさん。美味かった。」立ち上がり。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ふん。返事は鼻。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    脈を確かめる仕草で、首筋に触れた。<br>刀はねぇ。ヤるなら首が楽だろうと、   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    これは情報として。脈はある。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    純粋な殺意　と書かれると、純粋かーとなり、KPCへ殺意が向くから、柁原の怒りが沸かないなぁ………などと　PCは感慨にふけっています。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「確かに、生きてるようだ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    へえ　よくわからんな！？地雷   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「たりめえだ糞が。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    確定ロルになると、仕方がないで　殺せるなって。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    確定ロルです　確定でよかったー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    触れるだけだった手のひらに、一気に力を込めた。<br>糞沸かが藻掻くよりも前に、両腕を重ね、首の付け根を抑えにかかった。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ッ！？」　驚愕に一瞬目を見開く。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    爪はたてるぞ、手首に。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    感じる脈拍が強くなる。掌で"生"を受け止める。<br>手首に引っかき傷が出来りゃぁ、更に力を込めた。<br>「抵抗してみろよ……。」<br>   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「が………ッ、てめ、………」<br>青筋たてて、がりがりと手首を引っ掻く。言われなくても抵抗はする。　「ざけ、んな！！！」　脛を蹴りもします。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    恋人だっつー情報出た後に、殺す展開になるの熱いね。柁原だと気持ち悪いが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぜんぜんぜんぶ調べる必要ないから好きにしてねっておもってたけど<br>KPC調べるんかい飯食ってるときに！ってわらったよね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    腹満足した後に殺すんかいってなるよな。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    その抵抗も段々と弱弱しくなっていく。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺ぁ、いつでも、……殺せる。テメェを。」<br>至近距離まで顔面を寄せて、ニヤと嗤った。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………　糞野郎。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若の顔面が白くなり、口元から泡が吹き出る。<br>苦しみ、死に逝く様子を、堪能するかのように凝視した。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    悪態を最後に、目が充血し、やがて抵抗した手足もだらりと力なく落ちる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    正気度回復1　きもちだけ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    回復すんのかよ！！！！！気持ちだけ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    弛緩し重くなった身体は、捨てるかのように落とした。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    塵のように床に落ちる。ごとり。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    もう目の前には何もない。彼の姿さえも消えていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    テーブルに並んでいた皿も、自分の分しかない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    食器、消えた……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原の分は残ってるよ。食べ終わったけどね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これはKPからの助言なんですけど【寝室】はいかなくても良い。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    俺の殺意は今どういう状況だ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いかなくても良い……助言……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    消えてるね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そこを避ければR18を避けられます   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    消えた状態で、死体を見下ろす　わけだが、どういう感情になるんだ……。記憶はあるよな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    草。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    R18なぁ……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    行っても情報ないので………　R18が横たわっているだけで。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    記憶はもちろんある。感情は任せるが先ほどの殺意は消えている。<br>正気度が回復したような感覚はある。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    PLが何も言わないと、柁原は普通に全部屋見るわけだが………。まあ、終わるまでに柁原と意思疎通ができれば言っとくね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    頼むわ　とりあえず行くにしても後にしてもろて…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………俺ぁ、一体何してんだ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    行かないと座りがわるいってときだけ行ってくれ　柁原任せ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    今しがた感じていた脈を思い出し、こぶしを握りしめた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    恐ろしいほどに、後悔の念は沸かない。<br>ただこの家で俺は、糞若を殺し続けていたのではないかと予想はできた。<br>そしてまた、殺すことになるのだろうという予感もある。<br>相変わらず胸糞悪ぃ事象に巻き込まれたという確信は変わらないままだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………何とかしねぇと。」流石に多少の焦りは湧いた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かわいいじゃん柁原   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    多少かよってPL思いました。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ｶﾞﾊﾊ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この手のモンは解決できるという前提だ。出来なくとも、出来るまで足掻くしかねぇ。流石にこの部屋に居続けるのは御免だからな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    自らの手で床に落とした糞若を抱きかかえて、ソファに寝かせた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    寝かしたところで、市ヶ谷の姿すら消える。ソファにはなにもない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    消えた……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    であれば、浴室の遺体は何で残ってるんだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    確かめてみる？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    うーん、わざわざ戻らねぇな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    戻るとしても後でにする。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ふふ　浴室の死体は残ってたな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「あ”ー。」<br>湯船のアイツが俺に向かって上げた手は、俺が殺した、っつー事を言いたかったか。分からねぇが。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    書斎へと向かう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【書斎】<br>窓のない暗い部屋。<br>本棚には大量の書籍が並んでいる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    探索箇所<br>宗教の棚、医学の棚、文学の棚、その他の棚   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    医学の棚から見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈図書館〉〈目星〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 16 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    患者との医学的コミュニケーション方法についてまとめた本を見つける。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (blink to speak)<br>言葉を発することができない相手との対話方法として、目で行うコミュニケーションであるblink to speakがある。<br>これらは視線、まばたき等を使用し、目だけで伝達可能な言語だ。<br>詳細な言語は覚えられなくても、まばたきの回数などではい・いいえ等の返事は可能である。現在も医療現場での導入が進められている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そういやさっき、２回瞬きしてたよなぁ……アレは何だ。<br>調べられるか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    本を読むに、一般的な解釈として二回瞬くのは"いいえ"だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ”連れて行け”　ではなかったってことか。じゃあ何だ。分からねぇよ糞が。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    医学の本で出てくるのはこんだけか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。これだけだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    文学の棚を見る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    宗教の棚、嫌すぎて後回しにする柁原……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わははわかるけどよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈図書館〉〈目星〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 67 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「ジキルとハイドの考察」という書籍を見つける。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんと今の柁原、目星より図書館のほうが高いんですよ知ってました？？？？！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    読む。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かなりびっくりだが！？！？！？眼鏡つける！！？！？！？！？！？   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (ジキルとハイドの考察)<br>「ジキル博士とハイド氏」<br>ロバート・ルイス・スティーヴンソンによるイギリスの小説。<br>優秀なジキル博士は、自身の悪性に悩んだ結果、「自分の人格から悪側面のみを切り離す薬品」を使い、人格を二つに分けて生活を送るという内容。<br>彼は最後には欲望を抑えきれなくなり、完全にハイドへと変貌してしまう。<br>物語の最後に出てくるジキルの手紙には、こう記されていた。<br>「表向きは善良な紳士である私の最悪の欠点は快楽への旺盛な欲望の二面性であり、これをひそかに満たすために、完全な二重生活を生きてきた。その後、科学的実験を重ねて善悪二要素の完全な分離の可能性を追求し、人格から悪の側面のみを切り離して別人格を出現させる薬品を発明した。これを用いて私はハイドという別人に変身するようになった。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (中略)<br>ハイドからジキルに戻る薬品はまさに尽きようとしており、この手記を書き終えた時には永久にハイドになってしまっているだろう。<br>ハイドが処刑されるか自殺するかは分からないが、それはもはや私とは無縁な人物に関わることで、手記の終わりが私の人生の終わりである。<br>私は、あの不幸なヘンリー・ジキルの生涯を閉じる」   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    考察<br>人は誰しも悪側面があり、それに拮抗する善性、あるいは社会性も持ちうるだろう。<br>しかし、行為自体にはただ「行った事実」が付属するだけである。<br>ある人物から生み出された悪意のみを切り離した時、それは本人と言えるのか？<br>私たちは悪意と悪性を無くすべきもの、要らぬものとして捉えるべきか？<br>そもそも、善悪というのは社会的規範に沿って決められるものであり、そこに違いはあるのか？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    怪我したからなぁ〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ああそっか目星が下がってんだこれ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そそ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何言ってんだ。糞か？コイツは。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    本を閉じた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    寝室いってもいいや　POW*5にしよここだけ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    POWでどうにかなる問題！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    妥協案を思いついたじぇ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんだろうなぁ。純粋な殺意がR18に切り替わる寝室、かなり謎い。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    その他の棚を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    よけていく   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    後回しだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ・その他の棚<br>PLPCの求める情報があれば宣言により追加で情報を取得できる。<br>関連する言葉や調べたい物事を宣言後、該当する書籍があるか〈図書館〉ロールで探せる。なお、現在のところ、宣言に該当するワードは探索中に出ていない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    無いのか……有り難ぇ情報だ。そこ大事だもんな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    仕方ねぇんで、宗教の棚みる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    うむ　頑張っても出ていないものは出ていないからね、おつたえ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈図書館〉〈目星〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 73 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    特に「死」「悪魔」に関する文献が多い。<br>いくつか読んでいる時に、不完全な魔術を発見する。<br>これらは自分でも実践できそうだと感じる。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    《悪魔退散 (CAST OUT DEVIL)：簡略版》<br>異生物にとりつかれている人間を自由にしてやるための呪文。<br>正気度ポイント1d3喪失と10MPが必要。 <br>コストを支払った後、PC (呪文の使い手)のPOWと犠牲者に取りついている敵のPOWを抵抗表に従って競わせる。 <br>探索者は自分のPOWの半分 (端数切り捨て)を提供して悪魔払いのPOWに加算してやることができる。<br>この呪文は様々な種類の敵、神格に対して使うことができる。    </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    《悪魔の暴露 (UNMASK DEMON)：簡略版》<br>対象が使っている魔術的な変装を破壊する呪文。<br>MPのコストは任意だが、正気度ポイントの喪失はない。<br>呪文に成功するためには、 MPコストと対象のPOWを戦わせて勝たなければならない。 <br>対象の本当の姿が見えたときに、正気度の喪失が起こるかもしれない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……………」胸糞悪ぃ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    とはいえ、使えそうなモンは使うしかねぇ。手段を選んでる場合でもねぇ。覚える。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    覚えられる。なおINT*2に成功すると、シナリオ終了後も覚えていられる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    シナリオ中は判定不要で覚えていられるよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    殺意なんざ簡単に湧かせられるが、とはいえ糞若に殺意なんざ………ぁ”ー、否、久しぶりだ。昔は殺してやりてーと思ったいたモンだが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    その他の棚で調べられるワードが出てきたような気がする   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なんだ、「異生物」「悪魔」とかか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈図書館〉！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 10 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    悪魔に関する記述を見つける。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (悪魔とは)<br>悪魔とは、特定の宗教文化に根ざした善良な超自然的存在、または悪を象徴する超越的存在を指す言葉。神の支配下にある存在とも言われている。<br>一定の宗教を邪魔する存在であり、神と和解しようとする人間の天使であり、悪霊である。<br>鏡に弱いことがある。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    鏡に弱いか……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺がどうやって死んだか知りてえか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いつの間にか、市ヶ谷が背後に立っている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……ぁ”？」振り向く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺が殺した以外で、あるか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ケケ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そう、突然呼び出されたからよ。俺は悪いことをしたか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「それとも、手前が悪いことをしたかったのかア？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺が呼び出したっつーのか」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「凄かったぜ。これが正しいことだって顔で、俺を殴りつけて風呂に沈めるんだからよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「湯加減を楽しむ時間もなかったねい。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「悪いこと」悪いこと。悪いことって何だ。極道が何言ってんだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 71 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    じゃあ描写までしておこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    RPから次回！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーい！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今回すごい唐突に強制的POW判定じゃん！！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは、猛烈に「憤慨」する。<br>普段抑えていた怒りの感情を暴露したい、彼の憎い箇所、不快な箇所について責め立てたい、そのような衝動を抑えることができない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すげえ幼稚な感情出してきやがった！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは、これまでの人生でひどく怒りを感じていたことを。周囲に、他者に、自分に、あるいは彼に。<br>   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    思い出すだけで脳が沸き立ち、体温は上がった。<br>口にせずにはいられない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ははははは！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、殺すより難しい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね　むずかしいよね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    次回までに考えておいて　柁原の怒り   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    暴力以外で怒りを表現してこなった人間だぞ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    暴力になっちまう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    結果的に殴り殺してもいいよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    まあ、なんていうか、ものくごく言いたい事はいっぱいあるので、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それに落とし込みたいわけだが、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    原動力が怒りであればいい　今度は殺意じゃなくてね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これ一週間後にこの感情覚えてられるか不安だが？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    時間大丈夫ならかいてく？オニーサンまだ平気   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちょっといけるなら今日やらせて……RPだけ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    それか次回までの間におとしてってもいい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……テメェは、よぉ」感情が沸々と湧き上がる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あー？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「自分は悪くねぇとでも言いたげだなぁ？毎回毎回簡単におっ死んでるんじゃねぇ！何度目だっつーんだ。市ヶ谷組のトップの名が廃るってんだ。テメェの隙が有りすぎんだよ、糞ッッ！」<br>問い詰めるかの如く距離を詰めて、責め立てる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    リアルな苦情でた。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    正統な苦情じゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本当にリアルで真っ当な苦情です。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱちぱち　またたき   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………事実がねえなら、ねえのと同じだろ？まだ死んだこたあねえよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ァ”？今死んだっつっただろうが、テメェの口でよぉ！！」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ン？そうだったかあ？」　首を捻り<br>「そうだったかもなア。なくなったもんは、覚えていても仕方ねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「今生きてんなら良いだろ。ンな怒んなよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「しらばっくれんじゃねぇよ……」唸り声をあげ。<br>「大体テメェの言い回しは毎回毎回分かりづれぇんだ！何か知ってんならさっさと言やあいいモンを。悪いことだぁ？何が言いてえ！」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    痴話喧嘩かよ？？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ケケ。しらばっくれてねえよ。」<br>「知らねえもんは知らねえし、言えねえことは言えねえし、言えることは言える。そういう家だ此処ア。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺がなんでもかんでも教えてくれると思うなよ。甘えてんのか？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    痴話喧嘩なのかなあ？？？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「教える教えないだのそんな面倒な話はしてねぇ。<br>さっさと帰りてぇなら分かりやすく話せってんだ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これ、こんなもんでいいですかね？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「だから、それを出来ねえっつってんだよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「殺しあってずっと此処にいれば良い。」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    いいとおもいますよ！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    よかった！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    吐き出したあと、奇妙な熱はすっと消えていった。<br>気づけば、服を濡らすほど夥しい量の汗をかいていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    正気度回復1　きもちだけね   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………　まあ、」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「言えて良かったな。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    市ヶ谷の姿はもうそこにはない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……………ぁ”あ”？？？？？！！！！」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    言い逃げみたいなことを   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すみませんねシナリオ指定でね　言い訳   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ジャケットを脱ぎ捨て、シャツのボタンを開けた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    暑ぃ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………糞がっ」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    殴り殺されなかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    言いたいことがあったもんで。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    んふふ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ありがとね言ってくれて　苦情を   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    苦情があってよかった。リアルで痴話喧嘩みたいになった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    悪魔の暴露なぁ〜〜〜〜〜〜〜〜なぁ〜〜〜〜〜〜これ、使うタイミングどこが最適なんだろうな〜〜〜〜〜はぁ〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    痴話げんかかなこれえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どこだろうねえ～～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    次回つづきから、再開！！！だ！！！遅くまでありがとうな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原のこの確定感情とかも、柁原が悪魔につかれてんじゃ？？？ってくらいだが？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    がははは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかしPC（呪文の使い手）って書いてあるんだよなぁ〜〜〜〜。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうですよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうですよーかいてありますよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ね〜〜〜〜〜〜書いてあるんですよ〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    若どこにいるのかなぁ〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあ実際胸にあった苦情だから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    実際あったなぁ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どこにいるのかなあ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    常々思っている苦情……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いつも飲み込まれていた苦情   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    聞き届けられていると、いいね…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いい加減にしろって思ってた苦情……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はぁ………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    言っただけで、届いた気はしてない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    仕方ねえ　シナリオが悪い　シナリオは悪くない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    糞っ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ふふｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ぁ〜〜〜〜〜〜〜〜〜〜〜〜〜柁原は、ねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    とっくに俺ぁ死んでる予定だったのにテメェが隙だらけで、オチオチ死んでられねぇって口まででかかったよね。やめたけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    痴話げんかじゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    この期に及んで飲み込まれる苦情ってあるぅ？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    シナリオ指定で苦情チャンスだったのに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんで飲み込むの！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    痴話喧嘩のチャンス！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    二段階   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌すぎる〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    二段階認証だ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    殺しより嫌。痴話喧嘩。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    飲み込む男。柁原。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    痴話喧嘩するくらいなら殺した方がまし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    感情面の葛藤が………   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    隙だらけなのでＫＰＣが出来る…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これはKPCが若ですね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    クソっ〜〜〜〜このシナリオ全員行け！！！！！！嫌な目にあえ！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これすっごいいやな気分になるよねPC   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    じっとりしてて市ヶ谷向けだわってなった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すっごい嫌な気分です！！！！！！！！！！！！！！（褒めてる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全員行けって思う。嫌な目あってほしい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    通過したらKPCになるんだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しっとりした空気が似合うなら誰でもいける……か？？？？しらんけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そこなんだよね　あんまHAPPYなカップル向けではないかな…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うっかりできるKPCなんて神代くんとかそのへんしかいません。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    神代くんでいこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    大塔さんかわいそうに。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    大塔さんも似合うな…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    にあいそうだよなぁ。すっごいやがってくれそう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    庭師HO2ころすHO3って地雷しかなくない？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    PCには嫌な気分になっていただきたいですね水の女   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    それはまあ　そう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌な気分です！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    地雷レベルじゃないかは事前確認が必要…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わたしもそうそう回さないなこのシナリオ（じっとりしてる適正PCが少ない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たぶん薄ら夜とか先に行ったほうが安心なきがする。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いますっごく嫌な気分ですありがとう！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん　薄ら夜のほうがいいな！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こっちもっと根深い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    やったーいやな気分だー！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うれしい＾o＾   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんか、じっとり具合は同じだけど、なんていうか、嫌な気分になるのはこっち。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わかる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    薄ら夜はもっと、こう、なんだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    じっとりはしてるけど、いやな気分っていうよりは、まあいやな気分だけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌だけど、ふわふわ〜〜〜ってしてて、後半ジェットコースターだから。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    安心してください　水の女は最初から最後まで嫌な気分だ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これ最後まで続くの嫌な気分！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わかんない　たぶん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原のことがちゃんとわかってない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原の腹にいろいろ溜まっていく。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    せっかく苦情言ったのに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    飲み込んでいたいのに、吐き出したら逆にストレス、みたいな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    慣れよう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    慣れねぇよ！！！？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ふふｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    良いシナリオだね〜〜〜〜〜〜〜！！？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でしょお～～～～～～～～～～～～～～～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    市ヶ谷組に向いてます。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    任せろこういうの見つけるの得意だ　鼻だけはきく   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    クッソが〜〜〜〜〜〜〜〜〜〜〜〜〜〜って永遠に思ってる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あ、スクショしなきゃ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    お！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これ全部SNSもOKのやつ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    OKのやつだけどちょっとまってね～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おっけ。最近導入したXに載せられるノイズ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お。これを載せないといけなくなったとか？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    撮る！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    最近ウォーターマーク気にするひとがふえて   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    念のためね！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうなんだ！？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    さんきゅーとれた！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうなのよー卓参加してるときに、ウォタマクつけてからUPしてねーっていわれたりして   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そ、そうなのかいまの感覚！？ってなった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おけ！消した！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    じゃあ次は来週だな！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌な気分でまっとくね！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わはは　来週たのしみだな！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ぽこが起きてしもた。おやすみするよーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いやなきぶんになってくれてうれしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぽこちゃ！！！おきたかねんね！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おやすみねまた来週！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちゃ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちゃ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おもったよりはやかったおねんねできてよかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なかなか寝なくて困った   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    再開しちゃってだいじょびだったら、いっくよー！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    私が寝ちまうかと思ったよ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おけーー！！よろしくおねがいします！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わかる＞ねちまう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ボケボケ頭だがいけるぞ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    この部屋でわかることは以上だ。<br>前回の言い損ね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぽけっけっ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    流石にこれは一度風呂場見に戻るか……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    もどれる！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    湯舟に漬かってる…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おい。テメェは呑気に浸かってんじゃねーよ……」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    一度まばたきをする。返事はない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    …………。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ひとまず居て安心はしたが。「戻る。」とだけ行って風呂場を後にする。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    またいちど瞬いた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    風呂場に一番近い部屋はどこだ？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    んー間取りがないからな。まあリビングが一番近かったんじゃないか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そうか。じゃあ私室行く。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    私室   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    暗い部屋に蝋燭が灯り、白い祭壇が置かれている。<br>祭壇の上には、両手を組んだ白い像が置かれていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    手のみのその像は、失望や絶望、死のイメージをたたえており、浴室でKPCから差し出された白い手を想起させた。<br>正気度ロール0/1   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    探索箇所<br>机、棚   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1D100&lt;=86 正気度ロール (1D100&lt;=86) ＞ 46 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    つよつよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    胸糞悪い像だな。宗教臭がしやがる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    くせーくせー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    机を見る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈目星〉〈アイデア〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 45 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    目星と同じ情報か？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    引き出しから日記を発見する。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    お。読む。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    おなじだね。違うものが出るときは言う！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    とある人物が書いた日記のようだ。筆跡に見覚えはない。<br>その人物は「ある神」に捧げる為に、多数の人間を殺害したようだった。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    ○月×日<br>今日もまた一人殺し、祭壇に祈りを捧げた。<br>絶え間ない死を与えれば、あのお方からの恵みを受けられるだろう。<br>死の先にある景色を見たい。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    ○月×日<br>あのお方の為に彼女を捧げた。<br>多くを捧げた。愛するものでさえも。<br>御答えを頂けないだろうか。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    ○月×日<br>ああ、いる。どこに行ってもいる。<br>あの部屋にも、この部屋にも。<br>彼女が、あいつが、囁く。触れてくる。求める。違う。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    ○月×日<br>どうして消えない？   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    ○月×日<br>呼ばれている。<br>彼女の手を取らなければ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    以上だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    この家の主か……どこ行きやがった。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”ー、確かにどこに行ってもいるっつーのはそうか。」居たな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「此処にも居んのかねえ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    部屋をぐるっと見てから、棚も見よう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈図書館〉〈目星〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 8 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    えらい！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは無意識に、黒い背表紙の本を手に取る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    難解な英語で書かれているはずだが、あなたには何故かその一部が読み解ける。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    …■■■■■は時間の大部分において存在しておらず、隠れた時間で作られた未知の宇宙的予定表に従ってのみ存在する。<br>■■■■■が触れるとあらゆる存在に変化がもたらされる。<br>この存在について何を信じているにせよ、死にたいと思わないかぎり、 多くの人は■■■■■と手を組むことが良い考えでないことに同意するだろう。 <br>ただし、違う意見の魔術師もわずかにおり、死の扉を 「乗り越える」 あるいはその扉に「挑戦する」手段として積極的に■■■■■を招来しようとしてきた。<br>こういった魔術師を再び目にしたり、消息があったりしたことはなく、誰もその意見が真実かを判断しかねている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    英語なぜか70もあるからよ……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    どっちにしろ読めるかもしれんななぜか…   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    また背後に立っている。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「理解できたか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「出来ねぇな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ケケ。だろうなア。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ここには善悪がない。正誤もない。時も感情も全て均一だぜ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「相変わらず何言ってんだか、分からねぇよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「言えないことしか言えねえよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ま。言えることもあるかもな。聞かれなきゃア答えられねえが。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    情報欄を読み直す。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ケケ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    じかんあいてしもたから、記憶をとりもどる   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    まあな。それはしかたねえ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「あの手は何だ？」像を指差す。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「さあな。知らねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんが置いたもんじゃねえのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「記憶にねーな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ここの家主が置いたんだろ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「家主は俺だが。」　首を捻る   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”？じゃーこの日記はテメェのか。」机においてある日記を見やる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ちら、と日記に目をやる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「違う。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………家のモンでもねー奴の日記を置いてんのかよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「一緒に住んでたヤツのもんだろうよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「コイツと住んでたのか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「見当たらねぇが。消えたのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「さあ？　今は手前さんがいるからな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    んで糞若の格好したコイツだれだよ……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ケケ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    んん。まあ顔色でも見て   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺は俺だよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「証明する手立てはねえがねい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ふん、……で、日記こいつは、手を取ったか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。取ってくれたぜ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そうか。仕方ねぇなあ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「恋人だからな。分かるだろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「あの方に捧げて良い程度の恋人かよ。」へッと嗤う。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    それには肩を竦めて、おどけてみせる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 66 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    間違った   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    x2だから失敗　だな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    失敗してんな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは酷く「妬ましく」感じる。<br>彼に、周囲の人間に、過去の出来事に、言いようのない嫉妬・憎悪が掻き立てられ、隠し通したかった醜い感情を表出させたい衝動に駆られるが、それらを押しとどめることができる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そいや寝室POW5にするっていうから柁原に言ってねーんだけど、90だし大丈夫だな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ。ごめんこれ成功んときだ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは酷く「妬ましい」。<br>彼に、周囲の人間に対する嫉妬・嫌悪・憎悪が掻き立てられる、あるいは自分の隠し通したかった醜い感情を表出させたくて仕方がなくなる。<br>悪しき願望や欲望をどうしても口に出してしまう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    大丈夫だろ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    90を失敗することはなかろうぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原POWはわりと成功するイメージあるから大丈夫だと思ってる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね。精神力には信頼してる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    妬み………なんだ………醜い感情……なんだ、さっき全部言いたかったこと言ってスッキリしたばかりだが………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    POW2は流石に失敗するが。そこは仕方ない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    なんだろうな……　妬み……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん。失敗させません   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原の妬みが見当たらなくて困っているPL   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    妬みはなさそうだよなあ～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだな。じゃあこれ描写しよう   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは人生で受けた酷い仕打ちを思い出した。<br>あれは幾つの時だった、そこには誰がいた、何と言われた、どう感じた？<br>鮮やかに蘇る記憶の全てが、あなたの無力を、恥辱を、憎悪を呼び覚ましていく。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    この世全てを毛嫌いしてはいるが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うける   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    別に市ヶ谷に関連する必要はないので   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    無力感を覚えた過去がひとつでもあれば…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そんなのひとつだよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひとつ？ひとつ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    嫌でも付き纏う「死」から無力感に襲われる。と、同時にフラッシュバックで思い浮かんだのはーーー<br><br>先代の死だ。<br>死に様だ。<br><br>覚悟が出来てなかった。<br>受け入れることが出来なかった。<br>絶望だけが、そこにあった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ひとつだよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね　　　　　　　　　　　　　　　　そうだね！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これを超える無力感はないよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    絶望が、蘇る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとだよ　よかったあった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わあ～～～～～～～～～～～～～～～～～～～～～～い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    小躍り   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あってよかったねぇ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あぶなかった   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    闇を纏う目付きで、市ヶ谷の姿を見た。<br>湯船に沈む糞若の姿と、重なる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    嗤って見ている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    先代の死と重なりかけ、目を瞑った。<br>だが、アイツはまだ死んじゃいねえ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……たのしいか？」<br>声だけで、目の前の市ヶ谷に問うた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「楽しいぜ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そうか。俺にぁテメェが何をしてえのか、分からねーよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「何がしたいか。ねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「此処にいてえだけだ。手前さんも一緒にねい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前はただ俺を殺せば良い。簡単だろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「気色悪ぃ事を言いやがる。恋人でも呼べよ。」どのみち趣味は悪ぃが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「今は手前さんが恋人だが？忘れたのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”？」ぁ”？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そんな事実ねぇよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「薄情だねい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「恋人と家にいるのは普通だろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………さあな。」少なくともテメェとそういう関係じゃねーんだが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「忘れたところで事実は変わらねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    当たり前だけど恋人同士じゃないよ。知ってる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんな事実があってたまるか。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    はっはは   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「無力を感じるこたあねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「全部ちゃあんと終わるさ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺が此処にいるからな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    と、いったそばから消える。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかし、恋人よりもある意味で濃い関係だと思うぜ………。死以外で別れはないだろうという意味で。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    もはや恋人であったほうがマシでは？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ならねえが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ヤクザの兄弟の契りは恋人より濃いよ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    盃とかかわさねーもん。恋人は。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとよ………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    魂の契りだからなあ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    裏切ったら死を意味するくらいのアレだよ……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    離縁もできない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    恋人みたいにほいほい別れないよ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんかわらっちゃうな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おかしいな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おかしいんだよ………。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    恋人じゃねーとか言うが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たしかに恋人ではねーが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    恋人ではないよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    恋人にもならないよ　恋人は別れられるから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お前たち、一緒には住まないが、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    濃さでいったらそれ以上だから安心しろよって気持ちでPLみてた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」舌打ち。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ｿｳﾀﾞﾈ………   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    この部屋で出る情報は以上だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    物置行くか。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    トイレいってくるね！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【物置】<br>埃っぽい部屋。使わなくなった日用品が置いてある。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈目星〉〈図書館〉   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いっといれ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 61 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ただいま！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おきゃり！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    部屋から古い本を見つける。悪魔祓いに関する本だ。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (悪魔の呼びかけ)<br>悪魔の呼びかけに応えてはいけない。<br>彼らの持ち出す交換条件は総じて危険なものである。<br>悪魔の支配する空間にいる場合は、一刻も早く逃げるべきだ。<br>低級であるのなら、物理的、魔術的干渉によって悪魔を打ち倒すことも可能だが、悪魔の力量を見誤った場合、死は免れない。<br>ときに大いなる存在の一端は、「とても自然でどこにでもある存在」に見えることもあるのだ。<br>憑依あるいは仮初の依代を得た悪魔は、その存在の特性を引き継ぐことがある。<br>悪魔は混沌の存在である。その発言は人から逸脱した彼ら独自の価値観から語られており、そこに正誤や善悪は存在しない。<br>ただ、大抵の場合悪魔は「逆さ言葉」を話すことは覚えておいた方がいいだろう。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    (悪魔の部屋から抜け出す)<br>悪魔の支配下におかれた人間はおおむね、「信じがたい状態」になっている。<br>元の場所に連れ出したい場合、適切に「悪魔の支配下に置かれた人間」を見つけ出し、連れ出すべきだ。<br>悪魔の部屋から出たのなら、支配下に置かれた人物も元の状態に戻ることができるだろう。   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    《悪魔に命じる》一回分のみ<br>悪魔に支配された人間に簡単な命令を一つだけ命じることができる呪文。<br>喋る、移動する、自殺する等は可能である。<br>MP10のコスト、1d3の正気度ポイント喪失。<br>これは死体には使用できない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ゆっくり読んでね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うーんいっぱい出てくるぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    せやねん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どれをどの順番ですべきなのか……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そう。ここちょっとむつかしぽいんつ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    とりあえず全部の部屋みてから考えるかー。んーんーー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    んひひ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかし先に全部の部屋みてしまったら、次いったら出てこなくなる可能性あるか…？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    んーあー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちょっとまってね（かくにん）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あと玄関と寝室なんだよなー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だいじょうぶ。全部見てもでてくるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お、消えない。よかった。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「どうしたら良いか教えてやろうか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いつの間にか後ろにたっている。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    悪魔に命じるも、何命じるかだよなぁ……うーん   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……聞きてぇな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「救われるにはな、この部屋で俺を殺して、俺を殺して、殺して、殺せば良い。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「それで最後に柁原が死ねば、安寧がやってくるわけだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「全部救われたらそれはハッピー、だろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「死は救い……か。そうだな。」嗤う。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「此処には俺と手前さんしかいない、誰も邪魔しねえさ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ははっ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「しかしなぁ、俺ぁ人は殺すが、人を殺して救われようたぁ思ってねーんだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ふうん？なら何が手前の救いなんだ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「救われようっつー気が、ねーなー」棒読みだ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「へえ？」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 86 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたに急激に「死への渇望」が生まれる。<br>これを市ヶ谷に解消してほしい、そう強く感じた。彼に願わずにはいられなくなる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    全部POW5にしやがれ……！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    すみませんね指定なもので＾＾   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そんなに俺を救いてぇなら、テメェで俺を殺せよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。俺が救ってやらあよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いつの間にか、市ヶ谷の手にはナイフが握られていた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    切っ先が、あなたの首の付け根から胸にかけて、切り裂く。<br>視界には血飛沫が飛び散った。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ナイフを見ても抵抗する気は起きねぇ。<br>斬れよと言わんばかりの棒立ちのまま、切り裂かれる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    強い痛みと、次第に流れ出ていく血液の温度を感じる。<br>構わずに、胸に何度も刃を突き立てる。飛沫が顔にかかった。的確に、心臓を避けている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    熱を感じ、強烈な痛みに襲われる。<br>しかし抗う気は起きなかった。<br>「………っ、　がッ、　　糞が　、下手くそかよ！！」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛ー？楽しむのはなげえ方が良いだろ。」<br>突き立てた刃を、乱暴に腹にかけておろす。骨や筋肉が引っ掛かって、じぐざぐにずれる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    そして、ぐっと力をかけた。倒れろーおらー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    膝の力が抜けそうになり、腿に力を込めた、が……重さが掛かれば流石にふらついた。そのまま床に崩れ落ち、仰向けとなる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    喉を鳴らし、荒い呼吸を繰り返したまま、市ヶ谷の姿を見上げた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    倒れた男に馬乗りになる。両手でナイフを握り直し、胸の中心に一突き。突き立てた。<br>「なア。気分はどうだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぐっと顔を近づけて嗤う。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「俺だって、いつでも手前を殺せるんだぞう。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    は？なに、その可愛いセリフ。（PLの叫び）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    は？？かわいいか？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なにごと？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かわいいか？？？？？？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    糞の台詞だぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    一体何マウントなのかと思って。俺だって殺せるマウントしてんの？？？なに？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かわいいんだが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    マウント取られたから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    取り返さないとちょっと…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なに？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    取り返したっていいだろ！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    マウントしたっけ？？柁原？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    とったじゃん！！！俺はいつでも殺せるって……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    （そして殺された）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    言ったけども。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それマウントだったのか……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    市ヶ谷はマウントととった・＿・   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ｗｗｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ニヤと、嗤った。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんだてめーっておもってえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ふふふｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんだよ！！！！！！！！！！！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    気分はどうだで返そうと思った言葉が、マウントのせいで（）吹っ飛びました。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    す、すみません　？？？？　俺は悪くない   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そりゃ俺が抵抗しなかったから、だろ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    マウント取り返したじゃん。じゃん。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんが望んだことだろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「確かにな。しかし先ほどから感じてるモンが、俺のホンモンだと思えねぇんだが。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ゼーゼーと喉の掠れた声で喋る。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「イチミリでも存在すれば、それは手前の感情だ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「殺したい、奪いたい、妬みたい、怒りたい、殺されたい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「他にも、あるかもなア？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「イチミリねぇ……」あったかねぇ……？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    殺したいはあったが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あるんだよ。人間なら。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「へえ。そりゃあ人間に詳しいこった。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あとはただ増幅させるだけだ。」　ぐり。刃先を押し込む。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「誰よりも詳しいぜ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    口から血液が溢れ、ゴボリッと吐き出した。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    抉り取った肉を乱暴に指でつまみ、千切る。それを自分の口に運んだ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あんまり美味くねえな………」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    眉間に皺を寄せた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    食べんじゃねえ〜〜〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    俺の肉が美味ぇわけ、あるかよ。と、内心で毒づく。声が出ねぇ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぺっと床に吐き出し、再度ナイフを振り上げる。それは心臓の位置に。<br>ぶすり。　ぷつり。最期の痛み。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    正気度回復1　きもちだけ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    正気度回復すんのかよ！！！！！！！！気持ちあがった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    気づけばあなたは物置に倒れていた。<br>服は乱れていたが、怪我はしていなかった。<br>市ヶ谷はいない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    …………天井を見上げる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    張り切っちゃったな物置   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ここはたのしいへや　うぇ＝い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    張り切りましたね若様！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    楽しい！！！！！！！！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    怪我はねぇ、つまりただの幻覚だと思えばいい。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こういう事は無かったことにしちまうのが、楽だ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なかったのことにした。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まーたのみこむ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なにもなかった！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    他の場所を見るのが憂鬱にはなってきたが……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ナニモナカッタネ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ぽかが規制しなければこのまま寝室むかうぞ柁原。いいな。POW5だしな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    この部屋で出る情報は以上だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    必要な情報がほかにも有るかもしれねーしなぁ……と、まぁ………寝室に向かう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    玄関を先に、とはならんからなぁ……   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【寝室】<br>ベッドの置かれた暗い部屋。<br>そこには市ヶ谷が座っている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いきなり居るのかよ。眉間に皺。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「寝てたのか？」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    はあ………　ここの描写がいちばん……がんばれおれ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「待ってたんだよ。もうこないのかと思ったぞう。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「準備は出来てるか？」　ちょいちょい手招き   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何の準備だよ……」今殺されてきたばかりだが？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「わざわざ言う必要あんのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「殺して、殺されて、あとは何だ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「十分だろ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「まだ全部見てねえよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*5〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 8 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    素でも成功してんじゃん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    よし、よし、強い。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ねーほら　えらい   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こういう時は強ぇんだよ。任せろよ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは謂れのない「情欲」を感じる。<br>それは刹那的でありながらも酷く強い渇望だったが、その欲求を抑え込むことができる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同居人のときのあの強さを思い出せ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    むりやりお部屋出ることができるよ。この部屋にこれ以上情報ないです。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    やるやんけ　ひゅー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    分かりやすく、抱きてぇ　という情欲を感じて、グッと喉から腹の底へと飲み込んでいく。<br>「…………はっ、御免だな。」<br>視線を逸らさぬままに後ずさりをしながら、嗤った。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんだア？つまんねえの。」　ちょい、とした手をおろす。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「イチミリでも、あってたまるか……。」<br>後手にドアノブを握り、扉を開けた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    開けられる。まだ市ヶ谷は消えない。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ミリはあるはずなんだがなア。恋人を抱きてえのは普通だろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「残念ながら、恋人じゃねーからなぁ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    部屋から出て、部屋の扉をしめた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ケケケ。嗤い声だけ残った。ぱたん。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    もう一度扉を開けてももう市ヶ谷はいない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ここ出目よかった柁原の理性本当に偉い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとにえらい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    性欲に対する理性、本当に強いな柁原。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ありがとう　ありがとう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    性欲の理性つよめの柁原解釈一致です   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    さすがココフォリアもわかっておられる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    安心したわ。出目が解釈一致で。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    素でも成功する   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    偉かった……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    *2で振らせてもよかった　いやです　こわい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    正史で実績解除してたまるか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今のところ無いです。安心。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    流石に喉が乾いたが、そのまま玄関へ向かう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌だけ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    YES　同人誌だけです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかし正史のほうがエロいんですけど。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    【玄関】<br>扉は開かない。<br>鍵を見つければ開けることができそうだ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうかなあ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんだア？出ていくのか？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    R18のほうがえろくないだろ。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    まあG18には負けるね   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「いや、このまま出はしねえが。鍵はどこだ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ケケ。舌を出す。そのうえに鍵が乗っている。<br>それを見せてから飲み込んだ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「欲しかったら取って良いぞう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」飲み込みやがった。イラッ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「また、殺せってか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「別に？殺さなくても取れるんじゃねえの？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前がしたいようにどうぞ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ま。殺すのが手っ取り早いぜ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    確かに、吐かせりゃいいか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 37 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    成功してるな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    まちがった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは「彼の持ちうるものが欲しくて仕方なく」なる。<br>奪い取り、辱め、貶めたくなるが、それらの衝動を抑え込むことができる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    失敗している。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    成功値は36だ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    成功値38だから成功して　ないな！？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    36だ！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは「彼の持ちうるものが欲しくて仕方なく」なる。<br>奪い取り、辱め、貶めたい。その衝動が抑えきれない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    さんすうまちがえた   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    鍵を手に入れたいだけなのに、わざわざ辱めとか貶めとかいう表現しやがって…………   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    仕方ねえだろ！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若にずんずんと近づき、髪の毛を掴み引き寄せた。<br>「……抵抗は、しねーのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    前髪を掴まれたときに一瞬眉を顰めたが、抵抗はしない。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そうだなア。今回は、しないでやるよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「次回があんのかよ。」顔を歪める。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「前回もあるだろい？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    髪を掴んで固定したまま、鳩尾をこぶしで殴りつける。<br>一度、二度、三度、幾度と、それを吐くまで。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    サンドバッグのように、淡々と鳩尾を殴り続けた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    が、と、腹から短い悲鳴があがる。<br>無抵抗に殴られ、何度目かに、血反吐と一緒に鍵を吐き出した。べたりと床に落ちる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ッは、　………乱暴だねい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手エ使うなって言や良かったな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    髪を離して、鍵を拾う。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「足なら良かったか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    適当に手で前髪を整える。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「足でも同じだな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「殺して奪えや良いのによ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前なら、腹かっさばくくれえ簡単だろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「刃物がありゃ、殺すのは楽だろうが。しかし、わざわざ肉片から探すよりは吐かせるほうが楽だろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「喉から胃まで、手突っ込みゃ良かったか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そういうもんか？おかしなヤツだな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ああ――――…　そうだねい。手突っ込むでも楽だろうよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぐいと唇を手の甲で拭う。　「ま。良い。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」良いのかよ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「その鍵ア、玄関の鍵だ。置いて出るか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「いや、戻る。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そうかよ。」　ふっと市ヶ谷の姿は消える。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    何の間だよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    風呂場に戻るぜ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    きりよくここまでかなーーーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーーい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    探索場所はこれで全部、！あとはどうするか！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    だな！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    明日も21：30頃からを目途にいいかんじで   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はい！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ぽこちゃんねたらよんでくれー！よろしく！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はーーーーーーー　柁原殺せてつやつやだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんか、あれだな。市ヶ谷組には向いているシナリオですね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    良い夢見るぜ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はぁ………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    むいてるでしょ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    じっとりやーーーーなかんじのやつ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すごく、こう、うん。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ずっと焦らしプレイみたいなことさせてくる感じが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    焦らしプレイ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    焦らしプレイ？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いや、違うな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いや、ヤってんだけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ヤ、殺すのほうね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おう（あたりまえだ）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ヤってんだけど、ヤってないから。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    っていうか、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ずっとスッキリしないかんじ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ずっと前戯？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあそういわれたら焦らしプレイか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    みたいな空気感が   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あっています。市ヶ谷組に。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本番ないです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本番ないのが市ヶ谷組です   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本番ないです。ずっと前戯です。っていう雰囲気。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    （なにそれ）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うける   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    最後まで前戯だから安心しな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そっちのほうがエロいからやめろってPLは叫ぶんだけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    始まらない本番。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本番はしないので……こいつらは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    しらんけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    みたいな空気感のシナリオだから、あうなって。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちょっと理解できた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ALL前戯のシナリオあったらまたもってくるね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ありがとうｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    前戯シナリオｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあそうそうありませんけど！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だいたいのしなりよは本番がある   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ないやつをもってきます   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本番のないやつでおねがいします。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    もちろんです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わはは　次回もよろしくね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    明日だ！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    明日だ！！！！ねよねよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    健康卓なんだ　えいえい！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    実質今日だ！！！！！！！寝よう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おやすみ〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ねよ！！！実質今日またよろしくー！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たのしかったおやすみ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ノ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ノ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    母上が風邪ひいてもうていろいろしてたごめんよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    シナリオ準備もおっけっけ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おおう大丈夫か！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だいじょうぶ！ごはんたべてくすりのませたから後は寝るだけ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おけおけ！よかった！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うむ！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    風呂場にもどると、さすがに冷えた湯舟に死体が漬かっている   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    はじめていくだ！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    もう冷えたか…しょーがねーなー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    さて、どうすっかねえ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうしようかなぁ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    こっちで先にもちょもちょ考えようかな。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なんか気になることがあったら（答えられるかはともかく）会話はできるよー   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なのでなんか聞きたいことあったら聞いてみてねっ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    会話ｗｗｗ   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ぱちぱち   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    今は触れなさそうって事でいいか？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    触ることに忌避感はないね。いまは   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぁ”？今は大丈夫か。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    おう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うーんうーん。呪文もだけど先に、鏡に弱いってあるけど、鏡やっぱりここしかなかったのが気になってて、若様写してみっか？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ふむ。やってみていいよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……一通り見てきたぜ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱちり   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「まず、使えそうなものを言えば……悪魔退散の呪文を見つけた。あとは、悪魔へ命令する呪文だ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱち   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「悪魔の部屋から出れば元に戻る、という記述も見つけたが……。悪霊退散をすりゃこの場で元に戻るのかねぇ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    沈黙   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「やってみねぇと分かんねーが、試してみるか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「鍵があるから、先に外へ出ることも出来そうだがな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    すこし間をあけてから、ぱちり   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    またすこし間をあけて、ぱちり   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「一旦、風呂から出すぜ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    行動することが出来る。ざぶ。びしょ濡れ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    冷風呂にはいっていた所為か、死体だからか身体は冷たい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    こういう呪文って、この場所じゃないとダメだった場合と、外に出てから想定しているものと２パターンあるだろうが、どっちか分からねーんだよなぁー。鍵もあるし。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだ。MP都合上、呪文はひとつしか使えない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    《悪魔退散》、《悪魔の暴露》、《悪魔に命じる》どれかしかできない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え。あー。たしかにな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうそう。対象も大事ぞ。お伝え！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    対象もめっちゃ悩むよなぁ。<br>悪霊退散は、「敵、神格に対して使うことができる」って書いてるが。<br>「異生物にとりつかれている人間を自由に」「犠牲者に取りついている」とも書いてあるから…。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    湯船に腕を入れて、抱き上げる。<br>そして、鏡に写った若を見るぜ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    映っている。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    悪魔の暴露はもともとするつもりない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ふんふん   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    普通に写ってるだけだったか。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。特に若は反応しないよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんじゃ風呂場から出てみるか。さっきは連れて出れなかったしな。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    出てみると、そこに市ヶ谷が立っている。<br>死体があるので、市ヶ谷が二人いる状態だ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原的には、呪文好きじゃないしできるだけ使いたくないと思ってる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………ぁ”？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「それ、置いていけよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「死体だろ？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「心臓は動いてねぇな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「だろうよ。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 53 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ここ成功したかったなーーーーーーーーーー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈強制1d9〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d9 (1D9) ＞ 9  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ひーーーーーーんひーーーーーーーーーーーん   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは急に、持っている市ヶ谷の死体が「汚らわしく」感じる。<br>あるいは、自分を「汚らわしく」感じるかもしれない。<br>思考が止まらない。この死体を今すぐ元の場所に戻さなくては。そう思い、死体の彼を浴室に戻した。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ………　戻した。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    もどした。ざぶー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞ッ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「当然だな。」　ふん。鼻を鳴らす。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「連れて行かれたくねーってか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「死体だしなア？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ふん、遺体に用がねーんなら、持って行かせろよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    コイツを殺せば持ち出すことは出来るのかねぇ……はぁ……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「でもよお、汚ェだろ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ほっとけよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……用があるもんでねぇ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「用ねえ。どんな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「さてね。何でもやってみなくちゃ分からねえんで。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「何のために。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ところで、コイツは鏡に映る場所に居るのか？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いねえよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    いねーのかよ。面倒くせーな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「取り戻すために。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「意味わかんねえな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    首絞めながら、鏡のとこまで押し付けに行けるか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    こいつの首な。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ここにいる以外のことは些事、」　はあ？？？じゃあ避ける。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あからさまにいやそうにするよ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「何だよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「どうした？殺されるのは好きじゃなかったのか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前がいましようとしたのは違えだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「鏡が嫌ぇか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「無理。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「殺してやってもいいが、俺も楽な方がいいんでね。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「意味わかんねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そっちには嫌なもんがあるんでねい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「しかし殺しても出てくるだろテメェは。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「当たり前だろ？此処はそういう場所だからよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    もう一度首を締めようと、手を伸ばすぜ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ちっ。舌打ちして消える。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そろそろテメェの面は見飽きた。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ……消えた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    どろん   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    面倒くせーーーーーーーーーーー   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    浸かってる糞若は、どうだ？触れそうにねーままか？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぷかぷか………   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いまは触れそうだ。汚いとはおもわない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ………はぁ。もう一度抱き上げる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ………ゆっくり瞬く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    また風呂場から出ようと試みるが、どうだ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 ｸｿｯ (1D100&lt;=36) ＞ 57 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    あ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜”””””””””””   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈強制1d9〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d9 (1D9) ＞ 9  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    くそが………………   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    うける。また戻っちゃう。じゃぷん   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    若干あきれ顔に見えなくもない   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………なんとかなんねーのかよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    すこし間をあけて、瞬き二回   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    アイツはまた出てきたか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    喋る方。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    今度は出てきてないね   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はぁ…………。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    どっかの部屋で出てくるアイツとっ捕まえて来てやろうか………。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いらいらしている柁原   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    KPから助言すると、つかまえてもこれ以上情報は出ない。<br>殺したりとかはできるけど。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「命令の呪文使えば、移動はさせられそうだが……。」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    どっちかというと死体の方が、また情報もってる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    （大丈夫だいらいらしているだけだ……。やる気はない……）   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    （いいぞいいぞ）   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈アイデア〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 65 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そもそも死体は何かに憑かれているんだろうか？尋ねた覚えはない   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    確かに聞いた覚えはねぇが……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「テメェは、悪魔か何かに憑かれてるのか？」聞く。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    すこし間をあけて、ぱちり   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「そんなら、どうするよ。命令して自力で歩かせるか？外に出る鍵ならある。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「それとも、悪霊退散がいいか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    数拍置いてから、二回瞬く。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    次は、すこし逡巡する間をあけて、ぱちり。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    死後硬直した腕が浮いた。真っすぐ柁原に伸ばしている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なんだ？という顔をする。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    二度瞬く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「俺が……なんだ。違う？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    二度瞬く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「わかんねー。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    沈黙   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    〈アイデア〉   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 49 ＞ 成功  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    閃けおらっ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    行動に反して、「手をとるな」といっているように思う。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    行動って何の行動だ。抱き上げることか？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    手をとることを、だと思う。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そうではなく、若の手をとるなってことか。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    "手"になにかあるのかもしれない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    行動に反してってなんだとは思おうが。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    手を見てみる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    死体の手だ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「わからねー。とにかく、テメェの手を取らなければ良い、ってことでいいか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱち。瞬く。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「悪霊退散はする。手は取らねぇ。……あってるか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱちり。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「手……手、ねぇ。あっちの部屋に手の像があったな。手に何かあんだなぁ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱちり。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ともかく、ひとまず今から悪霊退散をすんぜ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぱちり   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    呪文やりたくねーが……………仕方ねぇ。あ”〜〜〜仕方ねぇで使うしかねぇ状況、糞程イライラするが。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    かわいそうに………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    クソデカため息を吐いた。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぁ”〜〜〜〜〜〜　やる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    コスト   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d3 正気度 (1D3) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] SAN : 86 → 85   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 柁原 侑司 ] MP : 18 → 8   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    1d100どうぞ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    んー敵のPOWがわからねーんだよなぁ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    はい。わかりません。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    これは情報も出ないので安心してほしい（安心はできないだろうが）   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ちなみにPOWの半分っていうのは、後から戻るもんなのか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    戻らねぇならかなり鬼畜だと思うが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    んー戻らないとおもって良いかな。なので素でやるのをすすめる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    そんなら素でやる。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d100 (1D100) ＞ 94  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞か？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    がはは   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    Cしてたっけなちょっと確認   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    してねぇな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    無理では？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    してないんだ………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    してないな。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    では描写を進める。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「はは。失敗したのか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「良かったな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    イラッ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「嬉しそうだな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ま？　一応説明しといてやるよ。俺は本当にそう思ってるんだぜ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ここにいる神様はよう。すっげえデケえんだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「うっかり正体を暴いちまうと、気が狂う。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「……んで？だから、何だ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「今なら帰れるぜ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「家からそれ(死体)を連れ出せば、全て元に戻る。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「今ならってのは、なんだ。神が留守でもしてんのか。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    逆さ言葉がどうのとあるから信用はできねぇが。呪文失敗したとなると、そうする以外の方法は見つからねぇってのがなぁ……。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「留守にゃあしてねえがよ。制約があんだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「制約……。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。面倒くせえんだよ、制約のなかで喋んのわよ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前運が良いな。うっかり引き剝がさねえでよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「運………」運かよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    運が良いなら呪文成功しろ。性欲の理性ばかり出目が良いのやめろ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「運だな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「さっさと帰んな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「ここでの出来事は忘れておけ。それが身のためだ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「フン、テメェが邪魔しねーなら、元々連れ出す気ではいた。」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    素でも成功してた性欲理性   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうせなら性欲の理性クリティカルしたかったなぁ〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「邪魔するしかねーんだって。そういう約定なんだよ、悪ぃな。」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どんだけｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それより呪文成功したかった〜〜〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しろ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「どんな神か知りたいか？教えてやっても良いぞう？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………必要ねぇ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そうかよ。知識欲もないねい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「興味がねーもんでな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「残念。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はぁ………コイツに見られてんのは居心地悪ぃが、糞若を風呂から上げるぜ。何度目だよ何度も何度も………はぁ……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ざぶ……　相変わらず死体だ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ずっと気分が悪い柁原。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    今度は、喋る方の若も邪魔しないようだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    にっこにこのぽか   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ＾＾   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「すまねぇな。呪文は失敗しちまったみてーだ。ま、仮に外に出ても戻らねーなら、飯でも食ってからまた試してみるからよ。」<br>ボソボソっと糞若に伝えつつ、風呂場を出る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    腹減ってるらしい…………   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ………　ぱちり   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    かわいい　食べたでしょ！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    鍵はあなたの手にある。家を出ることが出来る。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    足りなかったようだ………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    玄関へ向かう。鍵をあけて、外に出る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    　<br>　ここでの出来事を忘れますか？<br>　   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    んーーー？？あーーー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どちらを選んでもちょっといやな気分です   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なのでどっちえらんでもいいよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    個人的には忘れてぇが、忘れたら呪文も忘れちまうんだよなぁ………   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    糞若が戻らなかったら、また試すって言ったばかりだからよ……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    忘れねぇなぁ………。はぁ………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    約束しなきゃ良かったって気分の柁原。テメェ。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    忘れない。承知しました。では――――   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    外は暗闇であった。<br>何一つ光のない静寂が広がっている。<br>あなたはその中を歩いていく。<br>大いなる白い闇、死という宿命の手が次々にあなたに伸ばされていく。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    〈POW*2〉、〈DEX*2〉、〈幸運1/2〉のどれか一つに成功すること。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    幸運が一番高いか…？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    全部ふっていいよ。そのどれかが成功すればいい。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90/2 幸運 (1D100&lt;=45) ＞ 100 ＞ 致命的失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    くそか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    おまえ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=18*2 (1D100&lt;=36) ＞ 100 ＞ 致命的失敗  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    待って   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    なに？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ばか   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    おまえおまえおまえ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=16*2 (1D100&lt;=32) ＞ 68 ＞ 失敗  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おまえ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そういうとこやぞ柁原おまえ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どうしてロストする可能性あるところの判定こうなの   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そういうとこやぞ！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういうとこやぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いつもいつも、おまえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういうとこやぞ！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    理性ばっかり成功しやがって！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    自分の死には無頓着！！！！！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    …………　ぱちり   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お前！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    生に執着しろ！！！！！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=85/2 幸運 (1D100&lt;=42) ＞ 98 ＞ 致命的失敗  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お前〜〜〜〜〜〜〜〜〜〜〜！！？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ねえ！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ねえ？？？？？？？！！！！   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=17*2 POW×2 (1D100&lt;=34) ＞ 61 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    さすがにわらう   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=11*2 DEX×2 (1D100&lt;=22) ＞ 71 ＞ 失敗  </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    生に執着してくれない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ねえ！！！？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    え。どうしようかな。ちょっと考えるね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    困るKP   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    これ両ロストなんだよな（'_'）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ＾＾＾＾＾＾＾＾＾＾＾＾   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ………　（'_'）   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ほんとこういうときのこいつら信用ならん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ここで死ぬのはお前、ちょっと　   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちょっと待てといいたい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お前たち………   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    おまえたちよ   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    んーーーーーーーーーーーーーーーーーーーーーーー   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    んーーーーーーーーーーーーーーーーーーーーーーーーーーーー   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    いまかんがえてるちょっとまってね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    困るオニーサン………   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    はは　うける   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    馬鹿   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ほんと馬鹿   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ばかばか〜〜〜〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    Ｆ三回出すな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうして？？？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    普通のＫＰなら殺すぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本当にどうして？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ちょっとAF全部だして！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はい！！！！！！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    使える可能性あるもの漁ろう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    【魔術”夢の映像”】<br>呪文の使い手あるいは選ばれた対象に未来を予告するような夢を見せる。<br>呪文をかけるために3MPが必要であり、実際にどのような夢をみるのかはKPに要相談。<br><br>AF【玄鳥（つばめ）】→若へ<br>守り刀の装飾品。小さな金物細工の鳥。<br>とある神話生物が抱き続けていた。<br>所持していると、『死からの生還』（基本ルルブP64）のチャンスが３ラウンド以内に伸びる。<br>持ち込みや上記効果に関してはKPに判断を仰ぐこと。<br><br>AF【古い鍔】<br>凝ったつくりの鍔。とある亡霊が携える太刀に用いられていた。<br>所持していると火によるダメージを1D4ポイント減少させる（最低1ポイントは受ける）。<br>使用すると鍔は黒く煤け、効果はなくなる。<br>持ち込みや上記効果に関してはKPに判断を仰ぐこと。<br><br>【おまもり】<br>おまじないがかけられたおまもり。ファンブルを出したとき、一度だけクリティカルとして判定される。<br><br>【黄金の蜂蜜酒】<br>とても美味しい。効果は基本254pに記載してある通り。<br><br>【狼骨の弾丸とエアライフル】<br>銃系技能適用／ダメージ 1d6（貫通なし）／射程 10m／ラウンド 1 回攻撃／装弾数 1・耐久力 12・故障ナンバー98<br>弾丸50発<br><br>【AF 白晶石】<br>1d10 のMP が貯蓄されている<br><br><br>【AF：旧き印が描かれた絵馬】<br>回避または武道の判定が『1足りない』とき<br>使用可能。その判定結果を成功させる。<br>但し反動としてMP-5。使い切り。<br><br>【AF：鏡中の真実】<br>貴方はその鏡の中に映るものが真実だと知っている。<br>【不定の狂気：健忘症】に陥った場合、一度だけ使用することが出来る。<br>使用した場合、不定の狂気の期間を1d3ヶ月縮めることが可能である。<br>使った場合、鏡の破片は薄く曇り、上手く物を映すことが出来なくなる。<br><br>【AF：伽藍のお守り】<br>ただのお守りだがある少女が心を込めて作ったお守り<br>一回だけダイスを振りなおすことができる<br><br>［呪文‐炎の精の召喚／従属］<br>まるで星が流れるように、炎の精を空から舞い降りてこさせる呪文だ。<br>呪文をかけるたびに1d3正気度ポイントと任意のMPコストが必要。<br>MP1につき呪文の成功率が10%上昇する。ロールの結果が96～100だった場合は常に失敗である。<br>また、キャンプファイヤーのようなかがり火、あるいはその他の炎が必要だ。この呪文はフォーマルハウト星が地平線の上に出ている夜の間しかかけることができない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    【おまもり】<br>おまじないがかけられたおまもり。ファンブルを出したとき、一度だけクリティカルとして判定される。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    【おまもり】<br>おまじないがかけられたおまもり。ファンブルを出したとき、一度だけクリティカルとして判定される。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    これだ   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    これだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これだ！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    これだ！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あ、【AF 白晶石】<br>1d10 のMP が貯蓄されている   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    これもあったんだな。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ああ　それで成功にもでき　いやPOWだからなあ   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    お守りは順当にあり   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    MPで悪霊退散振り直すべきでした……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あーーーそれはそう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    【AF：伽藍のお守り】<br>とか、これは本当にいつかちゃんと使ってあげたい気持ち有る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ひやりと、柁原の背に死が迫る。<br>――――そのときあなたが持っていた【お守り】が前触れなく燃えた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    熱さはない。ただ、真っ黒に焦げる。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    CCB&lt;=90/2 幸運 (1D100&lt;=45) ＞ 100 ＞ 致命的失敗<br>を、Cに変更 (1D100&lt;=45) ＞ 89 ＞ 失敗  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ねえ、こんなに格好悪い生還ある？？？？？？？？？？？<br>しかしAFはAF。正当に使えるものではある。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだよ　重継続がもっててよかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こんなAFひっくり返して可能性探すことあるｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おもろすぎる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    このログ、誰にも見せたくないｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    格好悪いがすぎるｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かんこに渡さないといけない約束がｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ありますｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    嫌すぎるｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    諦めろ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    葬りたいｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かっこわりーーーーーーーーｗｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あまりにも　あまりにも……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    もー罪で、本来発生しない後遺症はりつけますね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かっこわるい！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    罪なので   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    罪なので………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひっくりかえらなかったＦ２個分の罪　背負ってもらおう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ありがとう。おまもり……。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    AFは今後も大事にとっておこうね。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あなたは幸運にも、ほんとうに、ほんとうに幸運にも、その手から逃れるのだった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おう…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まことに遺憾ながら、お守りは消滅です。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    AFが役に立ってよかった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとにな！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おまもり、100個くらいほしいわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これどこで手に入れたやつだろ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    FをCにとか柁原に100個もっててほしいわ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どこだっけなぁ。わりと中盤くらいでもらった感じがする。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これかんこにさきに暴露してこよー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かなしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おまもり100個集めるたびに出たい。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    …   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    閉じかけた蛇口から、規則的に水が落ちて、反響する。<br>あなたは目を覚ました。<br>あなた達は見知らぬ廃墟の、古びた白いバスタブの中に二人で入っていた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    市ヶ谷は目を伏せている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………ァ”？」死んだかと思ったが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    生きてる。肌身離さず持っていたであろう（もっていろ）お守りは塵になっている。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    バスタブの中、水はねーか？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    水はないね。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「おい、糞若……。」脈を確かめつつ、起こす。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    脈はあり、温かい。生きているようだ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………　ぁ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「………？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「どこだ此処。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「知らねえ。覚えてるか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「？　なにも？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あなたには記憶があるものの、市ヶ谷にはないようだ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………ぁ”？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    とりあえずバスタブから出る。糞若も引き起こすぜ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    結果柁原、何もしてなくね？<br>ただ家を見回って、家から出ただけだ。しかもAFに助けられた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そんな恥ずかしいことあるぅぅぅ？？？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    引き起こされる。なんだ此処、怪訝そうに見まわしている。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    かわいそうかわいい   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    かわいいね＾＾   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    しかも後遺症もえる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    意味が分からない。ただ神に振り回されただけの一番嫌なやつ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1d6どうぞ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d6 (1D6) ＞ 5  </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    市ヶ谷組らしいですね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本当に！！！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どうして   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どうして？？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すんごい柁原ずっと気分悪いし   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あ、いや、まちがえた。1d7だ！　はあっはあっ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全くスッキリしねぇ〜〜〜〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d7 (1D7) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    なるほど。KPからなにもいわずに、選んでください。<br>1か5   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ええ…………。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    choice　1　5 (choice 1 5) ＞ 5  </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    5だってよ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    うける   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    何だよ………　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    後遺症：よるべのない色欲<br>KPCを見ると時折、超越的な色欲を覚える。どこから来たのかは知らない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はぁ””？？？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    やっぱり1にする？＾＾   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ちなみに、１は？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    後遺症：よるべのない傲慢<br>KPCを見ると時折、超越的な傲慢を覚える。どこから来たのかは知らない。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    神が５って言うてるの、何？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    傲慢は、なんていうか元々そうだが。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。もっと膨らむかんじかもな。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    たまに若に対してすげー傲慢になるからな。こいつ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    それはほんとに……   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    何も変わらくていいなら、１だが、後遺症とは？ってなる。<br>後遺症つっても期間を決められるんなら５でもいいが……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    シナリオには定められてないが、期間決めるか   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1d6か月　かな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    期間あるならラ神に従わなくはない。多分。いや、ほんまか？   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    1d6　ヶ月 (1D6) ＞ 5  </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    性欲理性Cマンだからココフォリアの女神が選んだのかも   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なげーよ可哀想   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なげーよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    超越的な色欲   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ムカムカしてもろて五か月間   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    超越的？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    超越的って何だよ！！！！！！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    はぁ…………   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どこからきたのかわからない　けど、まあ神が与えた的やつだよ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    まあ、100Fを2回したと思えば、これくらいは……   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    七つの大罪だからな。悪魔なので。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    そうだね100F分の補填なので…   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「店じゃねえな。車は？」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ５ヶ月間若をオカズにヌく事になるが　良いか？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ほんまか？？？？？？？？？？？・   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    KPCを見る時だけでいいのか？いや、見る時が一番あかんくない？？？？？？？？まだオカズの方がマシでない？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ＞＞＞＞＞＞＞どっちも嫌＜＜＜＜＜＜＜＜＜   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あ。期間について言及あったわ。任意。なのでダイス採用か結局   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    オカズにしなくないか？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    柁原はそんなことしない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    見る時にムラムラする方が嫌だが。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    どっちかというとはって我に返ってヤる気うしないそう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    普通に柁原は女をオカズにしてヌくことはありますよ。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    そりゃそうだろ健全だ   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    風俗通いが増える……？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そのときに何故か若の顔を思い出すってなるだけで。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いやぁ？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    可哀想でいいな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ん〜〜〜〜〜〜〜〜顔を見た時にムラつくんだろ？？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    まあそうだね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    超越的って何だよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    襲いかかるわそんなもん。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    わかんない。超越的ってかいてある   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    そのたびに精神分析するか…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    理性ぶっ飛ぶだろ超越って。そこまではしたくないですｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………」車あっか？   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なんかそこは頑張ってCしてください！！！   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    幸運   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうやってだよ！！！！！！！   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 幸運 (1D100&lt;=90) ＞ 90 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    あぶねーな   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    ぎりぎりある。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    なんかちょっと遠い駐車場にある   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「…………こっちだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。」　ついていく。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すごい後味悪いから、ちょっと残りの日数でスッキリできるシナリオない？？？？って思ってたけど、ムラつくのは嫌だな？？？？？！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    5か月むらつくんですけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ちょっとそれはどうしようもない……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    30分くらい歩くか……   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    悪魔市ヶ谷の嫌がらせ…   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    遠いな。プチイラ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「近くに停めとけよ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    エロの悪魔か？？？？？？？？？？おい！！！！！！   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    色欲だけ通じなくていらっとしたのかも   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「こんな道通れるかよ。」廃墟に続く道。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ほんまそれな。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………」　確かに。とおもったらしく黙った。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そもそもなんでンな場所にきたんだ。飛ばされたのかア？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「飛ばされたとしか思えねぇ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「またかよ……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何か知ってんのはテメェの方かと思ったが。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………？　覚えてねえな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    腕をさする。ちょっと怪訝として眉を顰めた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「………」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ま、生きてんなら良い。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。当たり前だろ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんは覚えてんのか？何があったよ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「家に閉じ込められた。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「家に。誰の。……わかんねえか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「覚えちゃ、いねえが………」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    自分の顎をさする。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「なんか入ってきた気いすんな……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「いつものやつだ。悪魔に憑かれてたらしい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「悪魔ア？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「………　悪魔じゃねえ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「女………　だったと思う。多分な。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「女ぁ？？？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ぁ”ー、」だからか。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    考え、考え、頷く。　「そうだ。女だった。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「恋人に………　殺された？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「怨霊か？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「そこまではわからねえ。」　自分の手を見る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「フゥン……」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「全く解決した気になんねーが、終わったんだろうとは思う。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「………だいたい、こうやって帰るときゃあ終わってるな。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ま、そうだな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「なくなんねえなア。一度縁が出来ちまうと駄目かねい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    車を見つけりゃ乗り込む。ここまで車で来た記憶もねぇが……。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「縁切り神社にでも行くか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「はは。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「神と縁切るために、神にすがんのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「はは。イイ神も居ると思いてぇな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「いるかねい。………良い神なら、俺たちみてえなのに目も向けねえだろい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ハッ、そりゃ確かにそうだ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「くだらねえ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「ところで腹が減った。飯屋に寄って良いか？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「飯？　……構やしねえが、あー……」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「蕎麦。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「蕎麦にすっか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「……………」　ぱちぱち。二回瞬く。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………」おい、やめろ。それ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「何だ？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………いんや。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「腹減ってんじゃねえのか？」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「減ってる。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「蕎麦で良いのかよ。」   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    特に意味のない瞬きで、真意を探ったりできる   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「問題ねーだろ。天ぷらでもつけりゃいい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ふうん？　鼻を鳴らした。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「なんだ。嫌がらせのつもりだったか。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんもそれで良いなら、良いさ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「………分かんねえなぁ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「たまに響かねえよなア。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「素直で良いけどよう。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「鈍いと言われた事ぁある。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「手前さんの場合、気付いていて放ってることもあんだろい。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「今回は違いそうだねい。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「蕎麦はウメェからな。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「蕎麦湯が飲みてえ気分だ。」　さみいんだよななんか   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「おう。蕎麦なら食っても良い。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    「見かけた店に入るぜ。不味くても文句はねーって事で。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？不味かったら文句言うだろ。」   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    車を走らせながら、蕎麦屋を探す。<br>広い通りに出りゃ蕎麦屋くらいあるだろ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「美味ぇ店にしろ。」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    幸運振ろう   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    CCB&lt;=90 幸運 (1D100&lt;=90) ＞ 73 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    見つかった。よかったね美味しいよ。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    うめー蕎麦食って帰る。大盛りで。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あったかい蕎麦食って、蕎麦湯飲んで満足した。わりと機嫌よく帰る。   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    機嫌……良くはねーが、どうしようもねぇ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    生還報酬あんだけどSAN上限なんだよな<br>1だけ持って帰ってくれ   </dd></dl>
+<dl style="color:#3f51b5" class="main"><dt>柁原 侑司</dt><dd>    おう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    機嫌よくならないんですか！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    蕎麦おいしかったのに！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    なんねーんですよ！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    スッキリしてねーーから！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わはははははは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    可哀想   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ずっと前戯シナリオだもん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かわいそうに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかも後遺症が後遺症でどうにもならん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    残った100F分なのでもちかえってください   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【シナリオ真相】<br>サイサロス(7版MM Vol.2 p113)を狂信していた人間がいた。<br>狂信者は「死の先の景色」を見る為に様々な人間を殺して神に捧げていた。<br>狂気の果てで恋人の女性を浴槽で殴り殺し捧げたが、それ以降、彼女の幻覚に悩まされるようになる。<br>最後に狂信者は彼女(死)の手を取り、サイサロスの干渉を受けた家だけが残された。<br>そこに迷い込んだのが探索者達だった。<br>死んだ女がKPC、狂信者がPCという立場になり、死の追体験をすることになる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    罪   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    最後出目が良けりゃせめてスッキリできたのに   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【シナリオを進めるにあたって】<br>あまりRPしなくてもシナリオが進むようになっている。<br>探索者は情報のみ集めてエンディングへ向かってもいいし、KPCとのRPを多く行ってもいい。<br>各部屋に現れる悪魔KPCは「七つの大罪(傲慢,強欲,嫉妬,憤怒,色欲,暴食,怠惰)」を司っており、それらに纏わるPCの感情を駆り立てるが、人の欲求はそれ以外にも多くあるので、KPはPCの状況に沿う感情を発生させてよい。<br>また、その部屋にいるKPC自身もそれらの欲求を求め、欲している。<br>シナリオには描写例を記載しているが、探索者が自発的に行動する場合は自由に演出してほしい。<br>欲望を満たした場合正気度回復が発生するが、これはPC自身も狂気に侵されている示唆の演出の一つであり、サイサロスに遭遇した際の減少を少しでも減らすための布石でもある。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとにね…　100F100F連続で出すな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いやこれはしぬが？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ってなったわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ごめんやでほんまに！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    救済しようとおもって振った市ヶ谷も98Fなのでｵﾜﾘ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    全てがFだった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    もうちょっと生に執着してください   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【死体KPCに関して】<br>死んだ女の肉体、サイサロスの手を担う。<br>目が覚めた時には既に死体の中に入っており、「ここに居る理由は分からない」。<br>動くのは瞼のみ。PCへと手を伸ばすのはKPCの意思ではない。<br>自分が「何者かに憑かれて」おり、「PCが自分の手を取れば死に至る」ことだけは理解している。<br>浴室の外(部屋)に悪魔KPCがいることは知らない。<br>死体KPCは嘘を吐かない。善性からPCに伝えるべきでないと判断した場合は答えない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うーん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    どうしていつも、いつも   </dd></dl>
+<dl style="color:#888888" class="group tab_0"><dt>KP</dt><dd>    【悪魔KPCに関して】<br>死んだ女の幻覚、サイサロスへの誘いを担う。<br>サイサロスに半分取り込まれた状態のKPC。<br>人を死、破滅、欲望に誘う存在。あらゆる欲求に正直で、自身の悪性を隠さない。<br>探索者達がなぜここにいるのかを理解しているが、悪魔KPCの役目は「PCと共にこの家にずっといること(死に留まること)」なので伝えることはない。<br>また、自認として「自分はサイサロスの使者であり、この部屋(死)から出ることはできない」と思っている。その為、PCがこの家の外に出そうになる場合は引きとどめるための行動を取る。<br>PCが「部屋から出る方法」を聞くと、『お互いに殺し合い、この部屋の中にずっといよう』と、悪魔の反語(反対の意味の言葉)を言う。<br>浴室に死体KPCがいることは知っているが、鏡があるので入ることはできない。※悪魔は鏡が苦手である<br>悪魔KPCを元々のKPCの一部だとするか、悪性のみを切り取った他人だとするかはKP,PL,PCによるだろう。<br>だが、KPCの特性を引き継いでおり、「KPCが100%行わないことや発想しない行動は“しない”」。<br>言動としては「普段のKPCは行わないが、特定状況下では行う/行う可能性がある行動」の範囲に収めること。<br>たとえどんなに善人でも「こういった行動は悪いことだ」という発想があるなら、1%の悪性を持つことになる。<br>また、悪魔KPCは欲求に素直ではあるが、やることなすこと全てが悪しき行動なわけではない。心から思っていることならPCに対して行うし、普段見せないような感情を吐露することもあるだろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ねえ　ちょっと　スッキリ生還できるシナリヨください   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すっきり、、、？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すっきりの方向性ください   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    出目のせいだろっていいたいが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    解決した気になるやつ！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    （5か月以内だがいいんだろうか）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    草   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだね……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    後遺症に意味をもたせるなら、そうだね……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    すっきり解決！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    俺たちの同人誌が出回ってるんだが！？(R-18)   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    すっきり解決はするかも   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あーーーーーーーーーーーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あれね、たのしそうではあるし、後遺症にぴったり笑える感じにはなるかもしれない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    悪魔KPC可愛かったなぁ〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    後遺症があるから逆に笑えるかもしれない。後遺症なかったら虚無です。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それはそうｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    むしろ今かもしれない？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かわいいか？？？まあ欲望100％になった若だからね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    むしろ今か！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いくか！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いまなら笑える　いましか笑えない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    遊ぼう！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    欲望100％の若、性欲もあんの！？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おっけー読みます   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    100％ならあるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    えらいじゃん性欲があって偉い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    よかった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ミリくらいはあるから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ミリくらいある性欲。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ミリを倍倍してうまれた色欲   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ミリもねーよって柁原拒否できたから偉い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    偉いが、後遺症は偉くない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    偉いけど　偉いから悪魔KPCキレたよきっと   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ほんとうに……あそこ、誘惑されとけばこんな結果にならなかったかもしれない……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    *5しなくても成功だったから、ほんとあそこだけだったなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ココフォリアさん、そういうとこ空気よみすぎ、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でもあそこ誘惑成功すると致しちゃうので   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    成功してほしくなかったです…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しかしそれ、幻覚みたいなもんでしょ？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだけどねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    結果的に後遺症よりましだったか？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    致しちゃうけど同人誌みたいなもんでしょ。しかし、覚えていたくはない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    後遺症、どうすればいいのか扱いにこまるｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うける。忘れるって選択すればよかったね（そうか？）<br>忘れたら二人とも覚えてないのに後遺症付与されるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いきなりムラつくんでしょ？定期的にPOWダイスふったほうがいい？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    忘れたら、呪文わすれちゃうから〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね。なんかいっそ、後ろくらいシナリオでPOW振らせるよりいいかも   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    俺たちの同人誌でなら笑える感じになる？？？？？？？？いやだ！！！！！！！！！！すごく嫌だ！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    1d5 こんかいのPOW*〇 (1D5) ＞ 3  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    とかにしてPOW*3ね今回！とかきめよう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おけ…………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    罪を浄化しよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そしたら5か月経っていいからさ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、あの、同人誌の若には欲情したくないので、そこだけおねがいしますｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そこはわかんないシナリオ読んでからｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    シリアスな場面で欲情したいですせめてｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ええｗｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    多分シリアスないよこのシナリオ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    のりで遊ぼう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、あの   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    シリアスシナリオにしてもいいぞ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    （ごそごそ）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    芸術【同人誌】ってなに？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    シリアスシナリオもさがそｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    知らん　かくのかな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かくｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    読んで、一生まわさねーってなってた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    え、もう読んだの？？？？！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うえからでられない<br>https://sitatrpg.booth.pm/items/3316407   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あ、こっちのシナリオのはなしね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    夜のうちにKPCの家に忍び込むシナリオ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    確定で事故るシナリオだけど、なんか逆に笑えるかも   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今なら…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今なら笑える感じで出来る……？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちょっと改変はするかもー　ナチュラルに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    柁原が夜這いする？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    夜這いじゃないよ？？？？？？？？？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    水槽とりにいく   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そう。ちゃんと用事あるから安心して   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    よかった！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんか風呂⇒水槽ってちょっと流れきれいかもな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    夜這いだったらウケルーーーーーーーーーって言おうとおもった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あーたしかに、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    R18要素かなりマイルドにするーまわすなら   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これKPCが確定受けでさあ　絶対まわさねーってなってて   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    水難   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いまなら供養できるかもしれん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう　じゃあいい具合に改変して！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    虚無にならない同人誌シナリオもけっこういいけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    芸術【同人誌】もってる柁原はいやだな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    と、おもい、ました。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    それは持ってないから大丈夫ｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はえるかもしれねーじゃん通過したら…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これ同人誌知識ってことなのかなー…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    気になる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たぶんそうだと思う。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そっか　なら、いい、か？まあ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌のことどれだけ理解できるかっていうダイスふらさせるのかな…って   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ふたりとも0だよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    しらねえよ！！！！！ってなるｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    知らないにすぎるｗｗｗおもしょそうではあるけどなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌の方、むしろ私がよもうか？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まじ？じゃあお願いしちゃおかな！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    おう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本文タルトだと無料よー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    じゃあ水槽おねがいします。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あい。一日（水曜）準備させてくりゃれ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ななめよみしかしてねえからちゃんとよんどく   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    立たせるだけで同人誌にできるお部屋素材ｗｗｗｗｗｗｗｗｗｗｗちょっと欲しいけどｗｗｗｗｗｗｗｗｗPCが嫌がりますがｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    わーーーい！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いやがるＰＣがこいってかいてあったからｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    水槽、よる２日で終わるかな？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    3時間～ RP次第   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    いけそうな気もする。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だからけっこう、いけそうな気もする   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    うん。さくさくだから。事故らなければ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    POWだけ頑張ろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おけおけ　つってもあれか、水曜部屋つくったりーだと確保してるのあと木曜じゃな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    6/1夜ってあいてる？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あ、１日か   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    あいてる！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    じゃそこください！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これで夜2日～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    事故ってＲＰ延びたらかんがえよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだねｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    事故らなければきっと平気！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いまちょちょっと斜め読みしてきたけど、ほんと短いシナリオではある   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    供養しましょうねその後遺症   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    お！気軽に後遺症を供養出来る！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    供養っていうか、後遺症をたのしんで5か月スキップ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ～そして5か月経ち～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    そうだねｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    を、やろう。おほほ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌の方も、改変必要そう。改変できるか読んでみるね！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    わーいやったーおねがいしますー！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たのしみだーじゃあ次回木曜日！21：30以降で適宜！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よろしゃす！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    はーーーーーーーーい！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    部屋は明日作ったらおくるねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    また明後日！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ありがとう！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ってか、ここを使い回すとはおもうが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ログはあとでとっておくろう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    たのしかった水の女！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よかった！！！！！！もやついてくれた！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ありがとう！！！！！！！ずっと不機嫌柁原だった！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    不機嫌でかわいそう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    気分が悪い！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    今も悪いｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いいことです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    気分悪くなっていこう＞＞＞水槽   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    水槽も気分わりーとおもうよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    水続きで本当に鬱ｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    水にあうからしかたねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かわいそう柁原。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    海に縁があるからねえもう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    本当に……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    同人誌でパーっとできるといいなｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そこからきてるからしかたにゃしよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ね。そこで笑っていこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たのしみだなｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いまなら勢いでいける   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こんなかっこわるい生還したらなんでもいけるよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    ほんとうにそれだよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ほんとうにわらう　おまえはそれだから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    かなしい……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういうところだよ！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    生への執着がほしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    取得してください   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    こころから…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    戦いでは滾れるのになぁ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    戦うのもそのうちいかないとねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    血がないとダメだなぁ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>ぽか</dt><dd>    戦いもしたいね！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    したいね！！！しよーそのうちいろいろ！良いかんじに！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ってわけでログを取得して今日はねんねだ！   </dd></dl>
+
+</div>
+<footer></footer>
+
+<script>
+const Hide = (checkbox) => {
+  const elmntTarget = document.getElementsByClassName(checkbox.id)
+  for (let intCount = 0; intCount < elmntTarget.length; intCount++) {
+    const message = elmntTarget[intCount]
+    const contexts = message.className.split(' ')
+    let elmntChecked = checkbox.checked
+    contexts.forEach((context) => {
+      const contextCheckbox = document.getElementById(context)
+      if (contextCheckbox) {
+        elmntChecked &= contextCheckbox.checked
+      }
+    })
+    message.style.display = elmntChecked ? 'none' : ''
+  }
+}
+</script>
+</body>
+</html>

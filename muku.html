@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+	<title>無垢の色は赤</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #f7f7f7;position: relative;}
+a{color: #666666;}
+a:hover{color: #CD0000;}
+h1{font-size: 21px;color: #666666;margin: 0px;padding: 0px;border-bottom: 1px solid #CCCCCC;}
+h2{font-size: 16px;color: #666666;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #CCCCCC;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #EFEFEF;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 30px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #FFFFFF;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#f7f7f7;border-left:1px solid #CCCCCC;}
+.other{background-color:#fff7ef;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #CCCCCC;}
+.group{background:#f9f9f9;border-left:1px solid #CCCCCC;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+<style>
+
+</style>
+</head>
+<body>
+<label for="toggle" id="label_toggle">表示/非表示</label>
+<input type="checkbox" name="toggle" id="toggle">
+<header>
+<label>▽ 非表示にするタブ</label>
+<label for="main"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="main">メイン</label>
+<label for="zatsudan"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="zatsudan">雑談</label>
+
+</header>
+<div class="wrapper">
+<h1>無垢の色は赤</h1>
+			<img src="img/muku.png" width="80%">
+<h2 id="day1">無垢の色は赤</h2>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ノ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ちゃ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひとりだからど真ん中において良きよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あ、そっか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    神話技能が減る…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若様カラーにしました。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    にしてはなんかまがまがしい…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    若様カラー！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    部屋は私の仕様なので、中身はそんなです。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なるほどなるほど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    名前も知らないシナリオだうれしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    加筆したので若干だけ表現は禍々しくなってるかもだけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    KPレスなので…！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほう！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あい！！！きぱれす、ぽかちゃんがみまもってくれる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    所要時間５分のKPレスです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    出目か　出目か   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    短いだけだよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    どきどきする   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ちゃんと減るといいなー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    無垢の色は赤   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わい！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いいなーー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    最大値65はふつうに不安   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    最近、どうにも体のキレが悪い。<br><br>
+立ちくらみが増えて、力が抜けるような感覚が続いている。所謂、貧血というやつだろう。
+原因は分からねぇ。<br>何を変えても、いずれまた同じように血の気が引いていく。<br>   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    またあ？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    夜になると、決まって胸の上に何かが覆い被さる気配がする。
+<br>息が詰まるほどの重さで、冷たい何かが肌を這う。
+<br><br>だが目を開けても、そこには誰もいねぇ。<br>夢か、呪いか、それとも――もっと別の何かか。<br>確かめようにも、どうにもならない。<br><br>ただ、首をかしげながら煙を吐いて、今夜も布団に沈む。<br><br>
+瞼の裏に、闇が広がる。
+そしてその奥で、また“何か”がこちらを見ている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜アイデア＞＜知識＞＜フィクションに関する技能＞   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    やだよ貧血もちの組長   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    生理中かも   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    生理中ならしかたない   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=90 知識 (1D100&lt;=90) ＞ 27 ＞ 成功  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    最近神経張りつめてばっかだったからな…   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    追加で、重探索者の勘で貧血に因んだ神や神話などが無いか確かめる事ができる。探すなら＜図書館＞   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=59 図書館　勘… (1D100&lt;=59) ＞ 85 ＞ 失敗  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    勘は働かない   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    では知識として、貧血と言えば…。<br>単純な発想だが、吸血鬼という架空の存在について頭をかすめる。<br>人間の精気や血を吸い取り、糧にする存在だったはずだ。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あ゛ー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そして眠りにつく。<br><br>ーーー貴方は夢を見ている。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    『長い衣装』を引きずりながら、『暗い場所』を歩いている。<br>遠くから聞こえる『笑い声』は、貴方を導いているようだった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ▶探索キーワード［長い衣装／暗い場所／笑い声］   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    なんだなんだなんだ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あー、すげえ自分の思うがままに動くと   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    笑い声だな…   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    なに嗤ってやがる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    進行方向から――くすくす、くすくすと笑い声が響く。
+子どものように無邪気でありながら、その響きはどこか、底の見えない不気味さを孕んでいた。<br>その声が、確かに“意味”を持っていると悟る。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    意味   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    「あなたがほしい」
+<br>「あなたがほしい」
+<br>「嫁においで」<br>
+「レテの川を泳げば、無垢の色は赤」
+<br>「忘却は安寧。安寧は正気。私は妻を幸福にする」<br><br>ひとつひとつの言葉が、空気を震わせるたびに、胸の奥に冷たい手が触れるような感覚が残る。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    あ゛？？？？？？？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    とりあえず気持ちとしては払う   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    夢といい、なんだ？またか？さすがに別か   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    とりあえず声の主を探すつもりで、暗い場所を見回す   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    暗がりは、生ぬるく湿っていた。
+まるで、底の見えない温泉の中に足を踏み入れたかのような錯覚を覚える。<br>足もとで、ビチャリと水音が跳ねた。
+下を流れるそれは、水にしては重く、指に絡みつくような粘り気を帯びている。<br><br>目を凝らせば、その流れは――濃い闇の色をしていた。
+<br>粘度のある闇色は、まるで血そのものだ。<br><br>そう気づいた瞬間、鼻を刺すような鉄の匂いが、肺の奥まで入り込む。
+<br>理解する。
+ここを満たしているのは、大量の血液だ。<br><br>SANC0/1   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1D100&lt;=65 正気度ロール (1D100&lt;=65) ＞ 49 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    えらい   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ふうん。――――血か、くらい   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    血だなあ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「はあ………」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ようやく布？身に着けているものを見る   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    衣装は、日本で花嫁が身にまとう“白無垢”だった。<br>――ああ、これは婚礼の装いだ。<br><br>そう思った瞬間、胸の奥に、確信にも似た感覚が芽生える。<br>自分はこれから、誰かと「契り」を結ぶのだと。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    また嫁に来いと   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    おい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    言われている。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    またか？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    好かれているね。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    そろそろ強制的にデメリットつけられるレベル   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これ柁原はいけないKPレスだなーって思いまして。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若様限定回復シです。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    虚無になっちゃうね   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「…………」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    胸糞悪い夢だな……   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    逃げきれてなかったか？   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いや確信もって堪るかよ。とにかく契りなんざするわけにゃいかねえ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    脱げるんだろうか   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    SANC0/1　あったわ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    おあ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1D100&lt;=65 正気度ロール (1D100&lt;=65) ＞ 28 ＞ 成功  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    うし   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ＜歴史＞＜人類学＞＜日本文化に詳しい場合、知識＞できる   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    脱がせろ～～～   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    日本文化に詳しい自負はある   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=90 知識 (1D100&lt;=90) ＞ 14 ＞ スペシャル  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    えらい   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    白は日本文化において祭礼の衣装の色である。<br>神聖な色である他、無垢、純潔な存在であることのあかし、そして「生まれ直し」という意味があるとする説もある。<br>「嫁ぎ先の家風に染まる覚悟」を示しているとも言えるだろう。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    いや染まらねえが？やっぱり脱ぐ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    まあ待て。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    前後するが、<br>レテの川について＜歴史＞＜人類学＞＜知識／2＞<br>赤無垢について＜歴史＞＜人類学＞＜日本文化に詳しい場合、知識＞<br>ふれるよ   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    赤無垢…   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    まあ、順番にやろう。まずは川   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=90/2 知識 (1D100&lt;=45) ＞ 9 ＞ スペシャル  </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    CCB&lt;=90 知識＞赤無垢 (1D100&lt;=90) ＞ 66 ＞ 成功  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    レテの川は、ギリシア神話に登場する川。この川の水を飲めば記憶を失うという。<br>笑い声は「泳げば」と言っているため、触れるだけで効果がある似たような川について語っているのかもしれない。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    赤無垢も白無垢同様、女性の婚礼衣装として使われる。<br>日本文化において赤はおめでたいことを指す色である。<br>また、白から赤へお色直し（着替える）ことにより、「新しい血が通う」を意味することもある。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    っつーことを知っていた。偉いね。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    まあどっかで見聞きする機会はあったろう。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    液体――あるいは川、あるいは血。<br><br>
+それが勢いを増し、白無垢の裾を濡らし始めたと気づく。
+なまあたたかいそれを吸い上げた白無垢は、じわり、じわりと色を変えていく。
+やがて暗闇の中で、その白は濃く滲み、深紅へと変貌していった。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    1D［クトゥルフ神話技能］　のロール   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    脱ぎてえんだが……夢だからな。脱げねえか   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    夢だからな。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1D34 こうか？ (1D34) ＞ 18  </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    脱ぐより前に場面が変わってる。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    む   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    若様、34も神話技能あるんだったね   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    出た数値をクトゥルフ神話技能から減らし、正気度に加える。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    そうなんだよな。34もってるとSAN最大値が65になる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    これでSANの最大値いくつになるっけ。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ちょっとまって算数   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    18減る、から、16か   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    そうだね。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>system</dt><dd>    [ 市ヶ谷 遊 ] SAN : 65 → 83   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    ぜんぜんちげーな　18変わると   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    83もある…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    それならいけるか。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    83あったら高ロスにいってもよさそう   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    65だとわりと出目がちょっと走っただけで死ぬ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    暗く巨大な影が自分へと近づいてくるのに気づく。<br>それは音もなく、闇そのものが形を持ったかのようだった。<br>影は探索者の前で立ち止まり、低く、深く、世界の底から響くような声で告げた。<br><br>「――さあ、妻よ。私を受け入れておくれ。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    安心感が出てきた。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「あ゛？？？」   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    「断る」   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ーーー断る。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    その言葉で、貴方の意識は覚醒する。   </dd></dl>
+<dl style="color:#673ab7" class="zatsudan"><dt>市ヶ谷 遊</dt><dd>    ことわらねえとか、ある！？   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ぬるりとした生温かい感覚――それは、自らの汗だった。<br><br>体は力を失い、深く消耗している。
+だがその奥に、「何かに別れを告げた」という確かな実感が残っていた。   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    それは、失ったものではなく、授けられたもの。
+<br>そんな錯覚にも似た感覚が胸の底を満たしている。<br>   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    拭い去られた知識の色は、赤。
+<br>拭い去られた意識の色は、白。<br><br>そして――わたしを巡る知識の色は、白。   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    最初から持っていたわけじゃねえいらねーもんだ   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    →END-B：無垢の色は白<br>生還　   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    生還→1D6   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    回復、しても回復はしないんだよな   </dd></dl>
+<dl style="color:#673ab7" class="main"><dt>市ヶ谷 遊</dt><dd>    1d6 振るだけ振る　 (1D6) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    まあ短く簡潔に神話技能減らせられます。出目次第だけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たしかに。普通に1とか出るもんね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    1d34 (1D34) ＞ 1  </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    だすな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    出たｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    こうなる   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ■シナリオ背景<br>人間の、よりおいしい血を吸いたいと考えた星の精が、人間の魂を洗うために画策した夢の世界である。<br>この星の精は無垢な精神こそおいしい血に繋がると考えているため、汚れた知識であるクトゥルフ神話技能を吸い取る。<br>また、人間の精神を安定させようと画策する。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あぶねー   </dd></dl>
+<dl style="color:#888888" class="main"><dt>KP</dt><dd>    ■登場するNPC／クリーチャー<br>・星の精（基本ルールブックP190）<br>クスクス笑いを漏らす吸血生物。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    よごれたちしき！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    1がでたら過去使ってなかったクリチケとか持ち出してふり直して頂くレベル。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    汚れた知識   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わらった　いま出たからワンチャン出る   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なるほど星の精ねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    星の精、案外あったことないかも   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    吸血鬼じゃなかった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    コズミックなシナリオにいかないから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    （若が）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね…。あったこと……なかったっけ？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    忘れてるんじゃなければ、ないとおもう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    蜘蛛系とかにゅるん系はよくあうんだけどねー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    SAN83あればいけるな。いける。うん多分。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    柁原も84だしな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんで柁原そんなクトゥルフ技能すくないの！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんでだろう……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんか減るシナリオいっかい行ってんのかなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    減らす奴いった記憶……すでにないんだけど……行ったかなぁ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    KPレスとかで行った可能性めっちゃある   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    さすがにここまで差があると、なんか行ってる気はする！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まあお互い、お互いしか行ってないシナリオはあるけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    柁原、戦う系シナリオけっこう行ってるから、若よりクトゥルフ技能多い可能性もあったもんな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    意外と神話技能増える感じのシナリオ少なかったんだろうか…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    けどこんな少ないわけないもんな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうなんよね。84あるって結構すごい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    若もゲロで一回減らしてるし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ゲロ、柁原してないもんな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そいえば、素材置場にこの前のシナリオのログ置いといてほしい！<br>スクショしか置いてなかった！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうよ柁原はゲロってない！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    待っていまやっちゃおう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    おいてきた！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ありがと！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あとは、オニーサンと神社に祈祷いかないとなあ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    祈祷！！！！！！！！！！出目祈願   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    島、死ぬ死ぬいわれてるから。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まじでひどかったもんなべいぶーぶー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ひどかったからねー。戦闘偉かったから偉かったけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    戦闘だけは偉かった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとうに戦闘だけは　でもずっといらいらしてた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    戦闘だけ偉かったら生きれるよきっと。しらんけど。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    とか言ってたら戦闘でコケるから祈祷いかねば…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あおましって戦闘シナリオなんだっけ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    多分戦闘あるんじゃないかなっておもってる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あ、正式名称じゃないっぽいな検索ひっかからない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あおよりまし　だっけ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そんな名前！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あってた！！！ちゃんと調べてなかったや   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    戦闘は純推奨だ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    準！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    回避は必須だったよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ・【普段ポケットに入れているもの】と【普段持ち歩いているもの】を持ち物欄に記入しておくこと。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    避けないと死ぬんだなきっと   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    た、煙草…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    かんこに、いきなりの拉致なのでジップロックには入れてないだろって言われており。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    う   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そ、それは、そう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    けど、柁原はタバコケースを失ったので、防水ケースに入れてたっていいよな？？？？？？？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    たばこケース…………落っことした…………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ケースなくなったからって防水ケースいれる思考なる！？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    数度煙草濡らしているので。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    柁原　そこまで海に危機意識を？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    煙草…………………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まあ若のが駄目でも、柁原が濡らさないなら   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    結果てきに煙草吸えるんだよなー連座で   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ねえ、生還難易度 ：★★★☆☆ ※推奨を積んでくれば<br>って書いてて、推奨つんでても★３なの？って   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだよ。どっちかが持っていればええんや。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たしかに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    出目バトルか？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    回避つんでても★★★ってことよね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そういうことよね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    AFは持ち物にいれておこうね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    大事に持っていこうね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まあさすがにここまで積んでるやつが来る想定は   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    してないとおもいたい。★★くらいに減っていてほしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    玲子が肉盾として来る…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    けど、100F率が異常だからトントンだよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    やめてえ～～～～～～ほんまよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    祈願しよ　雨ふっとるが   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    神社あるといいな……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なかったらどっか行こ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    車あるしどうにかなるとおもってる（’▼’   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    出目祈願できる神社…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    出目祈願…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あれだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    おまもりほしい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    お守り欲しいね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    リアルおまもり   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ギャンブル系に強い神社いかないと   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ギャンブル 強い 箱根 神社<br>ってあほみたいな検索かけちゃった   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    行くのは箱根じゃないよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ！！！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    渋谷とか新宿にあるから気軽に行こう……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうだねどっかで　どっかでいこう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんか祈るものが欲しい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    出目なんて神頼みしかないんだよ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    市ヶ谷組の出目は糞　よくわかってる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    PLがどうにか出来る範囲を超えてるんだもの   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まじでべいぶーぶーどうなっててんあれ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あとそう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    どうなってたんだろうな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    柁原は、死ぬダイスで、死ぬ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本当に死ぬダイスが100F   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    100Fは救えないんですよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    AFと、リアルお守りがほしいです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんか市ヶ谷組っぽいもの（？）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    いや組ってか、若と柁原っぽいのがいいのか今回は   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだねｗｗｗｗｗｗｗｗｗｗ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    二人の出目が問題だからあ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    神社の相談、旅行中にしよう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うむ！！！しよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あとはゆっくり満喫しよう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんも用意してんけど！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    用意するもんあったっけ………   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ない　はず   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    はず   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    はず。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    私は仕事がくる可能性があるのでPC持っていきます。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ゆっくりしてえ〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    PCは必需品　わたしも最近旅行にもちあるくわ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    Macbookえあー、買おうか悩んでる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あーいいね。あると便利だとおもう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    16インチ持ち運ぶのがそろそろきつくなってきた。頻繁すぎて。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    軽いのだいじよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    高いけど、軽さ大事よね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうそう。一回買っちゃえばだいぶもつしさ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    最初だけだよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たかいなーってなるのは！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今すぐ欲しいけど、お正月のセールにわんちゃんないかなーって思い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あーうん。いまかうくらいなら   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    年末セールとかもあるし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    今すぐほしいの気持ちがプライスレスだけど、セールもうすぐだもんねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    だいたい年度末挟む頃が一番やすいかなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    買うなら正月か2月   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    Appleのセールで入ってくれればいいなーえあー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    無かったら泣きながら買おう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    混ざってくるの？あっぷるのセールに   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ちょっとリサーチしてみようかな。過去のセールでエアーあったか。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うんうん、入ってこなかったら狙うところ変えた方が良いし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わたしもノーパソ、持ち歩き用にいっこほしいなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    「MacBook Airが安くなる時期は、新型モデル発表直後、ブラックフライデー（11月下旬）、Appleの「新学期を始めようキャンペーン」（2月〜4月頃）、そして**各ECサイトの大型セール（プライムデーなど）**です。」   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    いまつかってるの仕事用兼だからやっぱ重たくて   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほお～～～～～   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ブラックフライデー！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ブラックフライデーはわりとガチで安くなる！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    プライムデーよりブラックフライデー、新学期を始めようキャンペーンは軽いやつより安めのやつが安くなるイメージだにゅ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    スペック一番良いやつじゃないと意味ないけど、リサーチしよう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうそう。スペック良いやつが安くなるなら、ブラックフライデーからリサーチするとよきかもー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    くうーほしいものがたくさんでてくる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    結局はそのときの新機種が一番長く使えるんよな・・・   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    最新チップで出ない可能性があったらセールじゃなくても買ってしまおう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うんうん。そんときは諦めよ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    あと一ヶ月だから大人しくまとう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ついでにiPadも買い替えたい。無限にお金がほしい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    とりあえず今はいちばんなんもないから、我慢だ！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あいぱっどねーいいよねー！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わたしはいまだに6？つかってる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    Pro持ってるけど結局持ち運びで重いってなっており   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    やっぱり時代は軽さだぜ。って気づいた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうだぜ。軽さだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    実際さいきんは大きさより軽さ重視になってきてるよな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でかい作業しない人は軽さで選んで充分だもんな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    動画とかもね。最近のスペックなら小さくてもぜんぜんいけるし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    MMOしないならぜんぜんってかんじ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でかい作業するからProも必須だけど、軽いやつもいる。どっちもいる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんと　あいぱっどって　高い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    高い   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    不労所得が必要…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    不労所得ほしい…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほしいものがたくさんあって大変だよ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ガジェット系は全部仕事とか作業で必要なものだからなあ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    経費にはできる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ぽかちゃんは特にそうよなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    こういうの秋葉原とかの現地って安いんだろうか。そうでもないのか   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    電気街に夢を見てる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    中古とかならやすいのあるかもだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    最新はそんなじゃないかなー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    中古は結局長く使えないからなあ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    Macは新品が良い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    やっぱそうなのか。そういうもんだよな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    車とおなじで使った分だけ劣化するしな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ねー。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    ネットだけするとかなら中古でいいかもだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    仕事するなら新品がいいです   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    仕事にもつかうなら新品のがいい　そう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとお遊び用ならねー中古でもなんでもいいんだけどね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    旅行はがんばって16インチ持ち運ぶ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    車なのでなんとかなる。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うむ。しゃあなし。電車じゃないし！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    車　ほんとたすかる　ありがとう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    PC持って行くせいで荷物が一気にデカくなるけど仕方ないよなあ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そればっかはねえ。精密機器だし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    電源とかキーボードとかアクセサリが…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    カート無いと肩が死ぬしな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    PCがなければリュックひとつでいいのに。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとだよーーーでもほんとリュックはやめときな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    肩をころして良いことはない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩はすでに死んでるから、これ以上殺してはいけない   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    カートひいていくね…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    なんやて…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    カートひいておいで……温泉でいたわろ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いたわる……肩痛めていて治らない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あんまきつかったらおすすめの鍼灸院紹介する（遠い）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩痛いのが無くなるなら行くわ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いや、マスターに一回治して貰ったんだけどさ、日常生活で抱っことかしてたらいたちごっこなわけでさ……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ああそうだぽかちゃにはマスターがいる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    痛いのなくなる、ほんと上手   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そしてマスターにはそう何度も何度も頼めない。恐れ多くて無理。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    それはそうだよな…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    日常で痛めるのをやめるしかないんだけど、ちょっと無理なので……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    そうなんよね。しごともデスクワークだし、だっこもするし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    鍼灸院でも行って治るならそれでも良きだよｗｗｗ　もう死活問題だから。抱っこが。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    おにさん死ぬほど鍼灸院まわりまわって、このひとだー！って一等うまい鍼灸師さん見つけたひと！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    オニーサンちの近く？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うむ。近く。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    用賀なら気軽に行くわ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    独立してくれて、わりと近いところに店舗構えてくれた   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    用賀だよー　本気だったら今度紹介するっぴ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    紹介してっぴ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    マスターに何度もごめんなさいを言いたくないので、本気で治しますそろそろ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    やー治すってたいへんだよね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとはねおうちの近くにいいとこあったらそれが一番！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩がいたいけど、原因は肩甲骨で、ここが詰まってるところ、というのまでは教えて貰ってるんだけど、自分で施術できないんだ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    自分で施術するとね。なんと。疲れる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    自分で施術できたらとっくにしている…。自分でしても治らない…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    人に頼るしか無い…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    緩和はできるけどなー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    施術ってなったらおとなしく他人に頼ったほうがよき！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    よきだよ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    よきよき   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    マッドサイエンス鍼灸師だよおすすめ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    マッドサイエンス…？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    自分に刺しまくって、なるほどここに刺すと筋肉がこう反応する…って研究をしてる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとに鍼灸が好きでやってんだなこのひと。ってかんじの鍼灸師さん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    針が好きなタイプの人だ。鍼灸院さんめっちゃ自分でするよね。便利でいいな。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ね。鍼灸は力あんまいれなくていいから、やりやすいみたいー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    一箇所家の近くで気になってる整体師さんがいるんだけど、１回２万くらいするからいけてない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たっかい！！！！！！！！！！！！！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    でしょ……めっちゃ効果はあるみたいなんだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    高すぎていけない。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    通う前提じゃないのかな…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ちょっとお試しでいくにしてはこわい値段だ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    本気で治らなくなって困ったら行ってみよう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うんうん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    高くても患者さんくるなら、多分ほんとにうまいのやろし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    近いけど、２万払うなら用賀まで行くのがいいかな…って感じでしょ……？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まあそう　ちょっと近さのアドバンテージ吹っ飛ぶ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    だよね……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    予約専門だから、行くってなったら声かけてー！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    施術っていくらくらい？？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いくらくらいなら普通の感覚なんだろうってのがわからなくなってきた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    んとねー90分で10000円いくってくらい   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    それくらいよねえ。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    だいたい相場このくらいだねえ鍼灸   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    数回通う感じ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わたしは月2通ってる（60分だと7000円くらい）   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    通っててえらい。ある程度は通わないとあんま意味ないよねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わたしの場合は、日常生活ですぐ戻っちゃうから、、、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    日常が大事……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    といっても今すげー忙しいのでしばらくは我慢しつつ、治らなければまた教えて！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    仕事が突発でくる日常   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うむうむ。まあ我慢で、壊れる前にどっかいくよろしよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    壊れたあとだと長びくから！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    えらいえらい。無理するなようー   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    久々に痛いという感覚が治らなくて、   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    無理したらだめ、ぜったい！って思ったよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとにそうだよ！！！無理はね、だめだよ！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    いまも痛いのかえ？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    いたいよ！！というか、腕を回すと痛い。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うーん…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩甲骨につまりがあるらしい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そことったらすげースムーズに動いた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    けど、すぐ詰まるらしい。日常で。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あー　日常生活　そうなんだよねえ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    治しても日常生活の何がしかで戻っちゃうんだよな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    日常の動作が大事……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    でもね。だっこしないわけにはいかないし   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩、強くなりたい。抱っこでも壊れない肩がほしい。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    だっこでも壊れない肩…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    とれーにんぐ・・・？   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    肩を強くするトレーニング……　とは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    強靭にするには鍛えるしかない（’＿’   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    鍛えている方だとは思うが、筋力が付きづらい体質はどうしよもないな   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うむ。まあつまりってことなら鍛えるとは話変わるかもだけど   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    定期的に流すしかないっておもっちゃう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    腰痛とかとは違って、今回のこの肩はトレーニングでどうにかなるものではないって気づいた。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    なんかちょっと痛みの種類が違う。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うんうんうん   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    ほんとに無理禁物よ…   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    温泉でもどーにもならんかったらどっかいきなさいね！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    旅行にはカート必須でいくから   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    うんうん　カートでおいで！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たのしみだなー旅行……健康でいこう……   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    とりあえず今すべきことは日曜日晴れろのてるてる坊主です   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    晴れ女に転生します   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    お願いします。私晴れ女だと思ってるけど。みんなで晴れ女になろう。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    奇数だからもう一人いたら勝てる   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    あ、母上が呼んでる……ちょといってくる！！！<br>というか今日ははやめ解散のがいいか　寝るのもだいじだ   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    うん！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おやすみしよう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おやすみ！！！！！！！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    おやすみしよう！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    回してくれてありがとう～～～！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    のんびり話してしまった。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たくさんシナリオ踏破した   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    たのしかったなーまた日程だけ確保して死ぬほどシナリオ行く会やろう   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    そうだね！！！！楽しかった！！ノリで回す会   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    シナリオ棚も崩せた！！！   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    来年生きてたらやろうね。   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    わはははは   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>KP</dt><dd>    おやすみよ〜〜〜〜〜〜   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    まずはあおまし生き残ろうね   </dd></dl>
+<dl style="color:#888888" class="zatsudan"><dt>オニーサン</dt><dd>    おやすみ～～～！！！！！！   </dd></dl>
+
+</div>
+<footer></footer>
+
+<script>
+const Hide = (checkbox) => {
+  const elmntTarget = document.getElementsByClassName(checkbox.id)
+  for (let intCount = 0; intCount < elmntTarget.length; intCount++) {
+    const message = elmntTarget[intCount]
+    const contexts = message.className.split(' ')
+    let elmntChecked = checkbox.checked
+    contexts.forEach((context) => {
+      const contextCheckbox = document.getElementById(context)
+      if (contextCheckbox) {
+        elmntChecked &= contextCheckbox.checked
+      }
+    })
+    message.style.display = elmntChecked ? 'none' : ''
+  }
+}
+</script>
+</body>
+</html>

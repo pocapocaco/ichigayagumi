@@ -1,0 +1,9153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>楽しい！英語セミナー！！！[all].html</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+            background-color: #131212;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+            background-color: #080808;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* 発言者：KP */
+		.p0 { color: #888888; }
+		.p0 .diceroll { background-color: #888888; }
+
+		/* 発言者：市ヶ谷 遊 */
+		.p1 { color: #9c27b0; }
+		.p1 .diceroll { background-color: #9c27b0; }
+
+		/* 発言者：宮脇一路 */
+		.p2 { color: #607d8b; }
+		.p2 .diceroll { background-color: #607d8b; }
+
+		/* 発言者：柁原 侑司 */
+		.p3 { color: #6774be; }
+		.p3 .diceroll { background-color: #6774be; }
+
+		/* 発言者：ぽか */
+		.p4 { color: #888888; }
+		.p4 .diceroll { background-color: #888888; }
+
+		/* 発言者：Bob */
+		.p5 { color: #888888; }
+		.p5 .diceroll { background-color: #888888; }
+
+		/* 発言者：夢野久子 */
+		.p6 { color: #888888; }
+		.p6 .diceroll { background-color: #888888; }
+
+		/* 発言者：聖海一周 */
+		.p7 { color: #888888; }
+		.p7 .diceroll { background-color: #888888; }
+
+		/* 発言者：リーマン */
+		.p8 { color: #888888; }
+		.p8 .diceroll { background-color: #888888; }
+
+		/* 発言者：夢野久子 */
+		.p9 { color: #9e9e9e; }
+		.p9 .diceroll { background-color: #9e9e9e; }
+
+		/* 発言者：オニーサン */
+		.p10 { color: #888888; }
+		.p10 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p11 { color: #888888; }
+		.p11 .diceroll { background-color: #888888; }
+
+		/* 発言者：社築 */
+		.p12 { color: #888888; }
+		.p12 .diceroll { background-color: #888888; }
+
+		/* 発言者：教信者たちA */
+		.p13 { color: #888888; }
+		.p13 .diceroll { background-color: #888888; }
+
+		/* 発言者：教信者たちB */
+		.p14 { color: #888888; }
+		.p14 .diceroll { background-color: #888888; }
+
+		/* 発言者：教信者たちC */
+		.p15 { color: #888888; }
+		.p15 .diceroll { background-color: #888888; }
+
+		/* 発言者：教信者たちD */
+		.p16 { color: #888888; }
+		.p16 .diceroll { background-color: #888888; }
+		
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>楽しい！英語セミナー！！！</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="80"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		</tr>
+	</table>
+	<img src="img/english.png" width="80%">
+	<img src="img/english02.png" width="80%">
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			あふれでるクソシ感
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			やべえな<br>
+			英語を諦めたい
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			俺はともかく若様は頼みますよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあ・・・・・・・・・・・・・・・・・・・・・・・・・・
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			顔色悪いですね<br>
+			よう柁　久しぶり
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			・・・・・
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			よし
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			全然ヨシじゃねえが
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			よしじゃねえが<br>
+			腰重いなおい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きみたちのためにひらくんだよ？！
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			そうだな・・・・・・・・・・・・・・・・・・・・・・？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだなぁ？　
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			英語なくてもどうにかならんか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きみたちのためだよ！！！
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=38 【英語】 (1D100&lt;=38) ＞ 88 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			それはね　ならねえ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=15 【英語】 (1D100&lt;=15) ＞ 89 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あっちのKPはじゅんこさんなので　ならねえ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			そうだね！！！！！！！！<br>
+			はあ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			＾＾
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			やるか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			純子さんに迷惑はかけられん。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			かけられねえなあ<br>
+			私服立ち絵着々とできてる<br>
+			同居人使えますように・・・しらんけど。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			T〇EIC で高得点を取りたい貴方！ 海外に行きたい貴方！<br>
+			今や英語は現代社会において英語はなくてはならない技能です！<br>
+			この機会に英語を勉強してみませんか？<br>
+			毎週土曜日、英会話教室1 ヶ月体験コース！<br>
+			中学英語からもう怪しい人、特に大歓迎！<br>
+			CoC『楽しい！！！英語セミナー！！！』
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若の私服想像しただけで動悸するんで、今は私服のこと考えないでおこうな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあはじめるよ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			PLが不定に入るからね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			金曜日の夜だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はい。とっととやっちまおう。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お、おう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			夜っつう時間に寝るわけねえ自ぴしもいるが<br>
+			そんなことは関係ない。<br>
+			あなたたちはどっかのタイミングで寝る。人間なので。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			人間だからな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			そうだなあ　きょうの晩ごはんはなにたべました？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			人間だな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			鯖丼
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			鯖
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			夕飯なあ………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			丼だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			季節は？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			季節、きみたちの時間軸にあわせていいよ？<br>
+			しめさばってこと？？？？　鯖
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			じゃあ冬だな。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			じゃあ冬だな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			鯖丼　煮たやつ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぶり大根と飯と味噌汁
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			味噌煮のせたみたいな……？＜鯖丼
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そんな感じだ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			へえ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ぽか「完全に架空の創作料理や」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんの確認だ？飯持って英語教室行くのか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこが推しのばんごはん聞きたかっただけです
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			食べたこともないし、レシピみたこともない。鯖丼。多分美味い。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お、おう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			どんものはわからん<br>
+			くわねえし。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			冬。さむい。おふとんはふわふわのに替わってるな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			布団に、夏も冬もない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			季節で布団変えたりしねえな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			しねえの？！　わかった<br>
+			じゃあいつものおふとんにはいって寝る　すや……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			虚無の目しながら寝た
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんにもない　当然明日が来るはずって思って寝る
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			寝たくねえーーー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			当然だ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			柁原が年中空調つけっぱなしだと思えんのだが
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ちっとまってね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			夏も冬も同じ布団なのかよ<br>
+			おう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう。同じだな。つーか、夏は布団っつーか……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			タオルケットか？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			うーん？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			せんべい布団？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			布団よける。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			せんべい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ベッドだがな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			………すや………<br>
+			　<br>
+			確かに寝た
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			怪訝
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			が、突然の声によって目が覚める。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まあベッドになったのは完全に芋虫のあれ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>Bob</b>
+			Good morning, everyone!
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あーありゃベッドだもんな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>Bob</b>
+			Thank you very much for coming to the English seminar today.
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			芋虫で寝床はベッドに確定した。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あ？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			さんきゅーいもむっし
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おきたくねぇ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			あなたたちは目をあける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			起きろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんだ。ベッドがいいのか？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あけるか………はぁ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			目くらい開けるわな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			寝ていたはずが立っており、かわいそうだから普段着でいいです。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まあな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「ァあ？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ホワッツ？？？って顔してるかわいそうなおじさんもひとりいます
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………………」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ジャケット脱いだだけで。<br>
+			「頭悪い夢みてんじゃねえよ。」寝る
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Now, please take your seats quickly.<br>
+			The lesson is about to begin!
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			人殺してそうな顔面で、おっさんを睨んだ。　実際殺してるんだが。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			さあさあ、と椅子に座れと促している。<br>
+			満面の笑顔だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ああまだ座ってねえのか。<br>
+			じゃあ座って寝るわ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			真っ白い壁すら見えない空間だ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若と宮脇にも嫌な顔向けて、刀を探した。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ホワイトボードの前に明らかに外国人とおぼしき講師<br>
+			あなたたちの他に数人の生徒がおり、彼らはすでに席についている。
+		</p>
+		<p class="player p6">
+			<b>夢野久子</b>
+			こんなあたしと
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			こんな俺と
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			場違いすぎるだろ俺たち
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			こんな僕ですね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			リーマン…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			刀はない。さすがにない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			全員殺したら早いのでは？と思い至ったが、日本刀がねぇな……
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			柁と顔をみあわせる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			絶対この中に黒幕がいると思っている。
+		</p>
+		<p class="player p6">
+			<b>夢野久子</b>
+			「せんせー、席についてってゆってるﾖｯ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			リーマンだろどうせ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			先生かもしれねーよ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			訝しげな顔しつつ一応席につく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブの方は見たくない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………はぁ」とりあえず、座るか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			探索者全員5d100を振ってください
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺したら終わるのか、他に何かをすれば終わるのか……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			5d100 (5D100) ＞ 311[72,97,72,44,26] ＞ 311
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			5d100 (5D100) ＞ 270[5,47,98,77,43] ＞ 270
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			5d100 (5D100) ＞ 245[94,7,84,6,54] ＞ 245
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			煙草は？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			これに、EDU16以上は+100<br>
+			EDU18以上は+200
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			choice あるよ　ないよ　ねえよ (choice あるよ ないよ ねえよ) ＞ ねえよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			クソかよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺の煙草は？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			これが、シナリオ開始前の探索者のT○EICの点数です。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は511
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			みんな一蓮托生だよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			270……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			寝ようとしてたが、ふと思い出して懐漁って、ジャケットねえじゃねえか。舌打ちする。<br>
+			「なんだ？またか？殺すか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「え？何ゆってんすか？英語のスクールですよここ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「全員シメてやりゃいいんじゃねえか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「手前が何言ってんだよ……スクール？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「はあ？！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			抑えきれない殺意……
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Thank you all very much for coming to my English class.<br>
+			My name is Bob, and I&#39;m a teacher.
+		</p>
+		<p class="player p6">
+			<b>夢野久子</b>
+			「ほらあ、授業はじまったよお」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			殺意より困惑
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			点数が350以上の探索者は、<br>
+			教師が英語で「教科書○ページを開いてください」と言う指示が聞き取れる。<br>
+			しかし全員それ以下なので、なんにもわからん。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は以上だから開く……か？聞こえてるが開かんわ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			白いデスクの上には教科書のような冊子がひとつ置かれており<br>
+			ぺらぺらめくれば教材だとおもう。<br>
+			ああ、若様はEDUあったか　えらだな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			若はEDU18なんだよな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ああ、宮脇も345だったわ<br>
+			よかった　さすがに柁よりは英語できててほしかった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			柁原が最下位に転落
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			皆点数、立ち絵に書いとけ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			でも　ハァ？　って顔で講師見てるけど
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			書きたくねえーーー　はい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			教科書をひらいていないのであれば、<br>
+			恐れを知らぬNPCにちょんちょんと肩を叩かれ
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ここっすよお〜」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			聞く気もなかったんだが……
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			と、教材をめくる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			勝手にめくられし教材
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあ。溜息ついて開く。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Today let&#39;s learn to introduce ourselves.<br>
+			I&#39;ll start with me!<br>
+			こほんこほん。<br>
+			My name is Bob.<br>
+			I&#39;m from the Philippines. I like Japanese food, but I can&#39;t eat natto.<br>
+			I keep in touch with my friends back home via video chat, so I don&#39;t feel lonely.
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			いやまじでなんなんだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どうしたボブ。風邪か？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語がふれる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			移すなよ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=15 【英語】 (1D100&lt;=15) ＞ 83 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=38 【英語】 (1D100&lt;=38) ＞ 17 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=1 【英語】 (1D100&lt;=1) ＞ 57 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宮脇初期値
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			若様だけがボブの自己紹介を理解できた。<br>
+			ボブはフィリピンから最近来た。日本料理は好きだけど納豆だけは苦手。<br>
+			祖国の友達とはSNSで連絡を取り合っているので寂しくないらしい。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			理解できねーし、寝よう。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			理解した…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			なんもしてへんもんな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうんって頬杖つく
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Don&#39;t fall asleep in class. Please get up.<br>
+			柁原を起こしにいった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「起きろだとよ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ぁ”？」　
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			諦めの眼差し
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Now let&#39;s have everyone introduce themselves in turn.
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………日本語で喋れ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			笑っちゃった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			聞きとれねーんだよこっちはよぉ…
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			「自己紹介しましょう、って言ってるみたいですよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			自己紹介……ぁ”？？？？？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………」<br>
+			どぅぞー柁原くんよう
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			First of all, you&#39;ve been snoozing! にこにこ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			名乗る義理もねぇ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ぷっ、って笑って頬杖ついて柁見てる<br>
+			いい革靴がゆらゆら。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			自己紹介も英語技能振るか？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若をみた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			教室全体から　待ってる　って空気でてる<br>
+			英語技能いらないよー<br>
+			ふってもいいけど。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			早くしろよって目を柁原に向けてる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お前がな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おっけー<br>
+			いや手前に振られてんだろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			名乗る必要ねーだろ。
+		</p>
+		<p class="player p6">
+			<b>夢野久子</b>
+			「おじさぁん、指されてるよぅ」つんつん
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「進まねえなら早く済ませろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”あ”？　殺すぞてめぇ。進めてどうすんだよ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「帰る以外に何すんだ？」<br>
+			どうせ終わらねえと帰れねえんだろ…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「名乗ったら帰れるのかよ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「知るかよ。」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「　まい　ねいむ　いず　」　どうぞ、繰り返して　って顔
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「柁原だ。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頑なかよ
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「ﾉﾉｰ　リピートアフターミー」<br>
+			「　まい　ねいむ　いず　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			自己紹介が終わった顔で、目を瞑る。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Please don&#39;t sleep.」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			可哀想
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			ドント・スリープくらいは聞き取れて欲しいところだ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			いいっすよ<br>
+			「まいねーむいず、カジハラ？　って言うンすよ」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			肩を揺らして笑い始めた
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			にやにや見てる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「俺の紹介は終わった。もう名前が分かったんなら十分だろ。」<br>
+			「帰らせろ。」<br>
+			扉がねぇんだがなぁ
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Because this is an English lesson.<br>
+			Say it yourself.
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「英語で言えとさ。さっさと終わらせて帰ろうぜ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「テメェらが変わりにしとけ…」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「俺は指されてねえが？」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「レッツトライ！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しつけーよ。「コイツら、殺していいか？」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Don&#39;t be afraid to make mistakes.
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			出来んのか？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今までのどの白い部屋よりもたちが悪い。知らねぇ奴らがいるパターンははじめてだな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			見るからにカタギですけどそれでもよければ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			面倒かけんな。<br>
+			「堅気に手えだすな。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「こいつら、カタギなのかよ。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「判断材料がねえうちにやらかすなってんだ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こいつらグルだと思い始めている。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「　まい　ねーむ　いず　」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そういえば、目星とか振れるのか？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だとしても判断材料がねえだろ。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ふれないよ<br>
+			英語のレッスンだから
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			振れねーのか…。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			英語のレッスンだから…
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			振れるってなったらご案内します
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			頑なに言わそうとしてくる。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			授業なので
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「柁原。」　さっさとしろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			英語技能はふれるんだっけか。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Don&#39;t be afraid.」<br>
+			いまべつに英語技能要求してない
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「がんばれっ　がんばれっ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			ちなみに、先生の英語ぽかもあんまり読めていないことをお知らせします……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>リーマン</b>
+			「発音に自信がないとはずかしいですよねえ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			どーしても聞き取れなきゃいけねえときはかんこが翻訳してくれんだろ。
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			翻訳サイトをひらけはじめました。
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			聞き取れなくていいことしか言ってない<br>
+			英語は。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			言ってないな。
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			とりあえずずっと自己紹介待ってるから
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ～～～～～～～～～～～～～～～～～～～～～～～
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			めっちゃ応援されてる。後ろの席から。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			にやにや
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺したい…殺したいの殺意<br>
+			糞若と宮脇ごと、まるごと。焼きたい。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			すまねえがわらってる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ケケケ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ………帰りてぇ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			黙ってても帰れねえようだぞ
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			まぁぃ、ねいむ　とか口の形まで見せるレッスン柁原の前ではじめちゃったよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			理由がなさすぎる……<br>
+			「 I&#39;m kajihara 」<br>
+			以上だっつって、口を閉ざした。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			　Oh!!! Excellent! You did a great job!
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			めっちゃ褒めてくるじゃん
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ぱちぱち。拍手。<br>
+			Next　隣をてのひらでどうぞと促す
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			さっと自分の名前だけ英語で紹介する。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			これで本当に帰れるのかよ。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			言おうよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあーーーー？？？
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ほめてあげるからさあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			セリフをRPで簡略化することを許されない。<br>
+			なので、殺したい。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			許されねえのか…
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			そこのbecauseがつながらないんだよな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「I’m yu,yu ichigaya. Please call me ichigaya.」<br>
+			しかたねえなあーーーーーーーーーーーーーーーーーくそが。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Wonderful! Very nice!!!
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			RPで簡略して乗り切ろうとしてしまった。<br>
+			くそ・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「カズミチ、ミヤワキ　You can call me &quot;Kazu&quot;」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ぱちぱち。ぱちぱち。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RP簡略化が許されるならとっくに言っている。しかし、これ以上の英語のセリフはぽかが不可能だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			NPCたちも流れにそって発言していく。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「あーー……My name is SEKAI-ISSYU.<br>
+			I&#39;m from ほっかいどー. My favorite things are びーる and サッカー！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かず………
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「It&#39;s not ビール. It&#39;s beer.」　　「Beer」　発音を直す。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			訂正されてる。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「びあー！」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Yeeeeeeeeeees!
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			翻訳サイトで乗り切ろ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「まいねぇいむいず　きゅーゆん！<br>
+			ぷりーずこーるみーきゅーゆん！<br>
+			あいらぶいぎりす！いぎりすいけめん！」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「It’s not いぎりす. It’s England.」<br>
+			「You like good-looking Englishmen, don&#39;t you?」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「いえーーーーーーーーす！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいつらどっこいどっこいじゃねえか！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			自己紹介を終え、英語のレッスンが当然って顔ですすんでいく。<br>
+			教科書に対し図書館またはアイデアがふれる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんだこの当然の雰囲気は……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=73 【図書館】 (1D100&lt;=73) ＞ 14 ＞ スペシャル
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 62 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=57 【図書館】 (1D100&lt;=57) ＞ 19 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語セミナーのためにこの企業で作られたものらしく、<br>
+			本の形をしているが、裏に出版社だったりバーコードだったりの表記がない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうん………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			探索者全員1d100ロール
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d100 (1D100) ＞ 56
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d100 (1D100) ＞ 67
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d100 (1D100) ＞ 14
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			部屋に扉ないんだよな？って柁原聞こうとしたが、たぶんこれ改変前は普通に扉あるんやで。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			どこからともなく歌が聞こえる気がする。<br>
+			この部屋にいる誰かが歌っているのか、<br>
+			どこかから流れているのかはわからない。<br>
+			聞き耳がふれる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			あるよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=61 【聞き耳】 (1D100&lt;=61) ＞ 60 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 10 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			改変前はある
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=77 聞き耳 (1D100&lt;=77) ＞ 60 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なるほどな<br>
+			あったら帰ろうとするからな。。。
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			扉ねーし、白い空間で平然としてるこいつらやっぱり神話生物では？って柁原が思っているが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			なんだか聞いたことのない言語のように思う。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			それ、改変前はあるやつや。ってPLが気づいてとめてる。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			若は、扉ねえ部屋なら、とりあえず流れを見て置かねえとどうせでらんねえなって<br>
+			諦めてる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			改変前は自分で英語レッスン受けに来るんだぞ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「…………？」<br>
+			「音楽教室でもあんのか？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			こいつら、自主性がない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			絶対にやらねえ<br>
+			こうでもしないとセミナーにこられない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」嫌な予感しかしない
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「………………」訝しげな顔してる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			とはいえ授業はすすむ。<br>
+			ボブに執拗にテキストの英語を読めと言われたり<br>
+			直した発音を言い直せと言われたり<br>
+			しかしそれに耐えたものが<br>
+			＜英語＞の成長ロールが振れる
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			耐えたものが…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			耐えたものが………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			すごいな。この、具合が悪くなる感じ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			耐えねばふれねえよ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			耐えてやらあよ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			耐える以外ねぇだろうがよ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きみたちのための英語レッスンだよ？！
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			そうですよ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			なんで俺もなんだよ
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			それはそう。宮脇は巻き込まれ。<br>
+			やらなきゃならねえ…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			すごい顔しながら耐えた。カチコミ行くほうがよっぽど楽だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			虚無で耐えた。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			授業にはわりとつきあうが<br>
+			これ終わったらどうなんだよ……って思いながらキョロキョロしてる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			さあレッツ英語ロール
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=38 【英語】 (1D100&lt;=38) ＞ 2 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=15 【英語】 (1D100&lt;=15) ＞ 60 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=1 【英語】 (1D100&lt;=1) ＞ 59 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こんなところで。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			＜英語＞に成功した場合<br>
+			⇒英語が読める気がする。が、どういうわけかうまく入ってこない。<br>
+			いや違う、何かの知識は確実に頭の中に入ってきている。<br>
+			しかし、脳が理解を拒んでいると感じ、汗が服の中で伝っていった。<br>
+			正気度喪失1d3/1d8、クトゥルフ神話技能+1、英語1d5の成長。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あ？？？？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			＜英語＞が失敗した場合<br>
+			文章を読んでいるとすこしぞわっとした。<br>
+			正気度喪失0/1。<br>
+			けどこの授業全体を通して知らないことを知れて賢くなった気がする。<br>
+			英語1d10の成長。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=65 【SAN値チェック】 (1D100&lt;=65) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1D100&lt;=92 正気度ロール (1D100&lt;=92) ＞ 13 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=66 【SAN値チェック】 (1D100&lt;=66) ＞ 14 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d10 賢く…… (1D10) ＞ 4
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d10 英語成長 (1D10) ＞ 3
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 66 → 65
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d5 成長 (1D5) ＞ 5
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			もちろん即時成長です
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「……………」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			減らさなきゃなんねーのにふやすな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>Bob</b>
+			That&#39;s it for today&#39;s lesson.<br>
+			We have some homework, so please finish it by next week.
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			「しゅくだい……やる時間あるでしょうか……」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しゅくだい……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			眉を寄せて、じっとテキストを眺めてる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			授業が終わると、<br>
+			ボブはすこし首を傾げたあとてくてくと歩き、すっと消えた。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どこへ消えた……
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「なあなあ、にーさんたち、日本語でも自己紹介しないっすか」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			本来扉がありそうなところへ消えたよ（教室を出たよ）
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あ゛？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「イチガヤさんと、カジハラさんとーー？なんだっけ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「宮脇。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「あーーそうそう　サンキューイチガヤさん」<br>
+			「きゅーゆんはすぐおぼえた。<br>
+			　そういや、リーマンのおっさん自己紹介忘れられてねえ？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ほんまやな。
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			「ええ……いいんです…僕、目立たないので……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「名前は。」　なんとなく夢のことなので名前は知っておきたい。
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			「社築　能田ともうします」しゃちくのうだ
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			なんか大丈夫そうだな。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「社築。」
+		</p>
+		<p class="player p8">
+			<b>リーマン</b>
+			「会社が来月から完全英語化と言われ……」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「うっそーーーちょーたいへんそーーー」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「できなかったらクビとかなっちゃうの？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「間に合うのかよ。」　堅気の世界は大変だな。
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「順次…とのことでしたが……<br>
+			　ああ……はやく英語ができるようにならないと……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「テメェらは、どうやってここへ来た。……寝て起きたらいたって感じにはみえねぇが。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「俺は世界一周がユメなんで」<br>
+			「え？ふつーに電車乗って来ましたよ？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「電車で普通に………？今何時だ？」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「レッスンは土曜日の午前中だよぉ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………」　寝たのは金曜日、だったよな。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………帰れるのか？」どういう事だ。
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「………おじさんどうしたの？」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「あ、あの、すみませんが僕は業務がありますので……<br>
+			　お先に失礼します……」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「土曜なのに？」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「ええまあ……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「そもそも、スケジュール押さえた記憶もねえな。」<br>
+			「………お疲れさん。」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			ぺこぺこ　てくてく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			社畜をガン見する。どうやって帰るんだ。<br>
+			社築の名字、完全に社畜だと思っている。
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			さっき英語教師が消えたあたりで　ふっときえた
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			消えた辺りまで歩いてく。すり抜けられるか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きみにはなにもおこらない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「……………」<br>
+			おいどうやったら帰れるんだ！？
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「まあいっか、私もそろそろ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「どうなってんだこりゃあ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「どうやって帰るんだよ。出口ねーだろ」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「なんなんすかね、これ」英語教材丸めてぽんぽんしている
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「きゅーゆんいっしょに駅までどおー？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			NPCたちは消えていく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「大体、ただのセミナーじゃねえだろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「全員グルだろ」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「グルう？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「グル？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「カタギが何の疑問も持たずに消えるかよ。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「どうせ夢だろ。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「消えた、まァ確かに消えたが」<br>
+			俺も確かめに行くが　スカっ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうむ。教室を目星とかふれるのか？いまは。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			特になんもないから　お帰りはいつものお約束　意識の混濁がやってきます
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			くそが………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………糞ｶﾞｯｯｯ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			突如足元から崩れ落ちる。<br>
+			だってしかたない。君たちは拉致されてきているのだ　帰りも強制排除だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ッ！？」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「またかよ　……っ　」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「何がしてえんだ！？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			気付けば、いつもの土曜だ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			寝てえ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			自宅に居るなら自宅で。事務所にいるなら事務所で　意識を取り戻す。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			何時頃だ？　昼ごろか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そっすね、昼過ぎ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なら、事務所にしておこう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇おじさんはきっとどこかの仮眠室とかにいる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なら、俺も事務所かねい……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			朝から、事務所まで移動してきた記憶はない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			また神話技能があがった感覚がある。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まあそこらはPLの処理しやすいようにしておくれ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………おい」若がいるなら、声かける。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………おう。」<br>
+			とりあえず煙草に火を点ける。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ため息がとまらん。煙草くわえる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			柁原に宮脇からメールが来る<br>
+			『変な英語の夢見なかったか』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ありゃ、本当に夢か？　テメェ………」メール受信して眉間に皺
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「まあた、妙なのに巻き込まれてんかねい。」<br>
+			「手前とそういう話が出来てる時点で、ただの夢じゃねえだろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『夢じゃねぇよ糞が』　メール返す。<br>
+			「これで終わりだと思うか…？」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『とりあえず寝るわ』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「さあな。」<br>
+			「英語………じゃねえ。なんだろうな。ありゃあ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「何をさせてぇのか分からん。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「わけわかんねえ知識が流れ込んできやがったろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…ぁ”？どういうのだ」<br>
+			「そういや変な歌が聞こえたな」<br>
+			教科書って手元にあるのか？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「わけわかんねえもんだよ。」<br>
+			「歌……そういやあ、歌も聞こえたなァ。」<br>
+			あんのかねい。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			手元にあっていいよお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あるのか……あったわ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぽろっ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………ブツだ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ぶつ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぱらぱら捲るが、何も技能はふれねえかね。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			物騒
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			宿題のプリントがはさまってる。<br>
+			んとねーーーアイデアいこうかー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			終わりじゃねぇ気がしてきた。<br>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 84 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 58 ＞ 成功<br>
+			宿題がある……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			出版社もなんも書いてねえテキストくそあやしいなって<br>
+			一体どこが出してやがるんだこんなもん<br>
+			と、特に若様は思うかもしれない。<br>
+			読むと、やっぱ変な知識がきちゃってるかんじする。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あ゛―――…」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			魔術師の才能をうらんでほしい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「糞魔術書か？」<br>
+			燃やそう。燃やしたい。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……英語にしかみえねーが、怪しすぎるだろ」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			もやしてもいいよ　
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ジッポ出して燃やす。宿題はのけとく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宿題のけるのかよ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まだ読んでねえから…<br>
+			「英語じゃねえもんが紛れてやがる。」<br>
+			テスト
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			テスト…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語セミナーへようこそ！<br>
+			っていうプリントも宿題と一緒にはさまっていた。<br>
+			それを見る限り、英語セミナーは毎週土曜日。<br>
+			日曜日には宿題をやって、平日に自習ができるとモアベター<br>
+			4週目の土曜日はテストだよ！って。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「また行くのか？」　いかされるのか？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「おい、もしかして……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「暇じゃねえんだが………？」<br>
+			もしかして宿題やると、成長振れますか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			もちろんよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあ～～～～～～～～～～～～～～～～～～～～～～～～～～～
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そのためのホームワーク
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「点数稼がねーと帰れないってやつか……？」　イヤすぎる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			平日に自習してもふれます
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「赤点取ると、繰り返しってか？はは。」<br>
+			わらえねえ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			で、ですねご説明のターンしよかな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう……聞こう……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			土曜→日曜→平日のターン制<br>
+			4回目の英語セミナーが最終試験です<br>
+			<br>
+			・平日<br>
+			キーワード⇒図書館成功で情報GET<br>
+			英語自習⇒英語成長ロール1/1d3 増加<br>
+			NPCと連絡先を交換した場合<br>
+			 1 日に 1〜 2 回やり取りできる。<br>
+			<br>
+			・土曜日<br>
+			強制的に英語セミナー<br>
+			<br>
+			・日曜<br>
+			NPCと会える<br>
+			その他したい行動<br>
+			一日自習するのであれば3/3d3の英語成長
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			NPC…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			平日、たぶん5回これやれるんだよね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			NPCと交流しろ…と。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いまだれとも連絡先交換してないので、検索はできるかなってくらい<br>
+			それが平日のキーワード扱いですね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			連絡先、宮脇に任すか…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			だからねえ、最初の日曜日は宿題しかやることねえんだわ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だよな。くそ。<br>
+			やっぱ黒幕混ざってんじゃねえの？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あと。そのプリントにセミナー主催してる会社名とかがのってる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			プリント燃やさなくてよかった。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			◯◯貿易会社
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			とりあえず調べはするぞぅ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺はまだ本燃やしてはいねぇよ……ブツだからな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			証拠品ですからね<br>
+			するだろうがその調査行動が平日用なんだよな　まあ、日曜日勉強せんで<br>
+			平日の調査行動ターンにあててもいいよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あーーーーーーーーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ただ、基本的にシナリオ想定では平日に調査<br>
+			日曜日になにかその他の行動ってなってる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宿題するか…<br>
+			「何させてえんだか知らねえが、さっさと終わらすか。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「理由はさっぱりわからねぇが……」<br>
+			「一発でキめねぇと地獄だ」<br>
+			諦めはじめた。<br>
+			虚無…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいな……………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「一ヵ月以上も付き合ってられるか。」<br>
+			「手前も真面目にやれよ…」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「あとは、黒幕いんならソイツ見つけて殺せばいいだけだろ。」<br>
+			今日は……特にシナリオ的になにもない？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうなんですよね<br>
+			PC的にやったことにして、時間をすすめるのはいいよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「さっさと見つけるぞぅ。女一人に男二人、いや、三人か？」<br>
+			仕事終えてから宿題さっさと済ませてやらあよ。<br>
+			テキスト燃やしたが出来るのか・・・？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「いざとなりゃ、全員殺す。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「最終手段だ。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			choice テキストいる　いらない (choice テキストいる いらない) ＞ テキストいる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「大体、近道は行き止まりだ。」<br>
+			はは
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			柁原にみせてもらってください
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宿題をぺろっと眺めて、　「……………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			は？？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいがすぎんか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………………………………………………………………………………………………………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			テメェの頭がありゃテキストなんざいらねーだろ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			流石に例文書いてなかったらわかんねえよ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			問題文が◯ページの文章参照　とかかいてあんだよ多分
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あー………」<br>
+			柁原のテキストひったくる。宿題の参照分だけ空白にささっと移すわ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宿題には<br>
+			マリーが欲しかったプレゼントはどれ？<br>
+			A:テディベア　B:ポシェット　C:絵本<br>
+			しか書いてない<br>
+			文章はテキストにある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………………………………………………」宿題してる若を眉間に皺寄せながら眺めている。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			事務所コピー機ないの
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あったとしてもコピーしねえ<br>
+			例文書いたら返すわ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まどうしょ（疑）
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まどうしょふやすわけねえだろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」返ってきた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「手前もやっとけよ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」目ぇ細めるくらいの反応はした。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇になんかやっとけっていうならメールしといてね<br>
+			まあ言われんでもやるが
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			言う必要ねえとおもってる。あのNPCどもの情報を探れ…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇には俺はなんもいわねぇ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あと会社…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			PLの探索者も仕事して<br>
+			というわけでじゃあ週末をぶっとばすぞ？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇がいるから……<br>
+			今日は………シノギ行ってくるかぁ。もういいだろ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は事務所で仕事して、帰ってから宿題やるわな…<br>
+			俺たちはそれしか今週できねえ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぶっとばしてよければ、英語の宿題やったぞってひとは3/3d3の英語成長
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=43 【英語】 (1D100&lt;=43) ＞ 92 ＞ 失敗<br>
+			3d3 (3D3) ＞ 5[1,3,1] ＞ 5
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=4 【英語】 (1D100&lt;=4) ＞ 7 ＞ 失敗<br>
+			3d3 (3D3) ＞ 5[2,1,2] ＞ 5
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			深夜にでも夕飯虚無顔で食って、寝て。日曜日……<br>
+			CCB&lt;=19 【英語】 (1D100&lt;=19) ＞ 96 ＞ 致命的失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			勉強してんじゃん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			全然わからなかったがな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			勉強する柁原かわいいから＋１していいよ<br>
+			せいちょうに
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………。<br>
+			3d3+2 (3D3+2) ＞ 7[3,3,1]+2 ＞ 9
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			急成長
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			イチです
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きゅうせいちょうわらう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブの言葉聞き取れっかもなつぎは
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			せやな　教科書ひらいてって言ってるな？はわかるなきっと<br>
+			15ページなのか50ページなのかヒアリングがあやしい<br>
+			くらいまではきた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			EDUは低いがアイデアがあるので、動物的感で覚える。
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			かわいいね
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かわいいね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ヤレって言われた所だけは雑な字で埋めた。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			柁原字きたなそう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			汚いというよりも、大胆な字だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			きたねえっつか筆圧濃そう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			でかい<br>
+			ｗｗｗｗｗｗ<br>
+			裏に透ける
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			欄をはみ出すとか気にしないんで。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だろうな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ｗｗｗｗ<br>
+			じゆう<br>
+			じゃあ平日ターンずごーっといくかい？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう。来週頑張ろうな…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			では月曜日
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			キーワードと自習は両方できるのか？　かたっぽだけ？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 78 ＞ 失敗<br>
+			わろてる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かたっぽだよ
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			ミヤワキ＝サン
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			75なんて
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			月曜日は情報集める。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			しかたねえ。俺もキーワードやるか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=73 【図書館】 (1D100&lt;=73) ＞ 16 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=57 【図書館】 (1D100&lt;=57) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ほい　特にこれを！っていうワードの希望はあるかい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は会社名
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なければおすすめからだしてく<br>
+			かいしゃめい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			会社名若がいくなら……　オススメで。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			「貿易会社について」<br>
+			これと言って、普段名前を聞くような会社ではない。今回の英語セミナーは初のようだ。社長の顔写真や社員の集合写真、社訓など、ありがちなホームページが出てくる。本社ビルの3Fで英語セミナーが開かれているらしいということがわかる。<br>
+			「英語セミナーについて」<br>
+			この英語セミナーについて調べてみると、他の英語セミナーと比べ、少人数制かつ格安なものだと分かる。<br>
+			本来、貿易業をしている中小企業が自社の空きスペースをセミナー室として貸出しつつ、貿易先の国でアルバイトを募集し、セミナーという新しい事業に手を出したことが分かる。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうん。実態としてあるんだな。貿易…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あります　住所もかいてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そのうち、黒幕みつけたら乗り込める可能性……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			そんときは暴れるか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			探索っていけるんだろうかね……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			会社に訪問？　にちようびならできるよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			へえ<br>
+			次の日曜いくか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど？平日はムリってことだなぁ。とりあえず情報収集し終わったら行こう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあ火曜日
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			キーワードまだいっていいよな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			でもこれすぐなくなるな　情報項目<br>
+			まだあるはある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若、お勉強していいぜ？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇にまかしといても足りるとはおもう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ふたりおべんきょしてもいいが<br>
+			あいつの75はみたとおりだ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあ。勉強するわ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 19 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			偉いな…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おべんきょするこは成長判定どうぞお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんかすぐ情報なくなってもアレだし、勉強するか……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=48 【英語】 (1D100&lt;=48) ＞ 20 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=27 【英語】 (1D100&lt;=27) ＞ 84 ＞ 失敗<br>
+			成功しちまう若
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			もう5割きてっからなあ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんか成功しちゃう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 (1D3) ＞ 3<br>
+			すくすくと…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まじめじゃん　……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			簡単だなあと思ってる。成長しない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇から柁原にぽろっとメールが来る。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			君等もしらべた貿易会社が主催しているセミナーらしいことと、<br>
+			『きゅーゆんとか言ってた女、素性がまったく引っかからねえ<br>
+			　なんかちっと妙だぞ。』<br>
+			<br>
+			『英語教師のほうは最近日本に来たみてえだ』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若に内容を転送する。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そんなところで水曜日。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あん？共有される。　「宮脇に引っ掛かからねえとはね。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇にも引っかからねぇ女か…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			女の怪しさが増した
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			やば感ただよう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			勉強する…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おべんきょうしい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			勉強……はぁ～～～～やるかぁ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=48 【英語】 (1D100&lt;=48) ＞ 23 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=30 【英語】 (1D100&lt;=30) ＞ 52 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			失敗しないんだが
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			すくすく
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 17 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			１ページくらいはみた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			もうちょっと難しいやつやるか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			社築さんが超絶ブラック企業のプロマネだ　って調べがついた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			安心安全な社畜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			大変だな…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『社畜じゃあなくて社築だったぞ』
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			では木曜日
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『社畜でもあってるじゃねぇか』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			勉強する。<br>
+			CCB&lt;=48 【英語】 (1D100&lt;=48) ＞ 41 ＞ 成功<br>
+			おーーーーーい
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『かわいそうになァ』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			勉強…………<br>
+			CCB&lt;=31 【英語】 (1D100&lt;=31) ＞ 77 ＞ 失敗<br>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 3 ＞ 決定的成功/スペシャル<br>
+			えらか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			えらやん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらいな
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館成長したい (1D100&lt;=75) ＞ 16 ＞ 成功<br>
+			はい<br>
+			『あの世界一周男、ふっつーのパリピかと思えば<br>
+			　あの貿易会社の社員旅行ブログに顔があった。<br>
+			　現社員かどうかまではまだわからんが、関係者くせえ』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			パリピじゃねぇのか…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			当たり障りないPostがつらなるついったアカウントURLとともに送られてくる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			アカウント……チェックする。顔のってるんだなぁ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			パリピの顔はいっぱいある。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			サクラかあ
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			イエーイ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			いっぱいあんのか……。お前。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			クリスマスパーティーの準備！とか<br>
+			友達ン家の子供と遊んでるのとか。<br>
+			りあじゅう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			社畜　安全<br>
+			女　あやしい<br>
+			パリピ　あやしい<br>
+			ボブ　？
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			グレスケわらう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			では金曜日
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そういえば若よ。英語成長ロールは成功でも１は成長できるそうだぜ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうだぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			当然のように共有されると思ってる俺
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			当然共有している。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			金曜日は宮脇おじさんも英語しよかな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あん？まじか。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			もうほとんどねえんだよネタが
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			情報がつきそうか。勉強しよう…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			KPの調整だとおもってくれ<br>
+			CCB&lt;=9 【英語】 (1D100&lt;=9) ＞ 23 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=33 【英語】 (1D100&lt;=33) ＞ 72 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=51 【英語】 (1D100&lt;=51) ＞ 95 ＞ 失敗<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			成長判定でFしたら固定値＋1ふやしていいからがんばってFしてね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあ、2回目のセミナーのまえにちょっと休憩すっか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			休憩！だいぶ負荷がたかい<br>
+			謎の負荷
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			夕飯の仕込みをしたいんでぽかさん何分くらいいりますか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			負荷高いよな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なぞの負荷わらう<br>
+			じゃあ30分<br>
+			15時半再開でいいか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			きりよく15:30
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぽか「負荷がたかいよぉ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			OK
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			OK
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			すげえ若ごと疲れてる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんもしてへんが？？？？？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんもしてねえんだがな<br>
+			過負荷
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			探索もなんもしてへんが？？？？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こしおも<br>
+			休憩してくらあ…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			腹に何かがたまるよな。<br>
+			またあとで。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ﾉﾉ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なにかがたまる…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			はいただいま
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			胃が重いな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かぼちゃタルトおいしいで<br>
+			甘いたべものを　あまい〜〜　って言いながら食べるぽか
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			甘いねん…<br>
+			若様はご無事だろうか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あまりに英語がいやで逃げ出したか
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			若…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ごめん遅くなりました！！！！！
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			おかえりー！
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			気合いでフルメイクしてたら時間見てなかった
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			？？？？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			申し訳ない
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			気合いれてきた…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんの気合<br>
+			英語の
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			ちゃんとシナリオをやる気合い
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			（ちゃんと）
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			ちゃんと　とは…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ごめんねKPあんまりちゃんとやってない
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			大丈夫
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			では。金曜日の夜だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p10">
+			<b>オニーサン</b>
+			この腹に溜まったものをメイクで吐き出してきた
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			メイクで吐き出せんのか便利だな。
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			便利だろ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			どこかの誰かの顔もなんかいやなかんじに陰っている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			メイクしてもムリだわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			仕事しながらすげえ憂鬱
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p10">
+			<b>オニーサン</b>
+			メイク香水で結構すっきりできる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			黙々と仕事してる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			キッチリ、シノギあげてきてるいや寧ろいつもより気合はいってるな、憂さ晴らし。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ある程度のところでそれをきりあげ<br>
+			繁華街のネオンをよそに、あなたは柁原の車で家へ帰る。帰る？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まあ、そうさな。帰るよ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			金巻き上げてきて少しスッキリしたところで、若迎えにいったわ。<br>
+			「寝る気になれんのだが……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「寝ろ。」<br>
+			「寝ねえのはコスパが悪ぃ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			憂鬱だが………<br>
+			まあ、黙ったまま送り届ける。<br>
+			寝ないのコスパ悪いとか、どこのホワイト会社だよ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			のこのこ送られて帰る。今日は部屋着に着替えねえで寝るわな。<br>
+			あ？ホワイトブラック関係ねえだろ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			寝不足はデバフがはいるらしいですからね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんだよ探索者の鏡かよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			デバフは罪<br>
+			探索者だが？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			このシナリオにヤクザつめこうもうってぇきみたちが<br>
+			もっとも探索者の鏡だとおもうわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おかしい　こんなはずでは
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			まったくだな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			はい。たいへんに憂鬱なおももちのまま眠る。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			寝るって決めたら寝られる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			確定描写があれば寝られる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			すやァ（確定描写）<br>
+			寝ない悪い子は世界がぐんにゃり歪みます。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			意識を失うようにして寝た
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			優しい世界だな
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Good morning, everyone!!!
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			今度はもう席についてる。<br>
+			ついてるしなんならやった宿題きっちりデスクに出てるし<br>
+			新しいテキストもおいてある　やさしいね
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「ぐっもーにんぼぶちゃん！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ハイテクだな…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			テキスト…
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ぐっもーにん！」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			女の方を横目に見る。いやどっちもどっちか。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「……やっぱりなのかよ……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			目えさました瞬間から虚無顔
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「ぐ……ぐっもーにん……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「みてえだな。」<br>
+			社畜は生きてるか？
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			不健康そうな顔してるけど生きてますよ　テキスト見てる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あいつ社会に殺されそうだから<br>
+			心配ではないが。別に心配はしてねえが。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「どう見てもここが貿易会社の本社一室にゃ見えねえが」<br>
+			「付き合うしかねェっぽいな」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			ちょう肩ちぢめてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			何なんだ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「やるっきゃねえんだろうな。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「さっさと情報捕まえて、外から乗り込むしかねぇ。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「……はァ」<br>
+			柁原をちらっと見た
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			……なんだ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			テキストペラペラまくる
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「For today&#39;s English lesson, let&#39;s talk about hobbies.」<br>
+			「My hobby is watching movies.<br>
+			I love watching Disney cartoons with my kids and eating pizza with a Coke.<br>
+			I also like to go cycling. I would like to do a trip around Japan by bicycle.」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語がふれる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=35 【英語】 (1D100&lt;=35) ＞ 11 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=10 【英語】 (1D100&lt;=10) ＞ 30 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			聞き取れてしまったじゃねーか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=54 【英語】 (1D100&lt;=54) ＞ 87 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			今日は趣味のはなしをしようね！<br>
+			僕は子供とディズニーアニメ見ながらピザとコーラキメるのがだいすきさ！<br>
+			あとサイクリングもいいよね！日本一周旅行とかしたいなあ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			聞き取れん
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			choice 柁　若　宮 (choice 柁 若 宮) ＞ 宮<br>
+			わろ<br>
+			手酌つらい<br>
+			「What are your hobbies?」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「…………」　　「女遊びってなんつうんだ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			良かったな出涸らし集中攻撃されなくて<br>
+			「あ？」　そもそも聞き取れてない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………知るかよ。sexっつっとけ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			わらう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ぶふ、って笑った。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ははっ、あってると思うぜ？　
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「I love sex and drinking.」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			間違っちゃいねえが<br>
+			こいつら何言ってんだって顔はしてる。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Wow! You&#39;re a sexy guy.<br>
+			choice 柁　若 (choice 柁 若) ＞ 柁
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			セクシーガイ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>Bob</b>
+			And you?
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頬杖ついて聞いてる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………　日本刀ってなんつーんだ。面倒癖ぇから、killとかでいいか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「おっさん日本刀やってんすか、すげー！」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「良いんじゃねえの。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「日本刀はジャパニーズソードっすよ、ジャパニーズソード」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			きらきらした顔で待ってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ジャパニーズソード糞だせぇな」<br>
+			「I love 日本刀」　日本刀は日本刀しかねーんじゃねーか？
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Is it HARAKIRI?」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			伝わった。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ジャパニーズソード聞こえてっからね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……腹切……、まぁ、間違ってねぇ」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「いえーす！」
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Wow! That&#39;s awesome! <br>
+			　Are you a samurai?」<br>
+			指示棒で　ﾒｰﾝ！みたいに振ってる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			侍だけ聞き取れた。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ボブのテンションが上がってるのはわかる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			侍じゃねぇが……どっちでもいいのでボブを眺めている。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Samurai? Not samurai? 」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「notだ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			日本マニアか
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ちょっと　がっかり　って顔した
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			侍よりセックスの方に興味もてと言いたい。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Japanese people enjoy using Japanese swords even if they are not samurai.<br>
+			　It&#39;s amazing.」<br>
+			セックスはきらいな男おらんから……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			姿勢を変えずに、ふうんって聞いてる。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「So what are your hobbies?」　若様へ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺にまで聞くのかよ。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			たりめえだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんでひとり聞かれねぇと思ってるんだ
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			of course!<br>
+			You are an important member of our English lessons!
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「……………」　趣味ねえ。正直に答えることもねえか。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ﾅﾝﾃﾞﾓｲｲﾉﾖ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「I like watching movies.」　話題にならないように適当に答えた。<br>
+			映画？見ねえが。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			料理じゃねぇのか…
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「You are same as me!<br>
+			　What&#39;s your most favorite movie?」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			正直に答える手前らの気が知れねえ。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			しかしそれはボブと同じという最強の食いつきネタだった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			聞き取れてねえんだよ手前の趣味は！！！！！！！！！！！！！<br>
+			「……………あー……」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「きゅーゆんねえ、マーベルがすきー！」<br>
+			「あいらぶマーベルむーびー！」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「keep a secret.」<br>
+			「まーべる。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「Loki is so cool and awesome!!!」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			マーベルってなんだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			マーベル知るわけもなく。映画のタイトルか？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			知らんってかおしてる。<br>
+			Bobと盛り上がってくれ夢野。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Can You Keep A Secret?<br>
+			　I see you like romantic romantic comedies!」<br>
+			映画のタイトルだと思って、ラブコメ好きなんだなこのひと　って思った
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「I like Iron Man the best.」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			映画タイトルだと思ってないから、なにいってんだこいつって見てる。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			Thanks for the answers, you lovely people.<br>
+			So let&#39;s begin today&#39;s text.
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			会話するたびに虚無になっていく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			ボブはその他の参加者たちにも趣味を聞いてまわり<br>
+			とりあえず満足したらしい。<br>
+			探索者全員1d100ロールどうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d100 (1D100) ＞ 8
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d100 (1D100) ＞ 13
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d100 (1D100) ＞ 75<br>
+			全員追加で聞き耳<br>
+			CCB&lt;=77 聞き耳 (1D100&lt;=77) ＞ 8 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 87 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=61 【聞き耳】 (1D100&lt;=61) ＞ 93 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			フルメイクしてきたからがんばれ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「　…………　」首をまわして、きょろ　とした
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			メイクの力そろそろきれそう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			はやい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「何だ？　また歌でも聞こえたか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「……」　ちらっと宮脇を見る。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			柁へ頷いて、　「……何となくだが、ここの誰かじゃねえか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうん<br>
+			ますます女が気になるねい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「黒幕かねぇ……女か？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ボブは英語の授業を進めている。<br>
+			英語の成長ロールどうぞ　がんばってFして
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=35 【英語】 (1D100&lt;=35) ＞ 83 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=54 【英語】 (1D100&lt;=54) ＞ 24 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=10 【英語】 (1D100&lt;=10) ＞ 38 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			もう俺はこれで十分なのでは？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			若様は再び、この教材やっぱやべえよと強く感じる。<br>
+			嫌な予感がびんびんにする。<br>
+			正気度喪失1d3/1d8、クトゥルフ神話技能+1、英語1d5の成長。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はあ～～～～～～～～～～～～～～<br>
+			CCB&lt;=65 【SAN値チェック】 (1D100&lt;=65) ＞ 89 ＞ 失敗<br>
+			1d8 (1D8) ＞ 2<br>
+			1d5 (1D5) ＞ 2
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おっさんふたりは　なんかヤなんかんじしたか？くらいです<br>
+			正気度喪失0/1。けどこの授業全体を通して知らないことを知れて賢くなった気がする。英語1d10の成長。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1D100&lt;=92 正気度ロール (1D100&lt;=92) ＞ 51 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=65 【SAN値チェック】 (1D100&lt;=65) ＞ 68 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d10 (1D10) ＞ 10
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 65 → 64
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d10 (1D10) ＞ 4
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 65 → 63
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あとですね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			英語の授業より他のことが気になる。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語の授業の最中に心理学または英語*2で気付くことがある
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=39*2 【英語】 (1D100&lt;=78) ＞ 23 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=76 【心理学】 (1D100&lt;=76) ＞ 100 ＞ 致命的失敗<br>
+			はい
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=99 心理学 (1D100&lt;=99) ＞ 81 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なにしよっかな………
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			やさしめで頼む。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今だいぶ具合わるいもんな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぐるぐる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			この英語スクール悪くねえな　来週も受けたいなって思った
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			………<br>
+			狂ってんのか？<br>
+			「………」　英語もわるかねえな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まあ今後、役に立つしな　ふつうに
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう………
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ボブがウィンクしてる　キミの発音なかなかいいね！って
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふん。ちょっと気分良くなった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			ちょろすぎる若様。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			成功したふたりは<br>
+			きゅーゆんと世界一周男の発音がたまにとてもネイティブに聞こえる。先生の質問内容もすぐに理解していることから、もしかしてこの初心者コースに通わずとも英語ができるんじゃないか？と感じる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ふぅん……積極的だったもんなぁ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブとテキストしか見てないから気づかん
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			かわいいから英語追加で1d3成長していいよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かわいいから
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			授業めっちゃいっしょうけんめい受けてくれたんだろ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			授業してる。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			かわいい僕の生徒だ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			大丈夫かこいつ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だいぶ狂ってる気がする。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Well, that&#39;s it for today&#39;s class.<br>
+			Have you done your homework?」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			choice きた　わすれた (choice きた わすれた) ＞ きた
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			choice きた　わすれた (choice きた わすれた) ＞ きた
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいつら真面目だな。
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			僕はやりますよ社会人人生かかっているので……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まあおれもしてきたが。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ボブはにこにこみんなの宿題を回収していく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			寧ろ手前らちゃんとやってきたのか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なぜか宿題提出が自動でされてるんだったな…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じぶんの机の上にでてたよ
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「You&#39;re all very good!<br>
+			I&#39;m so happy.<br>
+			Please do your homework next week, too.」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宿題…やる…
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			ぺらぺらとまた次の宿題をくばっていく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今週もでるのか……
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			of course!
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			虚無顔でうけとった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宿題ぺらぺら<br>
+			100Fのせいでちょっとやる気
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			目ほっそーーくして受け取った
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			しかしこれでNPCどもと話せるか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうして先生はしーゆーねくすとうぃーく！　って言っていなくなった。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「おつかれーっす」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇をチラとみた。任せたって顔している。
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「イチガヤさんカワイイ映画好きなんだね、いがーい！」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「お疲れさん。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			えぇーって顔した
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「かわいい映画…？」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「さっきCan You Keep A Secretが好きって言ってなかったっけ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ありゃあ、好きな映画は秘密だって言ったつもりだったんだが。手前は映画好きなんだな。」<br>
+			「そもそも映画見ねえしな。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「えぇ、好きな映画ナイショなの　あたしは好きだよぉ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「まーべる？だったか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「マーベル新作いいっすよ、初のアジアヒーローで」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お前らグルか？
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「えーーーーーーイケメンがいい　ロキさま〜」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「あんたら普段はなにしてんだい」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「……ひみつ♥　おんなのこだからね！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			夢野やっぱり職業言ってなかったよなぁ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=99 心理学 (1D100&lt;=99) ＞ 19 ＞ スペシャル
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「手前さんは？」　一周<br>
+			社畜はいいや趣味仕事だろうから。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「オレ？　俺、会社員っすよ、ふっつーの　ブラックじゃないやつ」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「あの、僕は仕事があるのでお先に失礼します……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「休みあんのかよ。」　お疲れさん
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「今週もなのォ！？　メシとかいこうぜえ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			社畜寝てんのかよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「普通の会社員ねえ。」　ふうん
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「……半年前くらいに…　あった……かな……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おまえ…<br>
+			「そんなんじゃ頭はいんねえぞう。」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「……そう、でしょうかねえ……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			心理学？いや、なんだ？んー
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「仕事は減らないんですけど英語はやらないと……」<br>
+			精神分析がふれる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だよな<br>
+			CCB&lt;=74 【精神分析】 (1D100&lt;=74) ＞ 98 ＞ 致命的失敗<br>
+			はい
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			若様
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			もうだめだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			成長してこいよ・・
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「仕事もできない、英語もできない、僕に生きてる意味なんて……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ファンブル成長できんの。。。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「まぁ、死なねぇ程度にがんばれや」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			かんこ卓はできへん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。できへんか。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「辞めちまえ。堅気はすぐドロップできんだろ。」<br>
+			罪だけ重ねる
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「そんな簡単にいわないでくださいよ<br>
+			　いちど転んだ人間なんて足で踏みつけられておしまいなんです」<br>
+			「死んだほうがマシなのかもしれない……」ぶつぶつ<br>
+			Fで余計においこまれた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やる気失ってんじゃねーか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			すまねえな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そして消える社築
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			消えた…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			来週来なそうだなあ
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「よかったらLINEグループでもつくりませーん？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あん？」　LINE
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「せっかくだし」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			LINEしてんのか俺たち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ライン……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宮脇はしてそうだが
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			当たり前にインストールされてるし使ってますよ俺はね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「登録してねえな。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「あーー……　」わかりました　俺がだします
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ラインあるぜ…俺……はぁ<br>
+			嫌なんだが。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			手前らに任した
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「LINE使ってないとかカタいっすねイチガヤさん」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ほいよ、ってQR出してやる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「使わねえもん登録しても仕方ねえだろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そっちのお前さんらは、随分英語できんじゃねーか。なんで初心者コースうけてるんだ」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			わーい　読む読む<br>
+			「えっ」<br>
+			「まーー、めちゃめちゃ自習がんばったからなーーー」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原のIDくらいなら宮脇知ってそうなんで、宮脇から追加されるはずだ。
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「才能……カナ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「へえ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			察した
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「初心にかえりてえってやつか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「きゅーゆんもだーして」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「え〜〜〜〜〜　しょうがないなぁ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			社畜はいいのか？いいか。いいのか…<br>
+			取り敢えずLINE登録はしない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			きゅーゆん、世界一周、宮脇と柁のグループができあがった。<br>
+			以後、直でメッセージも可能になります。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			任した。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこが宮脇混ぜた理由がほんのりわかってきてくれたろうか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな………　まー、宮脇いたら任せるってなるわ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宮脇いねえと困る
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			グループLINEには世界からの<br>
+			イエーイ！テスト終わったらどっか打ち上げいきましょ！<br>
+			みたいなのとかが並ぶ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			絶対に無理
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さっさと終わらせて抜けよう…
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「どうっすか、この後とか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			風俗やら水商売らのLINEとかはだいぶ雰囲気違う。
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「今日はむーり」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「どこに。」　出られない俺たち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			出れるもんなら出たいがな。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「沖縄料理屋があるんすよ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あーーーシナリオ的にはついてった方が良いのかなーーー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「どうやってこっから出るんだよ」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「え？？？　なにゆってんすか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「お前らの目には俺らがどっから入ってくるように見えてるんだ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			出られるなら行っても良い…<br>
+			「出入り口ねえよな。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「出れるってぇなら、連れて行け」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			とかなんとか言っていると、視界がぐんにょり歪む。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はは……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			クソが
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			仕方ねえだろ君たちのために時空を歪めているんだ
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			ありがとう
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			本当だよ<br>
+			感謝しろよ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぱっ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			クソかよ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			視界は覚えのあるかんじに切り替わる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やっぱり出れねぇじゃねーか。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「どうなってんだ。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			携帯がブーンとなって　LINEだ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			あれー？　どこ行ったんすかー？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」見る
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			瞬間移動…
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			俺のオススメのお店はここっすよ<br>
+			｛　URL　｝
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			珈琲淹れに行く。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			真顔で既読スルーをした。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			外からそっち行くかいかねえか
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			宮脇から柁へメールも来る。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どのみち、今日とか探索できないのでは？　できるのか？<br>
+			見る……メール……
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			今日はできない。行動起こすとしたら明日。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			成る程。OK
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だよなぁ。飲みとかはないってことだ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			今日はゴーヤチャンプルでも作るか…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『あの女に連絡を取ってみた。<br>
+			　あのセミナーについて何か知っているようなんで、日曜に話を聞いてみる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『分かった』<br>
+			若に伝える。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「明日か。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			&nbsp;
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「同席するか？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「俺と宮脇だけで十分な気がするぜ。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なら俺は会社に行くか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺と宮脇が手分けして探索でいいかと思っていたが……若様英語と思って。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「そうかい。なら、頼んだ。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうしといてくれるとKPありがてえな＜若様は英語
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『宮脇。話聞くくれぇひとりで十分だよな』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんでだ…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			英語育てにきたからだよ。もしくは、お前がいきてーなら俺残るとかになる。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『勿論』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			むう<br>
+			仕方ねえな。宿題するか…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			頑張って、英語失敗してくれ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんか成功すんだよなあ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			たいへんにぶっちゃけると会社いくとシナリオおわるんで<br>
+			はやく行けばいくほど英語成長の機会は減る
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ？　じゃあ、俺も英語のほうがいいか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なので明日行けもするが、一週間分減るぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			成る程なーーーOK勉強するわ<br>
+			女にはあっていいんじゃねえ？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宮脇にひとりでいけるなって連絡しちまったしな……。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			女に同席するのはアリ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			手酌任せてすまねえ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			それか男に連絡をとるのもあり
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ～～～～～　対話系を柁原に任せて大丈夫だろうか。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			男も怪しいしな。女はブラフかも
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どっちかな気がするなぁ…もしくは、ボブ。　突然のボブ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語　or　男　or　女に同席
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ボブは連絡先しらないんだよないま
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は英語で。<br>
+			ボブなら連絡先交換しても良い
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ボブ連絡先しっておいたほうがいいのではって気もしている。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ふたりとも英語でもいい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あ、けど男は平日でも連絡とれるんだもんなぁ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			会えるのは日曜だけ　LINEでおしゃべりは数回できる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			男に会うもありだわな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ボブの連絡先はいらないから出てないんだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			いらなかった。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			いらないのか。。。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いるもんは出してくんで……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			男あっておいたほうがいいって若が思うなら行こう。ただし、柁原だからな……期待するな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ちなみにお手元に宿題とテキストはちゃんとある
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			燃やさないぜ今度は。俺は宿題をする。<br>
+			期待はしてんぞう。男相手なら堅気でも話すだろ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			正直、何はなせばいいんだ？ってところが見えてない。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ちなみに宿題は平日でもできる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			会うだけになるかもしれんが、会うか……？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			俺が言った　元社員かなんかか？　ってところだな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さっき聞いたが隠されたからなぁ、って思って。<br>
+			もっと突っ込んできくか…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			サクラなんなら自分から言うかよっつうな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあ日曜は柁原は世界くん、若様は英語、宮脇はきゅーゆん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			それなら会っても話さねぇだろ…　説得技能もってないぞ。<br>
+			まぁいこう。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			行っても行かなくてもいい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頼んだ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			よし　では、日曜<br>
+			土曜だか当日だか、いつでも良い。<br>
+			柁原は男に連絡をする。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			憂鬱気分で連絡とった。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			男はノリノリでどこでも出てくるが。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			日曜日に会えるってぇなら、どこでも行くわ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			『え、じゃあカラオケいきましょ　カラオケ！<br>
+			　俺好きなんすよね！』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			早速ですまんが、拒否したい。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			いまどこでもって！！！！！<br>
+			いま！<br>
+			ねえ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『個室がいいなら、飯屋にしよう』
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			どこでもーーー？？！？！？！？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どこでも。北海道でも。<br>
+			ただ、カラオケは違う。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			シナリオ指定だからな　カラオケ<br>
+			『えーーー　じゃあメシの後カラオケいきましょ』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『カラオケにいかねーとならねー理由はあんのか？』
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			『え？　歌うの気持ちよくないっすか』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『ないな。』
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			『えーぇ〜　まいいや　じゃあ◯時に▼▼で」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			強引
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>聖海一周</b>
+			なんとなくまとまる。飯屋は柁原に任せたら北海道になるんだろうか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			北海道にはならねぇな……<br>
+			向こうから北海道にいるって言われたら行くが…<br>
+			とりあえず、待ち合わせ場所にはいく。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ちゅーっす！<br>
+			　いやー　ずっと思ってたんすけど、だいぶイカツいっすよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………そうか。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「貫禄あるっつーの、なんつーの」<br>
+			「いーなあー」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			この男と、死ぬほど相性合わねぇ気がしている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>聖海一周</b>
+			どこつれてってくれんのおっさん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			強いなこいつ<br>
+			まじか…
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			NPC無敵なんで
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぴかぴか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ………何くいてぇんだ。適当に個室ありそうな居酒屋入るぞ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「俺わりとなんでも好きっすよ、イタリアンも中華も和食も」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			昼か？　昼でもあるだろどっか。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			昼だぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			二人が情報収集して俺は英語勉強
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なら、中華だ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			個室の中華
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう。担々麺が美味い。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「え？高くねーんすかこういうとこって」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ちっと高いくらいだ。その分美味い」<br>
+			「担々麺食うくれぇなら、他と変わらん。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「フカヒレとかある　ひょー　」　メニューちらちらしながら入っていく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「雲丹やらフカヒレのスープは美味ぇがな。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「人の奢りで喰いたいメシっすね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			個室と言っても、仰々しくなくてわりと小さい個室がいっぱいあるタイプの店だ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			ふんふん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やや高くらいで、社会人なら気軽に入れる雰囲気はある。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			担々麺2,200円くらいのやつな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ちなみに、大崎駅にある店想像してる、うまい。<br>
+			雲丹スープうまい。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			へーえーえー<br>
+			いこう（こんど
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんど行こう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p7">
+			<b>聖海一周</b>
+			席につき、オーダーを通す。<br>
+			「なーなー、どう？　カジさんは英語、たのしー？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺は担々麺と、麻婆豆腐のセットにした。<br>
+			「……楽しいも糞もあるか。強制連行だ」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「あ、社築さんみたく、なんか会社の方針とかそういう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「違ぇよ。寝て起きたら、あの場所にいる。毎週。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ええー？？？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			何もしらねーなら信じるかはともかく、黒幕なら分かるだろうって腹をくくってぶっちゃける。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「なんすかそれｗｗw冗談ｗｗｗ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			しかし、俺は心理学などないんだ。１がある。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			ふってもいいけど……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「冗談じゃねーよ……」<br>
+			ふるか。親からもらったモン。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ええー。でもちょっとくらい楽しくなってきたっしょ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「役に立たねぇとは思わんが、楽しさは分からんな」<br>
+			「そんなに楽しいか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「俺こないだ駅でガイジンに道聞かれて答えちゃった」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「へぇ……」道なんて聞かれたことねぇな。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			顔がな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			顔がな
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「いやでもあそこのセミナーやっすい割にはちゃんとしてるし」<br>
+			「いやーーーー得してんな〜〜〜って思ってんすよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ところでよぉ。英語会社のブログみたら、お前の顔のってたが社員じゃねーのか？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「えっ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「隠してねーだろ？」のってたんだから。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「……………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「サクラか？」<br>
+			ぶっちゃけていくしかない。スキルがない。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「サクラ、ではない……かな」<br>
+			「バレてんのかよ〜〜」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「サクラじゃねぇのか。社員がなんで受講してんだよ。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「えぇっと、　あーー　そのお」<br>
+			「貿易会社務めなのに英語できねーのかっこわるいじゃん？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			本心かどうか、心理学がない。何故俺が来てしまったんだ。宮脇なんとかしろ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ひとりだけ社員割引でほぼタダみてーな料金で受けてっからさあ」<br>
+			「なーんか言い出しづらくて」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」<br>
+			「ところで……寝て起きたらあの場所にいるってのは事実なんだが。」<br>
+			「どういう仕掛けになってるんだ。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「テキストめっちゃわかりやすいし、センセもいいかんじだし<br>
+			　受けてよかったー」<br>
+			「仕掛け？？？？？？？？？？？？？？」<br>
+			「いや、あの、ええ？？？」<br>
+			「しらねっすよ、なにそれ？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だよな（PLは分かる<br>
+			「はぁ………」心理学が１の俺には分からん。糞が。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「………………………」<br>
+			「疲れてんすか？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ならよ、あの会社で後ろ暗い事やってるとか、そういう事もねぇか？　ホワイトかどうかって話だが。」<br>
+			「毎週、睡眠妨害だ。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「……………………　　　なあんもねっすよ！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今の間なんだ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			KPのやさしさだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			胸ぐら掴んで、持ち上げる。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			ひどない？？？？？？やさしさ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			優しさだったから。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「わ。ちょっと！なに」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………　痛い目見る前に、吐いちまえよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>聖海一周</b>
+			らんぼう！らんぼうです！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			物理しか技能がないんで……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			「担々麺と麻婆豆腐セットおもちしました〜」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			店員に、置いてけって視線で伝える。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			離さないの草<br>
+			「……おあと………海鮮焼きそばです……」蚊の鳴くような声
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			胸ぐら持ち上げまま、立ち去るのを待っている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かわいそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			テーブルはさんでるだろうから　こう、ぐい、って寄せられてるかんじかね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぐいっと…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			店員さんは隣のテーブルにそおっとお料理おいてった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そおっと。えらいな。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ちょ、なに、ヤメてくださいよぉ」<br>
+			「俺はただ、なんつうか…………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ただ？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「……………社外秘」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……こちとら、毎週無理やり連行されてんだ。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「それはしらねっすよ〜〜〜〜〜〜」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「隠すと碌な事にならねぇぞ。会社ごと潰す。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ぇええええ」<br>
+			「俺もよくしらねえんですって」<br>
+			「なんか……ウエの人たちがやってる宗教の信者を増やすとか……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			めっちゃ顔近ぇし、ガン飛ばしたまま黙って聞いている。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「手　手ェはなしません？？？？ねっ？？？」<br>
+			「担々麺、のびますよ？？？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………へぇ」<br>
+			手ぇ離してやろう。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「……………」目そらしながら海鮮焼きそばのお皿つかんでよせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「で、テメェはその宗教に入ってんのかぁ？」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「入っちゃいねーですけど、仕事なんで……」<br>
+			ずる……　美味しいはずなのに味がしない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……そうか。入らねぇ方が身のためだな」<br>
+			めっちゃうめーよ
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			アンタの顔がこわくてよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			顔は生まれつきだ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			すんごい小さくなって焼きそばたべてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			静かになったな。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			しん………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やっと静かになったと思いながら、担々麺食った。<br>
+			ずずーーー
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			もそ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ウメェだろ。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「ソウデスネ」<br>
+			動きがカクカクしてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			気にせず、麻婆豆腐もりもり食った。<br>
+			カラオケいかんでよかったなぁ？
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			ほんとっすよ<br>
+			世界一周めっちゃおとなしくなった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			良いことだ。（柁原にとっては
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			CCB&lt;=12*5  (1D100&lt;=60) ＞ 37 ＞ 成功<br>
+			ふむ<br>
+			では大人しくメシを食い終わる。<br>
+			しんと静まり返った個室。とくになにもなければ会計を済ませて外へ出るが
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			悠々自適に飯食べ終えた。<br>
+			そうだな。奢ってやるよ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			ちょっとキュンとしたわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			元々そのつもりだったしな。情報代は出す。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「え、え？？？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p7">
+			<b>聖海一周</b>
+			いま　俺が俺の使命と義理とのはざまでゆれてる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「堅気じゃなければ、テメェはとっくに死んでたぜ。」<br>
+			「嘘ついてたら別だがな……。」
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「………いやいいっすよ　自分のくらいだしますって」<br>
+			「こっわ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			会計をすませて出てくる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			NPC大変だな・・・・・・<br>
+			絶対こんなヤクザくるの想定されてない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			では、外へ出る。ザワザワと雑踏が冬の街に満ちている。<br>
+			柁原、1d100
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d100 (1D100) ＞ 27
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			そうだよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			続いて聞き耳
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 78 ＞ 失敗
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			「…………じゃ……」<br>
+			「ゴチになりました………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「おう。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			すごすご、と男は去っていく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			車乗ってさっさと帰ろう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>ぽか</b>
+			男かわいそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			じゃあそんなところへ宮脇さんからレポウツが来る
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			レポウツなにかとおもったら、レポートか。<br>
+			読もう。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『どうやらあの女、貿易会社が変なモンを呼び出す準備をしてるらしいと知って<br>
+			　潜入してきたそっちのプロらしい。<br>
+			　英語が分からない人間に間接的に神の招来の呪文を読ませ、<br>
+			　儀式の手伝いをさせようとしているんだと。<br>
+			　儀式が行われるのはおそらく最終試験の日だろうって言ってる』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『世界男は社員だったが何もしらねぇらしい。ただ、会社が宗教の信者を増やそうとしてるという話だ。』<br>
+			宮脇に返す。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『ほんとかどうかしらねえが、男のほうはクロっぽいな』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『そっちのプロっつーのは、あの女は儀式を止めようとしているってことか』
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『そうだ。退散ができるとは言ってたが。<br>
+			　呼び出された神を見るのはおすすめしねえから、<br>
+			　協力は欲しいが無理すんなとさ』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『ボブもクロかもな。組織ごとぶっ壊してやろう。』
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『呼び出される前に止められねえのかって話をしたんだが<br>
+			　あっちは単身らしく、難しそうだと』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『へぇ、俺らがいりゃ大丈夫ってことか。儀式の日まで待つ必要ねぇなら乗り込んじまってもいいがな』
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『ボブなあ。ちっとそっちも洗っとくわ』<br>
+			『無関係なの巻き込むのもアレだろ』
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『頼んだ。最近日本に来たばかりだっつーなら、知らねぇ可能性もあるしな。』
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『おう』<br>
+			『穏便にあの貿易会社にガサ入れできりゃいいが　………俺らじゃあなあ』<br>
+			『穏便でなくガサ入れっか』　　ケケ。画面の前で笑う。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『穏便さはいらねーだろ。終わらせりゃいい。』<br>
+			諸々情報まとめて、若に送ろう。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『一応でもなく表向きはカタギの会社だ、正面からはまじいだろ』<br>
+			『ま、どうすっかは若様に任すわ』
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			若様は勉強してた。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			おまたせ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			『そうだな。糞若に任せる。』<br>
+			おまたせ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			というわけで　部下たちがはたらくあいだ<br>
+			若様は英語どーーぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【英語】 (1D100&lt;=58) ＞ 6 ＞ スペシャル
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			どうして<br>
+			英語得意か
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			得意だな…<br>
+			これ以上上がる気がしない
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			確定3成長どうぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お、おう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			日曜は3/3d3なんで
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なるほどな。<br>
+			うーん本当は70くらいまで育てたかったがこりゃ無理だな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			というわけで平日ターン！<br>
+			ざくざくいくぜ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			平日がんばるか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			月曜！
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=75 図書館 (1D100&lt;=75) ＞ 61 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			平日はずっと勉強する。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宿題しとくか……<br>
+			CCB&lt;=39 【英語】 (1D100&lt;=39) ＞ 4 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=61 【英語】 (1D100&lt;=61) ＞ 33 ＞ 成功<br>
+			育てる気ある？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			平日は1/1d3だから<br>
+			宮脇さんからボブは白いぜって連絡きた<br>
+			では火曜日！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ボブ白かよ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			そりゃ良かった<br>
+			餓鬼いるみたいだったしなあ<br>
+			CCB&lt;=62 【英語】 (1D100&lt;=62) ＞ 68 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			英語育てよ…宿題<br>
+			CCB&lt;=40 【英語】 (1D100&lt;=40) ＞ 1 ＞ 決定的成功/スペシャル<br>
+			？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			むしろいままさに洗脳されてるくせえ。<br>
+			早めに片付けたほうがいいかもな。<br>
+			ってかんじ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほどな？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			出目が良いのも考えもんだな<br>
+			情報項目もうほぼないんで俺も英語やっかな<br>
+			CCB&lt;=20 【英語】 (1D100&lt;=20) ＞ 1 ＞ 決定的成功/スペシャル<br>
+			おい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【英語】 (1D100&lt;=41) ＞ 33 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お前ら何？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さっきから出目がダメだ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			俺のこれは火曜な
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			えーと水曜な<br>
+			CCB&lt;=63 【英語】 (1D100&lt;=63) ＞ 38 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=21 【英語】水曜 (1D100&lt;=21) ＞ 60 ＞ 失敗<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=42 【英語】木曜 (1D100&lt;=42) ＞ 77 ＞ 失敗<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=22 【英語】木曜 (1D100&lt;=22) ＞ 37 ＞ 失敗<br>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=45 【英語】金曜 (1D100&lt;=45) ＞ 42 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=25 【英語】金曜 (1D100&lt;=25) ＞ 20 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=64 木曜日 (1D100&lt;=64) ＞ 91 ＞ 失敗<br>
+			1d3 (1D3) ＞ 2<br>
+			CCB&lt;=66 【英語】きんよー (1D100&lt;=66) ＞ 23 ＞ 成功<br>
+			まあこのくらいでいいか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			で、また<br>
+			こうなる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なったな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はは
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			圧の強い授業が展開される。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			宗教絡んでるってなれば、話は早い。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			世界一周はなんかちいさくなってる。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			授業そのものは悪くねえんだがねい
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			今週は家族の話をするよっ！
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			宗教はともかく英語はわりとたのしんでる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			事あるごとに、一周にガン飛ばしている。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			喧嘩でもしたのかあいつら
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そうすると、そうだなあ<br>
+			今回はなぞの1d100は無い。<br>
+			聞き耳はふれる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=61 【聞き耳】 (1D100&lt;=61) ＞ 2 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 43 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=77 聞き耳 (1D100&lt;=77) ＞ 68 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=61 【聞き耳】成長 (1D100&lt;=61) ＞ 94 ＞ 失敗<br>
+			1d10 (1D10) ＞ 6
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			えらい<br>
+			あの歌、今日は聞こえてこないな？？？？？って思ったし<br>
+			若様はあれ歌ってたの世界一周じゃね？？？っておもった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ふうん。」<br>
+			俺も一周を見よ。
+		</p>
+		<p class="player p7">
+			<b>聖海一周</b>
+			あからさまにめをそらした
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			メールで出涸らしに情報共有する。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若みてうなずいた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あいつ…殺すか…
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			My father is Australian.<br>
+			My mother is American.<br>
+			They run a small restaurant in the Philippines.<br>
+			We had a pet at home. The dog&#39;s name is Yorker.<br>
+			It is the German reading of the English word Joker.<br>
+			He is very smart and we can play Frisbee with him.
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな。散々脅したが。<br>
+			それでもやる気なら、殺すしかねぇな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そんな思惑のなか、授業はすすんでいく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			脅したところは知らねえからな。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			でもほら、今日はおとなしくしてるよ　世界くん。<br>
+			ネッ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			というわけでいつもの英語のやつだ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			妙に静かだな。<br>
+			授業はある…<br>
+			CCB&lt;=67 【英語】 (1D100&lt;=67) ＞ 28 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語の成長ロールはふれる。なぜなら授業は行われるからだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=45 【英語】 (1D100&lt;=45) ＞ 65 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ボブの熱い指導
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=26 【英語】 (1D100&lt;=26) ＞ 5 ＞ 決定的成功/スペシャル<br>
+			成功<br>
+			正気度喪失1d3/1d8、クトゥルフ神話技能+1、英語1d5の成長
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			うーん全部聞こえてる
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			失敗<br>
+			正気度喪失0/1。英語1d10の成長<br>
+			1D100&lt;=92 正気度ロール (1D100&lt;=92) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=63 【SAN値チェック】 (1D100&lt;=63) ＞ 73 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=64 【SAN値チェック】 (1D100&lt;=64) ＞ 80 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 64 → 63<br>
+			[ 宮脇一路 ] SAN : 92 → 90
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d10 (1D10) ＞ 7
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d8 (1D8) ＞ 7
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d5 (1D5) ＞ 5<br>
+			アイデアはないです
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 63 → 56
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はい
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			発狂もない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			よかった<br>
+			1d5 (1D5) ＞ 3
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			まどうしょあつかいなので……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ここきて神話技能3増えてんだが？？？<br>
+			勘弁してくれ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			吐いてきて<br>
+			げんきに吐いてきてくだせえ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はける
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			吐き切れるのかなあ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語の授業が終わると、ボブはちょっと首をかしげながらいなくなる。<br>
+			ボブを救えるのはきみたちだ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブ前回からその反応あるな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			というわけで夜、日曜の会社凸から夜にすっかね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう！お腹減った
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ヤクザ式なんでテストとかあのへんはぶった切っていくつもりです
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ありがとうヤクザ公文式<br>
+			女白だったかあー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			女は対神話生物組織のメンバーですねははは
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			その可能性は考えてなかった<br>
+			夜何時？あわせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やりよるな。女
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			とりあえず21時目標で、まにあわんそうだったら連絡します
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おっけーです<br>
+			大暴れするぞー！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=70 【英語】 (1D100&lt;=70) ＞ 53 ＞ 成功<br>
+			なんだかんだ70こられた<br>
+			やったぜ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			がんばったからな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			がんばった！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			大暴れ……　できるくらいよういする？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			これで同居人いける<br>
+			どうよ。暴れたいだろ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			柁原さんもうばんごはんせいさくに入ってっから
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			時間があるなら？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			盛られても倒せる気はしてるが
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			まあタクればいいか<br>
+			本来エネミーデータなんてねえんだよ💢
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まじかよ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ヤクザ式なのでひととおりはご用意しておるが<br>
+			じゃあちょっと盛っておくね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			やったあー
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あきらか蛮族シじゃねえからな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まあな…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			英語セミナーにじぶんからいくシナリオだからほんとうは
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			じゃあめしってくる！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ノノ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			英語セミナーに自分からは行かない<br>
+			この曲、なに………！？<br>
+			英語セミナーの曲じゃないのはわかる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			わあ　21時や<br>
+			SSHだよ　聞き覚えあるでしょ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			21時や！<br>
+			なんでかかってるんだこわい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぽかんちBGM
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぽかんちBGM<br>
+			こわい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ノノ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ノノ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			BGMが不穏
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			不穏すぎるだろ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			リラックスソングリラックスソング
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まじかよ
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			リラックスした…
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			しねえ…
+		</p>
+		<p class="player p4">
+			<b>ぽか</b>
+			落ち着くね。おうちBGM。
+		</p>
+		<p class="player p10">
+			<b>オニーサン</b>
+			さよならぽかはうす
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			ほい。では、日曜日。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			乗り込むか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			セミナーからかえってきて、まあ、どうするかは若様にきめてもらお<br>
+			ってとこなんですけど
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			どうするもこうするも乗り込むだろ。<br>
+			表立って潰すのは目立ちそうだねいってくらい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			宮脇おじさんつれてく？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			連れてく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			連れてくか。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			あいよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ボブは逃せよ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			で、この時間軸だとあれっすね　ハハ<br>
+			まあいいや
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			堅気の子連れとかあまりに巻き込みたくねえ<br>
+			あん？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どれだ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			じゃあ俺から二人へ、<br>
+			本社の住所とちょっとした見取り図くらいは手配しますよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんだ？お楽しみ中か？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			dbがねえ（色々吸われてな）
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			拳銃なら関係ないだろ<br>
+			dbねえのかよ…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			（わあ殺るんだァって顔）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まあどっちでもいいぜ。場所と見取り図さえありゃいける。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			黒幕は潰すが、ふぅむ<br>
+			心理学振るか？宮脇よう<br>
+			察したら置いてってやるよ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			そこまで具合悪かねえ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ふうん
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			柁なら本調子じゃねえのわかるだろうな、位かね
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			外傷ねーの？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			どうすっかねえ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			全くない<br>
+			まあ、裏口。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			このまんまだと普通に連れて行くんだよな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どっちでもいい。足引っ張ると思うなら宮脇はこねーだろうし。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だな。自主的にこねえならそれで。<br>
+			裏口から入るぜ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			聞き耳がふれる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 67 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=67 【聞き耳】 (1D100&lt;=67) ＞ 61 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=77 聞き耳 (1D100&lt;=77) ＞ 8 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			死にかけて色々吸われたか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			「日曜出勤で荷物の搬入とかだりーな〜〜」<br>
+			「それにしてもなんだったんだあれ」<br>
+			「妙に軽いくせにでけー荷物だったな」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			人がいる、と、目配せ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんて話をしている明らかバイトかなにかのスタッフが出ていきました。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。ちなみに刀持ってきてるが、いいんだよな？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			持ってきてるつもりだったな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			カチコミだしな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			若様が殺る気でらっしゃるんでしたらどうぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			そうそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう。当然。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			で、彼らえらいこなことに　出ていったあとの鍵を忘れていきました<br>
+			えらいね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ははっ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えれぇな<br>
+			よし、入るぜ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			先入りは任せる。後から入るつもりだ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			日曜のオフィス、人は少ない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			少ないってことはいるんだなぁ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「上か？」　そういや女は？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			事務室と倉庫があるのがわかる。<br>
+			平社員用の机が列ごとにあるのと、壁際に資料棚がいくつか。<br>
+			奥には地位のある人用の大き目の机(社長の机)がある。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			資料。読めるなら読む。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「退散の呪文の準備がどうとかって言ってましたよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			とりあえず社長の机いこう。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「アッチはアッチの仕事があるらしい」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ふうん。そっちはそっちで関わりたくねえな。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			順番にいくぜ　資料棚は図書館
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=57 【図書館】 (1D100&lt;=57) ＞ 51 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			『ダオロスの召喚と叡智について』<br>
+			過去や未来などのすべての時間、<br>
+			そして様々な次元の知識を与えてくれる神である。<br>
+			アトランティスの預言者はかの神の知恵を借りることによって仕事を行っていたともいわれるが定かではない。この神を召喚する際には真の暗闇でなければならない。輪郭を見てしまうためだ。三次元空間において、五芒星の立方体に閉じ込めて契約することで、召喚者に知識を授けてくれる。<br>
+			こんなことが書かれた異様なファイルを見つける。<br>
+			追加で＜経理＞が振れる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=30 【経理】 (1D100&lt;=30) ＞ 7 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			えらじゃん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えら
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おらよ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「夜鬼の頭蓋骨×2」と「五芒星の立方体」を発注し、<br>
+			到着日が(三回目の日曜日、つまり今日)になっていることがわかる。<br>
+			そしてアイデアなくともおわかりかと思うが
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「なんだこりゃ。」怪訝な顔で諸々見る<br>
+			さっき届いたのがこれか。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			Yes<br>
+			「そいつが今回の目的ですかね」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			一方そのころ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ダオロスねえ。初めて聞くな。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			社長の机をガサりにいった柁原くん<br>
+			パソコンがある。＜コンピューター＞で中を見れる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d100 (1D100) ＞ 77<br>
+			だめでは？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			絶対だめだな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			だめだな
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぽち。ぽち。そりゃさすがにパスワードがかかっとる
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=1 コンピューターまあふろうや (1D100&lt;=1) ＞ 31 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=4 【コンピューター】 (1D100&lt;=4) ＞ 71 ＞ 失敗<br>
+			無理無理
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			微妙にのびてんの草なんだよな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺は真剣に資料読んでます
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			んで、全員目星
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			パソコン見ないでもなんとかなるだろうきっと<br>
+			CCB&lt;=81 【目星】 (1D100&lt;=81) ＞ 26 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=85 目星 (1D100&lt;=85) ＞ 77 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 45 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			じゃあ若だ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ん。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			若は、社長の机の引き出しをなんとなーくあけてみた。<br>
+			そこにはりついてる付箋を見つける。<br>
+			PWじゃね？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			資料見ながら、がらー<br>
+			ガバかよ。<br>
+			付箋を柁原の顔にくっつける。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ガバじゃなきゃ俺たちは情報を得られねえんだよ<br>
+			んじゃあそれ見ながら入力しますね<br>
+			ぽちち
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			あまりに可愛いが<br>
+			大丈夫か柁
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ぶーん。　ロックが解除される。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			資料読むのに忙しいんで頼んだ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			勝手にメールを見る
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			覗き込む
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			-----<br>
+			送信ボックス<br>
+			件名：叡智の神の召喚について<br>
+			神の召喚において狂気や魔力が足りないとのことで、一般人用に洗脳プログラムを組むことになった。英語セミナーを装い、神への信仰がない人間を取り入れることにする。洗脳用プログラムにちょうど良いものが見つかり次第こちらに送信してほしい。<br>
+			-----<br>
+			これに返信がきており、pdfファイルが添付されている。<br>
+			開くと、強い精神力を持つ人物を強制的に拉致する方法と、<br>
+			英語の教科書にあった例文と同じものがいくつも書かれていることがわかる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			例文やばくね？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			例文やべえんだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一体どんな例文だったんだ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぺらぺら
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			俺に聞くな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			パソコン、他にあるか？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			-----<br>
+			受信ボックス<br>
+			件名：納品<br>
+			夜鬼の頭蓋骨を2つと五芒星の立方体を1つ、そちらに送った。<br>
+			儀式に必要な道具はこれで揃ったはずだ。<br>
+			ダオロス召喚の方法については解読し渡した魔導書の通りだ。<br>
+			必ず暗闇で行うように。丁度詠唱直後のタイミングで停電をさせれば神の輪郭を追うこともないだろう。<br>
+			-----<br>
+			<br>
+			こんなのも出た<br>
+			CCB&lt;=85 目星 (1D100&lt;=85) ＞ 55 ＞ 成功<br>
+			社員へ送ったメールのやりとりが目につく<br>
+			-----<br>
+			送信ボックス<br>
+			件名：祭壇の設置について<br>
+			我々の計画に必要な人材を集めるために必要なものだ。<br>
+			急ぎ、これを社内の安全な場所へ設置すること。<br>
+			（さきほどのPDFファイルのうち、<br>
+			強い精神力を持つ人物を強制的に拉致する方法の部分だけが添付されている）<br>
+			-----<br>
+			受信ボックス<br>
+			件名：Re:祭壇の設置について<br>
+			かしこまりました。<br>
+			倉庫の奥に専用のキャビネットを置き、その中に設置します。<br>
+			-----<br>
+			「……………こいつを壊しゃァ良さそうだな」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			覗き込みにきた。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「倉庫にあるらしいですよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぶっ壊しに行くか」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「これを壊しゃあセミナーに飛ばされる必要もねえわけか。」<br>
+			「おう。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「多分なァ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			倉庫。のこのこ。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あなたがたは画面から顔を上げ、倉庫へ向かおうとする。<br>
+			そこへ、背後から声がかかる。
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「君たち、もしや侵入者だね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			「社長のパソコンに何の御用かしら」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「おう。」
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			「今、弊社とても重要なイベントの準備をしてますの」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			パンピー臭えええ
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			「帰ってもらえないかな！！！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			イラストやってすげえな<br>
+			汎用性
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」糞が
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			かわいかろ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			これと戦えと？？？？？？？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「……………」はあ……って顔してる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「そっちが帰れよ。」日曜だぞ
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「不審者に言われる筋合いはありませんねッ！」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいつらとやり合うのか…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「不審者ではないな」
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			「我々は重要な業務のために出勤しているので」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			煙草を咥える。溜息を塞いだ。
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			「帰っていただけないのであれば……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「その業務ならもうじきなくなるぞう。」
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			「禁煙ですヨッッッッッッッッッッ」　ばしい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=58 【回避】 (1D100&lt;=58) ＞ 27 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			pptの資料の束で煙草をふっとばした
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			避けてやるわっ
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			くるくると一本の煙草が舞う。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			クソが
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			ダメージはなくていいよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			プチイラ
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「さっ　帰ってくれたまえ！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			この曲やめれ！！！<br>
+			古傷疼く！！！
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			靴舐めだよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ははは
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			さあ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			やめろ！！！<br>
+			シャー！
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			丁度良いでしょう？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「我々は英語セミナーに毎週通わされてるんで関係者だがなぁ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なにがだ！？
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			ぶちころすのに
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「我々。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こいつらが我々っつーからこっちも我々だろ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			すげえ目で見るぞ
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「ぐだぐだ言わない。社員でないものは立入禁止だ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「埒があかねえな。」<br>
+			やるか…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「ほんとにやるんすか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			これをか…？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「黙らせるだけで良い…」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだな…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「っすよね」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			万一殺したらめんどくせえな
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=90 キック　いちばんDexはええのに (1D100&lt;=90) ＞ 48 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 74 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1D6+ キック<br>
+			1d6 (1D6) ＞ 6<br>
+			わあお
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			えらいな
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			「いっったい！何するのよあなた！」<br>
+			pptのぶあつい資料の束をべしべししている
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			DEX2番目の男にノックアウト宣言
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			脱力
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【キック】 (1D100&lt;=83) ＞ 8 ＞ スペシャル
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			僕ですね！？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうですね
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			CCB&lt;=30 回避させていただくッッ (1D100&lt;=30) ＞ 9 ＞ 成功<br>
+			ふっ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			てめ、やっぱり殺していいか？　
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=65 ぶあついパワポ資料　宮脇にいこう　蹴られたし (1D100&lt;=65) ＞ 94 ＞ 失敗<br>
+			きいいいい！
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			僕ですね<br>
+			じゃあやりかえしましょう<br>
+			CCB&lt;=65 締切間際の仕様変更キック (1D100&lt;=65) ＞ 13 ＞ スペシャル
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			大変なんだな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			神復活させようとしている時点で堅気ではねーってことでいいのではって気がしてきた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			堅気だとは思ってねえよ<br>
+			殺すならどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ただちょっと立ち絵がコミカルってだけで<br>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 39 ＞ 成功
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			「　………　………　……　」ぶつ、ぶつ、となにかを唱えはじめた。
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			若様どうぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			Cにノックアウト宣言、日本刀<br>
+			CCB&lt;=70 【居合】 (1D100&lt;=70) ＞ 32 ＞ 成功
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 15 ＞ 成功<br>
+			フッ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			プチイラ<br>
+			殺しにかからねえと駄目かね
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			こちらは指で空中に何かを描き始める。<br>
+			赤くぼんやりと何かが浮かびだす。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			魔術師…
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			1d8 (1D8) ＞ 7<br>
+			ぼう………　と印が結ばれた。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「？」
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			次のラウンドから　僕の10m以内に居る人物は1d3のダメージを負うぞ<br>
+			まあ全員なんだけどね
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ということでラウンド更新します。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			地味につええじゃん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			全員1d3どうぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] HP : 12 → 11
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 14 → 12
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			1d3 (1D3) ＞ 2
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			仲間も食らってるじゃねえか…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「いて、」
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 宮脇一路 ] HP : 14 → 11
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			味方諸共か
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「あいつ先にどうにかしたほうが良くないすか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだな」Cも何か唱えはじめてるけどな
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=90 キック (1D100&lt;=90) ＞ 32 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「好きに働け。」
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 48 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d6 (1D6) ＞ 2<br>
+			草だなァ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんかキック柔くなってんなあいつ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			Dにノックアウト宣言
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「っはーー……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【キック】 (1D100&lt;=83) ＞ 13 ＞ スペシャル<br>
+			1D6+1D4 【キックダメージ】 (1D6+1D4) ＞ 5[5]+4[4] ＞ 9
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			sRESB(9-11)　ノックアウト攻撃 (1d100&lt;=40) ＞ 98 ＞ 致命的失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あん？
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			見るかい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はは
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			もろにはいった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ほぼ最大火力で蹴り飛ばした。
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			しかし生きている。が、意識は飛んだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スガーンと壁に一直線
+		</p>
+		<p class="player p16">
+			<b>教信者たちD</b>
+			赤い印もふっ……と消える。<br>
+			「後は……たのんだぞ……皆……………」<br>
+			がくっ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「やるじゃねえか。」
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			「延広のかたき！」<br>
+			CCB&lt;=65 ぶあついパワポ資料 (1D100&lt;=65) ＞ 61 ＞ 成功<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=99 回避 (1D100&lt;=99) ＞ 64 ＞ 成功<br>
+			まあその程度は……
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			CCB&lt;=65 締切間際の仕様変更キック (1D100&lt;=65) ＞ 16 ＞ 成功<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			庇う入る
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			的確に　ねらっていきますね
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頭いいな
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			どうぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=15*5 【DEX*5】 (1D100&lt;=75) ＞ 51 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			僕、できるんで
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 66 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			くっ……………………！<br>
+			「僕の仕様変更キックがきかないなんて」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			Cにノックアウト日本刀
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ヤクザに仕様変更なんざねぇよ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 39 ＞ 成功
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			わたしのがさきな
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			まじか。
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			同値だった　1d100でちいさいほうが先<br>
+			1d100 (1D100) ＞ 99<br>
+			わろ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d100 (1D100) ＞ 9<br>
+			おらよ
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			なん？？？？<br>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 90 ＞ 失敗<br>
+			ダメージよこしなさいよ！きい！
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d10＋1d4 (1D10+1D4) ＞ 2[2]+3[3] ＞ 5
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			sRESB(5-12)　ノックアウト攻撃 (1d100&lt;=15) ＞ 33 ＞ 失敗<br>
+			「峰打ちなんて……ッ」　耐える。ダメージはそのまま入る。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			峰打ちにしかならねえな<br>
+			「ふん。」
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			1d6 (1D6) ＞ 5<br>
+			RESB(12-17)　深淵の息 (1d100&lt;=25) ＞ 94 ＞ 失敗<br>
+			チッ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			なんだそれ？？？？<br>
+			立ち絵がコミカルなだけでやべえなこいつらもしかして
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			立ち絵に騙されるなんてまだまだねあなた<br>
+			ではラウンド更新
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			どれにすっかなァ<br>
+			1d3 (1D3) ＞ 3<br>
+			CCB&lt;=90 キック (1D100&lt;=90) ＞ 67 ＞ 成功
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 46 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d6　いやあdbがねえと気楽で良いな (1D6) ＞ 6<br>
+			わろ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			出すじゃん
+		</p>
+		<p class="player p15">
+			<b>教信者たちC</b>
+			「ぐ………っふ　」<br>
+			倒れる。　「めぐみ……吉郎……あとはおねがい………」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			Cにノックアウト宣言<br>
+			Bだ
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			わたしね！？<br>
+			いいわよきなさい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【キック】 (1D100&lt;=83) ＞ 72 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=30 回避　ノックアウトじゃないとはやるきね！？ (1D100&lt;=30) ＞ 86 ＞ 失敗<br>
+			してたわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1D6+1D4 【キックダメージ】 (1D6+1D4) ＞ 1[1]+1[1] ＞ 2
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			女だからって…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			バレてる…
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			sRESB(2-6)　ノックアウト攻撃 (1d100&lt;=30) ＞ 40 ＞ 失敗<br>
+			2点そのままはいる<br>
+			「くぅっ……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………」　じー
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=65 ぶあついパワポ資料 (1D100&lt;=65) ＞ 7 ＞ スペシャル<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=99 回避 (1D100&lt;=99) ＞ 14 ＞ スペシャル
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			CCB&lt;=65 締切間際の仕様変更キック (1D100&lt;=65) ＞ 24 ＞ 成功<br>
+			1d3 (1D3) ＞ 1
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=16*5 【DEX*5】 (1D100&lt;=80) ＞ 79 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			わかりますか、この宮脇のモテぶり
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 99 ＞ 成功<br>
+			はははは
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はは
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			なあ　それはな　Fっていうんや
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			来いよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			きれいにFだな
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			1D6 締切間際の仕様変更キック (1D6) ＞ 6
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 12 → 6
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「仲間の敵！！！！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=13*5 【CON*5】 (1D100&lt;=65) ＞ 38 ＞ 成功<br>
+			成功だ。誰が倒れるかよなんだよ仕様変更ってよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			転倒はしたのか？
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「くっ…………強い……！」<br>
+			回避Fな　転倒だわ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			Bにノックアウト日本刀<br>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 99 ＞ 致命的失敗<br>
+			はい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はい
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいよ
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=65 ぶあついパワポ資料 (1D100&lt;=65) ＞ 88 ＞ 失敗<br>
+			くっっっっっっっっ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			はは
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			無念っっっっっ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d2 (1D2) ＞ 1<br>
+			女好きね俺<br>
+			さすがにもうノックアウトにしとくわ<br>
+			CCB&lt;=90 キック (1D100&lt;=90) ＞ 37 ＞ 成功
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 67 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d6 (1D6) ＞ 2
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいつら女に優しいな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			Bにノックアウト
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			sRESB(2-4)　ノックアウト攻撃 (1d100&lt;=40) ＞ 67 ＞ 失敗<br>
+			ダメージ入って、　倒れた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			柁原転倒してはるぜ
+		</p>
+		<p class="player p14">
+			<b>教信者たちB</b>
+			「あとはあなただけが頼りよ……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おっけ。起き上がった。
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「めぐみーーーーッッッッ」<br>
+			CCB&lt;=65 締切間際の仕様変更キック (1D100&lt;=65) ＞ 42 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こいつら仲良いな
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			1d3 (1D3) ＞ 2<br>
+			起きてるしなァ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【回避】 (1D100&lt;=99) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			くっ………<br>
+			「………来なさい……」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			んーーー　ノックアウト<br>
+			CCB&lt;=81 【日本刀】 (1D100&lt;=81) ＞ 33 ＞ 成功
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			CCB&lt;=30 回避 (1D100&lt;=30) ＞ 33 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あっいや俺日本刀落としてるな
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			そうだわ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			攻撃ファンブルしてるわ。拳で。
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			こぶしでふつうに？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=50 【こぶし（パンチ）】<br>
+			CCB&lt;=50 【こぶし（パンチ）】<br>
+			CCB&lt;=50 【こぶし（パンチ）】 (1D100&lt;=50) ＞ 42 ＞ 成功<br>
+			普通で。
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			回避失敗はさっきの採用で
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3＋1d4 (1D3+1D4) ＞ 1[1]+3[3] ＞ 4
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			「くそおっ」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=90 キック　ノックアウトにしとくか…… (1D100&lt;=90) ＞ 18 ＞ スペシャル
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			CCB&lt;=30 回避　なぶり殺しだ (1D100&lt;=30) ＞ 51 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1d6　 (1D6) ＞ 2
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			誰も殺してない
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			sRESB(2-8)　ノックアウト攻撃 (1d100&lt;=20) ＞ 81 ＞ 失敗<br>
+			ふつうに2点入った
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			Aにノックアウトだ<br>
+			CCB&lt;=83 【キック】 (1D100&lt;=83) ＞ 19 ＞ 成功<br>
+			1D6+1D4 【キックダメージ】 (1D6+1D4) ＞ 1[1]+3[3] ＞ 4
+		</p>
+		<p class="player p13">
+			<b>教信者たちA</b>
+			RESB(4-6)　ノックアウト攻撃 (1d100&lt;=40) ＞ 19 ＞ 成功<br>
+			「　っっ………ぐ……」　ばた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			殺さずに済んだか…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			手をぱんぱん叩く。埃落として日本刀拾う。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「……手間ァかかったな……」<br>
+			っはーーーー　頭かいてる
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「思いの外やりやがったなあ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「今のうちに倉庫行くか…」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			倉庫行くぞう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「柁、さっきの悪かったな」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			てくてく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”？　気にすんな」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「最近どーにも変なのにモテんだよ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そりゃあ……よかったなぁ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			祭壇とやらを探す。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			雑多な荷物が多く収納されている。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d1かよってかんじだったな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>KP</b>
+			奥にくそでかいキャビネットと、手前にどーんと置かれたでかい木箱がある。<br>
+			木箱には何やら怪しげな札が貼ってあるように見え、嫌な感じだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>KP</b>
+			ほんまにな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			札ごと箱切れるか？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			箱はあけられる。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぱか…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぱかー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			開けられるんならあけるか
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			中は衝撃吸収材がほとんどだ。<br>
+			厳重にしまわれたなにかがある。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぽいぽい
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			吸収剤すてる
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			「五芒星の立方体」がひとつ。<br>
+			もうひとつ、見たこともない口のない不気味な頭蓋骨がふたつ。<br>
+			これがきっと「夜鬼の頭蓋骨」だろうと思う。<br>
+			SANｃ　0/1
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=56 【SAN値チェック】 (1D100&lt;=56) ＞ 25 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=63 【SAN値チェック】 (1D100&lt;=63) ＞ 55 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			1D100&lt;=90 正気度ロール (1D100&lt;=90) ＞ 88 ＞ 成功
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頭蓋骨を拾う。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			軽い。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「夜鬼？」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			神話技能とかふる？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せっかくあるしな。ふれるならふろう。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おう<br>
+			CCB&lt;=33 【クトゥルフ神話】 (1D100&lt;=33) ＞ 71 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=6 クトゥルフ神話 (1D100&lt;=6) ＞ 7 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			惜しい
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			たぶん今いってるの終わって報酬入ってたら成功だろうな……ハハハ（いやだ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			よくわかんねえが、折るか？使うのか？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=13 【クトゥルフ神話】 (1D100&lt;=13) ＞ 76 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			んじゃあアイデアどぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=75 【アイデア】 (1D100&lt;=75) ＞ 81 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=70 【アイデア】 (1D100&lt;=70) ＞ 86 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ぽえー
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			おまえアイデア90だろ<br>
+			CCB&lt;=65 アイデア (1D100&lt;=65) ＞ 56 ＞ 成功<br>
+			「……それ、儀式に使うだーいじななンか、でしょうね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			チャパレバグってるのなおした
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			柁原はぶっこわしとけばいいんじゃねえのとか思う
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「これがなきゃあ儀式出来ねえよな。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぶっ壊していいか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			とはおもうが、どうなんだろうなーというかお<br>
+			「どうぞぅ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			諸々蹴り飛ばしていい？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			特に判定もいらない。壊そうと思えば壊せる。<br>
+			いかようにでも
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			では壊す気で踵落とした
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			べきぐしゃ　乾いた骨は粉々になった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			五芒星もどうぞしてやった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう。バキバキにしよう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			満足
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ばりーん
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			キャビネットも見よう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			キャビネコンコン　「鍵がねえな」<br>
+			「壊すか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			鍵開けためしていい？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			どおぞ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=10 【鍵開け】 (1D100&lt;=10) ＞ 79 ＞ 失敗<br>
+			ダメなので壊そう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			CCB&lt;=1 鍵開け (1D100&lt;=1) ＞ 48 ＞ 失敗
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			試さねえ。こわせや。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			はーーーー<br>
+			STR20との対抗です<br>
+			んで、俺、いま9なんだわ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			頑丈だな？<br>
+			かよわ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			るっせえ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			RESB(20-16) 【STR対抗】 (1d100&lt;=70) ＞ 7 ＞ スペシャル<br>
+			あ。いったわ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			すげえな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ゴリラ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			式ちげえけどスペならあいてるだろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			逆だが、あいてるわ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			逆だなたぶん　30が目標値
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			どっちにしろ開く
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ひとりであけよる<br>
+			「相変わらずで安心したわ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			中覗く
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			めぎょっ　扉はひらく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「手前はどうしたよ。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			中には　IKANIMO★　っていう祭壇があります
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			壊そう
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「ちっと色々ありまして」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……色々なぁ」宮脇をみた<br>
+			壊そう。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「いまリハビリ中ってとこです」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ぐしゃーーー
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ふうん。怪我か？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			床に投げつけた。ぐしゃ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			なんか飾ってあった掛け布とか　燭台とか　いろいろ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「アーーー　………内臓系、っすかねえ」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「………」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「トシなんで」　へらり<br>
+			煙草に火つけながら柁の仕事を見ている。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「気ぃつけとけよ。」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「ご心配痛み入ります」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			怪訝
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「……こんなとこっすかね」　倉庫を見回しつつ他になんかねえかな　ねえな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」ねえか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「これで何もこねえ、か？」
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「マア、金曜の夜をお楽しみにってとこじゃあねえですか」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			一時的な処理のような気もする。<br>
+			だわなあ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「どうします？　次の宿題」　ケケ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんなに事前に防げて大丈夫か？って気持ち悪さあるよな
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			神話的事象のプロたち<br>
+			大丈夫なんだよお終いなんだわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			疑心暗鬼
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あ゛？　宿題？」<br>
+			「やっとくぜ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やんのかよ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			来週が来るまではな。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺もやらねぇとだめか…？　まぁ、終わってねー気もするしな……
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			「じゃァ俺もやっておきましょう」<br>
+			「ずらかりますか」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「おう」帰ろう。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			終わったって感覚がねえからな。<br>
+			ろくな後処理もせずにずらかる。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			企業戦士たちはまだ伸びてる。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あばよう。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			俺は電話を一本とあるところに。ちょっとした話と　「宜しく」　とだけ言って切る。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スッキリしてねぇ感じで帰ってきた。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			平日ターンすんの？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ため息ついた。やるか……　
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			事務所戻ってきたら普通に仕事に戻るわな。<br>
+			おう。育てようぜ最後まで。<br>
+			あ、資料持ち帰りました。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			そんじゃまあ、月曜。<br>
+			OK＜資料<br>
+			俺はいちにちぶんは情報収集に充てよう。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			平日ターンは全部英語にあてる。<br>
+			CCB&lt;=70*5 【英語】月曜～金曜 (1D100&lt;=350) ＞ 37 ＞ スペシャル<br>
+			あ、これじゃ出ねえのか。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ああ、えっとな、平日全部あてるときは<br>
+			べつのなんかあった
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			お
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			一週間丸ごと英語の自学をするのであれば5b100&lt;=(現在の英語)を振り、失敗数d3+成功数の英語成長をしてもいいだろう
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			5d100&lt;=70 (5D100&lt;=70) ＞ 205[39,21,85,30,30] ＞ 205 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			5b100&lt;=52 (5B100&lt;=52) ＞ 95,55,76,15,69 ＞ 成功数1
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			いっこっきゃ失敗してねえ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d3+4 (1D3+4) ＞ 3[3]+4 ＞ 7<br>
+			よしよし
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			4d100 (4D100) ＞ 161[18,28,17,98] ＞ 161<br>
+			1d3+3 (1D3+3) ＞ 1[1]+3 ＞ 4<br>
+			はかねえなあ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			4d3+1 (4D3+1) ＞ 10[2,3,3,2]+1 ＞ 11
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			育つ育つ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			育った……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			金曜飛ばされねえんだよな。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ねぇといいな…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			折角だからテスト受けてやっても良い…
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			デレなのか…？？？
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			そうすよ　穏やかに金曜の夜がすぎる。<br>
+			土曜、わざわざあの本社に赴くなら、描写はありますけど<br>
+			俺は行かねえ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			成る程な。じゃあ土曜朝行くわ。
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			律儀か
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わざわざ行く……なら、若行くなら行くわ……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			様子見て起きてえし。終わったと思ってねえし。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			護衛のしごとはひつよう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やることはする…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			終わらせねえとな。すっきりしねえから。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			では、土曜の朝にあなたたち二人は再び本社を訪れる。<br>
+			すると、玄関に看板が出ている。<br>
+			「英語セミナー最終試験会場はこちら」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「試験はあんのかよ…」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			企業らしい無機質な看板に、<br>
+			プリントアウトした紙がセロハンテープでくっついている。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ふうん。何かあんのかね。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「あ。あなたたち」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ただの試験で終わるならそれでも良いが。」<br>
+			「よう。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………おう」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「宮脇さんから話は伺っています。中から色々と手を入れていただいたとか」<br>
+			「ありがとうございます」<br>
+			「何かあってはいけないので、念の為私はここで待機をしています」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			喋りかた変わってる…
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「何も起きないと良いのですけど。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「ヤられっぱなしじゃあ癪なんでな。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「……なにか？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「片付いたんだよなぁ？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「いいや？」<br>
+			「片付いたかどうか、確認しに行こうぜ。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			「もし何かあれば私もすぐに加勢しますので」<br>
+			「儀式の内部に入ってしまってはそれもできなくなります」<br>
+			「私はここで」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「おう。そんときゃあ頼むわ。」
+		</p>
+		<p class="player p9">
+			<b>夢野久子</b>
+			ひら、と手をふって見送る
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「確認って………中入るのか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			試験会場とやらに向かおう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			若についていくわ………
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			てくてく<br>
+			エレベーターに　3階へどうぞ！　って張り紙<br>
+			案内のとおりにあなたたちは進んでいく。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「入るだろ？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ここが、あの白い部屋かぁ？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「まさか現実とはねい。」
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			すると、なんだか見覚えのある机、ホワイトボードの位置の部屋にたどりつく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			扉、本物だったんだな…
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			あんときは祭壇の所為で見得なかったってところかねい。<br>
+			一周いるかあ？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いないっすね
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			僕は……います…………
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ケケ<br>
+			生きてたか社畜
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			椅子にちょんとすわって鉛筆と消しゴム並べてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一周と女以外はいるか。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いる。<br>
+			そして時間になるとボブが現れ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			肩叩いて、顔覗き込む。精神分析再チャレしてえね。
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おっ　いいぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			CCB&lt;=74 【精神分析】 (1D100&lt;=74) ＞ 84 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ダメだな……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			俺には救えねえわ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			叩いたら元気になるんでは？
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			ぶつ…ぶつ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			壊れた機械みてぇに叩けばなおるだろ。精神分析してやろう。
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			社畜に優しいヤクザ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=59 【精神分析】 (1D100&lt;=59) ＞ 50 ＞ 成功
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ほら。叩けば治るんだよ。<br>
+			元気出せ。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			おかしいな
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			何されるんですか僕
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			背中思いっきり叩かれてる。
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「ぐっふ」<br>
+			「はっ……これが痛み……！？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「テスト終わったらさっさと辞表でも書け。英語で。」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「……身体でも鍛えてみますか……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうしろ。」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「それが良い。」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「筋肉は全てを解決する　今のはそういうメッセージでしょうか」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			それは知らん。席に着く。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「解決できるぜ」
+		</p>
+		<p class="player p12">
+			<b>社築</b>
+			「なんだか未来がひらけた気がします」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」席についた若を、真顔で見下ろした。<br>
+			「帰らねぇのか？」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「あ？」<br>
+			「何事もなく終わりゃあ帰るさ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			「どうせ今日で終いだろ。」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ため息ついて、席に座った。
+		</p>
+		<p class="player p5">
+			<b>Bob</b>
+			「Hello everyone!」<br>
+			「Today is your final exam.<br>
+			　Give it your best shot!<br>
+			<br>
+			　Good luck!」　めっちゃサムズアップした
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そしてテストが配られていく。<br>
+			最終試験を受ける。T○EICの類似問題でどれだけ点数が取れるかの試験だ。<br>
+			まず、10b100&lt;=(現在の英語技能値)を振る。<br>
+			<br>
+			bで振ると成功数がでるので、(成功数+5)d100を振る。<br>
+			(成功数2なら7d100)<br>
+			これに、大卒(EDU16)以上は+100<br>
+			院卒(EDU18)以上は+200<br>
+			<br>
+			これが、英語セミナーで得た英語能力(最終のT○EICの点数)である。<br>
+			1ヶ月ごときではあまり成長していないかもしれないし、<br>
+			急成長をみせているかもしれない。
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			10b100&lt;=77 (10B100&lt;=77) ＞ 47,49,2,12,64,42,82,38,76,97 ＞ 成功数8
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			まさか柁がなァ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			10b100&lt;=63 (10B100&lt;=63) ＞ 61,24,57,23,97,72,95,87,30,87 ＞ 成功数5
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			テスト受けるとは思ってなかったわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			(8+5)d100+200 (13D100+200) ＞ 744[37,19,64,94,74,49,78,88,59,52,44,43,43]+200 ＞ 944
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			10d100 (10D100) ＞ 657[91,84,40,72,97,58,97,10,61,47] ＞ 657
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			若様ほぼ満点じゃねえっすか
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			めっちゃ頑張ってしまった…
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			ノリノリ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			出涸らしもめっちゃ上がってる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺も思ってなかったわ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			77と63　だいぶ<br>
+			いやあ　頑張ったかいがあってなによりだ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だいぶだぞ…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			試験を受け終わり、手ごたえはどうであれ<br>
+			探索者は同じビルの別の階の大部屋に集められる。<br>
+			<br>
+			すると、他の先生についていた生徒や、<br>
+			別の曜日の講座の生徒がどんどんと部屋に入ってくる。<br>
+			<br>
+			ざっと50人だろうか、みんな顔色が悪い気がするが、<br>
+			探索者たちはそれがこの英語セミナーを装った洗脳プログラムのせいだと分かるだろう。顔色が悪いのは生徒たちだけではない。教師陣や企業側の人間もどことなく元気のないように見える。<br>
+			<br>
+			セミナー主催者が軽く挨拶をし、全員に何か紙を配る。<br>
+			そこに書かれている英文を全員で詠唱し、<br>
+			簡単な英文も読めなかった自分がどれだけ読めるかを実感しよう、とのことだ。<br>
+			しかしそこで配られたのは何の呪文でもなく<br>
+			ごく普通の、有名な不思議の国のアリスの原文の一部だ。<br>
+			全員で読み終えると、<br>
+			好評であれば、新たな事業としてこのまま展開する旨を聞くことになるだろう。というなんかげっそりしたおじさんのスピーチがあった後<br>
+			そのまま英語セミナーは解散となる。<br>
+			<br>
+			探索者達は無事、英語をそこそこ習得することができたのだった。<br>
+			めでたし　めでたし
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			めで……たし……
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			めで……たし……
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			探索者生還　1d6<br>
+			T○EICの点数が50点上がっているごとに　1d3　(190⇒345なら3d3)<br>
+			きゅーゆんが味方だと分かった　1d6<br>
+			社築を社畜から解放した　1d6
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			社畜？？？？？？？？？？？？？？？？？？？？？？？？？<br>
+			社畜報酬あんのかよわらう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			あんだよ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			1d6+8d3+1d6+1d6 (1D6+8D3+1D6+1D6) ＞ 4[4]+18[1,3,3,2,3,1,2,3]+2[2]+2[2] ＞ 26
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 市ヶ谷 遊 ] SAN : 56 → 82
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d6+7d3+1d6+1d6<br>
+			 (1D6+7D3+1D6+1D6) ＞ 6[6]+15[2,2,2,2,3,3,1]+4[4]+6[6] ＞ 31
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			コスパの良いシナリオだろぅ
+		</p>
+		<p class="player p11">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 6 → 37<br>
+			[ 柁原 侑司 ] SAN : 63 → 94
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			神話技能がなければ・・・！めっちゃSAN回復したのに
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			かんこはこれからおうちにかえらねばならんから
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			！？！？！？
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			今まだぽかんちやぞ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			帰ってなかったのか<br>
+			終電なくなるぞ急ごう解散！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そう！いそぐの！<br>
+			でも山手線うごいてればいいから……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ははは急ごう
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			そんじゃまあこんなところだ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			帰ったとおもっていた<br>
+			ありがとう！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			いえいいえい！
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			英語めっちゃそだったわ
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			おつかれ　同居人がんばってくれ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			気を付けてかえれよ。<br>
+			おう…
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			純子さん研いでたから
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			こわい
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ほうちょうといでるから<br>
+			そんじゃ私もりだーつ<br>
+			またそのうち集まろうな
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			おう！
+		</p>
+		<p class="player p0">
+			<b>KP</b>
+			ばーーい★
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			ばーい！おつかれ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ノシノシ
+		</p>
+		<p class="player p1">
+			<b>市ヶ谷 遊</b>
+			いっぱい育ったさんきゅーな<br>
+			ノシノシ
+		</p>
+		<p class="player p2">
+			<b>宮脇一路</b>
+			3d6 (3D6) ＞ 8[1,5,2] ＞ 8
+		</p>
+	</div>
+</body>
+</html>

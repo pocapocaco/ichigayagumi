@@ -1,0 +1,5933 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>コルフェ</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+
+		/* [雑談] タブ */
+		.t0 {
+            background-color: #131212;
+            border-color: #272727;
+            color: #cacaca;
+            font-size: .8rem;
+		}
+
+		/* [メイン] タブ */
+		.t1 {
+            background-color: #080808;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [成長] タブ */
+		.t2 {
+            background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* [情報] タブ */
+		.t3 {
+            background-color: #1a1919;
+            border-color: #272727;
+            color: #cacaca;
+		}
+
+		/* 発言者：母神玲子 */
+		.p0 { color: #00bcd4; }
+		.p0 .diceroll { background-color: #00bcd4; }
+
+		/* 発言者：ぽか */
+		.p1 { color: #888888; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：KP */
+		.p2 { color: #888888; }
+		.p2 .diceroll { background-color: #888888; }
+
+		/* 発言者：柁原 侑司 */
+		.p3 { color: #6774be; }
+		.p3 .diceroll { background-color: #6774be; }
+
+		/* 発言者：かんこ */
+		.p4 { color: #888888; }
+		.p4 .diceroll { background-color: #888888; }
+
+		/* 発言者：system */
+		.p5 { color: #888888; }
+		.p5 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒いスーツの女 */
+		.p6 { color: #888888; }
+		.p6 .diceroll { background-color: #888888; }
+
+		/* 発言者：黒いスーツの男 */
+		.p7 { color: #888888; }
+		.p7 .diceroll { background-color: #888888; }
+
+		/* 発言者：スーツ姿の女 */
+		.p8 { color: #888888; }
+		.p8 .diceroll { background-color: #888888; }
+
+		/* 発言者：スーツ姿の男 */
+		.p9 { color: #888888; }
+		.p9 .diceroll { background-color: #888888; }
+
+		/* 発言者：英 */
+		.p10 { color: #888888; }
+		.p10 .diceroll { background-color: #888888; }
+
+		/* 発言者：日依 */
+		.p11 { color: #888888; }
+		.p11 .diceroll { background-color: #888888; }
+
+		/* 発言者：無精ひげの男 */
+		.p12 { color: #888888; }
+		.p12 .diceroll { background-color: #888888; }
+		
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+	</style>
+</head>
+<body>
+	<h1>コルフェ</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="80"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		<td nowrap width="80"><label><input type="checkbox" id="t2" value="t2" onclick="ShowHide(this)" checked>[成長]</label></td>
+		<td nowrap><label><input type="checkbox" id="t3" value="t3" onclick="ShowHide(this)" checked>[情報]</label></td>
+		</tr>
+	</table>
+	<img src="img/Call_the_Name_of_Your_Fate.png" width="80%">
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すりーつーわん　れっつちぇーん！<br>
+			香水くさいおじさんがすぐそばにいて居心地がわるい
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			こんばんわ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こないだぶり。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			こんばんはー！<br>
+			わーい、お二人ともお揃いで！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ゆきこさんははじめましてだ。（しゅっと正座をするれーこ）
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			こんばんわー。お揃いました！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			セッションの前に、メインタブでちょこっとPC紹介してもらえたらと思ってるのですが大丈夫ですか？<br>
+			はい！玲子さんはじめまして。本日はよろしくお願いします。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かみしまのやつもってこよ<br>
+			よろしくおねがいします！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原さんはこの間ぶりです。鮫島がお世話になりました。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			うちの柁原がお世話になりました。<br>
+			自己紹介、大丈夫です！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい！では、DEX順でゆきますね。柁原さんから。<br>
+			本日はどうぞよろしくお願いします！始めてゆきましょう～！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			かんこが神島の自己紹介もってくるならこちらもあれを参考にもってきます。<br>
+			よろしくおねがいします！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			こほんこほん。ということで、PC紹介をお願いします。<br>
+			本日の主役のお二人はこちら！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ちょっといま直してる　なおしなおし
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			PCは、柁原 侑司。若から出涸らし、玲子から叔父さんと呼ばれてます。<br>
+			元々は先代の市ヶ谷組の元組長のことを慕っていて、割と最近若頭になったばかりの男に敵対心を抱いていました。世代交代で市ヶ谷遊が若頭として組を引き継ぐ事に対して、反発側にいた組長側の人間。元幹部。<br>
+			若の事は気に食わなかったのですが、廃島・スナッフビデオなどを経て、若と盃的なナニカを交わし、現在若頭側近となっています。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			わくわく！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子は7年前に事情により殺すはめになった風俗女の娘です。拾った気はないが、玲子は拾われたと思っているらしい。拾ってないです。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			反発から盃を交わすまでに！いいですね。ドラマだ～。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さん　それもう8年前になるんだよ……
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			うんうん、7年も……8年ものお付き合い。長年の付き合いだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原から…というより、市ヶ谷組から離れて生きて欲しいと思っている。<br>
+			とはいえまだ未成年であり、元組長である親父から面倒みてやれとも言われていた為現在まだ放置中。<br>
+			そんなところだろうか。<br>
+			よろしくおねがいします。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			https://iachara.com/char/132571/view<br>
+			よろしくお願いします！<br>
+			お次は、玲子さんお願いします。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			キャラクターシートの技能の多さよ。ふたりとも歴戦の探索者なのだなあ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ふふふ。技能は多いけどほとんど役に立たないですｗ<br>
+			最近、若とは新たに契を交わしました。玲子が高校に行ったのは良かったんじゃねーかなーと思っている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			もがみれいこ、来年の2月で19になるいま18歳。<br>
+			柁原さんのことは「叔父さん」と呼びますが血の繋がりは全くありません。<br>
+			水商売の母親から出生届を出されることのないまま、<br>
+			虐待されながら10歳まで育って<br>
+			柁原さんに拾ってもらえた（と、私はおもっている。）<br>
+			<br>
+			それから8年。<br>
+			市ヶ谷組にお世話になりながら今年の春から高校に行き始めました。<br>
+			……がんばってともだち、つくる。つくってる。<br>
+			叔父さんのこと大好きなんだけれど、<br>
+			なんとなく『離れて生きろ』がわかりはじめてきたので、<br>
+			ぺしょぺしょする時もある。<br>
+			でもやっぱり月に一回会いに来てくれるのがまだまだ嬉しい子供です。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原が玲子に月に一回会いにいくのは、生活費を渡しに行く為ですね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			年齢よりも中身はとても幼い。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			新たな契！いいですね、どんどん更新されていく関係性。生きてる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんが教えてくれた日本刀が色んな意味で心の支え。<br>
+			よろしくね。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			TLで同年代の子たちと出かけているの、ほほえましく見ていました。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			お洋服、かった（へへ）
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			生活費を渡すため……というと、そう頻繁に顔を合わせているわけではないんですね。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			今玲子が持っている日本刀は、柁原が昔使ってたものです。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			お洋服自分で買えるようになったなあ……
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			かわいい。新しいお洋服もみたーい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			セッションがなければ、叔父さんに会えるのは月いっかい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			https://charaeno.sakasin.net/6th/HoYtdlg5C-oAw18ZPVmKk<br>
+			よろしくお願いします！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			柁原が兄貴分から受け継いだ日本刀は廃島で割られました。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			新しいおよふくの絵かこうとおもったけど描けてない
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			廃島……みんなして値段を決めるといいよ！とアドバイスしてくれた、その真意よ……。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ははは。
+		</p>
+		<p class="player p4">
+			<b>かんこ</b>
+			割りました
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ではでは。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>かんこ</b>
+			しかたないよ　みんな回避もってこないんだもん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			かんこさんKPだったのです？
+		</p>
+		<p class="player p4">
+			<b>かんこ</b>
+			ウン♥
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>かんこ</b>
+			えらKPだったんだぞお（いっぱいふぁんぶるをしましたの札をかける）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			響く銃声。タイヤの悲鳴。圧し潰される木々の破裂音。<br>
+			あなた達は今まさしく追われている最中だ。<br>
+			<br>
+			――その一、あなた達は相棒《バディ》だ。<br>
+			――その二、あなた達は逃げ切らなければならない。<br>
+			――その三、あなた達は自分が何から逃げているかを知らない。<br>
+			<br>
+			CoC「Call the Name of Your Fate」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			はじまってしまうコルフェーーーよろしくおねがいします
+		</p>
+		<p class="player p4">
+			<b>かんこ</b>
+			はじまったな〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらKP！！！！全員生還えらーい！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>かんこ</b>
+			れーこ　ステイ　ステイ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			まずはお二人とも、＜聞き耳＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 5 ＞ 決定的成功/スペシャル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>かんこ</b>
+			たくみくんに致命傷ダメージ出さなかったの今でも天才だとおもってる<br>
+			わろ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えら。即時成長です。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			耳が良い
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=37 聞き耳　ホットスタートがすぎんだよな (1D100&lt;=37) ＞ 56 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子さんは何も聞こえない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			成長タブつくりますか？メインで成長でいいでしょうか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			れーこもちょっと幕間成長してきたらよかったな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原さんは、何かを唱える知らない男の声と、奇妙な笑い声のようなものが聞こえた気がした。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こわっ
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p2">
+			<b>KP</b>
+			はっ　つくれてなかった。どうぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ありがとうございます<br>
+			CCB&lt;=57 【聞き耳】 (1D100&lt;=57) ＞ 28 ＞ 成功<br>
+			何もなかった
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			成功で1成長です。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			成功でも1成長？<br>
+			成長項目のとこたいぽある
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			うんうん、そう！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1つ耳がよくなった！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えらーい
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらーい！ほっとすたーと
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんもう　何かを唱えるの時点で　察し　ってなる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今は何者かに追われている最中ということでいいだろうか。<br>
+			周囲を見渡す。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			響く銃声。タイヤの悲鳴。圧し潰される木々の破裂音。<br>
+			あなた達は耳をつんざく騒音で我に返る。あたりには銃弾の雨が降っており、そしてふたりは疾走する車の中にいた。あなた達は今まさしく追われている最中だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ひゅ〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			運転者は柁原。助手席に玲子。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			くそが…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			運転探索者は＜運転：自動車＞または＜DEX*5＞、助手席探索者は＜幸運＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”あ”？……チッ、何だよ糞が。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			言っとくが、これきりだからな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　？！？！？！？　」　助手席の窓をあける。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 58 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 87 ＞ 失敗<br>
+			顔を出そうとして　ひゅっ！　とひっこめた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			DEX*5にしなかったのはわざとだ。運転技能ふりたい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そんなこといわれても！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			助手席の窓の外の様子は諸々処理を終えたら描写しますね。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「いっぱい撃たれてる！？」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			突然の揺れでバランスをとるのが精いっぱいだ。<br>
+			相手を支えられない。＜相手のHP-1＞。<br>
+			二人とも失敗なので、双方HP-1です。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			いきなり車から始まるとはおもわねぇもんよ…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] HP : 14 → 13
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 14 → 13
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おもわないよわたしだって！<br>
+			CCB&lt;=80 幸運　80は成功しようよ (1D100&lt;=80) ＞ 15 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ふたりは顔を見合わせる。<br>
+			見知った顔、今まで何度も窮地を共にし感情をすり合わせ、名を呼び合った相手がそこにいる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			相手の顔も、性格も、出会いも、何もかも覚えている。しかし目の前の相手の名前が、名前だけがどうしても思い出せない。分からない。<br>
+			正気度ロール＜0/1＞。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1D100&lt;=88 正気度ロール (1D100&lt;=88) ＞ 4 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=86 【SAN値チェック】 (1D100&lt;=86) ＞ 94 ＞ 失敗
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 86 → 85
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			きょくたん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			『自分達』は車で何かから逃げ続けていた。<br>
+			『窓の外』を見れば何に追われているのか分かるだろう。運転席と助手席の間にはタクシーに備え付けられているような『無線機』がかかっている。『足元』は履きなれた靴を履いており、『ダッシュボード』の助手席側には扉付きの小物入れがある。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			《探索箇所：自分達、窓の外、無線機、足元、ダッシュボード》
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんて呼ぼう　叔父さん　も覚えてない？
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			☆備考：運転を変わるには<br>
+			お互いに＜DEX*5＞へ成功する必要がある。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぁ”……無線機ぃ？この車は何だ。俺の車じゃねぇのか？BMWでもレディじゃねぇ？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			関係性についてははっきり覚えているので、叔父さんとは呼べていいですよ。けど、それが普段の呼び名であるのかは分からない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ありがと！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「そと！みてみる！！！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			窓の外。『フロントガラス（前方）』『リアガラス（後方）』の風景を別々に確認できる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			KP、車は普段自分が乗っている車ではないですか？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			車に関して、あなたが普段使用しているものではないと分かる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ないのか……なんだ。<br>
+			「おい、糞ガキ！あんまり乗り出すなよ。頭吹っ飛ぶぜ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			頭の左上にあるアシストグリップを握ってリアを見る！<br>
+			だれだ！追っかけてきてるのは！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			＜自分達＞を確認する。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「はぁぃ」　おとなしく車の中から後ろ見た
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			後方を振り返る、或いはバックミラーを確認すれば、追ってくる車が見えた。<br>
+			自分達が乗っている車と同じデザインだ。ナンバープレートは潰されている。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			何台？　いっぱい？？？
+		</p>
+		<p class="player p6">
+			<b>黒いスーツの女</b>
+			助手席から身を乗り出した黒いスーツの女が、怒りの形相で銃を撃っていた。
+		</p>
+		<p class="player p7">
+			<b>黒いスーツの男</b>
+			運転席にいるのは同じ服装の男性だろうか。スムーズなハンドルさばきでこちらに迫っている。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			時折聞こえる女性の怒声に、どこか聞き覚えがあるような気がした。<br>
+			＜アイデア＞または＜聞き耳＞をどうぞ。ふたりともいいですよ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			相手1台？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 96 ＞ 致命的失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=75 アイデア　きょくたん！！！！！！！！ (1D100&lt;=75) ＞ 53 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原どうしていつもいつも
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かわいいね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			今のところ見える台数は、1台です。<br>
+			追ってくる車の上方で太い枝がバキリと折れた。決して銃弾が当たったわけでも、ましてや車体が当たったわけでもない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「後ろ、1台でふたりのってる。　……なんか、声聞いたことあるような……」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			車が木々をなぎ倒す音の他、何かが枝葉を圧し潰す音が聞こえる。例えるならば後ろの車の上空に、透明で巨大な質量のある風船があり、それも猛スピードで自分達を追ってきているような情景だ。<br>
+			奇妙な現象に正気度ロール＜1/1d2＞。柁原は失敗でも成功でも、それに+1。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=85 【SAN値チェック】 (1D100&lt;=85) ＞ 13 ＞ スペシャル
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 85 → 83
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「黒スーツだよ。叔父さんに怒ってるのかな」<br>
+			1D100&lt;=88 正気度ロール (1D100&lt;=88) ＞ 1 ＞ 成功<br>
+			えらでめ<br>
+			0になるのかな
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			なります。えらい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………チッ」恨みなんざ買い過ぎてるんで、誰かなんざ想像つかねぇな。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			おふたりとも、さらに＜聞き耳＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 49 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「な、なん？！？　なんで？？？　わかんないけど」<br>
+			<br>
+			　ちょっとたのしいなって思っちゃった<br>
+			CCB&lt;=37 聞き耳 (1D100&lt;=37) ＞ 47 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原のみ。木の葉の擦れる音とは明らかに違う、形容しがたい笑い声が聞こえた気がした。擬音をして表すのならサラサラクスクスといったものだ。<br>
+			また、自分たちについて。体に異常はないように思う。<br>
+			お互いの名前をどうしても思い出せない以外には。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「なんか車の上におっきいなんかがあるの？！？！？？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぁ”〜〜〜〜〜、なんだ。組絡みじゃねぇ方か！？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			自分たちについては、さらに＜目星＞または＜アイデア＞が振れます。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 48 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			めぼし99なんだから……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さっきから低い方でいってる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			互いの手首に赤い痕がある。ロープのようなもので縛られていたようだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			どんな縛りやねん！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			じゃああたしはそのままフロント！<br>
+			「誰のくるま、これ　叔父さんのじゃないよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」俺はともかく、糞ガキの手首みて眉間のシワが深くなる。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。そのままフロントをよく見ようとした、そのとき。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「俺の車はこんなチャチじゃねぇだろうがよ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			車が大きな石ないし切り株に乗り上げる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「わ！！！！」　がっこん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原は＜運転：自動車＞または＜DEX*5＞、玲子は＜幸運＞。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 22 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 84 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あたしにだけダメージかな？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			お互いの身体が運転の衝撃で大きく傾いだ瞬間、玲子は咄嗟に手の差し伸べ柁原を支えることができる。<br>
+			けれど、柁原は突然の揺れでバランスをとるのが精いっぱいだ。玲子を支えられない。＜玲子のHP-1＞。
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] HP : 13 → 12
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんのスーツの肩のとこぎゅーーーって握って運転席に押し付ける<br>
+			ごっちん、って天井に頭ぶけた<br>
+			「いひゃい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「引っ張んな糞ガキがよ。アブねぇ！！シートベルトしろ！！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なんだよこの無線機。続いて、＜無線機＞みます。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。フロントと無線機ですね。まずフロントから。<br>
+			フロントガラス（前方）の向こう側を見ると、雲一つない空には星々がきらめいており、地平に近いところがほの明るくなっている。まだ夜中だが、もうすぐ夜明けが来るのだろう。<br>
+			自分達は暗く深い森の中を車で下っているようだった。猛スピードで移り変わる周囲の木々が時折後方からの銃弾を受け飛び散る。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			名前だけでてこねぇのなんでかなーって思うが最終的に名前よんで、こいってする展開なんだろぉ……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			無線機。手に取ると自動的に通信がオンになる。瞬間、あなた達をののしる怒号が聞こえる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「だって！　運転手が頭ブツけるよりいいもん！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			怒号は複数、好き好きに発せられているため、何を言ってるのかはうまく判別できない。<br>
+			怒号に＜アイデア＞
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 22 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でも助手席にぼすっとお尻を埋めてシートベルトする。　かちゃ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「誰だよテメェら！！！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらい。<br>
+			自分達はどうやら、とある施設から逃げ出した直後らしい。<br>
+			罵倒の中に「餌」「生贄」という単語が混じっている。<br>
+			怒号に＜聞き耳＞もできる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 52 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=37 聞き耳 (1D100&lt;=37) ＞ 57 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あなた達に対する怒号に交じり、「あの酔いどれどこ行きやがった！」という叫びが聞こえる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”〜〜〜〜糞が」また生贄かよ！！！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			さて、無線に気を取られていたからか、またも車が跳ねる。<br>
+			柁原は＜運転：自動車＞または＜DEX*5＞、玲子は＜幸運＞。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ゆずドレ？？？？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			毎度毎度、やりてぇ事あるなら生贄なんざ使わねぇで何とかしろよ！！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 93 ＞ 失敗<br>
+			えーーーん！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 24 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ダッシュボードに手を伸ばしたところで、また揺れた。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。では、今度は玲子が柁原を支えられない。＜柁原のHP-1＞
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			糞ガキに聞こえねぇように罵倒は心の中だ。
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 13 → 12
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「だれが餌だ　叔父さんはおいしくないぞ」<br>
+			硬そうだもん
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			手にとった無線機を叩きつけて、＜ダッシュボード＞を確認する
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ダッシュボードれーこみてるよ<br>
+			ああ、じゃあ足元みよか
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			一緒にみてもいいのでは
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原さん、若人に対する気遣いがあって大人だな～。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すぽっ。なんか落ちてないかな
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			うんうん、一緒でも大丈夫ですよ。ダッシュボードと足元見ていきましょうね。<br>
+			ではまずダッシュボードから。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			あんなのは大人ではないですよ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			探索ごとにHP減少イベントはさまってきてる気がするから<br>
+			短縮したほうがええかなって
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			グローブボックスと呼ばれる小物入れを開ければ、雑多に物が放り込まれている。<br>
+			パッとみて把握できる物は、ビニールテープや煙草やライター、包帯などだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			わりと叔父さんも子供なとこあるよね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ダッシュボードに＜目星＞または＜アイデア＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 44 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			煙草の銘柄なんなんだろな！<br>
+			れーこは足元みてるからふんないよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原の銘柄はPEACEです。車はBMWとフェアレディZ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ダッシュボードの目星。小物入れの奥に何かがある。手のひらに収まる程度の何かだ。<br>
+			手に取ってみれば冷たい重みがある。持った感触は『石』に近いが、これをよくよく見ようとしても、視界と思考に霞みがかったようになり、現時点では把握できない。<br>
+			奇妙な現象に正気度ロール＜0/1＞。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			若様は赤マルだよ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【SAN値チェック】 (1D100&lt;=83) ＞ 78 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			煙草の銘柄はなんだろな。柁原さんが吸うのだとしたら、馴染みの銘柄ではない。<br>
+			KPは煙草の銘柄詳しくないんだけれども、古くからある銘柄だと思う。定番系。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんとなくラキスト
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			PEACE以外だな。パーラメントとかにしとこう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ラキストでもいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			玲子の足元へ、何かがごろりと転がってくる。見ればそこにはまだ中身がたっぷり入った酒瓶があった。<br>
+			褪せたシルバーに鮮やかな緑のロゴラベル。『スピリタス』と書いてある。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おっさん〜〜〜〜〜〜〜＜パーラメント
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			手に持った石を、ポケットに突っ込む。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			スピリタスに＜知識＞が振れる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			んっしょ、って足元から出してくる。<br>
+			まじまじ見て　お酒っぽいな、くらいはわかる。<br>
+			CCB&lt;=90 知識　でも燃えるとかはしらないよ！ (1D100&lt;=90) ＞ 90 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい、そのくらいは分かってよい。強いアルコールの香り。<br>
+			ポーランド原産のウォッ力。アルコール度数96度の世界最高純度の酒だ。<br>
+			日本では消防法の第4類危険物（引火性液体）に該当する。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「叔父さん　こんなとこにお酒あった」　みせる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			酒瓶チラ見する………「なんで、んなもんがあるんだ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「さあ？　お酒すきなひとの車だった」<br>
+			「盗んだのかな、わたしたち」<br>
+			「飲酒運転なんて気にしなさそう」　叔父さんたちも、追ってきてるひとも。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原も知識ふったらいいですかね？　いります？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			いえ、情報はこれだけなので振らなくって大丈夫！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「気にしねぇが、流石にそんな酒飲まねぇよ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そのように話している最中。フロントガラス越し、目の前に大ぶりな枝が迫ってくる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんなら知ってるでしょと思って見せてるわ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原は＜運転：自動車＞または＜DEX*5＞、玲子は＜幸運＞。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「わーーー！　前！まえ！」<br>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 11 ＞ スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「その酒。着火すれば、燃えるぜ」<br>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 94 ＞ 失敗
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] HP : 12 → 11
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			セーフ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ギリギリセーフ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			山道は暗く長い。なんにせよまずは後ろの車を片づける必要があるだろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「あっちの車に投げ込んで、こう……なんか……！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			＜アイデア＞……いや、宣言と扱いましょう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ライターの火つけて投げるか」<br>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 3 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			酒瓶持って後ろ向いたらまた頭ぶつけた　「いっった！　もう！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			スピリタスと小物入れの中の物で火炎瓶を作れるな……？と思いつく。<br>
+			火炎瓶で状況を打破しよう！イベントだよ！
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			①：火炎瓶を作ろう！<br>
+			助手席探索者のみ挑戦が可能。<br>
+			＜知識＞＜DEX*5＞または＜製作：火炎瓶＞で火炎瓶を作れる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺のタバコとライターは持ってていいですか？
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			②：火炎瓶を投げよう！<br>
+			助手席探索者は＜投擲＞で後ろの車に向かって火炎瓶を投げつけられる。<br>
+			その前に運転探索者が＜運転：自動車＞または＜DEX*5＞に成功すると、車の角度や速度を調節し、この＜投擲＞に＜プラス30の補正＞がつく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=90 知識 (1D100&lt;=90) ＞ 9 ＞ スペシャル<br>
+			Dexも必要なのかな？＜火炎瓶
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね、じゃあ＜幸運＞をどうぞ。成功したら持ってる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 93 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ﾅｲ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			タバコがねぇだと”””””””””
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ダッシュボードにあったよう
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			自分のライターはナイ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			煙草もﾅｲ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			タバコはいいですか！！！！！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぷーくす
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			煙草も幸運でどうぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 86 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ちぇー
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			煙草はあった。問題ない。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			煙草はある。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			車付属のライターに火つけよう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しぶいかおでパーラメントすう叔父さんが消えた……
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			＜知識＞＜DEX*5＞または＜製作：火炎瓶＞、どれか一つの成功でおっけー！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			知識もうせいこうした！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			やめろ。俺はPEACEが吸いてぇ。火ぃついた煙草を糞ガキにわたす。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ではあなたは慣れた手つきで火炎瓶を作ることができる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でもPC解釈にあわないので叔父さんにおしえてもらお
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「それで火つけて投げつけろ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			煙草と酒瓶持ってキリッとした顔になった<br>
+			「わかった」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=27 投擲こんだけっきゃないからな？！ (1D100&lt;=27) ＞ 42 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原が＜運転：自動車＞または＜DEX*5＞に成功すると、車の角度や速度を調節し、玲子の＜投擲＞に＜プラス30の補正＞をつけることができる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			プラス補正つけられるように、まずふろう。<br>
+			CCB&lt;=16*5 【DEX*5】こっちはさすがに技能高い方でやる (1D100&lt;=80) ＞ 93 ＞ 失敗<br>
+			はい、だめ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			んっふ<br>
+			叔父さん！！！！！！！！！<br>
+			80！<br>
+			ぴえええん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			ふれっふれ～～～
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			がんばれよ（丸投げ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今日も初っ端から出目が荒れてます。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			車の速度が微妙に変わる。<br>
+			それに合わせ、シートベルトを外して助手席から身を乗り出した。<br>
+			CCB&lt;=27 投擲　オラァ！！！！！！！！ (1D100&lt;=27) ＞ 24 ＞ 成功<br>
+			っっっっっっっっっっし
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			さすが糞ガキだ出目の信頼がおける
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			偉か！？！？！？！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ダイスじゃらじゃら振ることになりますねー。実際に回すとスピード感がある。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ほめて！ほめて！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらーーーーーーーい！！！！！！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スピード感がある！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			すごい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんもほめて！！！！！！！！！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			火炎瓶を投げつけられ、後ろの車が鋭くハンドルを切ったのが目に入った。<br>
+			そのままスリップして小規模な爆発音が響く。夜空の下、たちまち赤赤と炎が燃え上がる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ばーーーーーーーーーーか！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			爆発した！<br>
+			ごーーー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原は＜運転：自動車＞または＜幸運＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 67 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　……………　ふぅ　」　ばさばさなびく髪が目に入る。<br>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 1 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原だけでいいのではー
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いい仕事した　って顔してる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			炎の塊を振り切って車を走らせることができる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あ、ほんとだわ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらいな！？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せっかくの1クリだが！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いつものやつかと勘違いしちゃったわ<br>
+			（かっこよく髪をはためかせています。　ばさばさ　）
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			せっかくだからCチケ握りしめてもらっておいて。（にぎらせる）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] 🌰 : 0 → 1
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ヤッターーー！だいすきKP！（ぎゅ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			やったー！ぎゅっ！<br>
+			後方の車は片づけたが、一息つく間もなく燃え広がった炎が白くうねり赤く猛りあがった。山の斜面を舐めるように炎があなた達を追ってくる。<br>
+			炎とのチェイスロールが発生。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊炎とのチェイスロール<br>
+			3Rの間、炎から逃げ続ける必要がある。<br>
+			このチェイスロールは、DEX順ではなく以下①②の順でダイスロールを行なう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　！？！？！？！　叔父さん！！アクセル！」
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			①：助手席探索者の＜目星/2＞＜アイデア/2＞、または＜ナビゲート＞<br>
+			すべての技能ロールに挑戦して構わない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			予想以上の燃え広がりを見せててわらう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しゅっ。車の中に戻ってベルトしめる
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			②：運転探索者の運転ロール。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88/2 目星 (1D100&lt;=44) ＞ 27 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			山の中で燃えるものたくさんあるからね。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふんっ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			燃えすぎだろ。威勢がいいどころの話じゃねぇ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			えらい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			成功したらいっこでいい？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=41 【運転(車)】 (1D100&lt;=41) ＞ 84 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子の処理。炎の勢いが弱い道を見つけられる。②にプラス補正。<br>
+			①に成功した場合：＜運転：自動車＞または＜DEX*5＞。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			せっかくだしナビゲートふってからにするか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原の処理。ダイスロールはそのまま採用でOK。炎の塊の中へ車体が突っ込んでしまう。＜1d3ダメージ＞。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 (1D3) ＞ 3
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] HP : 12 → 9
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あたしも！？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ふたりとも！車ごとだから。
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] HP : 11 → 8
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「叔父さん！！！ちょっっと！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”！！！！！？森燃やしてんじゃねぇよ！！！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子さんは応急手当なども振れます。その場合、強制的に①は失敗扱い。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふんない！<br>
+			CCB&lt;=10 ナビゲート (1D100&lt;=10) ＞ 50 ＞ 失敗<br>
+			CCB&lt;=88/2 目星 (1D100&lt;=44) ＞ 84 ＞ 失敗<br>
+			CCB&lt;=75/2 アイデア (1D100&lt;=37) ＞ 66 ＞ 失敗
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			推奨技能にない運転技能めちゃくちゃ振らされるたのしいｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えーーーん！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			炎に目がくらむ。適切な道を見つけることは叶わない。<br>
+			①に失敗した場合：＜運転：自動車/2＞または＜DEX*3＞。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			成長していってね！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=16*3 【DEX*3】 (1D100&lt;=48) ＞ 7 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わーーーい！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			出目パワー
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらい！木々の隙間を抜け炎を躱しハンドルを切る。無事だ。<br>
+			もう一ラウンド！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……こわ……こわい！！！！」　でも声げんき<br>
+			CCB&lt;=10 ナビゲート (1D100&lt;=10) ＞ 76 ＞ 失敗<br>
+			CCB&lt;=88/2 目星 (1D100&lt;=44) ＞ 74 ＞ 失敗<br>
+			CCB&lt;=75/2 アイデア！！！！！！！！！ (1D100&lt;=37) ＞ 77 ＞ 失敗<br>
+			えーーーーーーーーーん！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原は＜運転：自動車/2＞または＜DEX*3＞。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=16*3 【DEX*3】 (1D100&lt;=48) ＞ 7 ＞ スペシャル
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えらかーーーーーーーーーーーーー
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			出目つよと出目つよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			めちゃくちゃドリフトしながらかっ飛ばす。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらーい！！！手慣れたハンドルさばきで、炎を回避する。一旦炎から距離を置くことができるだろう。かっこいい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			助手席で埋まってちいさくなってる（でかい）
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			二人とも、＜聞き耳＞または＜アイデア＞
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 52 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「もうおわった？　おわった？？？」　後ろ見つつ<br>
+			CCB&lt;=37 聞き耳 (1D100&lt;=37) ＞ 18 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			炎が爆ぜる音に交じって、後方から知らない男の笑い声が聞こえた気がした。<br>
+			思わず振り返った、あるいはバックミラーを確認したあなた達の視界で炎が踊る。<br>
+			白く、赤く燃え広がり、目のくらむような輝きがうねって、徐々に意識が飲み込まれ――あなた達はつい先ほどの出来事を思い出す。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　！？　だれ？？？？？　」<br>
+			ぅーーーー
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あなた達ふたりは目を覚ます。<br>
+			隣には見知った相手。自分達は手首足首を縄で縛られ、薄暗い『コンクリート』が打ちっぱなしの部屋に転がされていた。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぱち。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			周囲を確認すれば部屋の片隅に『ゴミ』が掃き溜められており、ひとつだけ鉄製の扉がある。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			《探索箇所：コンクリート、ゴミ、鉄製の扉から出る》
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」目を開く。どこだよ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　？？？？？？？？　」　って顔してる<br>
+			「いもむし」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			時間の系列としては、カーチェイス以前ですね。回想シーン、という扱いです。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど回想！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ああ、そうなんだ（ループかとおもってた<br>
+			「誘拐？　　……叔父さんを誘拐？？？」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			今は、二人ともお互いの名前を忘れていません。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「なんでテメェがいんだよ……」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でもこうなる前のことはわかんないんだよね？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね。ぼんやり、二人一緒に居たことは記憶にあってもいいが、ここにやってきた詳細な経緯はわからない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「なんでって言われても……　ヒトヂチかな。」<br>
+			「わたしは叔父さんのオマケだよね、きっと」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」どっちにしろ、良くねぇ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			よいしょ、ってずりずり動く。　なんかないかな。<br>
+			ゴミ見に行く。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なら、コンクリいく。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			めちゃさくさく進んでいるので、次回で回り切れそうかも。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			はい、ではゴミ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			お。サクサク！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			瓦礫やちり、虫の死骸などが適当にまとめられていた。<br>
+			中には鋭いガラス片がある。手首の縄を切るのに役立つだろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			顔がしめしめ　ってなった
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ガラス片で縄を切るためには＜DEX*5＞が必要です。<br>
+			コンクリート。冷たくかたいコンクリートの壁だ。<br>
+			どうやっても壊すことは難しいだろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ガラス片をそおーーっと咥えて、叔父さんとこ持っていこうとする。<br>
+			ずりずり。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			壁に＜アイデア＞が振れる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 51 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ずりずり。持っていけてよいです＞玲子さん
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ひひほほひふへら」　いいものみつけた
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			この部屋をぐるりと一周するように、壁にシンプルな模様が刻まれている。炎の意匠のようだ。＜アイデア
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」壁から玲子へ視線を移す
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こういうのは絶対叔父さんのが慣れてるもん<br>
+			叔父さんの後ろにまわって、手のあたりに落とそう。　ぽと。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「貸せ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ずりずり。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ガサゴソ、ガラスの破片を手に握る。<br>
+			先にDEXふりますね。<br>
+			CCB&lt;=16*5 【DEX*5】 (1D100&lt;=80) ＞ 34 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「靴の中に隠しナイフとか持ってないの」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			器用に縄を切ることができた。手首には赤いロープ痕が残ってしまったが、しばらくすれば消えるだろう。<br>
+			どちらかが成功したあとは、片割れが片割れの縄をほどいてやれる。ふたりともこれに成功する必要はない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			さすが〜　って器用にほどいた叔父さんみてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			では、先に玲子の紐を切ってやる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ありがと」<br>
+			すっく　立つ　伸び。　んーーーーー！<br>
+			すすけたスカートぱんぱん。<br>
+			「どこのだれだろ。　叔父さん拉致するってだいぶ強い」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺らの持ち物はないか？　煙草だけはあるくらいだろうか。<br>
+			玲子から手の縄を切って貰い、足の縄を解き立ち上がる。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね、主要な持ち物はない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ライターは……この時点でないですか？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………」　叔父さんの手首をさわるのに緊張した　（した）
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね、この時点でないかな。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			煙草吸いてぇーーーー<br>
+			苛々しながら、部屋に他何もなければ、扉の方へ向かう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			炎の模様、指でこしこしとかしてた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			開くんだろうか。ガンガン
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			部屋にめぼしいものはない。鉄製の扉からは何の物音もしない。<br>
+			縄をほどいたあとは問題なく外に出られる。<br>
+			指でこそげたりはしない＜模様
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「なんだろ　これ」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ふん、知るかよ。気にしても仕方ねぇ」<br>
+			外に出よう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ついてく！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			扉から出れば、誰かの部屋らしい場所に出た。<br>
+			シンプルだが高価な家具が揃えられた薄暗い部屋だ。<br>
+			壁には大きな『絵画』が飾られている。部屋の奥には『本棚』が並んでおり、『書斎机』の上にはまだ画面が明るい『パソコン』が置かれている。<br>
+			出てきた扉の反対側に木製の扉がある。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			《探索箇所：絵画、本棚、書斎机、パソコン、木製の扉から出る》
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			順番にいこうぜ。絵画から。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			てこてこ　ついてく
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			両手を広げた幅よりも、もっと大きな緋色の絵画だ。<br>
+			油彩かアクリルか、様々な明度と彩度の赤が幾重にも塗り込められている。絵具を塗るというよりも、絵具をのせるといったほうが正しいような丹念な筆致。中央は分厚く盛り上がった絵具が、ぬめった生々しい質感でわずかな部屋の光を照り返している。<br>
+			絵画に＜目星＞が振れる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんか入ってそう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 38 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88 目星 (1D100&lt;=88) ＞ 61 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらい。絵画のそばにひっそりと打ち付けられたプレートが目に入る。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊『赫赫結社（かっかくけっしゃ）』<br>
+			流星のごとく現れる赤い悪魔の名において<br>
+			血の色をした彼らと共に我々は生きる<br>
+			夜明けよ　星よ　赤々燃えよ　星よ巡れよ　血よ巡れ<br>
+			悦楽の世に　我らが名の響くごと
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			プレートに近づき……　何か書いてあるのか？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「あかいあくま」　うわあ　って顔した
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」目を細めた。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。プレートには情報タブの『赫赫結社（かっかくけっしゃ）』以下の文章が書かれています。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……変な人達に攫われたみたい」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「そうだな……」ただの絵だといいが、期待してねぇ<br>
+			本棚みようぜ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			様々な言語の分厚い本が収められている。中には理解しがたい魔術本などもあるだろう。<br>
+			つい最近読んだのだろうか、1冊だけ背表紙が飛び出ている黒い本がある。<br>
+			黒い本を見るか、本棚へ＜図書館＞または＜目星＞が可能。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「さっき、炎の模様かいてあったもんねえ」　ついてく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=73 【図書館】 (1D100&lt;=73) ＞ 1 ＞ 決定的成功/スペシャル
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=84 図書館 (1D100&lt;=84) ＞ 14 ＞ スペシャル
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=73 【図書館】 (1D100&lt;=73) ＞ 100 ＞ 致命的失敗<br>
+			ふはは
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			あまりにえらい。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			わろてる<br>
+			なんなん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらーい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			育ててくれ（これからのために）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1クリだから成長ロールいらなかったが100Fの在庫を消費できた<br>
+			1d10 (1D10) ＞ 10
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらすぎる
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えらーーい！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			えらかった
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			同居人を前にしてあまりにえらい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			以下の内容が記された赤い本をみつける。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊炎の魔力について<br>
+			炎には不思議な力がある。<br>
+			網膜を焼く輝きと不規則な揺らぎによって、簡易的な催眠状態を生み出す。<br>
+			幻覚をみせたり、深層心理や忘れていた記憶を呼び起こすための治療に使われることもある。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			さらに赤い本へ＜アイデア＞を振れる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 60 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 88 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しかしやっぱりこの子たちは出目がえらいな　比較的
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子はえらい
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんもえらいよ　Fもするけど
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			あっ、そうだ。クリティカル情報も出そう。<br>
+			またのちほど処理しますね。<br>
+			本の後半に以下の呪文を見つける。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊［呪文‐炎の精の召喚／従属］基本p.283<br>
+			まるで星が流れるように、炎の精を空から舞い降りてこさせる呪文だ。<br>
+			呪文をかけるたびに1d3正気度ポイントと任意のMPコストが必要。<br>
+			MP1につき呪文の成功率が10%上昇する。ロールの結果が96～100だった場合は常に失敗である。<br>
+			また、キャンプファイヤーのようなかがり火、あるいはその他の炎が必要だ。この呪文はフォーマルハウト星が地平線の上に出ている夜の間しかかけることができない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			……呪文を覚えることができる。<br>
+			赤い本に関しては以上です！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………覚えた。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おぼえちゃった。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			覚えちゃった。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………………まほう、みたいな？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			にこにこ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			………無言になる。<br>
+			パタン、と本閉じた。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「この怪しげなひとたち使いそうだよね」<br>
+			横から見てた。　とじられた……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			寧ろ、今すぐこの本を燃やしてぇんだが。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「偉い人の部屋なのかな　ここ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			残念、ライターがない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			書斎机いく　ごそごそ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			せめて、破ろう。<br>
+			残念なので、破ってゴミ箱に突っ込む。<br>
+			書斎机いこう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			前にもこうやって偉い人の机を勝手に見たなあ　って思いながら。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい、問題なくびりびりにできる。<br>
+			あ、では先に柁原さんのクリティカル情報を渡します。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			クリティカル情報！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			本棚から飛び出している、黒い本が目に付く。手に取るなら、以下の情報が手に入るだろう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1のあとに100出すのそうとう芸術点高い
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			手に取るぜ…
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊［呪文‐星の精の召喚／従属］基本p.283<br>
+			この不可視の生き物がそばに潜んでいると、奇妙なサラサラというような音が聞こえる。<br>
+			MPのコストは任意で、コストにしたMP1ポイントにつき、呪文の成功率が10％上昇する。ロールの結果が96～100だった場合は常に失敗である。呪文をかけるたびに1d3正気度ポイントのコストもかかる。<br>
+			呪文の使い手は、この呪文の文句が書かれている本が必要である。本に魔力が付与されている場合には、本が持っているPOW1ポイントにつき呪文の成功率が10％上昇する。<br>
+			 <br>
+			この呪文は雲のない空の下で夜間に行われなければならない。<br>
+			この生き物は目に見えないが、クリーチャーから吸い取った血液で血管がいっぱいになれば目に見えるようになる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原すぐそういう事するから……
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			また、この本はレイアウトが統一されておらず、扱いもどこか雑に思える。<br>
+			この本は本来の書籍の写しなのだろう。<br>
+			本に魔力が付与されていないということです。呪文自体は使用可能。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「この呪文の文句が書かれている本」というのは、この本ではない。ということ？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「まだなんかあった？」　もどる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			いいえ。この黒い本を指します。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど………。必要になることがあるのかもしれねぇんで……そっと懐にしまい込む。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			肩の横から顔出す。<br>
+			あ、しまった<br>
+			「それは破らない」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			つまり、この黒い本を持ち出せば呪文は使える。が、本に魔力が付与されていないので、「本が持っているPOW1ポイントにつき呪文の成功率が10％上昇する」は適用されない、という意味です。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なるほど。ありがとうございます。
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			※この黒い本を持ち出せば呪文は使える。が、本に魔力が付与されていないので、「本が持っているPOW1ポイントにつき呪文の成功率が10％上昇する」は適用されない
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「そっちはなーに？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「知るかよ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「しまったのに……」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「いらねぇかもしれねぇが、念の為持っていくだけだ。用済みとなりゃ捨てりゃいい。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「みせてくれる？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「見せねぇよ。禄でもねぇ。」　あー……嫌なヤツの顔を思い出した。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぷ。　ふくれた
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			くっそ不機嫌な顔になる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=85 心理学フレーバー (1D100&lt;=85) ＞ 94 ＞ 失敗<br>
+			わからん！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			ファンブル手前！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だいじょうぶまだいける（ふるえごえ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			口を閉ざし、書斎机へ向かう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「はぁぃ」　だめ、を了承した。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			かなり技能値優秀なのに……いや、いけるいける！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			書斎机。整理整頓されているとは言い難い。<br>
+			机自体に＜目星＞と、机上に散らばった書類へ＜図書館＞が可能。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 64 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ついてくついてく
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【図書館】 (1D100&lt;=83) ＞ 32 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88 目星 (1D100&lt;=88) ＞ 47 ＞ 成功<br>
+			CCB&lt;=84 図書館 (1D100&lt;=84) ＞ 91 ＞ 失敗
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ウーン　でめの具合がよくないね
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんの図書館がもうれーこといっしょだ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			机自体に＜目星＞。<br>
+			引き出しのひとつに、いくつかの透明な水晶のような宝石があった。<br>
+			内側にどろりとした赤い模様が閉じ込められている。不思議な魔力を感じ取るだろう。<br>
+			※PL情報：＜MP10＞が込められたAFだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			神島が遠い昔にかんじるわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			初期値だったのにな……よく使う技能は成長しやすい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			書類に＜図書館＞。<br>
+			始末書が出てくる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そ　だ　て　ろ　って圧かけたのがなつかしいわ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			水晶はいくつかの…ということは、複数ある？（二人分ある？
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊始末書<br>
+			……書類全体に大きなバツが付けられ、赤文字で「やり直し」と書かれている。<br>
+			「このたびは私の不適切な言動により結社幹部の英（はなぶさ）さん、日依（ひより）さん、ならびに新入団員の方々へ大変なご迷惑をおかけし、申し訳ありませんでした。<br>
+			◯月◯日の布教活動の際、新入団員がまだきちんということを聞いてくれるのをいいことに［呪文‐記憶を曇らせる］によって私が布教活動に参加していたことを忘れさせ、会場を抜け出し酒類を買出しに出かけました。本当に申し訳ございません。<br>
+			本書作成にあたって、幹部のおふたりと話し合う機会をいただきました。反省の気持ちを込めて以下に学びと課題点を列挙いたします。<br>
+			 <br>
+			1．自分が死んだらチャラになるからと言って気軽に呪文を使わない。<br>
+			2．自分が不老不死だからと言って気軽に命を使い捨てにしない。<br>
+			3．そもそも気軽に呪文を使わない。私利私欲のため呪文を活用しない。<br>
+			4．飲酒時の呪文詠唱は舌が回らず不完全だと自覚すること。<br>
+			5．お酒は一日2リットルまで。<br>
+			 <br>
+			アルコールを摂取したいという欲望の元、呪文を団員に向けて使用したのは非常に浅はかであったと反省しております。しかし愛というものは時に理性を超えるものです。私の精神安定の一環としてアルコールをすぐそばに置いておくことはそんなに悪いことでしょうか？<br>
+			また、教団の長であろうものがこのような始末書に時間を割いていてよいのでしょうか？<br>
+			よって以下の規律の制定を提案いたします。<br>
+			 <br>
+			A．教団員は団長がアルコール摂取するのを止めてはならない。<br>
+			B．教団員は団長に始末書を書くよう圧力をかけてはならない。<br>
+			C．団長は力を発揮するためいつでもアルコールを摂取してよい。<br>
+			 <br>
+			これらは今後の教団の発展において不可欠な事項と存じます。次回の会議の際、議事に加えてください。あと本当に団長が始末書を書くのはおかしいと思います。<br>
+			今回の反省の証しとして本書を提出し、より一層わが教団の布教のため団員一丸となり邁進していく所存です。この度は誠に申し訳ありませんでした。<br>
+			 <br>
+			赫々結社　代表　パレード　印」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すごい量でた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね、複数あります。望むなら1d3個持ち出してよい。＜水晶
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わらうお酒は一日2リットル
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			かわいいでしょう
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だいたいあたまがおかしい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d3 個 (1D3) ＞ 2
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			れーこの言ってたこと　当たってたのでは？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			始末書頭悪くてかわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			やったー　いっこずつ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かわいいね　オニーサンが書きそう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子もふれるのかと思って、俺ふってもーた。いいのか？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あ、そういうこと？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			それは褒め言葉なのだろうか。褒め言葉だな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ほめてるよ　オニーサンの可愛さを褒めてる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			そうですねえ、じゃあ二人ともいいですよ！振ってみよう！＞玲子さん
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1d3　わあい！ (1D3) ＞ 3<br>
+			強欲
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			全然反省していない始末書
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ぽっけに入るだけ持ち出せる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			うんうん。オニーサンの文章はかわいい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「いいものな気がする」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そうそう。心の底からこれがナイスな判断だと思って書いてる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			水晶2つ内ポケットにいれる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「窃盗だ」　ふふふ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			あっ、時間ぴったしかな？今日はこのへんまでにしましょうか。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			はーい！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			次回、パソコンと扉を残したところから。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			楽しい始末書をみつけてしまった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しまつしょ……<br>
+			始末書ってこういうものなのだろうか。と、おもった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			この人達を物理的にぶっとばしたくてしかたがない
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子さんが始末書についての誤ったイメージを得そうになっている。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんでも吸収しますよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			俺は飲酒運転は気にしねぇし、俺もするが、バカ呑みはしねぇ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			のみこみがいいので！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			のびざかりそだちざかり！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぐんぐーーん！<br>
+			でも成長する技能でｃは出ねえんだ……
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			情操教育してやってください
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ではでは今日はここまで～～～～～！健康しよう！ねむりましょう！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			情操教育……
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			友情を
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			（ふたりともをつつむ）
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はーい！また次回！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			受け入れられるという理解を……
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			次回は30日！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			はあい！<br>
+			ありがとうさぎさん！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			次回で終わるかな、どうかなというところ。長くかかっても1日には終わりそう！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			スピード感きもちいシナリオだ！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			罠にかからないようにするんだよ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい！今日はとっても楽しかったです。さくさくびゅんびゅん！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			HPわりとしんぱいだけどな……<br>
+			戦闘しなりよではないから大丈夫（指差し確認
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			どっかで応急手当できればいいな。できるやつだろうかね。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですねえ、車を運転しながらだから回復タイミングむずかしい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			いま過去軸だからむりだろな
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			どうかなあ。戦闘ないかな？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あってもへいきだよふたりして回避99ぞ（フラグ<br>
+			Fは！！！！！！！！！！！でます！！！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			回避99でも死ねますので。余裕です。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ふらぐをつまないのっ（つみにをおろす）
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			余裕ですよね（なんども死にかけてるクサいオジさんを見る
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			99あっても死にかけることいっぱいあるので、回避ってそういうもん……<br>
+			かわいそうなおっさんほっといて、寝よ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			まあ……市ヶ谷組お家芸ということで<br>
+			そだね　ねよねよ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			おやすみなさーい！ご安全にかえってほしい！命大事に！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			ノシノシ　いきるぞー<br>
+			おやすみなさい
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おー！<br>
+			おやすみなさい
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			おやすみなさい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			こんばんはっ<br>
+			星の精ちゃん呼んだらなにしてくれるって書いてないのね
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			じゃーん！こんばんは！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			こんばんわ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			じゃーーん！<br>
+			炎の精も舞い降りてきてどうなんだってはなし<br>
+			サラサラはきこえてたなあ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうだねえ、何をどう使う（あるいは使わない）のがいいんだろう！<br>
+			お二人ともご準備は十分でしょうか。本日は室内探索（過去回想）の続きから！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんだろなーなー
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はい！<br>
+			ルルブ読んでみよう…
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい！では本日もよろしくお願いします……！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ルルブもねえ、同じ事しか書いてない
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			本当だ。同じ事だ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しまーす！！！！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			よろしくおねがいします！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふぉーまるはうとってことはまぁ、アレなんだろうけど……<br>
+			そうだ、かわいい始末書見つけたんだった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			さて、未だ探索していないのはパソコン、扉（から出る）。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………」赫々結社？知らない名……だよな。きっと。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ここの偉い人のデスクみたいだね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。パソコンがあるな。赫々結社について調べられるといいが…と思いつつパソコンみよう。尚、コンピュータ技能などもってない。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね、過去聞き覚えはないでしょう。<br>
+			パソコンを覗き込めば、チャットアプリが起動したままだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……そうだな」<br>
+			チャット確認する。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			横からみてる
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊チャットアプリのやりとり<br>
+			……このパソコンの持ち主は『パレード』という名前らしい。<br>
+			はなぶさ：パレードさん今部屋にいますか？<br>
+			パレード：いるよ～<br>
+			はなぶさ：先日いただいた予算案について質問がありますのでこれから伺います<br>
+			（数分の間）<br>
+			ひより：はなぶさちゃんへ　パレードさん急用ですって<br>
+			はなぶさ：パレードさんそこうごくないまいきます
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「パスワードかけてないのも怒られると思うんだけどなあ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			この情報に対して、＜目星＞または＜アイデア＞が振れる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88 目星 (1D100&lt;=88) ＞ 70 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 46 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			これらのやり取りはつい数分前に行なわれたようだ。<br>
+			つまりもうすぐ誰かがこの部屋にやってくる。部屋をくまなく調べ終わったら、速やかに部屋を出るのがいいだろう。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……そこうごくな？」<br>
+			「まぁいい。出よう。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「団長ってかいてあるのにね」　　「はぁぃ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			部屋を出ようとするあなたたち。＜聞き耳＞または＜アイデア＞どちらかひとつをロール可能だ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=37 聞き耳 (1D100&lt;=37) ＞ 38 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 74 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ひとりならふんづかまえて　こう　（キュッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原はこの部屋に向かってくるふたつの足音に気付く。扉の裏へ身を隠せそうだ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			じゃあ迂闊にドアノブに手を伸ばすれーこ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子を引っ張り、扉の裏に身を潜める。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			わ！？　って言わなかった自分を褒めよう。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あなたたちが身を潜めてすぐ、部屋の内側に向かって勢いよく扉が開かれた。<br>
+			廊下からの光に照らされて、部屋の中にふたつの人影が落ちる。<br>
+			すぐそばで怒り狂う女性の怒声と宥める男性の声が聞こえる。
+		</p>
+		<p class="player p8">
+			<b>スーツ姿の女</b>
+			「あーもうどこいったんだよあのおっさんは！」
+		</p>
+		<p class="player p9">
+			<b>スーツ姿の男</b>
+			「常に酔っぱらってる以外は気のいいひとなんですけどねえ」
+		</p>
+		<p class="player p8">
+			<b>スーツ姿の女</b>
+			「常に酔っぱらってるからロクな奴じゃないんだよ！！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かわいいなあこの絵
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p9">
+			<b>スーツ姿の男</b>
+			「でも部下想いでいい上司ですし……」
+		</p>
+		<p class="player p8">
+			<b>スーツ姿の女</b>
+			「知らん知らん知らんひよりはすぐそうやって甘やかす」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ね。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p9">
+			<b>スーツ姿の男</b>
+			「はなぶさちゃんも嫌いじゃないでしょう」
+		</p>
+		<p class="player p10">
+			<b>英</b>
+			「嫌いじゃないこととロクな奴じゃないことは関係ないでしょうが」
+		</p>
+		<p class="player p11">
+			<b>日依</b>
+			「嫌いじゃないんですねえ」
+		</p>
+		<p class="player p10">
+			<b>英</b>
+			「うるせえな～～～～～？！？？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>ぽか</b>
+			かわいい
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p10">
+			<b>英</b>
+			女性の人影からずるりと触手のような影が伸びて男性の人影に絡みつく。<br>
+			人間ではありえない影の形状に正気度ロール＜0/1＞。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=83 【SAN値チェック】 (1D100&lt;=83) ＞ 26 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1D100&lt;=88 正気度ロール (1D100&lt;=88) ＞ 24 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらい。<br>
+			あなた達が隠れていることに気付かないまま、人影ふたつは部屋を離れていく。足音は遠ざかり聞こえなくなった。……問題なく木製の扉から外に出られそうだ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………部下っぽかった」<br>
+			「ねえ、叔父さん。市ヶ谷さんって、部下想いのいい上司？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「彼奴等が教団のやつらか……」パレードの始末書へともう一度視線をやり、玲子へと戻す。<br>
+			「……なんだよ上司って」うちはヤクザであって会社じゃねぇ<br>
+			「知るか。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「いちばんえらいんでしょう？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			さしはさまれるRPうれしいな　にこにこしちゃう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………。」目ぇ細めて、視線を廊下の奥へやる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			部下らしい二人の気配はもう遠い。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ただの人じゃなさそうな人の上司も人じゃなさそうだなぁ　と思いながら<br>
+			叔父さんの視界に割り込む。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「無駄話すんなら放っていくぜ。」立ち上がる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			唇ちょんっととんがった　「いい上司なんだろうなあ」<br>
+			行くもん。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ、そうだ。<br>
+			部屋を目星して、ライター探したりできるだろうか。煙草が吸いたくて仕方ねぇ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ふふふ、いいですよ！目星どーうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 93 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			出目
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。ではあなたはごちゃついた机の上からライターを見つけることができた。側に、車で見た銘柄の煙草も見つけることができる。今はそのことは、知る由もないが。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「パレードさん急用、って、なんだか逃げたみたいな感じだよね」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ライターを引っ掴み、煙草に火ぃつける。禁煙？………知るか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ボス、いくらある中だからって車にスピリタスは積まないでほしい<br>
+			叔父さんのPeaceはある？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			煙草はあるという描写をいただいた。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。煙草はぽっけの中にあります。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「匂いでバレてもしーらない」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なにがしーらないだなにゆってんだおまえ（冷静なPL
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			パーラメント吸ってやがる奴……パレードか？<br>
+			「ふん……行くぜ。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「うん」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			廊下へ出て、奥へと進む。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あなた達が木製の扉から出た瞬間、<br>
+			あたりに警報が鳴り響く。<br>
+			大勢の足音が向かってくるのと反対側にあなた達は走り出して、そして偶然鍵がかかっていない車に乗り込み――無我夢中でエンジンをかけた。<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふふうむ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			回想終わった！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			──ハッと目を覚ます。意識が戻ってくる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あんな火炎瓶でどうにかなる相手じゃないな！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			柁原がポケットに仕舞い込んでいた『石』が目視できるようになっていた。透明な水晶のような宝石だ。内側にどろりとした赤い模様が閉じ込められており不思議な魔力を感じる。自分達があの部屋から持ってきたものだ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			と同時に、相手の名前は忘れているのかな？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			玲子にも、それらは認識できるようになる。そうだ、石を持ち出したのだった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			名前は忘れたままです！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			OK！　さっきの回想では覚えてたんだよねえ<br>
+			なにがあったんだろ
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			PL情報：あなたたちの持ち出したその石は、＜MP10＞が込められたAFだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ほんの一瞬、目を離した隙に、炎がまたすぐそばまで迫っていた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			記憶を曇らせるで、名前だけ忘れるとかってあるんだろうか…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			＜聞き耳＞または＜アイデア＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ッ！」<br>
+			CCB&lt;=90 【アイデア】 (1D100&lt;=90) ＞ 100 ＞ 致命的失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　……！？　」　窓から外見てびっくう！って肩が跳ねる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わらった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 59 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			キレイな赤だな
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			げんきね……<br>
+			赤いもの見て変な気分にならないでね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			ではその致命的失敗は後で処理します。<br>
+			後部座席のもっと奥、後部座席を乗り越えたトランクルームのほうから物音と男のうめき声が玲子の耳に聞こえた。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「………！？　ねえ！　　　トランクに誰か乗ってる！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ぁ”？！トランク？」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			後部座席の間から、トランクのぞけるタイプの車かな？！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい、覗けます！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そういや、後ろから笑い声が聞こえてたんだったな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「後ろから男のひとの声きこえた」<br>
+			「………ちょっと、みてくる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			今って運転中ですよね？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かちゃん、とシートベルトを外す<br>
+			運転席と助手席のシートの間から、後ろへの移動を試みる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね。柁原さんがその場を離れると車はコントロールを失うでしょう。<br>
+			特に技能判定も必要なく、トランクを覗き込むことができる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……できるだけ、あんぜんうんてんしてて」
+		</p>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			そこには、だらしない格好の男が項垂れ座りこんでいた。<br>
+			玲子が覗き込んだのに気付くと、赤く染まった焦点の合わない顔を上げ酒臭い息を吐く。<br>
+			「お疲れ様。もっとうまく運転できねえの？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………」苦々しい表情で、運転に集中する。死んでもしらねぇ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「もっと小柄ならよかったのにーー！」とか言いながら<br>
+			後ろ行ってぼそっと後部座席の真ん中をあけた。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			知らない男がずっと車内にいた事実に正気度ロール＜0/1d2＞。柁原さんは先ほどの致命的失敗のせいで強制的に失敗扱いとします。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ねえ、トランクなんだよね？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d5 (1D5) ＞ 3
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「わ！　やっぱりいた！」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			間違えた<br>
+			1d2 (1D2) ＞ 1
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1D100&lt;=88 正気度ロール (1D100&lt;=88) ＞ 67 ＞ 成功
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 83 → 82
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			トランクなのに座ってるの？？？？　ハッチバック？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			&nbsp;
+		</p>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			「あーあ、ほんっと、参っちまうね。いーい気持ちで寝てたってのに」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「これ、あなたの車？！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			だらんとしてたんだと思うぜ。<br>
+			座るっつーか、ほぼ寝そべるみてぇに。ゴミ溜めで寝てる酔っぱらいみてぇな体勢で。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			座ってた、といってもだらだら低い姿勢だったのかなーって。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			涅槃のポーズならわかる<br>
+			よかった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			涅槃のポーズって言われる方がわからねぇよ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			涅槃わかりやすいでしょ？！？！？！？！？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			「そーだよぉ。せーかくには、ウチの結社の車。いけないね、生贄ちゃんたち。窃盗だよ？これ」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………人攫いに言われたくない」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			バックミラーで、男の顔を確認する。
+		</p>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			はーやれやれ、と億劫そうに立ち上がる。「崇高な使命とやらのためには仕方がないんだよ。あるいは、おまんまのため可愛い部下たちのために、ちょっとくらい悪いこともしなくっちゃならない」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			たてなくない？？？？？？？？？？？？？？？？？？？<br>
+			出てきたの！？？！！？間から？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			あなたたちの反応を意にも介さず、――男はゆっくりと瞬きをして、一言だけこう告げる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			後部座席はいってきたのでは。間から。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			「おいで、星の精よ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			男が口の端を吊り上げた瞬間、目の前でリアガラスが砕け散った。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			どんな痩身よ！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			様子を見に行った玲子はガラスを浴びてしまわないか＜幸運＞ロール。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=80 幸運 (1D100&lt;=80) ＞ 22 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			人間じゃねぇかもしれねーし
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「わっ」　目元を両腕で覆う。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			腰をかがめたままの格好悪い立ち方。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			にゅるっと来てほしいね<br>
+			にゅるっとおいでよ後部座席に
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			はい。では運よく、ガラスを浴びずに済んだ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………テメ。おいでじゃねぇよ。呼ぶな」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			急に風通しが良くなった。髪が暴れはじめる。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			男の身体がまるで透明な触手に絡めとられるように持ち上がり、車外へと引きずり出される。そしてそのまま標本のように宙に縫い留められた。<br>
+			目をそらせないその眼前で、彼の身体が紙屑をひねり潰す動きで、奇妙にねじれる。
+		</p>
+		<p class="player p12">
+			<b>無精ひげの男</b>
+			首が傾ぎ、薄笑いを浮かべた唇から血液交じりのよだれが泡立つ。首元にぶつぶつと鋭い穴があく。そこから赤い赤い血が流れだし、透明な管を通って何かが形作られていく。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			男を持ち上げ宙に縫い留めたのは、浮遊する化け物であった。男の血液に染まって赤いゼリーの胴体が蠕動する。吸血されるたび男の身体がわずかに痙攣し、それにあわせて無数の柔らかな触手がうごめく。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「……わぁ、　　　」見上げて口が開く。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			炎の揺らめきとワルツを踊るようにゆったりとした所作で、たちまち人一人分の血液を飲み干した化け物は、干からびた男をぽとりと落とした。<br>
+			赤々と染まった、おぞましい化け物の姿に正気度ロール＜1/1d10＞。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「気持ち悪っっっっっっるい！」<br>
+			1D100&lt;=88 正気度ロール (1D100&lt;=88) ＞ 53 ＞ 成功
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=82 【SAN値チェック】 (1D100&lt;=82) ＞ 27 ＞ 成功
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えらーい！
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] SAN : 88 → 87<br>
+			[ 柁原 侑司 ] SAN : 82 → 81
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「死んじゃったじゃん　逆戻りもできるのかな」<br>
+			「………刀、ない」　うー
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			赤い化け物は、あなたたちを追ってきている。<br>
+			逃走、あるいは戦闘を行うことができる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………一生戻ってくんな。」車、かっ飛ばすしかねぇなぁ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			どうするかの方向性が決まったら、処理について説明します。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			粉々に砕け散ったガラスまみれの後部座席から化け物を見上げて
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			PL的には戦いてぇなら戦ってもいいが。PC的には車かっ飛ばす（ただし技能は低い）
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あ、そうだ。方向性を決める前にこっちの処理をしておこう。運転探索者は＜幸運＞をどうぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 71 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「追ってきてる！」<br>
+			<br>
+			なんかさ、技能値見ると戦ったほうが勝率あんじゃないかって思っちゃったりするけどね！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ハンドルを切った拍子に足元へこつりと当たるものがある。<br>
+			確認してみれば、［呪文‐星の精の召喚／従属］が記された黒い本だ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			従属させてしまえばよいのか<br>
+			叔父さん　やらなそぉ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			助手席探索者は＜目星＞または＜アイデア＞をどうぞ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=88 目星 (1D100&lt;=88) ＞ 93 ＞ 失敗
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			それは思う＜技能みると。ただバケモン相手だからなぁ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			えん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			何も見つけることはできない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………ぁ”ー」本だなぁ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			本だねぇ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原言わねぇなぁ…
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			言わねえよなぁ　なので従属コースは諦めよう（諦めのよいPL
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まぁ、柁原がやるとしたらそっとひとりでヤルだけだ。<br>
+			なんせ、やり方自体は頭に入っているからな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			多分それが一番ラクラクるーとな気がするよ？<br>
+			くりてかる図書館情報だし。それ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			そうだよな。そう思う。<br>
+			雲のない空の下で夜間かどうか、確認する。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			空を見上げれば、雲一つない。きらめく星空。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ぁ”ー………雲ひとつねぇなー。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ねえな〜〜〜〜<br>
+			あの男　星の精ってゆってたな〜〜〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ゆってたなぁ………此処に、さっきみた本の元物があるなぁ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「星の精ってなに」<br>
+			「もうちょっと可愛いのじゃないの！？」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「知らねぇよ。アレじゃねぇのか？」呼んでたしな。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「人間吸って真っ赤になる星の精」<br>
+			「ヤだな」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			本を片手で拾い上げ落とさねぇように背もたれに挟もう…<br>
+			サラサラ音が聞こえるんだろうか？車音煩くて聞こえねぇかな。<br>
+			KP、呪文の成功率って初期値は1％ですか？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうだなー、音については聞き耳をどうぞ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「何してるの叔父さん」後部座席からにゅるっと顔を出す。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 19 ＞ 成功<br>
+			「テメェは、大人しく後部座席でシートベルト閉めろ」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			1d30 呪文成功率初期値 (1D30) ＞ 26
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「やだよガラスでお尻血だらけになっちゃう」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まったくもって安全運転なんざしてねぇ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			リア割れてんねんぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			POW1ポイントにつき呪文の成功率が10％上昇するっていうのはPOWを支払わないといけないわけではなく、自動上昇ですか？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			「MPのコストは任意で、コストにしたMP1ポイントにつき、呪文の成功率が10％上昇する。」だから、石がつかえます！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			本が持ってるPOWだからあたしたちのじゃなくない？<br>
+			そんでこれは写しだから魔力はもってない
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ああ。そうか。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			純粋にMPだけで　でもMPいっぱいあるし<br>
+			1で10もあがるなら石いらないくらい
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			そうですね。本は写しなのでPOWのくだりはまるっと無視してもらえると。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			何回も唱えるのかなあ？　わかんないけど<br>
+			呪文詠唱するという選択は　逃げると戦うとどっちになるのだろう？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			26が初期値で。MP7消費しよう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			BGMがたいへんにゴキゲンでPLずっと踊ってる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			逃げながら呪文を唱えるという処理になります。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			成功率96
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			了解です！
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] MP : 18 → 11
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ガラスまみれの後部座席を靴で蹴りながら、助手席に戻る。<br>
+			もそもぞ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ではでは逃走ロールの説明。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ちっさいほうがよかった」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			・DEX問わず『助手席探索者→運転探索者→赤い化け物』の順でロールを行う。<br>
+			・逃走に成功するには、運転探索者が3回運転ロールに成功する必要がある。<br>
+			・逃走、戦闘以外の行動をとっても構わない。必ずしも以下に示す言動を取る必要はない。<br>
+			<br>
+			呪文を唱えるのは、「戦闘以外の行動」にあたります。<br>
+			ということでまずは、玲子さんの＜目星/2＞＜アイデア/2＞、または＜ナビゲート＞をどうぞ。すべての技能ロールに挑戦して構わない。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=10 ナビゲート　シートベルトしめた (1D100&lt;=10) ＞ 37 ＞ 失敗<br>
+			CCB&lt;=88/2 目星 (1D100&lt;=44) ＞ 82 ＞ 失敗<br>
+			うえーん！<br>
+			CCB&lt;=75/2 アイデア (1D100&lt;=37) ＞ 71 ＞ 失敗<br>
+			スンッ<br>
+			ナビゲートとか欲目だすからいけないのか
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			適切な道を見つけることは叶わない。加えて、呪文を唱えるなら挑戦どうぞ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ねえこれ、助手席のひとが呪文しないといけなかったりしない？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			いえ、二人とも挑戦して構いませんよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			れーこはじゅもんをしらない！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			呪文を唱えよう……口には出さねぇ。<br>
+			1d100 (1D100) ＞ 71
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんがひっそりひとりでやった<br>
+			助手席から振り返って、後ろの化け物を見てる。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			従属の呪文なんざ糞ほど嫌だが。召喚よりはよっぽどマシだ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい。では、柁原が呪文を唱えると。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そうだね＜召喚よりまし
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			あなたたちを猛スピードで追っていた、赤い化け物のスピードが鈍る。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「あ、疲れてきたっぽい」　何もしらないでいる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			サラサラという笑い声にも似た音は、戸惑っているかのようだ。明らかに勢いは減じているがついてきている。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……まだ着いてくんのかよ。」アクセルを踏み込み。ハンドルを切り続ける。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………？？？　星へお帰り　どこだかしらないけど」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			まだ着いてくるのか。星へお帰り。それを命令と受け取ったのだろう、柁原がハンドルを切れば、化け物は遠く見えなくなる。<br>
+			サラサラサラ、笑い声だけが後を引くように残った。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………いなくなった」　サラサラだけついてきてるの？<br>
+			それもじき聞こえなくなる？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			いえ、名残りのようなものです。やがて聞こえなくなる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			よかったぁ
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			化け物を退けたあなた達。<br>
+			顔を見合わせたならば、名前を忘れてしまった隣の誰かを炎が照らす。<br>
+			＜聞き耳＞または＜アイデア＞をどうぞ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……消えたか？」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「うん」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=58 【聞き耳】 (1D100&lt;=58) ＞ 65 ＞ 失敗
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 90 ＞ 失敗<br>
+			「？」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			後ろで何か爆ぜる音がした。<br>
+			ふたりは咄嗟に車から転がり出る。<br>
+			直後耳をつんざく爆破音が響き、つい先ほどまで自分達が乗っていた車が爆発炎上した。<br>
+			ふたりとも＜DEX*5＞をどうぞ！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「…………っぁ”あ”！？」<br>
+			CCB&lt;=16*5 【DEX*5】 (1D100&lt;=80) ＞ 71 ＞ 成功
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			CCB&lt;=13*5 DEX (1D100&lt;=65) ＞ 58 ＞ 成功<br>
+			「　……えぇぇ！？！？！？　」　ごろー！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			受け身をとり木陰へ身を隠せる。離脱と爆風によるダメージはなし。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おおあわてでベルトを外してドアから転がり出た。<br>
+			ほっぺたはすすけておこう。<br>
+			制服も焦げた。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あたりが土煙に包まれる。<br>
+			爆ぜる炎と草木の崩れる音。土砂が砕け飛び散る音。風の残滓に揺らめく炎の欠片で紺色の空が赤々と染まる。<br>
+			身を起こしたあなた達はお互いの姿を探すだろう。<br>
+			周囲に＜目星＞
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			CCB&lt;=99 【目星】 (1D100&lt;=99) ＞ 97 ＞ 成功<br>
+			ファンブルです！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			草むらでぺた、ってすわって燃え盛る車をしばらくぼうっとみてた<br>
+			CCB&lt;=88 目星　おじさああああああああん！ (1D100&lt;=88) ＞ 62 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			今日もげんき！！！！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			BGMがずっとかっこいいなぁ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			玲子は崖の下に、『柁原 侑司』の姿を見つける。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ゆきこ選曲ほんとうにSUKI
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんで！？？！？！　一緒の車にいたのに！？？！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			柁原は、立ち上る煙に紛れて何も見つけることができない。<br>
+			まあまあ。炎から走って逃げているうちに、崖の上と下に別れちゃったわけです。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「オイ、　どこ行った糞ガキ！！！」
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			人影を見つけたその瞬間だ。<br>
+			ぶわりと風が吹き、一層炎が燃え上がって土煙が流れる。<br>
+			土煙が流れるに従って記憶にかかっていた靄がはれていく。<br>
+			ざらつく風の向こう側、お互いの視線の先には、見知った彼の姿があった。<br>
+			あなた達はしっかりと、相手の名前を思い出す。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　！？　」　どこいったんだろ、ってさまよっていた足が止まる。<br>
+			声の方へ走っていって
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子の背後に炎が迫る。<br>
+			爆発により地盤が歪み土砂崩れが発生する恐れもあるだろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			たどり着いた先は、崖だった。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			悠長に回り道している時間はない。今すぐここから逃げなければ。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			下を覗き込む。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あなた達はお互いの名を呼ぶ。運命の名を叫ぶ。<br>
+			声を頼りにお互いの距離をはっきりと測ることができるだろう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			黒髪が、吹き上げる風に攫われて畝る。<br>
+			「　ここだよ！！！！！　」<br>
+			上からおっきな声で叫ぶ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			！？？！？！？！？！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			！？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんか？？？？？？？？？？？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			！！？？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			で<br>
+			なんか　で　た
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			どうぞ！見せ場です！にこ！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だろうとおもってちょっとゆっくりしてる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			KP、俺は玲子の名前まだ思い出してないんですよね？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			いえ、二人とも名前は思い出している状態です。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			失敗したけど、思い出していいのか！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			うん　あなたたちは　って出てる
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			ファンブルで、煙が晴れるまで相手が見えなかっただけ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ファンブルにも優しい！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			背後から感じる嫌な予感。ビリビリとする感じ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			姿は見えない。ただ、声だけを頼りにそちらの方向へと目を凝らす。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			失敗でも影がみえるんですよね、あそこ。演出優先。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			それは直接本能に危険信号を放つ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふぁんぶるにもやさしいｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……ッチ、見えねぇよ！　玲子どこだ！」　今まで忘れていた名前が、すんなりと出てきた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			！！！！？？？？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			まっ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			どういうこと！！！！！！！！！！！？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			うろ　たえ　てる
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			変な汗でてきた
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ごめん<br>
+			あたしも<br>
+			まって<br>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			あっははっはははははああはは<br>
+			むせてる<br>
+			まって
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			よなべで準備しました！じゃーん！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ゆきこKP～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　うーーーーーーえーーーーーーー！　」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ちょっと、動悸が。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ふえ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			まっ　<br>
+			変な汗が……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でてる<br>
+			手汗<br>
+			手汗もでてる<br>
+			キーボードぬるぬるする<br>
+			でもごめん　笑ってもいる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			黒煙の下へ向かって叫ぶ。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			上を見上げる。「見えねぇってんだ！！見えてんならテメェが来い。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			れーこおっぱいおっｋ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			飛び降りる探索者は＜跳躍＞または＜DEX*5＞または＜POW*5＞<br>
+			受け止める探索者は＜STR*5＞または＜SIZ*5＞
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			はっ　すみません胸の大きさはよくわからず（？）
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			風でふくらんでいるのかもしれない。玲子の胸サイズなんて知らないが…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………………みえるよ、　わたしは　」　ぽそ。呟きながら立ち上がる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			すごい……えが、かっこ……<br>
+			思わぬ供給に、どうすれば良いのかわからない……っ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「落っこちるから！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			楽しんで帰ってくれればそれで！格好よくきゃっちしてください！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			受け止めてくれるとしか思ってない。<br>
+			CCB&lt;=16*5 POW (1D100&lt;=80) ＞ 4 ＞ 決定的成功/スペシャル
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			答えるな〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「　そうかよ、飛び降りろ！ 」<br>
+			CCB&lt;=80 【STR * 5】 (1D100&lt;=80) ＞ 57 ＞ 成功
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			えらーーーーーい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			出目　玲子だな〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			玲子は躊躇いなく地面を強く蹴る。一瞬の浮遊感のあと、身体が重力に引き寄せられて頬が風を切る。<br>
+			広げた両腕で間違いなく柁原は玲子を受け止める。<br>
+			飛び降りてきた体をしっかりと抱きとめ、くるりと一回転し、勢いを殺す。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			落下する身体が黒煙をまとって、そして、間から現れる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			まじでｃ出すとは　まじか〜<br>
+			まじかーーーー……………
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			めちゃくちゃ華麗な踏切だったことでしょう。やったーーー！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			アメコミみたいだな……<br>
+			一片の迷いもないわ……<br>
+			とーん
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			落下してくる姿を捉えて、影の下へと滑り込みーーー
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			手を伸ばす。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			十分好きなだけRPしてもらったら、エンディング描写です。<br>
+			よろしいところでウインクくださいな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			普段躊躇してばかりの腕を、精一杯に。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			わーいわーい。素敵であることよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			とにかく、地面に打つからなきゃいいだろという心境で、受け止める。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			SIZ17がふりかかる。　どっさー！
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あのでっけーの、力だけで受け止められるか？？？　って考えるよな…
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			無我夢中でだきついた。わーん！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			下敷きになるんじゃねぇって心境で滑り込んだ。
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">成長</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			そうだよね　体格だけでいったらかなりあるもの
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			成長タブではなしていた・・・
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ぎゅーーーってしたまま　「やっぱりもうちょっとちいさければよかった！」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			成功したから問答無用でしっかり受け止めることができます！くるっとまわる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			落下速度も相まって、流石に地面に転がり込む。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			さすがの叔父さんもころがる重量<br>
+			SIZ17　ほぼ180cm　DEKAI
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			重さっつーより、デカさ的にバランス難しいだろうなと。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………ぁ”～～～～～　糞ッ、」無事みてぇだな……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ごろんごろーーー　右と左が何回かわからなくなる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			受け止めてえらい！クリティカルだったし、飛び降りの体勢やらもよかったのでしょう。<br>
+			ごろごろー！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でもわたしはさっきみたいな事が言えるくらいは、色々と平気だ。<br>
+			「おっきくてごめんなさい」　立ち上がる　「ありがとう、柁原さん」<br>
+			わたしが差し出す手なんかいらないだろうから、出さない。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「ハァァ……」傷ひとつなさそうな姿を確認し、ため息をついた。<br>
+			片膝に手を置き、のそりと立ち上がる。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「…………………」じっ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………。」なんだ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			のっそり立ち上がったひとに抱きつく。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………んだよ。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「　………こわかったー！　」　うそだけど。　　すぐに腕は離す。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			鼻の上に皺が寄る。嘘だろ……。怖かったってやつが、最初に身体のサイズ気にするかよ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ばれてーら<br>
+			えへへ　でも悪びれず笑う。<br>
+			「痛かった？」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ちょっとこの　この絵<br>
+			はあ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……フン、テメェは気楽だな。」<br>
+			「痛かねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「叔父さんなら大丈夫って思ってるもん」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			心臓に悪い……後で……キャプチャ撮らせてください……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			むしろ元絵をください………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「………信用すんな。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			オニーサンもめちゃめちゃよろこぶとおもう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「もうしてる」
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……………」なんでだよ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			玲子男前だな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			糞ガキ守ってる暇なんざねぇし、保護者じみた役目も心底向いてねぇ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			はーい、キャプチャもどうぞ！ただSNSには乗せずにいてもらえれば幸いです。（たぶんこのサプライズ、やれたりやれなかったりムラがあると思うので）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「私がおっこってきても潰れないし、落っことさない」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わあい！保存してこそりと楽しみます！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おに、オニーサンにだけみせていい？　だめ？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんなサプライズは、時間があるときじゃないとKPの身が持たない…
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			もたないよ……<br>
+			かんこはむりよ……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あまりにクオリティ高い…
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			オニーサンは通過済みでしたよね。いいですよー！＜みせるの
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			背筋を伸ばして踵をつんつこ上げている
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			やたー！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……潰れはしねぇが、落っことさなかったのは運だ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			しゅごい<br>
+			柁原さん…………<br>
+			んっふ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「わたし、運、たぶんすごくいいよ」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			元絵も、サイズ調整とかよくわからぬままに作り出した画像でよければ……後日全ログと一緒に渡しますね。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ほしいほしいほしいいいいいいいーーーーー
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			「……じゃあ、玲子の運だな。俺じゃなくとも死なねぇよ。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			い、いいんですか！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			もう一度ため息をついて、周囲を見渡す。<br>
+			精霊だの、大爆発だの、どうなってるんだ？
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「そーだね」　叔父さんにひろってもらえたのも私の運だ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			柁原は運は悪い方です。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はい、よいようにしてやってください！やや気恥ずかしいですが。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わあい！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			「ここどこなんだろ　帰れるのかな……」　きょろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あとで画面きゃぷもいろいろ撮影する
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			車で走り続けた甲斐もあってか、町まではもうすぐだ。あなた達はふたりで下山することになる。<br>
+			空の端から明るい陽が射し込んで夜を追いやる。今日もまたあなた達の一日が始まろうとしていた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すごいな〜〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			わーい！喜んでもらえたならうれしいです！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			でも、叔父さんが居たら帰れると思ってる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			玲子は……柁原が事件に巻き込みたくない人物NO1なんだが、ちょろちょろと巻き込まれて、ちょろちょろと動き回ってあちこち突っ込もうとしてくるんで、柁原はずっと具合が悪いです。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ちょろちょろ（シナリオによぶ）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			後日、この出来事は『原因不明の山火事』として報道される。<br>
+			不思議なことにあなた達が捕らえられていた施設も炎上したはずの車でさえも、一切がすっかりなくなっていたようだ。<br>
+			<br>
+			あなた達は日常に帰る。<br>
+			光に満ちた日々の中で、あなた達はもうお互いの姿を見失うことはない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			ちょろちょろ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			ちょろちょろ……
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			シナリオでしかお話できない　叔父さん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			眉間におシワが
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			自分のそばに居たら巻き込まれると思ってるんで、さっさと遠くにやりたい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			やだ…………
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			なので、近づけないようにするために常にそっけないです。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p2">
+			<b>KP</b>
+			エンドA：Call the Name of Your Fate.<br>
+			両者生還。<br>
+			おめでとうございます！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			おしお
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			あ～～～～～～～～～～～～～ありがとうございます！！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			RPやり残してないかな。そわわ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			すごい勢いのあるシナリオで楽しかった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			だっこの夢がかなった〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			抱っこじゃねぇってんだろうが
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			生還報酬<br>
+			AFは爆発に巻き込まれて破壊されている。持ち帰りなし。<br>
+			［呪文‐星の精の召喚／従属］が記された黒い本は消失している。当該呪文の持ち帰りはなし。<br>
+			SAN報酬<br>
+			ふたりで生還　SAN回復：1d10+6
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ちゅん……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			1d10+6 (1D10+6) ＞ 9[9]+6 ＞ 15
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 柁原 侑司 ] SAN : 81 → 96
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			＊［呪文‐炎の精の召喚／従属］※柁原さんのみ<br>
+			まるで星が流れるように、炎の精を空から舞い降りてこさせる呪文だ。<br>
+			呪文をかけるたびに1d3正気度ポイントと任意のMPコストが必要。<br>
+			MP1につき呪文の成功率が10%上昇する。ロールの結果が96～100だった場合は常に失敗である。<br>
+			また、キャンプファイヤーのようなかがり火、あるいはその他の炎が必要だ。この呪文はフォーマルハウト星が地平線の上に出ている夜の間しかかけることができない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			上限86まで回復！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			1しかへってないからもらっていくね
+		</p>
+		<p class="player p5">
+			<b>system</b>
+			[ 母神玲子 ] SAN : 87 → 88
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			炎のほうはれーこもみたぞ？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			コンパクトで勢いあるシナリオでしたね。想像よりもさらにわわーっと進む感じでした！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			炎の精が呼べるように・・・・！！？（呼ばないけど、呼ばないけど
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			わわわわわーーーだった
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			わわわわーーーーって進むの、たのしいな！
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p2">
+			<b>KP</b>
+			あ、覚えて帰ったなら、持ち帰りで大丈夫です！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			な！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			スピード感がちょうどよくて、気持ちよく進んだ！！！
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			フォーマルハウト星が地平線の上に出ている夜<br>
+			なんてわからないけどね！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あのふたりもういっかい会いたかったなあ〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t3">
+		<div class="tabtitle">情報</div>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			アレが・・・・フォーマルハウト星！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>KP</b>
+			かわいいですよね。このシナリオのNPC。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かわいかった。NPCが全員かわいかったし、バカでよかった。（始末書
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			バカだった　愛すべきバカ<br>
+			戦ったらどんなだったんだろう
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			こんなに愛すべきバカな教団員もいるんだなって。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			我々でぶちのめせるものだったんだろうか
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			シナリオ作者さんが言うには、<br>
+			・飄々とした無敵の男<br>
+			・口の悪い強い女と物腰柔らかな男のバディ<br>
+			・上司に厳しいけど上司が大好きな部下＆なんだかんだ部下に弱い上司<br>
+			・かけがえのない相手の名前を忘れる<br>
+			・かけがえのない相手の名前を呼ぶ<br>
+			が裏の性癖だったみたいです（ポットラックパーティシナリオ）。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			名前わすれたところのホワイはないのな〜
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			玲子さんが失敗した目星で拳銃が見つかるはずでした。あれを使うなら、赤い化け物と戦闘もできたかたちです。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんしか撃てないので　解散！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			すごい！性癖がつめこまれている！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			あれは不完全な「記憶を曇らせる」によるものでした。＜名前忘れた
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			はあん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			酔いどれのパレードが適当に使ったから、不完全。
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			適当だった！！！！ｗ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			生贄だしいろいろぼーっとさせとこ　みたいなかんじか<br>
+			え、パレードさんあそこあれでしんじゃったの？？？
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			パレード……星の精霊にぎゅーって搾り取られて死んじゃったの！？
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			教団長の魔術師パレードは偶然にも探索者が脱出のため乗り込んだ車のトランクへ隠れ大好きなアルコールに溺れていた（いつものことである）。<br>
+			<br>
+			教団の騒ぎと探索者達の会話から餌に逃げられたのだと把握したパレードは、せめてかわいい教団員たちの力になるため、探索者達に［呪文‐記憶を曇らせる］を使用した上で、追手として星の精を召喚する。<br>
+			<br>
+			もっともパレード元来の適当な性格と心地よく強烈な酔いのせいで、［呪文‐記憶を曇らせる］は探索者双方がお互いの名前を忘れるだけに留まっているし、星の精も「がんばって餌くんたちを追いつめてくれ」という曖昧な指示に従うだけになっているのだが。<br>
+			ということらしいです。<br>
+			そのほか細々したことは、シナリオをぜひぜひ読んでみてくださいな！
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			曖昧な指示～～～～！！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なる……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			かわいいな。シナリオを読もう。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			かわいいわ<br>
+			これは　なんだろう　いろんな継続にぶちあてられる優秀なしなりよ
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			新規でも継続でも愉快に楽しいしなりおだ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			うんうん、誰が来ても楽しめそう。たくさん回したい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ハッピー<br>
+			叔父さんの溜息がきこえる……
+		</p>
+		<p class="player p3">
+			<b>柁原 侑司</b>
+			はぁ～～～～BGMもお部屋も格好良かったです。<br>
+			BGMリスト、みたい……。スマホにいれて聞きたい。
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			みたい！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			さてさて、お時間も丁度！自由解散式です、ねないこはおばけがおふとんにつつんじゃうよっ！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			そうだね。柁原はため息を付いているし、玲子もう車に乗せねぇ～って思ってるようですよ。
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい！ではBGMも後程纏めますね。
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			はーーい！ねむろう！お布団につつまれよう！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			もう、って　もうも何もよっぽど何かないと乗せてくれることなんてないじゃん
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			わーい！やったー。BGMリスト頂いたら卓の思い出曲リストいれよう！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			あ　しゃしんとろうしゃしん
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			後部座席だめだとは言ってないが。ちょろちょろ車の中動くから乗せる事じたいアブねぇよコイツ。って思ったみたいだよ。<br>
+			ゆきこKPありがとうございましたーー！！<br>
+			楽しかった……！！！めちゃすごい絵も本当にありがとうございます！！！！！！！！！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい！こちらこそ！とっても楽しかったですー！！！
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			また、遊んでください～。おやすみなさい！！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			えへへ！おどろいてもらえてうれしかった！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			ひどい！
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			はーい、また遊びましょう！おやすみなさーい！
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			なんにもなかったら大人しく乗ってるもん！！！！！！！！！！<br>
+			おやすみ〜〜〜〜〜〜<br>
+			ありがとうゆきこさーーーん
+		</p>
+		<p class="player p2">
+			<b>KP</b>
+			どういたしまして～！<br>
+			（おふとんにつつむ）
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			すんっ
+		</p>
+		<p class="player p1">
+			<b>ぽか</b>
+			包まれる…<br>
+			ﾉｼﾉｼ
+		</p>
+		<p class="player p0">
+			<b>母神玲子</b>
+			叔父さんのふとんはいってやる
+		</p>
+	</div>
+</body>
+</html>

@@ -1,0 +1,10193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes" />
+	<script type="text/javascript">
+		<!--
+		function ShowHide(chkElm){
+			chkStat = chkElm.checked;
+			target = document.getElementsByClassName(chkElm.value);
+			for( ii=0; ii<target.length; ii++ ){
+				classNames = target[ii].className.split(" ");
+				chkStat = chkElm.checked;
+				for( jj=0; jj<classNames.length; jj++ ){
+					elm = document.getElementById(classNames[jj]);
+					if( !elm  ){
+						continue;
+					}
+					chkStat &= elm.checked;
+				}
+				stat = chkStat ? "" : "none";
+				target[ii].style.display = stat;
+			}
+		}
+		-->
+	</script>
+	<title>玲子白い部屋</title>
+	<style>
+		html {
+			font-size: 14px;
+		}
+		body {
+			-webkit-text-size-adjust: 100%;
+			background-color: #131212;
+			color: #cacaca;
+		}
+		h1 {
+			font-size: 24px;
+			margin: 2rem 1rem 0;
+			color: #cacaca;
+		}
+		.tab {
+			border: 1px solid #999;
+			margin: 2rem 1rem 1rem;
+			line-height: 2;
+			position: relative;
+		}
+		.tabtitle {
+			border: 1px solid transparent;
+			border-color: inherit;
+			background-color: inherit;
+			position: absolute;
+			top: -.8rem;
+			left: 1rem;
+			min-width: 5rem;
+			padding: 0 .5rem;
+			text-align: center;
+			font-size: 1rem;
+			z-index: 9999;
+			line-height: 1.4rem;
+		}
+		.player {
+			margin: 0 0;
+			padding: 0 .8rem;
+			padding-left: 8.5rem;
+			border-bottom: 1px dotted transparent;
+			border-color: inherit;
+			position: relative;
+		}
+		.player:last-child {
+			border-bottom: 0;
+		}
+		.player b {
+			display: block;
+			height: 100%;
+			width: 7rem;
+			padding: 0 .5rem;
+			border-right: 1px solid transparent;
+			border-color: inherit;
+			position: absolute;
+			top: 0;
+			left: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tabtitle + .player {
+			padding-top: .5rem;
+		}
+		.tabtitle + .player b {
+			padding-top: .5rem;
+			height: calc(100% - .5rem);
+		}
+		.diceroll {
+			padding: 0 .5em;
+			color: #1a1919;
+		}
+		/* [メイン] タブ */
+		.t0 {
+			background-color: #080808;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* [雑談] タブ */
+		.t1 {
+			background-color: #131212;
+			border-color: #272727;
+			color: #cacaca;
+			font-size: .8rem;
+		}
+
+		/* [秘匿(kanko,オニーサ..)] タブ */
+		.t2 {
+			background-color: #1a1919;
+			border-color: #272727;
+			color: #cacaca;
+		}
+
+		/* 発言者：れーこ */
+		.p0 { color: #2ca4a1; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p0 .diceroll { background-color: #2ca4a1; }
+
+		/* 発言者：GM */
+		.p1 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p1 .diceroll { background-color: #888888; }
+
+		/* 発言者：ぽか */
+		.p2 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p2 .diceroll { background-color: #888888; }
+
+		/* 発言者：市ヶ谷　遊 */
+		.p3 { color: #992800; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p3 .diceroll { background-color: #992800; }
+
+		/* 発言者：市ヶ谷　遊 */
+		.p4 { color: #992800; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p4 .diceroll { background-color: #992800; }
+
+		/* 発言者： 柁原 侑司  */
+		.p5 { color: #007bbb; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p5 .diceroll { background-color: #007bbb; }
+
+		/* 発言者： 柁原 侑司  */
+		.p6 { color: #007bbb; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p6 .diceroll { background-color: #007bbb; }
+
+		/* 発言者：れーこ */
+		.p7 { color: #2ca4a1; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p7 .diceroll { background-color: #2ca4a1; }
+
+		/* 発言者：system */
+		.p8 { color: #888888; padding-bottom: 0.5rem; padding-top: 0.2rem; }
+		.p8 .diceroll { background-color: #888888; }
+		.site-header{
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 10000;
+			margin:0;
+			padding: 0;
+			background-color: #080808;
+		}
+
+	</style>
+</head>
+<body>
+	<h1>玲子白い部屋</h1>
+	<table border=0 class="site-header">
+		<tr>
+		<td nowrap width="100"><label><input type="checkbox" id="t0" value="t0" onclick="ShowHide(this)" checked>[メイン]</label></td>
+		<td nowrap width="100"><label><input type="checkbox" id="t1" value="t1" onclick="ShowHide(this)" checked>[雑談]</label></td>
+		<td nowrap><label><input type="checkbox" id="t2" value="t2" onclick="ShowHide(this)" checked>[秘匿(kanko,オニーサ)]]</label></td>
+		</tr>
+	</table>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			しゅーっ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			部屋着もほしいな（よくばり
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ようこそようこそ<br>
+			部屋着かわいいやつきて
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うさぎさんだ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			うさぎのかわをかぶったGMよ～～～
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しゃがんでぽむぽむする
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ぴょんぴょん！たしたし<br>
+			部屋はランダム2d6です
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			たしたし！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			出るヤツによっては多分秒で終わる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			秒
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			たしたし
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			秒でおわるやつだったらおはなししよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうだね秒でおわったら話でもしよう
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			最近市ヶ谷さんのほうがおはなししてるきがする
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あ。2d6だと1でないじゃん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			（なお気の所為ではない<br>
+			1d12かな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			1d12ね。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うはおｋ<br>
+			そのラインナップ、叔父さんのもおわったらぜんぶおしえてよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			出涸らしとも話してってくれ<br>
+			いいよ～～～～そんなこわいのはいれてない
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やさしいせかい！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			れいこの部屋だから・・・<br>
+			ちょっと変なのはいれたけど
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			市ヶ谷さん殺すのはできないけど、殺されるのはできるよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあだいじょうぶだろ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			変なの　って言われて<br>
+			フランクフルト両側からたべる<br>
+			<br>
+			って言った<br>
+			れーこ<br>
+			おまえの想像する変なのってそういうのなの
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そういうのは　いれてない　かな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なにせPLの情緒がおちついたので、だいたい大丈夫です
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			OK<br>
+			飲み物の準備などもよろしかな～
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おｋ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			フランクフルトねえ・・・・・・・・<br>
+			出涸らしの方にいれとくか
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あ〜　市ヶ谷さんと討ち合いしたーい<br>
+			？？？？？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			玲子と戦ったらまじで負けるけど？<br>
+			回避で。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かいひ……<br>
+			50くらいにしたらいいのでは
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			戦いたいの？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			　<br>
+			　<br>
+			　<br>
+			いつものように、それは唐突に始まる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			高校卒業したら手合わせしてくれるってゆった！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			ふと気が付けば、真っ白な部屋にいた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			はやいｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まだ卒業してねえだろ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			してない(´・ω・`)
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			隣には同じく佇む見知った顔が。いつもどおり自分の部屋で眠りについたはずだったのに。その感覚にまたか、と感じる探索者もいれば、疑問に思う探索者もいるだろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			な？<br>
+			さくっと始まる導入
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			けれど、これはお約束なのです。目が覚めたらあなたたちは白い部屋にいた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねまききてる？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			服はなんでも。寝巻がよければれーこは寝巻です。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p3">
+			<b>市ヶ谷　遊</b>
+			マア俺はスーツだけど。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			じゃあねまき！って思うPLと<br>
+			うっそやだはずかしいもんやだ！って言ってるれーこと<br>
+			choice[寝間着,セーラー服,私服] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[寝間着,セーラー服,私服]) ＞ 寝間着</span><br>
+			ねまき…・・
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			寝巻だな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねまきだった………（しょっく）
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			んー<br>
+			choice[寝間着,和服,スーツ] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[寝間着,和服,スーツ]) ＞ 寝間着</span><br>
+			ええ・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗ<br>
+			宅配便きた
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いっておいで
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			スーツだとおもってたが寝巻だった。<br>
+			黒のVカットのシャツと、スウェットの下みたいなの。かな。寝心地は良さそうなやつ………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>ぽか</b>
+			ふたりして寝間着。かわいい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			またかって胡乱な目してよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			こちゃのごはんとどいた<br>
+			ねまき！！！！！！の！！！市ヶ谷さん！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			choiceで寝巻でたからねまきでいい・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはリラコの短いの（足は出していく）に、ゆるくっておっきなTシャツ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			choice[ブラトップ,ノーブラ] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[ブラトップ,ノーブラ]) ＞ ノーブラ</span><br>
+			はい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			サイズあってない服はきらいなので、ちゃんと適正サイズ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はい<br>
+			はあ・・・・・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「よう。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			？？？？？？？？？？？？？？<br>
+			「へ？？？？？？？？」<br>
+			「だれ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「あ゛？？？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いちがやさん？？？？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「え？？？？？」　きょろ、きょろ。<br>
+			「……だってそんなかっこ見たことなかったから……」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「さっき寝たところだ仕方ねえだろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なにこれ　夢？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「夢だな。」<br>
+			「………」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でも夢っぽくないよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「いや………わかんねえか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			とりあえず自分のほっぺひっぱる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			学んでる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いひゃいもん」痛いもん
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「マア、とにかく場当たりこなせば出られる。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ばあたり」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おらさっさと行くぞ。」<br>
+			とことこ部屋を移動しようとする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「？？？　　　お、置いてかないで！」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「置いていかねえよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふわもこ靴下はいていよう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>ぽか</b>
+			慣れてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「手前も来るんだ。つうか………」<br>
+			「まさかそれで寝てんのかよ。」　やや呆れ顔<br>
+			部屋を開ける。がちゃー
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………？？？」　自分の服を見下ろした。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			1d12どうぞ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			Tシャツの襟ぐりに指ひっかけて中をのぞいて<br>
+			ちょっとまずいかなあ　っておもった
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ちなみに裸足<br>
+			当たり前だろ！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いちがやさんの裸足見るのもはじめてなきがする
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			だろうな。人前で裸足になること、ない。<br>
+			ぺたぺた歩いてる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちょっとはまずいって思ってるよ大丈夫<br>
+			でもくっつかなければ平気平気<br>
+			は〜<br>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 8</span>
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			8．服を交換しなければ出られない部屋<br>
+			最悪だ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			最悪だ。<br>
+			最悪だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>ぽか</b>
+			わらう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			よりによって<br>
+			おい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふふふふふふふふふ<br>
+			ふわもこ　くつした<br>
+			はいてもらうよ！！！！<br>
+			よかったじゃんノーブラで<br>
+			よかったじゃん！！！！
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			ノーブラ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			げらげらわろてる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやセーラー服着てこなくてよかったとおもおう。<br>
+			ほんとえらい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			私服とセーラー服だったら事故だった
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			セーラー服きせたかったあああああああ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あぶねえええええええええええええええええええええ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			若様にセーラー服ううううううううう<br>
+			こんなちゃんすを！<br>
+			わたしは！！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			こええなあおい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うおおおおおおおおおおおおおお<br>
+			うおおおおお（後悔
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			choiceの思し召しなんで
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いや推しにウエディングドレスを着せられるんだからセーラー服くらいどっかで着せられるだろ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			だいじょうぶ？ノーブラでやや不安な寝巻なんですけどこっちは<br>
+			じぶんの事心配して。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			へ？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			だぼっときれるふくじゃないんで・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぱんつもかな……　って心配してるくらいだな<br>
+			れーこは
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			パンツはいいよ・・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おっぱいあんまり気にしてない
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			れーこしんぱい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板あるのかなこれ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			部屋はいったら壁にでかでかと書いてありますね。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			んっふ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			『服を交換しなければ出られない部屋』
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なにこれ」<br>
+			「ねまき交換するの？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			げんなりしてる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なんで？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「適格に嫌なチョイスしてくんな相変わらず。」<br>
+			「しらねえ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………相変わらずってなに」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「やんねえと出られねえのは経験済みなんだよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えっ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			さっさとシャツを脱ぐ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「2回目なの」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「下手したら三回目だな。いやもっとか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えっ」<br>
+			あっ　AVで見たのとおんなじお腹だ　って思ってる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			CCB&lt;=75【心理学】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=75) ＞ 86 ＞ 失敗</span><br>
+			読めなかった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そんなに……？　前はどんなのだったの」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………………………………………………」<br>
+			絶対いわねえってかおしてる。<br>
+			「おら。」　ぐいっとシャツ押し付ける。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………………ちぇっ。」内緒にされた<br>
+			シャツ、うけとる。<br>
+			自分の前でぴらっとひろげて
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			腕組んで、しげしげ玲子の服を見てる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……いちがやさん、けっこう小さい…？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「次から裾長え服着て寝ろ。」<br>
+			「あ゛あ？？？？？？？？？？？？？？？？」<br>
+			「サイズあってねえんだよ、玲子のが。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おっきなのが楽なんだもん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「マア、若えからそれでも良いかもしらねえが。」<br>
+			「年相応ってのはサイズ合ったもん着るもんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……足はいっぱい出せって」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「誰が？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………ともだち、　　　……だったひと」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふうん。友達だったひと、ねえ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しょっとしゅんとした顔して、いちがやさんに背中むける<br>
+			すぽっ。<br>
+			でっかいTシャツはすぐなくなる。<br>
+			よいしょ、入るは入るよな……って顔しながらVねっくにあたまつっこんだ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「喧嘩でもしたのかよ。」<br>
+			目は横に逸らしてやってる。腕組んだまま。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「んーん。……なんか、わたしの欲しいともだちと、あの人の欲しいともだちが違ったんだとおもう」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良い経験したんだねい。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			choise[余裕ある,あんまない,ぴた]
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「友人ってもんは、上手くいくもんもいかねえもんもある。だろ。」<br>
+			「しらねえけど。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			あれ<br>
+			choise[余裕ある,あんまない,ぴた]<br>
+			choice[余裕ある,あんまない,ぴた] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[余裕ある,あんまない,ぴた]) ＞ あんまない</span>
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん…………」　Vネックから見える、こう、うん。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あとすごいいい匂いするな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			あ～～～～～～　まあ、寝しななら香水の匂いはするかな。<br>
+			「まさか下着つけてねえのか？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「友達も、いつのまにか友達じゃなくなったりするんだなって…………」<br>
+			「うん」<br>
+			「ぱんつははいてるけど」<br>
+			「………きっとこれ、柁原さんでも入るよ」って言いながらTシャツ渡すね
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「一回失敗したくらいで凹んでんじゃねえぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やすいアパレルブランドのロゴ入ってるでっかいTシャツ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう……」　ぱんつは。な。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん、落ち込んでは、そんなにない」<br>
+			「けど、難しいなぁっていうか、うーん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			なんともいえないかおでTシャツを受け取って、かぶる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「友達って作るより、友達でいることのほうが難しいのかなって思った」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			choice[余裕ある,あんまない,だぼい] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[余裕ある,あんまない,だぼい]) ＞ だぼい</span><br>
+			「でけえ！！！！！！！！！！！！」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だよね<br>
+			「あは　かわいい！」<br>
+			「おっきなのはかわいいんだって、その子言ってた」　にこ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「友達でいることねえ………」<br>
+			「俺にはよくわかんねえなでけえなほんとに。サイズダウンしろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……ねえ、ぱんつも交換しないといけないのかな　これ」　なんかヒソヒソ声になる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「あ゛～～～？」<br>
+			開けにいく。<br>
+			開かない。<br>
+			がちゃがちゃがちゃ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「どのくらいがちょうどいいの？」市ヶ谷さんのすべすべする肌着ひっぱってる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「下着は交換しねえでいいだろ。よくあれ。」<br>
+			「これ何サイズだ？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おっけーかダメか決めるひとがどっかにいるの？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「いるんじゃねえのかねい。この部屋作った馬鹿がよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わかんない」　ててて、市ヶ谷さんとこ走ってく
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ドアを諦めて離し、ずるずる落ちてくるからあげたりあげたりする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			首の後ろにあるタグ、ぴろってめくる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいオブかわいいが？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「んー。マア、そのサイズのひとつ上か。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			推しの肩が！？！？！？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「女と男でサイズ表記ちげえからナア。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			みえてます？！？！みえてますね？！？！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			さすがにみえねえようにしてるわ！！！<br>
+			あげるわ！！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「れーこのは3XL」　読んだ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			上げては落ちてません！？！？！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			3XL！？！？！？<br>
+			それは、すまん<br>
+			肩でるわ<br>
+			女サイズでもでるわ<br>
+			思った以上にでけえ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だろうとおもう　れーこは肩かたほうずるっとさせて着てる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「でけえ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			れーこでそれなら若も出るわ<br>
+			なんつうサイズきてんだよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			普通にれーこLかXLだとおもうんだよな（でかい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………XLで良いな。この様子じゃあ。」<br>
+			いま玲子が着てる肌着を引っ張る。サイズ確認。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そうなんだ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「友達？元友達？が何言ったかしらねえが、」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でも、おっきいの楽で良いよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そうやって肌見せんのは、商売女がやるもんだ。」<br>
+			「安売りすんじゃねえって言ってんだよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………」　唇とんがらした
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「部屋着でも、誰が来るかわかんねえだろ。手前さんの場合。」<br>
+			「おら。拗ねんな。」<br>
+			ぺちぺち頬をたたく。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「お菊さんか柁原さんしか来ないよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「男が来んだから、ちゃんとマシな服着ろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぺちちち<br>
+			「拗ねてないけど」<br>
+			「……すきなのになぁ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ならその口はなんだ。」　口もつつく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			くちもつつく！？！？？！！？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………別に着るなたあ言ってねえだろ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこは動じない　かんこが動じる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			？？？<br>
+			つつくが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			口つつくって　どう
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			尖らせてんだろ？<br>
+			だからつんつんする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほっぺやのうて口　とんがってる上唇ぷにぷにすんの<br>
+			うっそ（うろたえるPL
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			おう<br>
+			そうだが。<br>
+			？？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうだが？？？じゃねえが？？？？？
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			慣れろ。若は素でそういう奴だ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さすがのれーこも　これは　？？？　って顔したぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぷにぷに。さすがにちょっと　？？？　ってなった　なったけど
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いや飛び出してたらつつくが？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			多分あんまり普通はしないよなぁたぶん
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「個人的にゃあ、こういうことになんならサイズダウンしろとは思うがねい。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぷにぷにしてきた人差し指かな、指。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			面倒臭そうに肩持ち上げる。<br>
+			人差し指だな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			つまむ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			つままれた。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「商売女じゃないのに、触るのは良いの？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「あ゛あ？」<br>
+			「手前さんは商売してねえだろ？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん。してない。」　お指はもうはなした
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「なら別に良いんじゃねえの？子どもを撫でるぐれえ。」<br>
+			「そういう意図があんなら別だが。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………うーん………」<br>
+			「商売してる人は逆にだめなのか　そっか……」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……何考えてんだ？」　覗き込む
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なんかいろいろ」素直に見返す
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふうん。悪いことすんじゃねえぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「商売してるひとなら、商売だから触っても良いのかなっておもってたの」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ぽんぽん。<br>
+			「金を払ってんなら良いんじゃねえの？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でもわたしは商品じゃないから、いちがやさん触って良いの？って聞いたんだけど」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………？」　眉寄せてる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うーん……」　目ぱちぱちさせながら考えてる<br>
+			「もしかしたら、市ヶ谷さんを心配したのかも」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「見せる、と、触るが違えのは分かるか？」<br>
+			「あ゛あ？？？？？？」<br>
+			心配？？？？？？？？なんで？？？？？？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よくわかんないがれーこは心配した<br>
+			子供だっておもった相手にだれそれ構わずこんなことしちゃうんじゃないかって心配した
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ほんとうにわけがわからないかおをしている。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「子供だって思った相手、誰にでもしたらあぶないよ」<br>
+			「……たぶん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はあ………………………………？」<br>
+			何を嗜められているのかわからない。訝し気に見てる。<br>
+			「子どもは子どもだぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「へんなファンできちゃうよ」　にゃひひ、って笑った
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「変なもん食ったか？」<br>
+			「寝る前にあんま菓子つまむんじゃねえぞう。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「今日は豚汁としゃけとトマトでーす」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふうん。偉いじゃねえか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あとごはんいっぱい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そんだけ食えば育つわな。」　ぽんぽんあたま撫でる<br>
+			「飯食って学校いって友達つくって過ごせ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おかげさまで」　せのび<br>
+			「……でも、」　ぴ、って自分のねまきの裾つかむ<br>
+			ちょっと寂しいかおになった
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ん？って覗き込んでやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「タピオカたべる柁原さんも楽しみにしてるから」<br>
+			大丈夫。もうちゃんといつもの顔。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			きょとん。とした。色々あって忘れてた。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			CCB&lt;=85【心理学】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=85) ＞ 34 ＞ 成功</span>
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。」　しれっと
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………わすれてた？」　じとめ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「いや？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うそ」　じーっ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「最近忙しかったからなあ。」<br>
+			「………悪かったって。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「危ないやつ？」いそがしいって
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「見掛けたら食わせておいてやるよ。」<br>
+			「危なくねえもんなんざねえな。仕事だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そっか」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「玲子に心配されるようなもんはねえよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そりゃ、………わたしは何にもできないけど」<br>
+			「でも大事なひとは心配だよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふん。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さんいたら大丈夫だろうけど！」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「心配されるようなヤキが回ってんだってんなら、」<br>
+			「そりゃあ問題だな。」<br>
+			「余計な心配かけさせんのは出涸らしに向けとけ。」<br>
+			「俺にはいらねえよ。こいつぁ仕事だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………わたしがしたいんだもん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「い・ら・ね・え。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あ・げ・な・い。」　対抗がんばった<br>
+			「これは私のだもん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「くれなくて良いが？」　ふふん。嗤って<br>
+			「おい。それより早く下も脱げ。」<br>
+			こっちはスウェット脱ぐ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………」　ぱんつ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			普通に見るのなおまえ　どうしてなのおまえ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			短パンとかはいてるよな<br>
+			え？<br>
+			はいてねえの？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			丈が長くて隠れてるとおもうんだけど・・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			リラコのみじかいのはいてるよ大丈夫って言おうとしたけど楽しそうだからちょいすふろうかたしかに今の市ヶ谷さんのぱんつはみえないわ<br>
+			まったくみえないわ<br>
+			よかったね（）<br>
+			いやりらこはいてるよはいてる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そうだよな。よかった。<br>
+			みえないでしょう<br>
+			見えないと思ってるから普通に脱いでるわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はいてなかったらさっきもっと躊躇するわさすがに
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			別に見えても脱ぐけど<br>
+			よかった<br>
+			安心しました
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さすがにぱんつは気にする　ブラより気にする
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			リラコのみじかいのはいてるよ<br>
+			「………市ヶ谷さんの……足もだけど、<br>
+			 ひざっこぞー見る日が来るとは思ってなかった」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「あ゛あ？」<br>
+			「………そうだわな。俺も思わねえわ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「だっていつもスーツじゃん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ぺいっとスウェット投げて。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			きゃっち！もふ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「流石に部屋でスーツ着てるほど、奇特じゃねえわな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「よかった　安心した」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「でけえなあおい。」　膝上なのか。なんだろうな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			たぶんみにすかーとくらいは余裕であるよね<br>
+			「寝間着でっかくて良いことあったでしょ」<br>
+			なぜかドヤ顔
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良いこと？」<br>
+			あったか？ってかおをする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんのぱんつが見えない」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「何言ってんだ？？？？？？？？？？？？？」<br>
+			流石に素になる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「え？　良いことじゃないの？？？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「男の下着なら見えても見得なくても……　ああ、」<br>
+			「マア、玲子に見せてやるもんでもねえか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でもちょっとは嫌でしょ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			納得した。頷く。<br>
+			「まあな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほーら　ってかお
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」<br>
+			でこぴん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いたっ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はやく脱げ。」<br>
+			後ろ向いててやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「はぁぃ」<br>
+			「ねえこれほんとにパンツはいいのかなあ」って言いながら脱ぐ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良くなかったら殺す。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「かわいそお」<br>
+			ふわもこ靴下ぽぽんっ　ひっこぬいて
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「可哀想でたまるか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			今日の自分のぱんつどんなのだっけ……神様……って思いながらゴム引っ張る
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			だいじょうぶ　GM権限で絶対パンツ交換しなくていいから<br>
+			りらこにあわねえ～～～～～～～～～～～～～<br>
+			若ほんとにあわねえな～～～～～～～～～～～～～～
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			かわいいよ<br>
+			３時頃にはいなくなるけど、終わったら連絡する！この感じなら大丈夫。柁原インストールできた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			choice[黒のシームレス,黄色のかわいいやつ,紺色ストライプヒップハング] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[黒のシームレス,黄色のかわいいやつ,紺色ストライプヒップハング]) ＞ 黄色のかわいいやつ</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			なんだーーーー<br>
+			パンツ交換すんのかとおもっていま<br>
+			きあいいれてちょいすふったのにーーー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まじかよ　ええ。ええ。<br>
+			ポカおっけー了解です！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぽかちゃんいってらー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はあ。　交換。　する。　え。ええ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			え　若様が無理ならいいよ　若様NG
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ごめんchoice判断させて
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いや　アウトのやつが出たよ<br>
+			いちばんアウトのやつがでた
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			黄色の可愛いやつってなに？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			前に見せたやつだよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			choice[パンツ交換しなくていい,交換しないとだめ] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[パンツ交換しなくていい,交換しないとだめ]) ＞ パンツ交換しなくていい</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			スプレッドシートにURLはったやつ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			しなくていいです
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よかったね
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			やさしいかみさま
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			チッ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ああ・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			流石のchoiceも粋な計らい<br>
+			女物のショーツはいたのは出涸らしだけでいいです
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			粋っていうのこれ……？<br>
+			まあ　れーこは　これを市ヶ谷さんが………？？？？って顔しながらリラコぬいだ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			見てないからしらないしはかなくていい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			スウェットはすぽんっってはくぞ<br>
+			なんの抵抗もなかった<br>
+			ちょっとちいさい<br>
+			いやだいぶか
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そんなことねえんじゃねえ？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			10cm……くるぶし見えるくらいか<br>
+			なんかちょっとちっさいな？　くらいだな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いつものと比べたらな<br>
+			声かかるまで後ろ向いてる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「できた！　お尻ちょっときつい」　メンズだからね<br>
+			リラコ半分にたたんで、その上にふわもこくつしたのっけて　はい。ってわたすよ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。………仕方ねえよ、下は女もんの方がでけえもんだ。」<br>
+			「ああ？？？」<br>
+			靴下も？？？ってなる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			くつしたはいるでしょ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			リラコはもらって、変な顔しながらささっと履く。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふわもこぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「よかったねえ、私がネグリジェとか着てるおんなのこじゃなくて」<br>
+			「スースーする？」　こっちはあったかい
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「心底そう思うわな。勘弁してくれ。」<br>
+			「…………肌触りが。」<br>
+			「悪ぃ。」<br>
+			微妙なかおして、靴下も履く………
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……こっちはきもちいい」<br>
+			「たかそう」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「当たり前だぞう。良いもんは良い。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でもくつしたは気持ち良いよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「寝るときくらいストレスフリーでいてえしな。」<br>
+			「靴下ナア。好きじゃねえんだよな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あと良い匂いする」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			想像拒否できるほどにあわない<br>
+			れーこのおっぱいがしんぱい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			たゆたゆはしてる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			谷間・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			本人まっっっったく気にしていない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良い匂い？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			描写に出てないレベルで気にしてない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			すんすん、自分のシャツの匂い嗅ぐ。<br>
+			煙草の匂いもする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん　いつもとちょっと違う」<br>
+			すんすん<br>
+			「……叔父さんもつけてるよね、香水」<br>
+			「いいなぁ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そりゃあ、スーツに比べりゃあ煙草臭くねえ。か？」<br>
+			「ああ………香水か。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あ、そっか。そうだね」　煙草って言われて気付いた
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「自分の型決めんのに都合いいんだよ、ああいうもんは。」<br>
+			「手前さんもつけねえのかい。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いつもスーツ燻されてるもんねえ」わらう<br>
+			「型、型かあ」<br>
+			「いい匂いは好き」<br>
+			「でも、うーん………たかい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「安いもんもある。子どものうちは、子どもらしい安もんつけとけ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「似合うひとになれたらね」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんがぷにぷに触れないくらいの」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「シャボン、だったか？石鹸の匂いなんざ似合うだろ。」<br>
+			「なんだ。触られたくねえのか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………やっぱりさみしいからやだった」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ならそう言えや、というかおをした。<br>
+			「ふうん？」　？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「むずかしい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「難しいのは手前だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「大人になったら叔父さんも市ヶ谷さんもいなくなっちゃいそうで、やだ」<br>
+			「でも香水の似合う大人はいいなぁってちょっと思う」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「さあなあ。付き合い方次第じゃあねえの？」<br>
+			「大人になってまで、俺らみてえなもんとつるんでるのは頂けねえけど。」<br>
+			「自分の型が決まったらな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたし、やくざ、好きだよ」なんかふわふわ言っている<br>
+			「型かあ」<br>
+			「日本刀の型はだいたいできたけど」<br>
+			「わたしの型、かあ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ドラマの見過ぎだ。」　言い方に、やや呆れた声で<br>
+			「自分の型だ。どう生きるか、みてえなもんか。」<br>
+			「匂いってもんは自分の外的イメージを定めちまうからなあ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんも柁原さんも、ドラマじゃないもん」<br>
+			「……………自分が好きな匂いつけてるんじゃないの？」<br>
+			「この匂いは、市ヶ谷さんの生き方の匂い？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ドラマじゃねえなあ。………やくざが好きってのは、大方ドラマからくんだよ。」<br>
+			「別に？好きな匂いじゃあねえな。」<br>
+			「嫌いでもねえが。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			襟ぐりぽふぽふして匂いかいでる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「これだ。―――……ッておもったのがこれだったんだよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「守りたいもの守れるのは、かっこいい。」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			首を傾いで、玲子を見てる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………もこもこ靴下、似合わないね」　ぷふっ<br>
+			「かっこいいひとには似合わないな」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………似合ってたまるか。」<br>
+			「つうかこれで出られるだろ。」<br>
+			どかどか扉の方に向かう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「どうかなーーー」<br>
+			ぺたぺた<br>
+			ふわもこくつしたが大股であるいてる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ふわもこくつしたが
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねえこれこのまんまだよねｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ドアノブに手をかけると、がちゃんと鍵の開く音がした。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そうですよ<br>
+			夢ではないので<br>
+			はあ<br>
+			ひどいはなしだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あ、やさしい」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			んっふｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			市ヶ谷さんちにｗｗｗｗｗｗｗｗ<br>
+			れーこのねまきｗｗｗｗｗｗｗｗｗｗｗ<br>
+			くそほどわろてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はあ………」<br>
+			「これで帰れるわな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「よかったね、パンツ免除」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」<br>
+			「服戻すぞ。」<br>
+			ドアを開けたまんまで着替えを提言。<br>
+			これでかえりたくない。<br>
+			いやだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「え」　めんどくさい<br>
+			「じゃあくつしただけ」<br>
+			「あんまり似合わないから返してもらお」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう………」<br>
+			まあもうくつしただけでもいい<br>
+			ささっと脱いで、手渡す。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おっきなTシャツは似合ってるよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「似合って堪るか。」　何度でも言う
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふふーーー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「あ゛あ？？？？？」<br>
+			「なんでンな不便なサイズ着てんだよ。」<br>
+			肩がずりおちるたびに持ち上げてる。面倒臭い。舌打ちものだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「不便じゃないよ、別にそれ肩出てていいんだもん」<br>
+			はい。って出てる状態にしちゃろ<br>
+			「こう着るんだもん」<br>
+			「もう落ちてこない」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「肩が出ていい？」<br>
+			なんだそりゃ。出された。<br>
+			「………………………？………………………………………………？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そう。肩かたっぽ出てていい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そういう流行か？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ウン」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まあ確かにこれ以上ずれ落ちてはこない。<br>
+			「ふうん。」<br>
+			じゃあこれで良いのか。わざわざ持ち上げて面倒なことしてたな。<br>
+			「知らねえとはいえ、無駄な抵抗しちまったわな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「言ってあげたらよかったね」<br>
+			「私そーやって着てたでしょ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「だらしねえなとおもってたわ。」<br>
+			「肩片方だけ冷えんじゃねえか……」<br>
+			まだ解せぬ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そだね　いつもスーツのひとはそう思いそう」<br>
+			「おうちあったかいでしょ」<br>
+			「市ヶ谷さんの家、すごそう」　はっとした<br>
+			想像したことあんまりなかった　すごそう
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そこまで暖房利かせちゃいねえな。」<br>
+			「………狭え部屋棲んでちゃあ示しつかねえだろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うちは鍋作るだけでぽっかぽかになる」<br>
+			「そうだよねぇ……」そらそうだよ組長さんだもん<br>
+			いったいどんななのか想像もつかない<br>
+			「でもお風呂ガラス張りとかじゃぁなさそう」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そりゃあまあ………鍋やらあな。何の鍋つくんだ？」<br>
+			「硝子張り………」<br>
+			硝子張りだな………<br>
+			「別に。一人で過ごす分には広過ぎんだが都合いいんでね。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「鍋？？？　いっぱいつくるよキムチとか鶏塩とか豆乳とか」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふうん。」　好感ポイントらしい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ガラス張りだってことれーこは知らずにいるわへえ……若様のおふろガラス張りへえ……………・<br>
+			「鍋すき？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「冬の鍋は好きだねい。」<br>
+			「キムチは、匂いがつくからあんまやらねえが。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしも！」　げんき
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「すき焼きはしねえのか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………牛肉たかい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「…………」<br>
+			「今度分けてやらあよ。出涸らしに持たせりゃいいな。」<br>
+			「若いうちに肉は食っとけ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			？？？？？？？？？？<br>
+			「お肉を？？？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「なんでも高い高い言うもんじゃねえよ。」<br>
+			「食いモンには金かけとけ。」<br>
+			「たいして作るのに手間もかかんねえし。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「すき焼きってだってだいぶ高いお肉じゃないとだめってイメージ……」<br>
+			「つくる」<br>
+			「つくる？」<br>
+			「市ヶ谷さんが？？？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「作るが？」<br>
+			「別に安い肉使っても良いたあ思うが……味の保証はしらねえ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「キムチじゃない鍋も、もしかして、つくる？」<br>
+			「すき焼きの素のパッケージに印刷されてるお肉がもう高いやつだもん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「当たり前だが？」<br>
+			「そりゃあ、パッケージの陰謀だわな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんて……お料理するの」<br>
+			「するんだ」<br>
+			「えっ。　　……上手そう」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			この、れーこにも教えてくれるPLのやさしさ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			しみるなあ〜〜〜〜〜〜〜〜
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そこまで意外か？」<br>
+			「男の一人暮らしで料理しねえやつの気が知れねえよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			はっはっは
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ぜんぶすごい割烹とかでごはんたべてると思ってた」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「面倒くせえ。」<br>
+			「わざわざ食いに行くだけ手間だろうが。」<br>
+			「さっさと自分で作った方が楽だわな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「帰り道に行きつけのなんかあって、叔父さんとごはんたべてるのかと思ってた」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「全部、ひとに任せんのは慣れてねえんだよ。」<br>
+			「やらねえ～～～～～～～～～～～～～～～～～」<br>
+			「なんだその無駄なイメージ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えええぇ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「柁原とは第一、外で飯くわねえよ。　……この間はじめて食ったか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えぇ！？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そういや、と、おもいだしたくち。<br>
+			「他人と飯食うの好きじゃねえし。」<br>
+			「………驚くことか？？？」<br>
+			「どうした玲子。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			（いつも行ってるんだろうなとおもっていたかお）<br>
+			ちょっと固まってるね
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			腕組んで、かお覗き込む。あー？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「その、知らないひととか慣れないひととごはん食べるのは好きじゃない、好きじゃなさそう、っていうのは何となくわかるけど」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さんは違うじゃない」<br>
+			「ちがわないの？」<br>
+			「叔父さん、他人じゃないでしょ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………？」<br>
+			「関係ねえよ。」<br>
+			「他人のいる空間で飯食うのが好きじゃねえ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………………」　目まるい<br>
+			「…………わたしは、……わたしは」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			なんなんだ。訝し気。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……叔父さんがいてくれた頃、いっしょにカレーたべたの、好きだったなぁ」<br>
+			「……って、おもいだした　の。」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。そりゃあ良いじゃねえか、食えよ。」<br>
+			「カレーでもなんでも。あいつぁ滅法食うぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんはひとりが良いんだ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしはひとり慣れたけど、それとも違うね」<br>
+			「わたしもいっぱいたべるよ」なぞの対抗
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そうか。ならカレー大鍋に作っとけ。」<br>
+			「手前さんのたっぱなら飯食うだろうなあ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………一緒に食べよって、言ってみようかな」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良いんじゃねえ？」<br>
+			ふっとわらって、背中押すみたく背を叩く。<br>
+			むせきにん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「手羽元いれよう」　つられてわらう<br>
+			「骨ごと煮るとだしが出るからね　ってお菊さんに教えてもらった」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「南瓜もいれとけ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「かぼちゃ？　カレーにかぼちゃ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「お菊さんも料理うめえからなあ。」　食べたことねえけど<br>
+			「美味いぞう。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あはは　やくざの若頭とカレーの具のはなししてる」<br>
+			「たのしい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「別に良いだろ。カレーの具の話をしようが。」<br>
+			「四六時中抗争してるわけでもねえんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でも仕事は全部あぶないんでしょ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「どうだろうな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「で、まいにち日本料理の割烹いってるのかとおもってた」<br>
+			くすくす
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「行くかよ。」<br>
+			「そういうもんは会食で間に合ってる。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そうじゃなくて、お料理してた」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「おう。」　してるな<br>
+			別に隠してもいねえし。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………だからあの時あんなに料理場に文句言いたそうだったんだね」　神島んとき
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………あれは食いモンじゃねえ。」<br>
+			と、いまでもおもってる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そだね」くすす<br>
+			「市ヶ谷さんぜったいお料理うまい」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そんなに面白いもんかあ？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おもしろいよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「さあな。ふつうじゃねえか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えぇ　でも市ヶ谷さんち、お醤油もみりんもぜったい美味しいやつだもん」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「調味料なんざ関係ねえよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あとちゃんと書いてある通りに作りそう」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「醤油も味醂も不味いもん探す方が大変だろ。」<br>
+			「書いてある通りに？」<br>
+			さあどうだろうな。首を捻る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「パッケージの裏とか　本とか」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「………？まあ最初はな。」<br>
+			「菓子じゃあるめえし、適当で良いんだよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「てきとうができるのは、適切を知ってるひとだけだよ」<br>
+			「えっ　じゃあ」<br>
+			「エプロンするの」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そりゃあ、真理だねえ。流石に塩は適量にするわな。」<br>
+			「ああ？？？」<br>
+			「しねえで料理なんか出来るかよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			このへんの　エプロンするの………？　みたいなところはテンション差あれどれーこも思うからPLはうれしい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「すごい」　すごい　何って絵面が
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			なんでよろこぶんだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はあ？？？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLは単純に推しを摂取できてうれしい<br>
+			れーこは　まさか………って感じで聞いてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「つけねえで料理なんざしたら汚れるだろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「だよね……汚れちゃうもんね……<br>
+			　わたしは汚れてもいい服だからしないけど……」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「手前さんもつけろよ。」いやつけろよ<br>
+			「汚れていい服なんざあるか。汚れねえで済むもんわざわざ汚すな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「中学のときのジャージとかだよ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「それは捨てろ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			いわれるとおもった＜すてろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ったく、子供だねい。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLはくそほどわろてる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			捨てろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「すてるの……」　ちょっとちいさいけど着れるのに……
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「当たり前だろ何言ってんだ……」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしが子供なのはそうだけど」　ぷー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「餓鬼。」膨れ面をつつく<br>
+			ぷすっ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぷしゅっ　空気出た
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「汚していいのはエプロンだけだ。」<br>
+			「中学のもんなんざいつまでも着てっと、餓鬼抜けできねえぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「でも、洋服買ってるから　前よりはおとなになった」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ふん。」鼻で笑う<br>
+			「少しはな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん　ちょっぴりだけ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はやくおたまじゃくし脱却するこった。」<br>
+			「おら。そろそろ戻るぞ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「選ぶの、すこし楽しくなってきた」<br>
+			「ありがとね市ヶ谷さん」<br>
+			「はぁぃ」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「ケケケ。いい傾向だわな。気張ったけ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			くつしたかたっぽずつ両手で持って、ご機嫌にスキップ　（なお乳はゆれる）
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「いま楽しめんのは、今だけだ。」<br>
+			せいぜい満喫しろ、と、嗤う。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			満喫………
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			でけえ服のまんまドアをくぐる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でもうん欲しい服できたのはたしかだからな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いいことだ、上機嫌
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			へたしたらゼロいっことか違うんじゃないかって寝間着のままドアくぐる
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			返しに来なくていいぞう
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			この先どうなるかなんてなんにもしらない白い部屋処女である<br>
+			返しに………いや……えっ……さすがに寝間着は…………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんに素直に説明するれーこがいそう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			扉を開けると、白い部屋が広がっていた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			そういえばSANｃすらなかったが？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			真正面には、扉があり、扉には「もう帰っていいよ」と書かれている。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ねえな<br>
+			あるやつも仕込んではある
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あ、へええ〜〜〜<br>
+			およふく交換はSANｃない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「はあ。相変わらず糞ふざけてやがる。」<br>
+			さっさとその扉も潜る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「みてるんだねえ」<br>
+			きょろきょろ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ないない<br>
+			あってたまるか
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「玲子。」<br>
+			はやくしろ、と、扉開けて待ってる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なんかよくわかんないけど、楽しかったからいいかなって思ってる<br>
+			「はぁぃ」<br>
+			肩出しの市ヶ谷さん
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「良い返事だ。」<br>
+			肩出すのが普通なんだろ？？？？？？<br>
+			だから出したまんまだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			夢かな　夢な気がする
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			玲子を待って、扉を潜った。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やっぱり最後にだきつこうとおもった
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ああ？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			自分の寝間着きてる市ヶ谷さんの背中<br>
+			回避振りなよってかお
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			CCB&lt;=53-20【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=33) ＞ 93 ＞ 失敗</span><br>
+			そもそも避ける気もない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			まいなすかけるのかわいいね？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「なんだよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			避ける気ねえから・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			うしろからぎゅーってした<br>
+			「楽しかった！」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そりゃあ良かったねい。」<br>
+			「俺は二度とごめんだが……」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いいじゃん寝間着かえるくらい」<br>
+			白い部屋処女は白い部屋をナメてかかっている
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「普通ねえだろ。寝巻変えるなんざ。」<br>
+			「必要ねえことだ。」<br>
+			「こういう部屋ばっかりだと思うなよ……」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「けどたのしい」<br>
+			「………そうなの？」
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「そうかよ。」　ふっと嗤って<br>
+			「当たり前だろ。大方、趣味悪ぃ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「こんなのでもいいから、わたしはやっぱり市ヶ谷さんに会いたいなぁ〜」<br>
+			白い部屋処女は白い部屋をナメてかかっている（2回目）
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「……………」<br>
+			「そこは辛抱しとけや。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぎゅーはいつものごとく一瞬なのでもうしてない
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			「折角、俺とつるまねえで済んでんだからよ。」<br>
+			ひらっと手を振って、ドアを潜る。もう離れてんなら。<br>
+			「あとあんま部屋なめんなよ……」<br>
+			心配になる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「はぁぃ」がまんする<br>
+			部屋なめんなよはわかんないまま　扉くぐった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			白い光に包まれ、意識が薄れてゆく。<br>
+			気付けば、そこは自分の部屋だ―――…が、交換した服はそのままだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			わざわざ3部屋もあんだな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			わざわざある<br>
+			用意されてるねほんとは
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なんかあるのほんとは
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			市ヶ谷は、着替えんのも面倒だからそのまま二度寝した。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわ<br>
+			えっ　かわ<br>
+			はーーーーーーーーーー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いや着替えんの面倒
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			推しよーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			普通に面倒だが？？？？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			肩出しオーバーサイズTシャツのまますやすやする若様ーーーーーーーーーーー<br>
+			ねえねえ前景かえていい？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			お、おう、いいが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			へや！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まあそういう服だと思えば。オーバーサイズでも。<br>
+			返さないのでたまに着るんじゃないかな・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうです　そういう服です<br>
+			えっっっっっっっっっっっっ<br>
+			えらい
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			そういう服なら、そういう服って納得して着る
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			8番出したかんこえらい<br>
+			そう、そういうとこ、若よなとても<br>
+			PLはすごいわかる<br>
+			なるほどそういうものなのか　って思ったら受け入れる若
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			服のマナーみたいな・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいが？？？？？？？？？？？？？？？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			可愛くはないな・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいが！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはまず　？？？？？？？？　からはじまるよな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			マナーは守るってだけだよ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			白い部屋処女だったので（過去形）
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			玲子の部屋ですね。<br>
+			着ているのは、市ヶ谷の寝巻です。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			両手にはふわもこくつしたはまってる<br>
+			「　……………　」<br>
+			「……ハンカチだけじゃなくなっちゃった」<br>
+			「え、ほんとに？？？」<br>
+			襟ぐりぽふぽふ　匂いする<br>
+			「ほんとだ」<br>
+			キッチン走ってって、鍋はんぶんとってある豚汁あるのを確認した　あたしの家だ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			豚汁。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			豚汁。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「へんなの」<br>
+			「……　………………でも、うん」<br>
+			なんか、あんまりにも自分がさみしくてひとりで見てた妄想だったらすごいやだし恥ずかしいしやだなって思ってたからそうじゃなさそうでほっとした<br>
+			「洗って返そかな　いらないかな　うーん」<br>
+			「もうちょっとおっきかったらな」　貰うのに
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			匂いは洗ったら消える<br>
+			さすがに。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			いっぺんはそのままベッドにごろんってするんだけど<br>
+			しばらくして寝れなくて、着替える。<br>
+			「………………」　あまりに匂いが落ち着かなかった<br>
+			気付いたら白い部屋にいて<br>
+			市ヶ谷さんがいて<br>
+			寝間着交換した<br>
+			叔父さんに話したらどんな顔するだろう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			どんなかおするんだろうな<br>
+			出涸らしも部屋経験者だしな・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			そんな事考えながら、すやぁ………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			眠りに落ちていく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			把握　って顔はするよな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			あなたはまた日常に戻っていくのだ。また、白い部屋にいざなわれるとも知らず…<br>
+			多分立て続けになる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			また<br>
+			立て続けひどない？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			しょうがないよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			間あかないの
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			二部屋いくんだもん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よかった着替えて
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			着替えてえらい<br>
+			ぽかちゃんがきたらリターンズです
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			若様の寝間着着て次の部屋大事故でしょ<br>
+			おもしろそうだったけど<br>
+			ノーブラで若様の寝間着のれーこ<br>
+			事故
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			自己<br>
+			事故です<br>
+			いろんな部分が心配
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ええーーーーそれしたかったなあ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			若様はすやすや寝た<br>
+			でも着替えちゃいましたので～～～
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しゅーん
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			はっはっは
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんの匂いなら寝られるの
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			かわいいやつ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			市ヶ谷さんのは寝られないの
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			男の匂いだからな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうだなあ<br>
+			緊張するんだよね市ヶ谷さんの匂い
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			それは市ヶ谷だから？<br>
+			出涸らし以外全員？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あーーーんーーーーーどうだろ<br>
+			まってね<br>
+			叔父さん以外全員＝なんか落ち着かない<br>
+			市ヶ谷さん＝緊張する
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			へえ・・・・なんでだろ<br>
+			普通に不思議だ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			大事なひとだからじゃない？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			出涸らしは落ち着くじゃん？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんは甘えて良い大事なひと<br>
+			あれと同じかも<br>
+			叔父さんに庇われてもいいけど<br>
+			市ヶ谷さんに庇われたら死なないといけない<br>
+			これと根っこがおなじきがする
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふうん？？？？？？？<br>
+			なんだろうな<br>
+			よくわからなかった・・・・・・とにかく緊張される
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なんだろな、このひとにマイナスつけちゃいけないみたいな<br>
+			自分が居ることで不利益があってはならないという恐怖
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			匂いは関係ねえんじゃねえかとおもったが、あるんだな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だから緊張する　存在＝匂いだからかね<br>
+			叔父さんに迷惑かけたくないとはれーこ思ってるけど、その反面迷惑かけてもいいとも思ってる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふんふん<br>
+			若には迷惑かけちゃいけないとおもってるのか。なるほど。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			市ヶ谷さんにはぜったいだめ<br>
+			うん（あれで）
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あれで<br>
+			なんとなくわかったようなきがしてきた
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そう　あれで
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあ若は迷惑を迷惑ともおもわないのでだいじょうぶ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			若様がどう思うかじゃないからなそこ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			それはすごいわかる＜相手がどう思うかは関係ない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			そうだシナリオ報酬があります。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			だからほんとあれ　れーこが回避こけたとき若様が庇いに来るのまじで地雷だからな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			1d6 SAN回復 <br>
+			<span class="diceroll">Cthulhu : (1D6) ＞ 4</span><br>
+			どうぞ<br>
+			若も回復しとこ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			もう上限なんだ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			あれは条件反射なので<br>
+			許してやって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			88、上限なんだ………
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLはゆるすけど　れーこは自分を許せないので<br>
+			やっぱあれだな　叔父さんが一番守りたいものが市ヶ谷さんだっておもってるから<br>
+			だからだな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうなのかなあ。成る程な…<br>
+			若は自覚ない
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なくていい
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			組も組員も玲子も守りたい<br>
+			出涸らしも当然守りたい<br>
+			守られる気　最近　ちょっと　できた
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちょっと　たりない
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			お、おう
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			俺のためにてめえらが死ぬのは当然だくらいの覚悟ください<br>
+			うそ<br>
+			ガチギレ顔で耐えて
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあそれでぎりぎり<br>
+			自分より組の方がバッファでかいからなー
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			組さえあれば若様は大丈夫
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ガチギレで耐えるの余裕で想像つく<br>
+			おう
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			組のための自分だいじにして
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			頭より組の方がでけえんだわ・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はーーーーーーーーーーーーーーーー<br>
+			いい男だなーーーーー<br>
+			それはちゃんといい男<br>
+			そうさせないための回避ですけど　それとこの覚悟の話とは別
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			別別<br>
+			ちゃんと頭はってるからには組潰したくねえので！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ガチギレで耐える若様いい男だなーーーーー
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いいおとこ・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこは神島行くまで涼しい顔で耐えると思ってたからな<br>
+			耐えるっていうか、耐えることすら特にないくらいの夢を若様にもってたからな……
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いや～～～　人間ですから・・・<br>
+			夢を見過ぎだ！<br>
+			料理もするし耐えもするわ！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			料理もだけど殿上人に見えてんだよね<br>
+			風俗街の捨て子からするとさ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあ、うん、あ～～～～～～　それは、まあ、わからんでもない<br>
+			若からしたらあんまその感覚わかんないが<br>
+			わたしはわかる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うんうん　生きる世界別で、お城みたいなとこすんでて、まいにちすごいごはんたべてる　みたいな。<br>
+			だからちっさくまるまる背中見た時もショックだったし<br>
+			鍋つくるのもショックだったし<br>
+			エプロンもショックだった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ショック<br>
+			SANチェックする？<br>
+			まあ、でも、若自身は<br>
+			そういうイメージもたれることじたいは別に。される分には問題ないんだよな。<br>
+			しろともおもわないけど。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さんちぇっく………するほどではないな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			というか。最近、素面が出てきてるんだよ<br>
+			若じゃなくて市ヶ谷のかおをしてしまうからいけない
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だいぶそうおもいます
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			若のときだったら平然としてるし飯のはなしもしないな～<br>
+			いまだいぶ市ヶ谷だから、本人無意識で市ヶ谷で喋ってる<br>
+			な。これ。<br>
+			変なの。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だかられーこはとてもびっくりしたし<br>
+			たのしかったって思った
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			市ヶ谷として接したからかあ<br>
+			まあ、でも、よかった。<br>
+			自覚したらすごいかおしそうだけど<br>
+			若が・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			んふ<br>
+			すき焼き
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いま無自覚だから出来てる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			すきやき…………（ごはんをよういする）
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			すきやきおいしいからね<br>
+			あ。夜は何時にするかな～～～そこはぽかんこの時間で
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんもいっしょにたべてくれるかな<br>
+			すきやき
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			わたしはいい加減に解きをするってきめたんだ<br>
+			食べてくれるんじゃねえ？<br>
+			肉食うんじゃないかな（かってに）
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			荷解きまだしてないの！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まだしてない<br>
+			流石にしようってきょうおもってる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そりゃやべえわ<br>
+			さすがにして
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			選択関係はとっくにしたんだけどね<br>
+			いつだしてもいいやつをいまだにいれっぱなし
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ああ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			シナリオとか。そういう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			それはあとでいい
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあでも今日流石にやる<br>
+			カートを片付けたい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			出番のなかったしなりお
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			もってくひつようなかったシナリオ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どんまいがすぎる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			DMで呼びかけてくれればGMしにくるからっつっても<br>
+			最初は二人でお話だろうし<br>
+			わたしはのぞきにきます
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			D………<br>
+			ちょっとそれ掘ってくるわ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			掘っておいで<br>
+			じゃあわたしは離席する！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｂ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			玲子と市ヶ谷ではなせてよかったな～～～<br>
+			あの服まじでどうすんだろ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			着て
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			似合わないっていうか、似合うとか、そういう問題じゃない
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいから着て（PL
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			なんか受けの着る服ってかんじでPLが戸惑う<br>
+			そんなの着るの解釈違いです<br>
+			困惑。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おんなのこの服だよ！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			セーラー服じゃなくてほんとよかったな～～～
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よかったな〜〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			おんなのふくとかおもってないなあ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ざんねんだわ〜〜〜〜〜〜〜〜〜〜〜
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			でかいふくとしか…
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でかいよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			でけえわ<br>
+			なんで肩でんだよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			肩出して着る服だからだよ<br>
+			それがかわいい（らしい）からだよ<br>
+			でも市ヶ谷さんが着てるのは　すき！　って思った<br>
+			かわいいとかは思わない　よくわかんない<br>
+			すみっコぐらしはかわいいけど
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			れいこのかんかくもよくわからない<br>
+			あれかな。ゆるいふくだからかな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			えっ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ゆるいふくはきないからな・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ああ<br>
+			見たことない市ヶ谷さんだったから嬉しかったのかな<br>
+			それはある
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そういう理由ならわかる<br>
+			ほんときないっつかもってねえからな、人生で着たことがない<br>
+			サイズオーバーの服
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			服がどうこうじゃなくて、知らない市ヶ谷さんいっぱい見られたからうれしいし、すき！ってなったのかな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そういうのは今日いっぱいみたろうな・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			それしかなかったが
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			リラコはちょっと。らくだなって。おもった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			りらこいいよ！<br>
+			なにせひとつ880円！（てきとう）
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			値段見てすごいかおする<br>
+			多分へたしたら500円や
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			せやな<br>
+			ワゴンにはいってるのは500円<br>
+			ちゃんと裾長いのもあるよ<br>
+			れーこのはショートだったけど
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			裾長いやつだな、自分で買うなら<br>
+			サイズオーバーの服はかわないけど
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			りらこから出る若様の足首ありがとうございます
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			リラコはかうかもしれない<br>
+			裸足だから足首くらいでるわ<br>
+			上はいつものやつ<br>
+			サイズぴったりのVカット<br>
+			こいつ絶対Vカットだとおもうんだよな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わかる<br>
+			わかりすぎる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			でしょ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはもうちょっとおっぱい気にして
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			他のカット着るイメージないわ<br>
+			気にしてほしい<br>
+			ほんとに<br>
+			おっぱいをきにしてくれ<br>
+			だから子どもっていうんだ！<br>
+			まったく！<br>
+			ぷんすこ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だな<br>
+			びっくりするほど気にしてなかった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			下着よりそっちきにして<br>
+			いやほんと<br>
+			下着交換はなくてよかった・・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わろた
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			choiceで決めたわたしだいぶ公平でしょ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			えらかった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			若の声をつぶした
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			Enter押す指がふるえるのがみえる<br>
+			おいてめえふざけんな<br>
+			聞こえるわ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			はあ～～～～～～～～～～～～～～～～～～～～～<br>
+			って推した<br>
+			押した
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			でたらころすってこえがきこえた
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ご機嫌キャットのままだった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			下着でたら不機嫌キャットだよ<br>
+			いやキャットキャット言ってるけど若のイメージ蛇なんだわ<br>
+			これずっといおうとおもってた・・・<br>
+			猫じゃねえ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			それはさておきキャットだわ我々のなかでは<br>
+			蛇だからちろちろ触ってくるんだな<br>
+			でもさすがに唇ぷにぷには<br>
+			れーこが心配した
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ちろちろ<br>
+			ええ。だって尖ってたら押すだろ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			このひと誰にでもこんなことするの<br>
+			って
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			するが・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			心配！！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あんま気にしたことねえ・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ってれーこが騒いだのでなんか伝えようとしてみたがうまく伝えられないなぜなられーこだからだ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			伝わんなかった<br>
+			若はずっと、？？？だったし、いまも、？？？だな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しゃあない
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			触るも舐めるも撫でるもするので・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこが大丈夫？？？って思う理由も、多分普通はしないとおもう　っていう入手した一般論がベースなので
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			一般論<br>
+			なんか多分咎められたことが。そんな。ない。<br>
+			経験則。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			自分が嫌だとか思ってその体験からくる危惧じゃないから、自信もなけりゃ根拠もない、ぺらぺらのなんかだからな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ぺらぺら
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でも商品じゃないおんなのこの唇ぷにぷにするのはよくないんじゃないかなとおもう！<br>
+			<br>
+			ってれーこが言うので<br>
+			じゃあ言ってみなよ（PL）ってしたらあのざま
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			かわいいな<br>
+			まあ、多分、口はそんなさわんなくなるとおもう<br>
+			玲子には。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん<br>
+			自分はいいけど　ってところも伝えてないからそうなるよな
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			ただいま。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうですね・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でも唇を触られたいわけではないからなあ<br>
+			おかえり
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			おかえり<br>
+			入れ替わりでわたしは荷ほどきとかなんやかんやしてくるので<br>
+			GM必要な段階になったらアラーム鳴らして！
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			とりあえず部屋から開始でいいんでね？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			　<br>
+			　<br>
+			　
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p2">
+			<b>ぽか</b>
+			話すことあるなら後でいいのでは。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			具体的には1d12ふったら呼べばいいんだな！？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			おう。1d12振ったら鳴らして！<br>
+			わたしそばでカート広げてる
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			れーこ話したいことあるん？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あるんしょ？<br>
+			あるってきいたきがした<br>
+			気の所為かもしれん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			んーーー　あるけどまとまってないから
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			とりあえずわたしはカートをほんとひろげる（（（（（オニーサン）
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			時間頂戴ともいいづらい<br>
+			ひろげなさい
+		</p>
+		<p class="player p2">
+			<b>ぽか</b>
+			先に部屋放り込んでしまったほうが早い気がする。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			それはそう<br>
+			ほうりこまれた<br>
+			ねえこれほんとに連打なんだよな<br>
+			ひどくない？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			はい<br>
+			寝たらまた白い部屋です
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			んっふｗｗｗ<br>
+			でっかいこえで　また！！！　っていうね<br>
+			えっっっっっっっっっっっっち<br>
+			うえっ<br>
+			えっちなたちえみえた<br>
+			むり<br>
+			おえ
+		</p>
+		<p class="player p5">
+			<b> 柁原 侑司 </b>
+			よぉ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			むりでしょこの　おええ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			ふと気が付けば、真っ白な部屋にいた。<br>
+			隣には同じく佇む見知った顔が。<br>
+			いつもどおり自分の部屋で眠りについたはずだったのに。その感覚にまたか、と感じる探索者もいれば、疑問に思う探索者もいるだろう。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かっこいい；；；；；；；；；；
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			けれど、これはお約束なのです。目が覚めたらあなたたちは白い部屋にいた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			今回はまたかの探索者しかいない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			とっとと部屋に放り込んでくれ。話はそれからだ。<br>
+			choice[朝,昼,夜,深夜] <br>
+			<span class="diceroll">Cthulhu : (CHOICE[朝,昼,夜,深夜]) ＞ 深夜</span>
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			導入書いた。いっておいで。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			深夜帯。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			深夜帯正解
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ってでたが、玲子希望あるか？時間帯。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あのね<br>
+			若部屋の直後っていわれた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			じゃあ深夜でよくね？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だから、深夜だよ………
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			おう。若の寝間着きて登場するんか？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			残念ながらさっき脱いだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			居た。見覚えのある部屋だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			とっっっっっっっっっっても残念ながら脱いだ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			残念だな。そりゃ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLはしぬほどざんねん<br>
+			叔父さんもねまき……？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………………………。」とりあえず、いるだろと思って部屋見渡して、糞若を探すが。<br>
+			居たのは玲子だな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「また！！！！！！！」<br>
+			でっかい声だした
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………なんでテメェがいるんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「今度は叔父さん………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			Tシャツにダボっとしたパンツ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なんでっていわれても………さっきもいたから……かなぁ……　わかんない」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”？……今度は？……誰と。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「さっきまで市ヶ谷さんといたよ」<br>
+			「寝間着交換した」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”あ”？………寝間着、交換？」<br>
+			わけが分からん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「それですき焼きくれるって」　いみふめい<br>
+			「……寝間着交換しろって書いてあったの」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………よく分からねぇが、………良かったな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………うん」<br>
+			「たのしかった、けど」<br>
+			「…………」　なんかわからんがバツが悪い
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………………。」<br>
+			一応扉を開くか蹴飛ばしたりして確認するが、開かねぇな。顔顰めて、適当にどっかりと真っ白な床に座り込んだ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			なんでだ！わからん！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「さっきはお部屋3つあったよ」<br>
+			「次のとこに寝間着交換しろって書いてあった」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			次の部屋にかいてあるのか。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん　だからね、この部屋の扉はひらくよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			まあいいや。次の部屋とかねぇってことで、タイトルの方から降りてくりゃいい。<br>
+			ていうか、テメェが来い。タイトル。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わらった<br>
+			じゃあタイトルおろすよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			で、玲子がふれ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はあああああ<br>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 9</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			9です。オニーサン。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			DMた<br>
+			まんなからへんだから
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			とことこ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あんまり変なのじゃない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			9．秘密を打ち明けなければ出られない部屋
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんのわがままで部屋いっこになったよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			タイトルおりてきた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんだそりゃ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ひみつ？？？？？？？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ねぇが？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ええ。部屋にこいきなよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこ叔父さんにひみつありますか？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			おい、玲子、もっかい振れ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			もっかいな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もっかい振って面白い方にしよう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			う、うん……
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ざざざーっと看板があるはずの天井をすり抜けて降りてくる。<br>
+			ちょっと戸惑いを看板から感じる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 6</span>
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			却下。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			6．手料理を振舞わなければ出られない部屋
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………帰ってった………」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板の文字が変わる。はい。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子、もっかい振れ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			これならどやって看板がどやかおをしてい<br>
+			おい。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ごはんならつくれるけど　くそほどかんたんだな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もっかい振れ。これはつまらんだろう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			それには同意する
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板が困惑してる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さん目玉焼きつくって終わる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板、却下だ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			1d12　なんという傍若無人な探索者 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 9</span><br>
+			おなじかい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もう一回だ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			シャッシャッ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 6</span><br>
+			だいすきなの？？？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			やる気だせよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 2</span>
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板の押し付け
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板を蹴り飛ばした。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板のせいだもん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			新しいのを出せ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			2．どちらかを気絶させなければ出られない部屋
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おお
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気絶？？？？<br>
+			なに、戦えばいいのか？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこも首鳴らした
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もうやっただろそれ。<br>
+			またやるのか？回避ゲー
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やったな　糞ほどの泥仕合を
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			わらうわ<br>
+			看板も冷や汗だわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もう一回振れよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			我々の戦闘技能がまた伸びてしまうが？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「わがまま～～～～～！」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あっはっはっは<br>
+			1d12 <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 3</span><br>
+			ひどいわがまま
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			3．キスしないと出られない部屋
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「面白みのある看板ねぇのか？」<br>
+			は？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふつうのでた
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板、やれやれってかおしてる。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			……………　もっかい振れよ！！！！！！！！！！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板かおあったの
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「もうここいらで手打ってくれませんかね。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんこれはふつうのだよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板を蹴り飛ばした。<br>
+			「…………………………。」
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			てめーメスイキしないと出られない部屋って書くぞ！？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			1d12　って言いながらふるけどかんこはちゅーでもいい <br>
+			<span class="diceroll">Cthulhu : (1D12) ＞ 10</span>
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			10．初恋の話をしなければ出られない部屋
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わかったよもう、3でいいよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			んっふｗｗｗｗｗｗｗｗｗｗ<br>
+			初恋のがいい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			3で手を打とう。<br>
+			ぶっちゃけ特に話すことがない。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			初恋無いの！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「じゃあ両方ね。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			3で手を打とう。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「二個とも達成したら出してあげる。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ぶっちゃけまじで話すことがない。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「なくてもひねりだせよ。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ねぇよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ひねりだせ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「がんばれ。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ねぇよ。<br>
+			３な。３。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			しゅるしゅる看板あがってった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			初恋しなよ！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ねぇからなぁ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			親父の話すればいいじゃん・・・
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			恋か？まぁ、恋か？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			柁原少年！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			間を取って３で手を打とう。<br>
+			料理でもいいぞ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かたくなだなこのおとこ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理しながら戦闘してもいいんだぞ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「とりあえず二個達成したらいいよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			引き際をあやまったのはそっちだぞ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			どれか、２個な。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			どれか二個達成したら扉が開きます。<br>
+			レッツファイッ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			みぐるしい<br>
+			とおもったけどえ　自由選択なの
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子の初恋は用意されているのか？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おまえだが！？！？！？！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			は？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			カート広げ直しにいってる<br>
+			二個だからな<br>
+			二個だからな！！！！！！！！！！！！！<br>
+			じゃねえとあかねーかんな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			しぬほどはなしたくないが推しの初恋話が聞けるならだしてもいいっておもった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			よろしくね<br>
+			推しの初恋話ききたい<br>
+			親父のはなしでてくるじゃん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どれでも2個ならよゆう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			初めてヤったやつの話ならできるが、初恋はまじでどれだって感じで首を傾げる。本気で親父かもしれん。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			いやもうこていにしよこれ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ということで、３だ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「キス・初恋」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			戦闘はまじめに時間掛かりすぎて面倒くさいと思いました。PLが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「料理ボーナスあり」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん　それはPLそうおもう
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			戦闘はやめてやろう<br>
+			泥仕合目に見えてる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			料理ぼーなす？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			料理すると報酬上乗せしてあげるよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			また技能があがっちゃうからな<br>
+			叔父さんいまSANないもんな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まあSAN報酬が増えるだけなのでべつにしなくてもいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………どんどん条件ふえてるよ叔父さん」
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「やっぱみっつにする？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ごはんつくるくらいなんでもないからいいんだけどな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………知るかよ。」看板蹴飛ばす。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			9．秘密を打ち明けなければ出られない部屋
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			看板　「あ～～～れ～～～～」　しゅるしゅるあがってった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			こいつは本当に秘密とは？って感じだが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………なんか、さっきのとだいぶちがう」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうだねえ<br>
+			ひみつ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			秘密ってなんだ。真面目になにがあるんだろう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ひみつあるかなあ<br>
+			意識的に叔父さんに秘密にしてることは<br>
+			あ<br>
+			あった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			何かはあるんだろうが、今ぱっと思い出さないのと、PLが思いつかない。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			けどこれは、KPが看板を書き換えるだろうから<br>
+			やっぱり秘密はなかったことになるよ<br>
+			AVくらいしかおもいつかない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「なんだこの、料理ボーナスって。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………ごはんたべたいのかな」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「言っとくが俺は料理はよく分からん。」<br>
+			寝間着交換みてぇのなら楽勝だと思ったんだがなぁ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうだねえ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「作れって言われてもどうすりゃいいんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………鍋くらいなら作らない？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「鍋か。ぶっ込めばいいのか？それくらいなら出来るかもな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そも、冷蔵庫とかキッチン……」　って言ったらぼふん！って出るのかな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			材料あるのかよ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わらうｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			要求するんだから出るだろ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			あれは叔父さんに秘密にしてることです！（むねをはる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そうだな。<br>
+			俺の秘密ってぇ秘密はまじでわからん。玲子に言ってないことは死ぬほどあるが、それは仕事だからであって秘密じゃねぇし。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板とおんなじ要領で上からどどどん！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			あるわな。あるわ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			システムキッチンでた<br>
+			「うちより全然おっきいの出た……」<br>
+			「………………」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			キッチンを怪我な目で見ている。<br>
+			どっから手をつけりゃいいのか分かってねぇ。<br>
+			「水炊きでいいか？出汁の作り方なんざ知らね―が。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「これほんとに出らんないのかな」　自分も確かめにいく
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ボーナスステージから片付けようとする叔父さん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ガチャガチャ<br>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 70 ＞ 成功</span><br>
+			がん！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理はPLは簡単だが、柁原出来ねぇわって思ったんだよなぁ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんなら難易度高い。料理。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いっしょにつくろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			CCB&lt;=82【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=82) ＞ 92 ＞ 失敗</span>
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			考えたら、ばふん！ってでます。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そうだな………
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			なお開かない。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いたた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理させられる日がくるなんて思ってなかった。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			あんまりやるとなんかおこるぞ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			料理ボーナスステージだからね！？？！！？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			2回まででやめるつもりだったから<br>
+			だいじょうぶよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			えらいなあ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しおしおして帰ってくる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ボーナス……
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板の指定はちゅーと初恋話ですよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			はい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………開かねぇだろ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			料理はしてもしなくてもいいんですよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あかないね……」　さっきは試さなかったからな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			初恋は親父の話でいいならいくらでもするが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはすごくききたい<br>
+			ていうか叔父さんの話ならなんでもききたい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			それを初恋の看板でするのが意味わからんくて、
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そこはね、れーこもちょっと笑う
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原が親父に至ってないのと、初恋？？？？わっかんねぇー、って顔しかしてない。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おなべ、うん、お鍋かんたんだよ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子に初めてヤった女の話する意味もわからん。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さん何味がいーい」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「何味って、作れるのかよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			隠してるんじゃなくて、まじで思い当たらくて困惑。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「塩　味噌　こんぶ　キムチ……」<br>
+			「つくれるよ」　あたりまえだよ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			意味わからんのはわからんわ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			真面目な話、片っ端からこれか？っての出してくれたら看板がしかたねえなーってOKだすよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいじゃん看板
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ないもんはしゃあない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………すげぇな。それならキムチにするか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あんまりすごいのは無理だけど」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板が妥協してくれるかわいい。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………あの　キムチ、やっぱりやめよ」<br>
+			「それいがい……」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			あるのに隠すのはだめだけどないもんをないからだめっていうのはかわいそうでしょ！って
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			うつむいた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			看板が。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”？」<br>
+			「まぁいいけどよ。何食いてぇんだ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板良識あるな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「キムチいがい……」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ちゃんとだすきはある
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			キムチ味のちゅーは嫌な乙女心なんてつたわらない！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板はわかった
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板いいやつだな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「お前、キムチ嫌いだったのかよ。……そうだな。それなら味噌にするか。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			PLは分かったが、柁原は伝わらん。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……きらいじゃないけど…………」冷蔵庫からお味噌出してきた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			とりあえず料理したらわんちゃん開くんじゃね？扉。って思ってる柁原。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			味噌なら豚バラがいいな　あと白菜と人参としいたけと、おネギ<br>
+			ぽいぽい、冷蔵庫からだしてくる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいいな叔父さん　迂闊か？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			１個でいいだろ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………………」　立ってる叔父さん見た<br>
+			「いっしょにつくろ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………何すりゃいい。切るのか？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			迂闊だな<br>
+			ボーナスだっつんてんだろ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん」　にこー！ってなった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ボーナスの意味わからねぇよ。<br>
+			なんだボーナスって。<br>
+			どこらへんがボーナスだよ。料理なんざハードルたけぇわ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			まな板と、包丁　きっと刃物の扱いはだいじょうぶだからとおもって、野菜全部、見本いっこ切って渡す<br>
+			ネギこう、白菜こう、しいたけこう　みたいな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「おう。同じ形にすりゃいいんだな…？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かんたんだよ！！！！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そう」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			推しの料理風景だ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			包丁を握り、野菜を睨みつける。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			わたしのボーナスステージ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしお肉とおつゆしてるからね」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			まな板切るなよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さいこうじゃん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………おう。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			はらはら
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんの　はじめてのおりょうり<br>
+			えっ　天国か？？？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			れーこ役得じゃん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			てんごくか？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			やってよかった
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よかった<br>
+			部屋きてよかった
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子が切り揃えた野菜と見比べながら、同じになるように野菜に刃を入れた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			定期的に来たい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			………めんどくせぇ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいい<br>
+			かわいいおぶかわいい<br>
+			むりなんですけどかわいい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理してるやつは毎日コレをしてんのか？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			してるよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………。」<br>
+			人間斬る方が簡単だな。<br>
+			野菜を人間だと思いながら斬りゃいいか。<br>
+			よし、捌こう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			土鍋にほんだしざらら〜<br>
+			出汁なんざ取るていねいな生活はしていない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			刃物の負担にならねぇ斬り方は分かるんで、人参をスッスッと斬り始めた。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			絶対にんにくいれたらおいしいとおもったけどやめた　だめ　いまはだめ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………。」地味な作業だなと思いながらやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……叔父さん料理ぜんぜんしないの？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「しねぇな。」<br>
+			「する必要を感じねぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そっかぁ」　イメージ通りで安心した
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			人参をボールにぶっこんで、白菜を斬り始めた。ザクザク。人参よりは楽だと思った。適当でいいだろ。<br>
+			「外で食った方が楽じゃねぇか？」<br>
+			「なんでわざわざ作るんだよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			お味噌溶いてちょっとお醤油とかお砂糖とか足す。味見。<br>
+			「楽だけど、………………」　おかねかかるもん　を、のみこんだ<br>
+			「んっと、んーーーー　たのしい　」ひねりだした<br>
+			めっちゃ楽しいわけでもないけど、嘘じゃない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ふぅん、楽しいと思えるんなら良い事じゃねぇか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………ねえ叔父さん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			椎茸を切り刻む。<br>
+			「……ぁ”？なんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「今度うちくるとき、……ご飯、食べてってよ」<br>
+			「だめ？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………………どうした、急に。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			豚バラくるくる〜〜ってしておなべにいれる<br>
+			「カレー以外も作れるようになったからさ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ネギを斬っていく。これも簡単だった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			お鍋に入れた菜箸くるくるまわしてる。ちょっと不安<br>
+			切っていくの漢字がおかしいんだよなーーー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………そうか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ごはんたべてほしいなって」<br>
+			「おもって」　ぼそ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			昔から変わらんなこのれーこの、ぼそ、ぼそ、って喋る癖
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			横目で数秒、玲子を見遣る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			まだ菜箸くるくるまわしてる<br>
+			「べつにすごいのつくったりしないよ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……なんだ？すごいのって。」　豚汁か？<br>
+			「そうだな…………。それなら、今度。テメェの進捗ききながらな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ふつーの炒めものとか、お野菜とか、お味噌汁とか」<br>
+			豚汁はすごくない　気付いて叔父さん<br>
+			「今は豚汁が明日の朝用に半分とってあります」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「普通で十分だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんとこ行って硬い野菜から運んでく<br>
+			人参と白菜の芯かな〜<br>
+			お豆腐もいれよ。って冷蔵庫あけて手のひらの上でとんとんって切った
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「明日の朝用の豚汁………一気に作るもんなのか。」<br>
+			そういや、糞若も残りとか言ってたが、なんで多めに作るんだ。面倒だからか？<br>
+			「…………………。」<br>
+			豆腐斬ってるところガン見した。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「豚汁は一度にいっぱい作ったほうがおいしい」<br>
+			「明日のほうが大根も味がしみてておいしい」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………おい、豆腐ってぇのは、そうやって斬るもんなのか？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そだよ。まな板で切ったら運ぶときに崩れちゃうから」<br>
+			「刃物は滑らせなきゃ斬れない　でしょ」　しってるでしょ　ってわらう
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………。」<br>
+			「…そいつぁ…知ってるが。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いっしょだよ」<br>
+			ぐつぐつ。そろそろ葉物も入れよう
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………豆腐、もう１つあるか？」<br>
+			ちょっとやってみたくなった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			は？？？？？？？？？？<br>
+			かわ<br>
+			ええええええ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			かわいすぎる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「このお部屋無いことないとおもう」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			無理
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			冷蔵庫がぱっ<br>
+			ほら、さっきあったところにまたある
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………それなら、もう一丁ぶっ込もう。……貸せ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「まずはね、流しにもってって」<br>
+			「この容器と、お豆腐の間に包丁いれて、あける」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………おう。」言われた通りにやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「3辺ね」<br>
+			「で、めくったら、手のひらそえて」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			豆腐を手のひらにのっける。この時点で崩しそうで怖えなと思った。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ひっくり返す。　　そんで容器すてるんだよ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………脳みそみてぇだな。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			むりかわいい
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			なんで人体に喩えんだよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			感触が、脳みそを掴む感触だった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………叔父さん脳みそ触ったことあるの」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほんとなんでだよ<br>
+			さすがのれーこもややひいたわ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……まぁな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わあ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			まあなじゃねえんだなー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			脳みそ…
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			脳みそ豆腐
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「で、コイツに刃を入れりゃいいんだな？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん　こっから先はさっき見てたとおり」<br>
+			「此処から先は叔父さんのがうまいでしょ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			脳みそを崩さねぇように斬るイメージをしながら、刃を入れた。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でもさしこんだ刃引かないことのが少ないか<br>
+			「そのまま上に戻すんだよ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			えっ　なにこれ　なにこのサービス<br>
+			世界がれーこに優しすぎない？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………。」<br>
+			やわらけぇな。刃の感触を手のひらで感じたあと、言われた通りに上に戻した。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			平和か？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			豆腐斬るのはちょっと面白ぇな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「切れたらここいれて」　箸であなつくってる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			満足して、鍋ん中にぶっこんだ。<br>
+			すっげぇ料理した気になった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そっとだよ！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			とうふきって料理した気になってる推し<br>
+			ええええええええええ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ぼちゃんっ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ええええええええええええ<br>
+			？？？？？？？？？？<br>
+			はーーーーーーーーーーーーーーーー？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もう出れるんじゃね？部屋。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			CCB&lt;=80【幸運】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=80) ＞ 91 ＞ 失敗</span><br>
+			あっはっはっは
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			鍵は開きません。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あつ」　はねた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………あ”？……すまねぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「お豆腐はそーっとね」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「おう……大丈夫だったか？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……エプロン……」　おもいだした<br>
+			「わたしもよくやるからへーき」<br>
+			お野菜ぎゅって戻して　小皿におつゆすくう<br>
+			はい　って叔父さんに渡すよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………すげぇな。もう出来たのか。」受け取る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん、あとは煮えるまでほっといたらいい」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「よし。ほんなら、食うか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「煮えたらね」　小皿にとったのはおつゆだけです！<br>
+			「まだお豆腐つめたいよ」くすすす　わらった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「おう。この出汁はなんだ？味見か？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そう。あじみ」<br>
+			「味薄いならお醤油たす」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ずずっと出汁をのんだ。<br>
+			「ちゃんと味噌の味がしやがる。そのうち味も濃くなるだろ。これくらいで良いんじゃねぇか。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「お味噌いれたからねえ」　そりゃねえ<br>
+			「市ヶ谷さんも料理するの、しってた？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”ー……そうだな。あいつは料理がうめぇな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「さっきカレーにカボチャ入れたらおいしいって教えてもらった」<br>
+			「叔父さんたべたことあるの！？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「へぇ……。」着替えでカレーの話になったのかわからねぇが。<br>
+			「偶然な。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ぐうぜん」<br>
+			「こういうとこでじゃないよね」<br>
+			「……まいっか」　なんか立ち入った話だなと思ったようだ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「いや、似てないでもない。前に玲子も島行っただろ。あーいう感じのところ行きゃぁ、作るしかねぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あーーーーそれは、そう、だね」<br>
+			「材料あったら作ったけど」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「材料があったから作っただけだろうな。」<br>
+			「俺は作れねぇから、食ってるだけだったが…。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………。」<br>
+			うさぎ鍋、おいしかったな　ってしんみり<br>
+			「市ヶ谷さんが料理して、叔父さんがたべる」<br>
+			「次は手伝えると良いね」<br>
+			お豆腐切るとか。<br>
+			そろそろ煮えたかなー　蓋ぱかっ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………そうだな。ぜってー、邪魔だからどっか行けって言うだろうがな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あは　言いそう」<br>
+			「料理するとこ見るなとかも、言うかな　どうかな」たべるのは1人が良いって言ってたけど。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「さぁな。……これはもう食えるのか？」鍋を覗き込んだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どこからともなく鍋敷きを用意して<br>
+			どこからともなく現れたちゃぶ台の上におく<br>
+			「たぶん〜〜〜〜」　両手にミットを装備したぞ。わきわき。<br>
+			「お肉いちばんさいしょに入れたら煮えてるし、野菜は半生でもだいじょーぶ」<br>
+			「食べて硬いなっておもったらまた煮たらいいし」<br>
+			「お鍋はむずかしくないよ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁー……思ったより簡単だったな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よいしょーーって土鍋を運んでいく<br>
+			「カレーとシチューの次に覚えた」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「カレーの方が簡単なのか…？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そうだよ」　はい、小皿とお箸
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「へぇ……そういうもんか。」受け取る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「裏面に書いてあるとおりにしたらできる」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………。」書いてあるとおり。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ところでこんな深夜にお鍋つくったけどわりとおなかへってるなってひとりでおもった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			この部屋はなんだ。俺らに鍋ご自走してくれる部屋なのか？タダ飯か？　とか思い始めた。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いただきます」合掌
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ただめしだぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「おう。」おたまで適当によそって、口をつける。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			遠慮なく豚肉コーナーから攻める<br>
+			「　　あ　　」<br>
+			「…………………………………」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……どうした？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「どうせならすっっっっっごい高いお肉のすき焼きにすればよかった」<br>
+			「………って、いま、おもった」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………確かに、そうだな。」<br>
+			「高い肉いれりゃいいんじゃねぇか？鍋に。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えーん」<br>
+			「こんなお鍋にいれたらばちがあたりそう」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「いいじゃねぇか。高級しゃぶしゃぶ肉出せ。」<br>
+			冷蔵庫の中を覗いて、肉ひっぱり出そう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わ、ほんとに出た」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			肉を鍋に入れた。高級肉だ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わーーーー！」<br>
+			あからさまに顔がキラキラした
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「食い放題だな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			白い部屋いいところだなってだいぶ思ってる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			確かに、これはサービスだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			キスと初恋いまはさておく
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			食ったら出れると思ってる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「おいひい…………」うなだれた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			かんこはうす
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「おう、うめぇな。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ばんごはんができてしあｍった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			よし、リアル飯をたべよう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			たべよう
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			お腹すいたな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よる　鍋からっぽから再開しよう<br>
+			あますところなく食うよな我々
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			おｋ。私は今から飯を作る。<br>
+			２１時目処でいいか？<br>
+			再開できる時間DMで相談しつつ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おう！<br>
+			21時おけー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			では後ほど！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ののの<br>
+			たーだいま
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			意味ありげにちゃぶ台じーーーって見つめた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			戻りました！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ぽんっ　ってガスコンロがはえる。これで永遠に味噌しゃぶできる。天国かな
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			おかえり
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			お夕飯抜いとくんだったとはあとのまつり<br>
+			めっちゃたべた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			食った。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「朝ごはんはいんなさそう……」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「たまには良いだろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「うん　たまには」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			よっこいせと立ち上がり、扉へ向かう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			使ったお皿をシンクで水につけながら叔父さん見てる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ガチャガチャ。<br>
+			………なぁ、開かねぇの？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あかねえよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんでだよ。１っこで良いだろ。<br>
+			「　………………。　」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そういわれても……<br>
+			いっぱいダイスふれってゆったの叔父さんだよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………なんで開かねぇんだよ糞が。」<br>
+			扉を蹴り飛ばす。<br>
+			CCB&lt;=73【キック】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=73) ＞ 19 ＞ 成功</span>
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……するまで開かないって市ヶ谷さんゆってた」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			1D6+1D4 キックダメージ <br>
+			<span class="diceroll">Cthulhu : (1D6+1D4) ＞ 2[2]+4[4] ＞ 6</span><br>
+			「…………。」<br>
+			「………。」開かねぇ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはシンクで神妙なためいきついたあと<br>
+			こっそりお水でぶくぶくってしたよ、口。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			仕方ねぇからちゃぶ台に戻ってまたどかりと座る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………叔父さん初恋とかって、いつ？」システムキッチンからぼそっときいた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「で、……なんだっけ？………きす・はつこい………。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんのくちからきすって出るだけでPLがわらう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………初恋。」首を撚る。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			文字を読み上げただけ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さん高校いった？ってれーこ聞いたかなあ<br>
+			きいてないな<br>
+			きいてない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………ぁ”ーー？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「高校のときとか？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………高校……………？」<br>
+			行ってねぇ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いってないの、しらない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			思い出そうとしてみたが、出てきそうになかった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「それとも中学？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「中学なぁ………、んー………？いや。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこは幾つのときなんだろうなあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「なぁんか、………違うよなぁ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……ちがうの」なにがちがうんだろう<br>
+			「それとも日本刀？」　わりとまじに言った
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………ぁ”ー……違ぇ気がする……。」<br>
+			「日本刀は、まぁ……そうだな。」<br>
+			「しかし、最初は違ったな…。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねえ、叔父さんはさ、れーこになんて言って刀もたせてくれたのかな<br>
+			貸してくれてるのかな、それとも私のなのかな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「最初は？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原が昔つかってたやつ渡しただろ。それだよ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん、その刀<br>
+			なんていわれて今うちにあるのかなって
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”ー……最初は生きて行くために必要だったから、日本刀を握っただけだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……そっか」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			やるよ。って渡した。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やるよ。か。ありがと
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			推しの昔話を読める<br>
+			白い部屋最高では？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さいこうでは？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「まぁ……綺麗だとは思ったがな。人が振るう刀を見て。」<br>
+			「………玲子は、あんのかよ。惚れたこと。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「　　　　　　　　　　」　話題がこっちにくると途端に顔がかたまった<br>
+			「……………………………………」<br>
+			肩に首がうまっていく
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………………………？」なんだ、その顔は。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			距離とっていてよかった　さっきまでのわたしえらい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「人に聞いといて、自分が言えなきゃぁどうしようもねぇな。」にやっと笑った。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			視線はもうすっかりシンクの生ゴミ入れ見てる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			にやっとわらうな！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			にっこり
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			チラッと叔父さん見て、めっちゃまたすぐ生ゴミに戻った<br>
+			「…………………」　口がちょっとひらいて<br>
+			「…………………あ゛？　って、言わないでよ……」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………ぁ”？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「それ。　……言わないで」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「言わねぇが？……なんだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………………………………」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………。」怪訝な顔で見上げてる。
+		</p>
+		<p class="player p7">
+			<b>れーこ</b>
+			「………………柁原さんだよ………」　蚊の鳴くような声
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………………？？？？？？？？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			どどんとふなら文字色消せるのに！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふふっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………………。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………」　したむいてる<br>
+			もう耳まで肩にうまってんじゃないかなってくらい埋まってる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いや、ねぇわ。そりゃ勘違いだ。最初に見たもんを親だと信じ込むようなもんだ。<br>
+			<br>
+			と、思うのだが。<br>
+			「………………ぁー　そうか。今は違ぇんだろ？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………しらない　わかんない」<br>
+			しゃがんでシンクにかくれた<br>
+			えーん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………？？？」　わからねぇ、ってなんだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			体育座りした
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			それぁまだ、勘違いをしたままってことか？<br>
+			「………………。」<br>
+			玲子をガン見した。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			え　こっちまで来たの<br>
+			それともシンク越しにガン見してんの
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			シンクをガン見している。<br>
+			シンクに隠れて体育座りしたんだな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そう　シンクの影にすっぽりかくれてる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			自分もいまどうなのかとか、これがほんとに恋愛感情なのかとかわかんないんだよねれーこ<br>
+			でも好き　は即答するから本人は初恋だとは思ってる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………。」<br>
+			20以上歳の離れたおっさん相手にして何を言ってるんだと思うが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			好きの内訳はわかってない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「しょうがないもん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			勘違いだと言うのは簡単だが、そこまで野暮でもない。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			分類わけしたらふつうに初恋だとはおもうんだけどどうなんだろな。若は内訳はともかく気付いてる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うん、PLもれーこもそこはそうおもってる＜分類わけしたら初恋
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………しょうがねぇ、なぁ。……まぁ……友達もいねぇし。しょうがねぇのか。」分からん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さん、かっこいいし」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			すげぇ歪んだ顔になった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そっちのしょうがないじゃないもん」　思わず立った<br>
+			でも叔父さんの変な顔見て、またシュッ　ってしゃがんだ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”？………どっちだ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あーん」<br>
+			「しょうがなくのしょうがないじゃないってこと！」　体育座りに戻って膝かかえた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………？」　意味が分からん。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			アイデア90でしょ！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			本気で分かってねぇ……。なんならぽかもあんまりアイデア成功してねぇな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			仕方ねぇな。立ち上がって、シンクへと向かう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……ごめんなさい」　なんかぽろって出た
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			シンク越しに玲子を覗き込めば、謝罪が聞こえた。<br>
+			「……何に謝ってんだ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			選択肢が叔父さんしかいないからしょうがないでしょ<br>
+			じゃなく<br>
+			こんなかっこいいんだからだめっておもってたってすきになるんだよしょうがないでしょ！<br>
+			ってことです
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			上から声した
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			（これについては若もアイデア失敗）
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……………。」
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「だって迷惑だもん」ちょろ、って上みた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			えっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			…………迷惑だから謝ったのか。<br>
+			「おい、出てこい。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			しょうがないでしょ…………こんなの10歳から見ててごらんなさいよ惚れるなっていうほうがむりでしょねえ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………ぅ、」　出て来はする
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ほれ、こっちに座れ。」ちゃぶ台の方へ顎をしゃくる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			Tシャツぎゅーって握ってちらちら叔父さん見てた<br>
+			ぺたぺた。今は裸足。<br>
+			向かいにすわった<br>
+			なんかお説教を待つきぶんだ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			言語化は出来るんだけど若はしらんからなんか言葉にはできないな柁原がいい男なのはみとめる。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子の前に座り直して、暫し考える。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			いいおとこすぎんだろJK
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			それはわかる！！！！！！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			むりなんだよ<br>
+			しょうがないんだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………今はわかんねぇんだろ。<br>
+			ま、………他に男友達が出来りゃ、そのうち分かるんじゃねぇか？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			こんなのがいたらむりなんだよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………うん」　ちゃぶ台の木目かぞえてる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「こんなおっさん相手より、他にいい男なんざ山程いるぜ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ははっ<br>
+			よしよし
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			自分で言ってりゃ何だが、正論だ。鼻で笑う。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ちがうもん！」　顔めっちゃあがった<br>
+			「あ、えっと………　　…………　」沈んでった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………ぁ”ー？」何が違ぇのか…。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「柁原さんはいいおとこだもん」　ぷす
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………そりゃ、どうも。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			横向きながらゆった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………しかしよぉ、そりゃ別に、俺に抱かれてぇとかいう話じゃねぇんだろ？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「　！！！！！！　」　ばっ　って正面見て<br>
+			ちゃぶ台すわったまま膝かかえた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………。」なんだ、その反応は。分からん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「しらない。わかんないよそんなの」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			子供の戯言だと思っていたんだが。<br>
+			「……テメェが分かんねぇことぁ、俺にも分かんねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「かんがえちゃだめだって思ったんだもん。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこが蓋したのが何年前くらいなんだろうなあ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………なんだそりゃ。」考えちゃだめ、とは。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			17だろいま<br>
+			3年前で14　拾われて4年　情緒の育成具合を考慮
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「だって叔父さんわたしに好きって言われたら、いやだって思うでしょ」<br>
+			「……………だから、考えるの、やめたの。ずっとまえに。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……ぁ”ー………。」<br>
+			「…………嫌っつー言葉はしっくりこねぇが、」<br>
+			「………どうしてやりようもねぇな。……俺にゃ、テメェを幸せにはしてやれねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			足かかえて丸くなりすぎて、膝小僧の間に鼻がある<br>
+			しあわせにしてもらおうなんておもってない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			チビだと思っていた餓鬼が、色恋沙汰で悩んでたことなんざ知る由もなかった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………だから、月いっかい話きいてもらって、晩ごはんたべてくれたら、いいんだもん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………そうかよ。」嘲笑った。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			なや………なやんではいない……とおもう……
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ないと思う。<br>
+			しかし、今すげー困っているようには見える。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わらう<br>
+			はずかしいだけ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんでわかんねぇんなら恥ずかしいんだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			初恋のはなしを本人にしてはずかしくないひといます！？？！？！？！？！！？<br>
+			人類皆柁原じゃないのよ！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わらう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そうなの」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「なら、良かったよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			しかし、柁原が絞り出そうとしても柁原の初恋なんざ出てこねぇから、扉……あかねぇのでは。あく？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あなたスプレッドシートの初恋欄にちゃんと親父って書いてたわよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			親父の話すりゃいいじゃんっておもってんだけど…どっかで初恋親父って呼んだ気が
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なにがよかった？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			あれはな、冗談だから書けるんだ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			冗談なの！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			本気だが、初恋って言われちゃ違ぇだろ。<br>
+			恋じゃねぇ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			でも惚れ込んだことにはかわりねえだろ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			広い意味でいいわよ<br>
+			看板は寛大
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ははっ<br>
+			柁原がその答えにたどりつくかね……はぁ……
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			絞り出して<br>
+			出さないでしょ！<br>
+			ばたんばたん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もう、キスでもしたほうが早ぇんでは？　って気分になってきている。<br>
+			首かしげる。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			（ドア）<br>
+			まあそれはわかる<br>
+			看板は寛大なので開くかもわからんわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			初恋、で親父っていうの、嫌すぎるんだがなぁ。<br>
+			違ぇすぎる。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			一個はクリアして…
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はぁ……
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……友達つくらなきゃとかちゃんと独り立ちしなきゃとかは、わかってるけど…………いまだってわりと幸せだし」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「テメェの気がそれで済むならって意味だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……うん。」<br>
+			「今はそうだよ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			立ち上がって、扉を開けようとする。<br>
+			ガチャガチャ。………開かねぇんだよなぁ。そりゃそうだよなぁ……糞が。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			イチャイチャを見守る。薄目で。<br>
+			恥ずかしいで動き鈍ったらもうしわけねえからな…
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			開きません
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			恥ずかしいで動きにぶったら？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			初恋……初恋ってなんだ。いつだ。それは。中学のあれは違ぇし、卒業以降なんざ碌な事してねぇ……。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………………れーこは言ったぞ」　むすー<br>
+			扉確認しにいった叔父さんの背中に言う
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「仕方ねぇだろ。本気で思いだせねぇ。」<br>
+			「………大体、こんな歳になって初恋だの何だの覚えてる奴がいるかよ。糞が。」<br>
+			扉を蹴る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えぇ　　　……まあ、それは、ちょっとそうかも」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			せんせー　叔父さんが扉蹴ってまーす
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			親父って回答が本気で出てこねぇ。こいつ。初恋って言葉は本気で違いすぎるんだ。<br>
+			はぁ、もう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「初恋　はつこいかあ」<br>
+			「叔父さんのはつこい」<br>
+			「すっごく惚れ込んだひととかいないの」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………………。」いつだよ、それ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			助け舟をだすPL
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			えらいなー<br>
+			オヤジへの架け橋
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			えらいなぁ…
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			推しの話題を引き出したい一心
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「べつに女のひとじゃなくてもさあ　日本刀みたいな」<br>
+			「だいじなものとか。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「…………惚れ込んだ……。親父とかはそうだが、………ありゃ初恋とかそういうモンじゃねぇよ。生き様を見つけただけだ。」<br>
+			「………日本刀にしたって、生き様だ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………いきざま、」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「色恋沙汰とぁ、話が違ぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「市ヶ谷さんは自分の型だってゆってた」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			これで、扉は開きますか？？？？？？？？？？？？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……ははっ、型。ねぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「どんなひとだったの、親父さん」<br>
+			「わたし会ったことあるんだよね？　……全然覚えてないけど」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”ーあるな。一度だけ。」<br>
+			「あの人ぁ……俺が初めて信じようと思えた人だった。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ふうーん」　わたしの柁原さんだなぁっておもった<br>
+			「柁原さんに似てる？」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			あくあく<br>
+			キスしたらね！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………似てねぇよ。……俺なんざより、よっぽど懐のでけぇ人だ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			開かねぇじゃん！！！！<br>
+			ガチャガチャ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「懐かぁ」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			２つって言いました！！！<br>
+			看板に偽り無し
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ああ、俺とぁ違ぇ。」にんまり、嘲笑う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			どうしても初恋だけで終わらせたかったら看板と戦闘しよう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「懐………意味はわかるけど、意味が広い」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わらう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこちゅーできるよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「そうだな。懐なんて言葉一言で、表わせねぇ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			（なんか初恋ってげろったら　できるわ　ってなってしまった）
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			一緒にされちゃ、あの人に申し訳ねぇと、自分を卑下しているわけでなく、本気で思っていた。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしが生きてられてるのも、その人のおかげ？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「そうだ。」<br>
+			きっぱりと言い放つ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そっか」<br>
+			「お礼言わなきゃな」<br>
+			「……わたしでも行けるところにある？　お墓。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……そうだな。テメェの命を救ったのは、俺じゃねぇよ。親父だ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			親父の墓って誰でも行けるんかね。若。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もう一度扉へと近づき、ノブを回す。開かねぇ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			いけねえにきまってんだろ…<br>
+			って若がいうてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			逐一確認する叔父さんに笑っちゃった
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			だよな。<br>
+			言うと思った。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どこにあんの
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			普通の墓地だろってPLは思うんだがな。<br>
+			ははっ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			どこだろうねえ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			むしろあんの？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あるよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あるんだ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			あるある。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ありはする
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……　墓なぁ。どうかね。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			考えてはいるけど<br>
+			いくには許可いるんじゃねえかな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「関係者以外の立ち入りを嫌う奴らが多い。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			まあいわれたら許可するかもしれない
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「そっか。じゃあいい」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「礼は、墓地の前じゃなくても出来るだろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ありがとうだけ唱えておく」<br>
+			「うん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「あぁ。心の中で思ってりゃいい。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「行けるなら、ちゃんと行って言いたいなって思っただけ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「残念だったな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「んーん。」<br>
+			よいしょ、って立って看板。こつん。って蹴る。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………しっかし、まじで開かねぇな。やっぱ親父だと日本刀じゃダメだったか。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			せっかく親父って単語を引き出してもらったというのに。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「いろんなひとに助けてもらってばっかりだな」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ふたつっていったから
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「人生、そんなもんだ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			初恋はクリアしてるよ安心して
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			え。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あかないよ　開かないんでしょ、キス、しないと」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理、したんだが？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いっこ踏み倒すなら戦闘です
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			豆腐斬った。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			料理はボーナスなので<br>
+			ノーカンですが？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			え。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			てってってって、扉のとこまでいく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			え？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうですよ叔父さん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			びっくりした。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なにゆってるんですか
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			え、そうなのか。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だからボーナスステージからやるのって
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板にそう書いた！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			料理入ってるんだと思ってたが？？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かいてある！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			は？？？？？？？？？？？？？<br>
+			わらう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			一つ残されたお題を見て、溜息をつく。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			まじかよ<br>
+			かわいいなおい
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんの服、つんつんって引いた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「犯罪になるんじゃねぇか？」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「なんで犯罪？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……通用しねぇ世界か。ま、人殺しが何言ってんだって感じだな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちょっぴり見上げてる<br>
+			「わたし、17」<br>
+			「で、」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……はは、餓鬼が。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「柁原さんのことはすきだよ」<br>
+			「ガキだけど。」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			腕を伸ばし、玲子の顎を指で掴む。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板がしゅるしゅるおりてくる。<br>
+			クリア　初恋<br>
+			未達成　キス<br>
+			クリア　料理（ボーナス）
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「餓鬼だろ。何言ってんだかなぁ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			丁寧かよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板空気よんだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ガキだから言えるってことにして」<br>
+			腕、のっけちゃおっかな　肩に
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ふん、と嘲笑う。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			綴じたまぶたにのっけたのは全幅の信頼だ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板、わらうんだけどもさ。<br>
+			すっげぇ、目に入って嫌だよなって
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			びかびか光ってる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			目とじたらはいんないよ！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			くっそわらう
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気が散って嘲笑う。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ネオンカラーですよ<br>
+			もうすぐクリアだよって合図してんだよ親切じゃん！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			あの看板のテンションなの！？<br>
+			靴の！？
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			どこらへんが？？？？？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			靴看板のテンションですね
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			どこらが？？？？？？？？？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			さいあくか
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			ええ？？？？？？？？？？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気が散ってしゃーねーわ<br>
+			わらっちまって。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			あんまり来ないなら片目あけてこっちからしちゃうぞ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ちょっとまって玲子。<br>
+			今PLが笑ってだめ。<br>
+			看板想像しちまってだめ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			セーラームーンタイムはあくしました<br>
+			どうしてこのタイミングではさまってきた看板<br>
+			とはおもったよね<br>
+			全力でおもった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			セーラームーンタイムくれ。PLの笑いが収まらんから。<br>
+			思ったよな！？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かわいそうにぽか<br>
+			おもったよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気にしないようにしてたが<br>
+			ダメだった。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ひどい
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			なにかな　ドリフかなっておもったよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気になった。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板ずっといたのに
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			だからちょっとまってくれ。笑いが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いや存在を主張するタイミング考えて<br>
+			かわいそうにぽか
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			何度も開けようとするから<br>
+			PCレベルで教えてやろっておもったんじゃん！！！！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			邪魔でしかねぇ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あのタイミングで差し込んでいい情報じゃねえ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			一番あかんタイミングやった。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			びかびかびかびか
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはわかってっから！！！！！！！<br>
+			くそが
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			すいませんねうちの看板が
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板に恋路をじゃまされたきぶんです
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ははは<br>
+			腹がいてぇｗｗ<br>
+			笑って無理じゃん。ちょっとまってな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ラブコメにおけるお約束のあれ<br>
+			そんなに！？！？！？？！！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ほっぺたいたいもん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いやまあわかるが
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はぁ～～～～～
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ<br>
+			柁原帰ってきて
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気にしないようにしてたから余計あかん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			目そらしきらなかった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			やっぱり気になって無理だった
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLの目　そらしきらなかった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			すまねえすまねえ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			100％親切やってん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			阿呆なのか？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			オニーサンそういうとこやぞ<br>
+			アホだと思う
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			開きませんよって教えてあげたかっただけなんですよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そういうとこや。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふええ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			え　ぜったい　わかっててやってるでしょ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			今はいらんとこや。<br>
+			わざとやろ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わざとだと思わせて
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやまじでわざとじゃない<br>
+			ごめん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			天然でこれうそでしょ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いっそわざとって言ってくれたほうがマシ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			今　かんこがひどいわらってる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			まじでやってた
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そうなんだよ<br>
+			わざとならわかるんだよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ごめんごめん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			むり。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			天然ってなんなの<br>
+			なんななの！！？！？！？！？！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			強すぎるだろ<br>
+			てんねん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			この怪異なんなの！？！？！？！？！？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふええ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ふええじゃねえ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ドア何度も開けようとされてかわいそうだとおもって～～～～～
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			もーしんどい。腹いてぇ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			かんこもほっぺた痛なってきた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			空気をかえせ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんとのちゅー<br>
+			かえして
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			こちらあなたの二酸化炭素です
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			まだだけどかえして
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			マダシテナイデショ！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いやもう取り戻せないなにかをかえして<br>
+			ｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ちょっと、取り返せないよもう。<br>
+			手遅れ。<br>
+			くっそ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			がんばって腕のせたんだぞ！？！？！？！？<br>
+			ちょうがんばってのせた！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ほんまやで。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほんまやぞ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わらう。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			看板いまあげとくから！<br>
+			光おさえとくから！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			戻っていく看板嘲笑うｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			もう動かすなｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			今更空気読み間違えましたみたいに戻っていく看板ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			だってえｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			むりｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			たすけて<br>
+			息ができない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			腹いてぇからｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			目痛なってきたわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			戻っていくなｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ちゃうねん<br>
+			空気読んでねんて<br>
+			ちゃんと薄ピンク一色になるからゆるして
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			よんでへん<br>
+			最高によんでへん
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ネオンカラーやめるから
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そういう問題やないねん。<br>
+			もう何も動かすなｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			存在を主張するタイミングや
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			＞＜＞＜＞＜＞＜＞＜＞＜
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこが蹴ったとこで出せ　最悪そこや
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうだったのか・・・
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんで今やってん。<br>
+			一番あかんとこで出した。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			PLわかってるからむしろいらんわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ほんまやで
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そんな～～～～～～～～～～～～
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			さすがにPLも分かったから、いらんかった。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			柁原わかってなさそうだったから～～～～～～～～～～～
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			それでも今出すのはあかんかったな！！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さん知る必要ほぼねえから！！！！！！！！
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうだな不親切だったなってGMおもったんだもん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			親切～～～～～じゃねぇわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はーーーーーーーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			（うさぎおとなしくなる）
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			今さ、
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			（いいこ）
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しっかしなんかいメインみても　ひどい<br>
+			PLが見てみぬふりしたけどひどい<br>
+			かんこじょうずに見てみぬふりできてたのに
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原　玲子　｜上の方にネオン｜　扉<br>
+			<br>
+			みたいになってるよな？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あたしは
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			PLの見て見ぬ振りが限界だった。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そうだね<br>
+			しゅるしゅるっておりてきてしゅるしゅるってあがってったね<br>
+			こころなしもうしわけなさそうにしてる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			看板｜　　　　れーこ　叔父さん　｜扉<br>
+			かとおもってた<br>
+			看板わざわざ見せに移動したってこと？？？<br>
+			ばかなの？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			扉前におりてきたよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			だって、柁原の目の前に看板降りてきたの想像しちゃって。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			だって扉あきませんよここみて～～～って意味で降りてきたから
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いらねえｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なぁ。<br>
+			そうだよな？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			（ボーナス）ってところ一番ひかってっから
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原　玲子　上の方に看板　扉　であってるよなｗｗｗ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			なんなら矢印ついてるわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			じゃあれーこは背中にあるから見てないってことにしよ<br>
+			そうしよ<br>
+			叔父さん吹き出していいよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はぁ～～～～～わらう<br>
+			ちょっとまってな。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			な、なごませたってことで・・・<br>
+			ゆるして・・・
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原じゃなくて、PLが笑ってむりだから。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			わざとやないねん
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんも笑うなりキレるなりしようよ<br>
+			そしたら一緒に看板蹴るから<br>
+			蹴りたい
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			蹴っていいよ・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はーーーーーーーーー<br>
+			殺意たかまる
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いわれてみりゃあタイミングドリフだな<br>
+			失敬・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			目を瞑って、一丁前に肩に手をかけてきた玲子。<br>
+			しかも、その上には看板だ。<br>
+			<br>
+			なんという馬鹿げたシチュエーションかと思う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			馬鹿げたシチュエーション
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いわれないとわかんないの！？
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			あまりにも看板が煩かった。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			たぶん腕のっけて、手はぷらーんってしてる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			蹴ろ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			れいこちょっとまってな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			蹴ろう？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			HPうんと減らしときますんで・・・
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			まつが　蹴ろう？？？<br>
+			6*2+4　が確定で入ります（クリティカル）<br>
+			オニーサンのこの笑いの才能いったいどこから
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			わらわせるつもりがなさすぎて困惑
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子の顎を掴んだまま、体ごと扉へと押しやって、<br>
+			<br>
+			「………さっさと、目ぇ覚ませ。餓鬼。」<br>
+			<br>
+			玲子の唇に、噛み付くように唇を重ねてやった。<br>
+			犬にでも喰われたと思えばいい。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はぁ。<br>
+			わらう。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			噛まれてはいない　いない<br>
+			指差し確認
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いま看板の存在消えたでしょ<br>
+			ありがとありがと
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子が目ぇ開くまで、嘲笑ったまま顔覗いといてやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			煙草の匂いがぶわっとした。<br>
+			はじめて、です。　はじめてだよ、そりゃ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「男の前であんまり無防備な顔してっと、喰われるぜ。」<br>
+			身体を、離す。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………柁原さんは食べないもん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「はは、どーだかな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			持ち上げる心地で視界をひらく。<br>
+			するっと腕の下を滑るようにいなくなってしまったひとを、追いかけるでもなく
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「簡単に信じてんじゃねぇよ。騙されても知らねぇからな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……それに目はさめてるし、　騙されるのは、騙されるほうがわるい」<br>
+			「自分が見誤っただけだもん」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「目ぇ覚めてたら、とっくに俺なんざには愛想尽かしてるはずだ。」<br>
+			「ほら、行くぞ。」<br>
+			扉に手を掛ける。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			控えめに鍵の開くおとがした。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………………」　叔父さんの手首掴んだ。<br>
+			ぎゅーって<br>
+			「私は私の見る目を信じます」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			やっぱり覚めてねぇじゃねーかと、呆れた目で玲子を見遣る。<br>
+			「これだから、………女は。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			ガキじゃなーい！
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ちょっぴり格上げしてくれた？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「餓鬼。」<br>
+			<br>
+			面倒くせぇんだと。<br>
+			眉間を寄せて、扉を潜った。<br>
+			手首を、掴まれたまま。<br>
+			こちらから、掴みかえすことはないまま。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ちぇ」<br>
+			<br>
+			掴むのは私だけで良い。<br>
+			掴んでることすら、ほんとうはダメなんだろうなって思ってるくらいだし。<br>
+			でも許してくれるなら、掴ませてくれるうちは<br>
+			図太く甘えようって思ったので。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			扉を開けると、白い部屋が広がっていた。<br>
+			真正面には、扉があり、扉には「もう帰っていいよ」と書かれている。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……ごちそうさま」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「……テメェに許可貰う筋合いはねぇ。」<br>
+			肉は美味かったが。なんなんだよこの部屋よぉ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「じゃ、叔父さん　次来るときはお昼くらいに教えて」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			看板のせいで、玲子の初めてのキスがイカれた展開になったなぁ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「ごはん」　作っとくから
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「ぁ”ー……おう。」そう言えば、そうだったな。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			だいぶな
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あ。あと」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「言っとくが、一回だけだからな。…………気合い入れてつくれ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「えっ」<br>
+			「いっかいだけなの！？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「一回で、十分だろうがよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「…………なんで」<br>
+			「じゃあいっかいおき」　食い下がる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			看板のことは忘れて<br>
+			記憶から抹消して
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わすれられるわけがないわ<br>
+			あんな存在感しといて
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			どうして・・・どうして・・・
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………無防備に男を家にあげんなって言ってんだ。勘弁しろ。」<br>
+			ってことに、しておけ。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			どうしてじゃないわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			むりだわ。看板。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さん以外はいれないよ」<br>
+			「……………………」しょぼくれた
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………そういう意味じゃねぇ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「じゃあどういう意味」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「言っとくが俺ぁ、優しかねぇよ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………？」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「甘えられて、いちいち言うこと聞いてやれるほど、懐は広くねぇ。」<br>
+			好きだの何だの言ってる奴の家に転がりこむほど馬鹿な真似はしねぇし。玲子にゃ嫌ぇになって貰うくれぇで丁度いい。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………甘えかぁ」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			甘えだとは、思っちゃいねぇが。<br>
+			「一回だ。……気合い入れとけ。」<br>
+			「………また食いてぇって言わせるくれぇにな。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……………わかった　そこですごいのつくる」
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「あぁ、………そうしろ。」
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「叔父さん何がすき！？」<br>
+			かぶりつき気味に聞いた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			豚汁<br>
+			豚汁なんだろうなって<br>
+			不定の狂気：豚汁
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ふ、と。<br>
+			何故かふと。<br>
+			椿の花弁がぼとりと落ちるような、幻覚をみた。<br>
+			「和食、…………………………と、肉。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			にく！？にくなの！？<br>
+			ｗｗｗｗｗｗｗ<br>
+			かわいい（まるまった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			本物の後遺症はこっちだ。肉。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「……わかった。」　なんだろう今の間。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			本物
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			豚汁は若ので解決したからな。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「みてろよ〜〜〜〜〜」<br>
+			でも気合ははいった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「俺は一皿500円の肉で満足できるから安心しろ。」<br>
+			一枚500円じゃねぇ。一皿だ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			「わたしも今日のお肉みたいなのは出しません」<br>
+			「角煮にしよっかな〜」<br>
+			やっぱ豚である
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			解決した！きゅぴーん<br>
+			そもそもあれ後遺症じゃないから・・・
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			椿が本物だ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そう。椿はガチ。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			椿はガチ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			システムも認める後遺症ぞ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「………………叔父さん」<br>
+			ちょっとぐるっと考えて、<br>
+			最後の扉くぐる前に手首ひきとめた
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			でもご飯食べにくるころには治ってるやつでは
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………ぁ”？」<br>
+			仕方ねぇなぁ。止まってやる。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			薄れるが。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「あんまり気にしないでね」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			しばらく、システムよりは長引きそう。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			不定だからな～<br>
+			RPの長短はPCに任せる
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「気にしてねぇよ。」<br>
+			目ぇ細めて、玲子を見下ろす。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			わ　わらった<br>
+			　叔父さんわらった！？<br>
+			わーー<br>
+			らったーーー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いや
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちがうの！？？！！？！？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			目ぇ細めただけだがな。薄笑いはしているが。<br>
+			食って、美味かったって味覚の記憶が残ると思うから、思った以上に椿は長引きそう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			「よかった」　じゃあ、しゅーんって扉とおる
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			よいぞよいぞ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			すんなり信じるんだなあれーこ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			花食い
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「………。」<br>
+			意味がわからねぇ。<br>
+			気にして欲しいのかよ、と思う。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			気にはしてほしい（わたしの存在を）<br>
+			優先されなくてかまわないから気にはしてほしい<br>
+			うううう
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いちいち気にしてたらやってられねぇんだが。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			いちいちってほど叔父さんの生活にれーこいないでしょ！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気にすんなって言っといて。女ってのはわからねぇなと柁原は思う。<br>
+			いちいち、っていうのは玲子だけのことじゃねぇな。<br>
+			その他諸々全部、いちいち気にしてられねぇんだ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			しゅん（そのた）<br>
+			その他ではない<br>
+			もうちょっと居る<br>
+			月いちはけっこう居る
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			その他。女のいうこといちいち気にしてたら、抱けねぇ。<br>
+			月いちはけっこう居る。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			すきって言ったこと気にはしてほしくない<br>
+			ならなんで言ったんだろうな？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんでだ？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			首をかしげるPLとれーこ<br>
+			今なら言ってもいいかなって<br>
+			ふうん？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なにを？　気にすんなってことを？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いや　すき　って。<br>
+			伝わる伝わってないはさておき<br>
+			れーこの「あんまり気にしないで」は初恋云々＋すきって言ったことについて「あんまり気にしないで」言ってて
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そうだと思ったから「気にしてねぇ」って言ったんだが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			じゃあ何で、すきって言ったんだろうな？ってPLとかんこがくびかしげ<br>
+			れーこから来た返事が「今なら言っていいかなって」　だったんだ<br>
+			伝わってるならなにより
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			なんで今なら良いってなったんだろうな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんはアイデアがたかいなあ<br>
+			看板に強要されたって言い訳ができるから？かなぁ<br>
+			むかし言いたくて言えなかったことではあるから<br>
+			成仏みたいなきもちもあったのかも
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			気にはしてほしくないが、いいたい。<br>
+			成仏できた？<br>
+			できねぇのでは？？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わかんないよそんなの　だそうだ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「気にして欲しけりゃ、俺が放っとけねぇくらい良い女になれ。…………玲子。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			いなくなってからそういうことゆう！<br>
+			いていい！？いていいです！？だめです！はい！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			聞いてていいよ。扉閉まる直前
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うっっっっっっっっっそでしょ<br>
+			まってください　れーこに聞かせ　えっ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			「そしたら、もうちょっとマシなキスでもしてやるよ。」
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			わるいおとこだなーってみてる。にやにやしちゃう。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			目の前が白くなる間際、名前が聞こえて<br>
+			瞳をいつもの倍かなってくらいに開いて振り向いた。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			悪くねぇよ……。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			声はなんにも出なかったし、ぶわりと靡く髪が邪魔で叔父さんの顔もちゃんとは見えなかった。
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			嘲笑って扉を閉めてやる。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はじめて、髪　切っておけばよかったって思った。
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			わるいおとこだなーーーーーーーーーーー
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやわるいおとこでしょ…<br>
+			さすがにわたしでもおもうわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さすがに<br>
+			これお菊さんに　いい女ってなんだろ　って相談するフラグだからな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			オニーサンはちょろい。<br>
+			のでは？<br>
+			こんな言葉に引っかかってちゃダメだぜ。気をしっかりもて。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いい女になるまで生きて（られねえなーーーー）<br>
+			られねえ気がすっぞーーーーー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わらう。探索者の運命。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			はーーーー　いい女として死にたい
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやちょろいとかそういうはなしではなく<br>
+			そういうこと口にすんのは悪い男だろって若が呆れてるって意味だ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちゃんといい女として死ねたら叔父さんご褒美くれるとおもってる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			悪くねぇよ。若の方がたぶらかしがウメェくせに。何言ってんだ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			若は誰もたぶらかしてないな？？？？？？？
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ご褒美な。何が欲しいんだろうな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			人たらしなのは叔父さんのほうですが<br>
+			市ヶ谷さんもたぶらかすのはうまいです
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			若の方がたぶらかしてると思うぞ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			胸に立った日本刀でも、マシなキスでもいいよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			PLは悪い男だな～～～ってにやにやするし若は呆れてる。あれは俺にはできねえわ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			できねえよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			若の誑かし方はあんな方法とらねぇだろ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんに名前呼ばれるだけで<br>
+			こちとら嬉しいからな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そもそも毒腐れだからなあ……誑かすとか考えたことないな
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どくされ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			胸に立った日本刀<br>
+			かっこいい！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			殺してくれるって約束だもん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いい女になったらな。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ふふっ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			&nbsp;<br>
+			&nbsp;<br>
+			&nbsp;
+		</p>
+	</div>
+
+	<div class="tab t2">
+		<div class="tabtitle">秘匿(kanko,オニーサ..)</div>
+		<p class="player p1">
+			<b>GM</b>
+			がんばれ！！！！！！！！！！！
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			あんなキスでも扉開いてくれたから良かったよ…。<br>
+			ほんと、看板が一番のアレだったが。<br>
+			わらっちまってムリだったが。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			いい女………
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやほんと看板の件は申し訳なかった<br>
+			看板も反省しております<br>
+			キスすりゃひらきますよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほっぺたでも許されたのかな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原はアレをキスカウントしてねぇが。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ほっぺたでもじつはゆるしたよ<br>
+			まあじで？？？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ほっぺしなくてよかったー
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			最初もうちょっとまともにする気もあったが、看板がでてきたしな。嘲笑う。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			抱っこされて寝るがどんどんとおざかった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子の初めてだろうとも思ったんで、ノーカンくらいで丁度いい。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			次回夕飯食べて抱っこされて寝る回？
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねーわそんなん
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ねえのか
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ねえわ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			脳内補完しときますね
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			角煮練習しはじめるれーこはいます
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			一ヶ月角煮生活。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			さすがにそれは<br>
+			4回くらいは作るっていってる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			角煮４回ってわりとキツイぞ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			食べざかりだからなあ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子ならいけるか。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ちょっとお菊さんとこにも持ってくよ<br>
+			いけてしまうとおもう　若いので
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			若いからいけるな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			白米ひとりで1合余裕なんで
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			いい女っていうか、身体は育つな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			もりもり　もう育った　だいぶ<br>
+			もう育たなくていい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			今後はいい女に育ってくれ…
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			イイ女になれよう
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			七歳にいい女になれってむちゃぶりする叔父さん
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			17<br>
+			だからな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			書面はな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			育て…
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			うつくしくたまのようにな<br>
+			はあ<br>
+			おもたい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はは
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ねえやっぱり人たらしなのは叔父さんだって
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			だよなあ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だよぉ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ひとたらしだよ<br>
+			呆れるほどの人たらし
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			たらしてねぇ…
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			しかも無自覚
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だからギルティなんだよな　自覚ねえ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			くそっ　無自覚は若だけで十分だ。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			罪深い<br>
+			なんで若引き合いに出されるのか本気でわからん<br>
+			こんなギルティと並べられたくねえ！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			嫌われる事言ってる筈なんだがなぁ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			市ヶ谷さんは市ヶ谷さんでひどいからな<br>
+			きらわれること<br>
+			どこにあったかなっておもった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			はは。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ほんまやで
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			こんなオッサンよかいい男世の中わんさかいるとか言ったときは　こら！っておもったけど
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			こら…って……<br>
+			いるやろ。普通に。
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いてたまるかい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			柁原はダメ男ぞ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			どこがだ？？？？？？？？？
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ある意味な
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ダメだろ。<br>
+			人として。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			社会性がない顔ではある
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			惚れてはならない男
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			あと人斬ってにっこりもしちゃだめ　人として
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			豆腐持って脳みそとか思っちゃうあたりとか
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			そこはただのKAWAIIポイントなんで
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			かわいいよね
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこも　うわ　っておもったけどな<br>
+			思ったけど　それ以上は思わなかったな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			いやー部屋押し込んでよかった<br>
+			いいもんみたわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			こんなにかわいい推しが見られるとはおもってなかった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			むだにボーナスやっちゃったじゃん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だから
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			騙された。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ようやるなあ（やらなくてもいいのにこれ）って
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			ボーナスってのは通常クリアした上だわ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おもってたよさいしょから
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			わからねぇよ。
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p1">
+			<b>GM</b>
+			報酬<br>
+			SAN回復　2d6
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんもはやく扉くぐってかえりなよ
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			2d6 <br>
+			<span class="diceroll">Cthulhu : (2D6) ＞ 11[5,6] ＞ 11</span>
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p0">
+			<b>れーこ</b>
+			えっら<br>
+			つっよ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			めっちゃ回復したやん
+		</p>
+	</div>
+
+	<div class="tab t0">
+		<div class="tabtitle">メイン</div>
+		<p class="player p8">
+			<b>system</b>
+			[  柁原 侑司  ] HP : 14 → 14<br>
+			[  柁原 侑司  ] SAN : 55 → 66
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこの鍋に感謝してくれてよいのだぞ
+		</p>
+	</div>
+
+	<div class="tab t1">
+		<div class="tabtitle">雑談</div>
+		<p class="player p1">
+			<b>GM</b>
+			うまかったんやな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			SAN回復シナリオいかんでよくなった。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			わりと機嫌わるくないじゃん叔父さん<br>
+			あと10くらいほしい
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			肉食って帰ってきただけだしな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おにくおいしかった
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			あんな看板たたかれたらやることもふえるわ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			タダ肉。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			やっぱり白い部屋いいとこだな
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			そのがいねんはすてろ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			れーこはおもった
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			すてろ
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			二度と行きたくない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ほんまやで。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だってどっちも、まあ、うん　たのしかったもん……
+		</p>
+		<p class="player p1">
+			<b>GM</b>
+			怪異な時点でダウト
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			叔父さんにはつこいだってばれたのは<br>
+			あんまりうれしくないけど……
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			ふふ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			そんな事言ってたらセックスしねぇと出られねぇ部屋打ち込むぞ。って思ったが、若EDだったわ。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			（でもばれてるだろってわりとれーこはおもってた）<br>
+			EDわらう
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			バレてなかった。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			EDなので入ってませんね
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			バレてなかったな　どうして　アイデア90なのに
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			餓鬼だと思っていたから。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			中折れしちゃうので
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			玲子に心配されてしまうな
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			いい女になれよ
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おたまじゃくし……
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			まあ良い女になったら本格的に若は会わなくなる
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			ははっ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			おたまじゃくしのうちは構ってやる
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			すんっ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			かわいいなれーこは
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			だってふたりともすきだもん<br>
+			でも良い女にはなりたいなあ
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			なりな
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			良い女と子供の両立。ねぇな。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			市ヶ谷さんが欲しくなるくらいの？
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			柁原が俺の分まで構うと思ってるから<br>
+			あんま心配してない
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			見当違いだな。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			知るかよ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			よし、寝ましょう。明日は庭師ですよ。<br>
+			柁原くらいの攻め心を持てたら神代でも余裕なのにな。ムリだわ。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			庭師ですよ<br>
+			寝ましょう！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			きぱと死者は気楽である
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			若くらいのこころあれば自害しねえんだがなー<br>
+			あおいもみならお
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			やっぱり攻めの方が楽だわ。ははっ。受け相手に受けすんの無理。
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			おやすみ！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ｗｗｗｗ
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			攻め相手じゃないと受けできん。
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			ログまってる！
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			おやすみ！
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			おやすみ！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			がんばって♡
+		</p>
+		<p class="player p6">
+			<b> 柁原 侑司 </b>
+			全ログください。よろしくお願いします！
+		</p>
+		<p class="player p4">
+			<b>市ヶ谷　遊</b>
+			CCB&lt;=53【回避】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=53) ＞ 58 ＞ 失敗</span>
+		</p>
+		<p class="player p0">
+			<b>れーこ</b>
+			CCB&lt;=65【kabau】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=65) ＞ 93 ＞ 失敗</span><br>
+			かなしい<br>
+			CCB&lt;=65【市ヶ谷さんのおしりをまもる】 <br>
+			<span class="diceroll">Cthulhu : (1D100&lt;=65) ＞ 55 ＞ 成功</span><br>
+			こうじゃないとだめだったな
+		</p>
+	</div>
+</body>
+</html>

@@ -6,22 +6,9 @@
 	<title>追想</title>
 </head>
 <body>
-<header>
-	<h1>追想</h1>
-	<!--<ul class="date">
-		<li><a href="#day1">１</a></li>
-		<li><a href="#day2">２</a></li>
-		<li><a href="#day3">３</a></li>
-		<li><a href="#day4">４</a></li>
-		<li><a href="#day5">５</a></li>
-		<li><a href="#day6">６</a></li>
-		<li><a href="#day7">７</a></li>
-		<li><a href="#day8">８</a></li>
-		<li><a href="#day9">９</a></li>
-		<li><a href="#day10">10</a></li>
-	</ul>-->
-</header>
 <div class="wrapper">
+<div class="tab-checkboxes" style="margin:10px 0;padding:8px;border:1px solid #ccc;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="secret" checked onchange="ToggleTab()">[秘匿]</label></div>
+
 <input type="checkbox" id="chk_secret" style="display:none;" name="secret" value="secret">
 <label for="chk_secret" class="lbl_secret">秘話非表示</label>
 <input type="checkbox" id="chk_zatsudan" style="display:none;" name="zatsudan" value="zatsudan">
@@ -1284,5 +1271,21 @@ dd{
 .pc_1{background-color:#ffffff;border-left: 3px solid #cccccc}
 
 </style>
+<script>
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
+}
+</script>
 </body>
 </html>

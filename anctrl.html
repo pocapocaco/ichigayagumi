@@ -42,15 +42,9 @@ dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;
 </style>
 </head>
 <body>
-<label for="toggle" id="label_toggle">表示/非表示</label>
-<input type="checkbox" name="toggle" id="toggle">
-<header>
-<label>▽ 非表示にするタブ</label>
-<label for="main"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="main">メイン</label>
-<label for="zatsudan"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="zatsudan">雑談</label>
-<label for="tab_0"><input type="checkbox" onClick="Hide(this)" class="checkbox" id="tab_0">info</label>
-</header>
 <div class="wrapper">
+<div class="tab-checkboxes" style="margin:10px 0;padding:8px;border:1px solid #ccc;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="tab_0" checked onchange="ToggleTab()">[info]</label></div>
+
 <h1>アンコントールラブルの極彩式</h1>
 			<img src="img/anctrl.png" width="80%">
 <h2 id="day1">アンコントールラブルの極彩式</h2>
@@ -1524,20 +1518,19 @@ dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;
 <footer></footer>
 
 <script>
-const Hide = (checkbox) => {
-  const elmntTarget = document.getElementsByClassName(checkbox.id)
-  for (let intCount = 0; intCount < elmntTarget.length; intCount++) {
-    const message = elmntTarget[intCount]
-    const contexts = message.className.split(' ')
-    let elmntChecked = checkbox.checked
-    contexts.forEach((context) => {
-      const contextCheckbox = document.getElementById(context)
-      if (contextCheckbox) {
-        elmntChecked &= contextCheckbox.checked
-      }
-    })
-    message.style.display = elmntChecked ? 'none' : ''
-  }
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
 }
 </script>
 </body>

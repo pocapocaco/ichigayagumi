@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+<title>7匹のもちもち玲子</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #131212;position: relative;}
+a{color: #9ecbff;}
+a:hover{color: #ff8a8a;}
+h1{font-size: 21px;color: #cacaca;margin: 0px;padding: 0px;border-bottom: 1px solid #444444;}
+h2{font-size: 16px;color: #cacaca;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #444444;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #333333;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 80px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#232323;border-left:1px solid #555555;}
+.other{background-color:#2a241c;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #777777;}
+.group{background:#202020;border-left:1px solid #555555;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="tab_0" checked onchange="ToggleTab()">[成長]</label></div>
+<h1>7匹のもちもち玲子</h1>
+<img src="img/mochimochi.png" width="80%">
+<h2 id="day1">7匹のもちもち玲子</h2>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ようちえんじシナリオの部屋をコピってきた</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>よう柁原　この世の終わりって顔してるな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>まじで配色が似合ってなさすぎて　柁原が浮いてる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>アウェイ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>玲子のおへやでも、もっと落ち着いたカラーしてるだろっていう配色。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>maa</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>すぐこうなる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>すぐこうなる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>幼稚園になる……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>よし　何もヨシじゃねえがヨシ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>人生初　シナリオをはじめて読みながらまわすぜ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おう　いけるいける</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>テロかな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>COC6版シナリオ<br><br>「７匹のもちもち神話」<br>〜KPCが神話の力で７匹のもちもちな二頭身になった件〜<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>シナリオの通りだと、おはようした柁原さんの上に<br>もちもち玲子が乗っているんだが</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あまりにかわいそうなため</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは今、何も知らずに月イチの業務をしに玲子のアパートに来ました。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>導入改変は市ヶ谷組の通常運用……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぴーんぽーん。　とインタホンを鳴らせば、いつもなら<br>「はい」　と返事がくるのだが</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>今日は出ない。　窓を見れば電気は点いているのに、だ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>電気つけっぱなしで買い物でも行ったか。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>新聞受けに封筒を突っ込む。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ガコンッ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すると、したーーーのほうから　コツコツ　と物音がした。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原さん、合鍵持っててくださいね</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>…………　下を見る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>こつこつ？ぺちぺち？てちてち？　要は軽い音だ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ききみみどうぞ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=58 聞き耳 (1D100&lt;=58) ＞ 25 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>「たすけて」　というちーさな声がきこえた。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>声の方を見る。下か？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しただ。玄関扉のむこうだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>てちてち。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>どん！　って音もした。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>家の中からか……。アイツぶっ倒れてんのか？と顔歪めつつ、合鍵で扉を開ける。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がちょ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>するとですね、玄関に置かれたローファーをむんずと両手で持ち上げ<br>扉を殴ろうとしていたのだろう、もちもち二頭身のれーこが足元にいます。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>手乗りサイズ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>手足はもちもちぬいぐるみのように短くて、まるい。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>もう見なかったことにして帰りてえんだが。<br>「………どういう状況だ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……あけてくれた……」　ぺちょ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「寝て起きたら縮んでたかよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「えぇっとね……　バイト終わって、帰り道で……<br>　何か……足元からいきなり襲われた」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「でもあんまり覚えてないの」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「家にいるってことは帰ってこれたんだと……おもうんだけど……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>自分のローファーにすっぽりおさまるサイズだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………そーかよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「それにね、」　くいくいとズボンの裾をひっぱる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>あっち、と指差すのは部屋のほうだ。　「なんか、あっちにいる」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>注意を向ければ、ごそがさと物音がしている。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>部屋からか。靴ぬいで、物音の方確認する。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>行く？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>おう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子（みに）は、てちてちと追いかけてくるが到底おいつけない。<br>あなたは部屋と玄関を遮る扉をひらいた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すると、</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そこには更に６匹のもちもちした玲子がいた。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>糞かよ。帰りてえ。糞だな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>冷蔵庫を開けてりんごを頬張ったり、<br>カーテンにぶら下がったり、<br>カーペットの上を転げ回っていたり、<br>日本刀をうんしょよいしょと持ち上げていたり</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いますぐ見なかったことにしたい柁原は　SANC(0/1d3)</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=79 正気度ロール (1D100&lt;=79) ＞ 91 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>草</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1d3 (1D3) ＞ 2</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 79 → 77</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>今すぐ帰って寝てえ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わ！！！」<br>「わ！！！」<br>「わ！！！」<br>「わ！！！」<br>「わ！！！」<br>「わ！！！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>無言のまま、廊下の壁に凭れ掛かり、煙草の箱を取り出す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたを見つけた６匹は、ぴょん！と飛び上がると<br>一匹は窓から逃げ出し、一匹は換気扇から逃げ出し、<br>皆ほうぼうへ散っていった。<br>一匹はあなたの脇を通り抜け外へ行こうとしている。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>しゅたたたたーーーーー！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>苛々としながら、煙草に火をつけた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぼいん！と玲子をふっとばして、新聞受けの小さな窓から外へ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「わぷっ……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>部屋はしんと静まり返りました。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>煙を吐き出す。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……………………」　まっくろ靴下の隣で、恐る恐る叔父さんを見上げた</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ぶんれつ……したのかな……わたし……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>喋りたくもねえし、今すぐ帰りてえ状況なんだが…………</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「知るかよ。自分の中の何かが欠けてる感覚はあるのか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>分裂なんざ有り得ねえだろ、と言えねえくらいには、既に似たような事象を経験しすぎている。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「だってわたし、こんなに小さくないもん……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ぐーぱー</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 39 ＞ 成功</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「それに、あれ」　冷蔵庫から勝手に出されたりんごの残骸をゆびさす<br>「おいしいんだよって大家さんから貰って、<br>　今日食べようって楽しみにしてたの、まっさきにたべてる」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くんもアイデアがふれる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 54 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>６匹中３匹が日本刀で遊んでたな……　って思い出した</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「わたしとは違うみたいだけど、全部わたしなんじゃないかな……たぶん……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そんじゃあ全員とっ捕まえて、ミンチにして丸めてやりゃあいいのかよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「みんち……！」　がぁん</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……でも、足りないと、だめなきがする……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………たすけてください…………」　ちょもん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>柁原のリアルアイデアまじで草なんだよな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>………………テメェでなんとかしろ、と言いてえなあ糞が。<br>「……６匹は見えたが、それで全部か」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>どうでもいいからバラすんだけど　ほんとうにミンチにしてまるめます</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ヤクザだから………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「たぶんそう」</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>これからおりょうりくっきんぐがまっているとはつゆしらず</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くんは目星もしよう</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>パピルンより酷いことさせる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79 目星 (1D100&lt;=79) ＞ 4 ＞ 決定的成功/スペシャル</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらだね　🌰もってけ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>６匹のKPC達が荒らした部屋を調べると、<br>見慣れない雑誌のコラムページが開きっぱなしになっていた。<br>その中の記述の一部に目が留まる。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] 🎫 : 0 → 1</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>即時成長ダイス……ふるかぁ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【エジプトの「オシリスとイシスの伝説」について】<br>オシリスの弟のセトは、オシリスから王位を奪おうと暗殺計画を企てていた。<br>一度は暗殺に成功し遺体を川に流すが、オシリスの妻イシスの尽力により遺体の奪還に成功する。<br>しかしそれを知ったセトはオシリスの遺体を「頭部」や「腕」など14の部位に切断してしまう。そしてバラバラになったオシリスをエジプトじゅうにばらまいた。(以下伝説の顛末が書き綴られている…)</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>またのびる！めぼし！</dd></dl>
+<dl style="color: #8e99d7" class="other tab_0"><dt>柁原 侑司</dt><dd>CCB&lt;=79 (1D100&lt;=79) ＞ 62 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おしい</dd></dl>
+<dl style="color: #8e99d7" class="other tab_0"><dt>柁原 侑司</dt><dd>成功してえれぇな</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>えれぇな</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=88 目星 (1D100&lt;=88) ＞ 92 ＞ 失敗</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>しょもしょも　もちもち……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ズボンのすそをぎゅってしている</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>たぶんテーブルの上は登らないと見えないくらいの大きさしかない</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>王位なんざの為に兄弟殺してバラバラにするたぁ　なかなかに根性が腐った弟じゃねえか。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>雑誌を開いたまま、床に放り投げた。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……？　なにこの本」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あたしのじゃない」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あの子たちがもってきたのかな……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「遺体を切り刻んでばら撒いたんだとよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………」　よむよむ　「もしかして、あそこで死んで刻まれた……？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「玲子のじゃなきゃあ、残りの奴らか、玲子を運んだ奴だろうな。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ぶるっ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「動いてんじゃねえか。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………うん。わたしは、生きてるって思ってる」　ぐーぱー</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……もしかしたら、あたしが頭で、だから喋れて、<br>　ほかの６匹は……腕とか、おなかとか、足とか、なのかも……？」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あれが全部あたしなら……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>かんがえる</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=75 アイデア (1D100&lt;=75) ＞ 97 ＞ 致命的失敗</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>えーん！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「がっこうとか……行ったのかな……」　ふぁんぶるです</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>アイデアふれるんか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くんもアイデアしよう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 55 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは、あの生き物が玲子の本能のままに行動すると仮定した。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>最悪の想像が脳内によぎる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>事務所向かったのがいるんじゃね……？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>嫌すぎんだが。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ただの最悪の妄想かもしれないね（成功）</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「とっ捕まえるんなら、檻にでもなるもん用意してぶち込まねえとなぁ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ゴミ袋でいいよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ゴミ袋に入れて、車のトランクにでも放り込むか。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>てちてち……　キッチンに向かうがやたらと遅い</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ゴミ袋が入ってる戸棚にも届かない。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どこだ。」ゴミ袋探して、持つ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あそこ」　「あそこ！」　ぴょんぴょん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>戸棚のひとつ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>戸棚開いて、束ごと持った。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>でろん</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>しなりお　こわいことかいてる</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>逃げ出した６匹は皆行動力の化身なので、車や飛行機に飛び乗って県外や国外まで行ってるかもしれない</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>くさ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「連れてっては……くれない？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「テメェはここで留守番してるか。」と、丁度台詞がかぶる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ポケットでおとなしくしてるって約束するから！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……だめ？」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>置いていってもしなりおは困りません</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ポケットはなおのこと嫌みたいです柁原さん。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>玲子は気になるのでついていきたい</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>じゃあどこならいいのさっ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>頭の上に乗られるよりいいだろ！それともなんだ！握ってんのか！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>嫌だが？という表情。<br>「袋にでも入っとけ。それが嫌ならカバンでも用意しろ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「かばん……」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>身体にひっつかれてると動きづらくなるんで嫌みたいですね。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>居心地が悪い的な。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>機動性が落ちる的な。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>てちちちち　毛足の長いラグはとっても歩きにくい。よたよた。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>自分がいつも使っているリュックならあるが。<br>入れるサイズでもあるが。　これを……？柁原さんが……？持つ……？<br>と一瞬真顔になりつつ、中身を出して　よいしょっ　と中に入った。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>ぽっけが生暖かくなるのが嫌</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……これでいい……？」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>持ってってくれるのかな……　とやや不安げなかお</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんでも良いんで鞄の取っ手を掴んで、部屋を出る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぶらーーーん！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ひょわっ　と小さな悲鳴が聞こえた気がするが、まあいい。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>車に乗り込み、後部座席に鞄を置いた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは玲子？ズを探しにアパートを出発することにした。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>後部座席なんだｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ちゃんと閉じてないリュックの蓋の下からひょっこり顔が出ている。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>後部座席だな。玲子が毎回乗ってるのはそこなんでな。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「どこ行ったのかな……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「がっこう、バイト先、あとどこだろ……」　ふぁんぶるです</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「さあな。」自分の勘に従って、事務所へ向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぶろろろろ〜〜〜ん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>道すがら、一応姿が見えねえか確認しながら、事務所の駐車場に車を止めた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>事務所の前を車で一回通るんなら、目星1/2どうぞ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79/2 目星 (1D100&lt;=39) ＞ 24 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えれぇな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>事務所の入口付近で、なんか小さなものが跳ねてるのが見えた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すごいジャンプ力だ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」糞かよマジでいやがった。逃げられる前に生け捕りにしねえと。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>モブ組員が気づく前に　可及的速やかに回収する必要がある。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>駐車がいつもの倍速ぐらいで行われることだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぎゅおん！ハンドル切り替え　ぎゅおん！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>雑に止めたな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>運転もふっていいよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=71 運転（自動車） (1D100&lt;=71) ＞ 77 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ちょみっとまがった</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>車から降りて、チビが居た場所へと向かう。<br>仕方ねえから鞄も持ってきてやるよ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>やさし〜〜〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>着いた場所が場所なことをわかっているからか、<br>リュックはとても静かだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>（ぷるぷる）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは事務所の前に着く。　すると、</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「いちがやさん！」　ぴょん！　「いちがやさん！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「おじさん！」　ぴょん！　「かじはらさん！」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ドアノブめがけて果敢にジャンプをし、回そうとしている２匹がいます。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ぽかは　かわいい！！！って思いながら見ているよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>CCB&lt;=25 跳躍 (1D100&lt;=25) ＞ 42 ＞ 失敗</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>CCB&lt;=25 跳躍 (1D100&lt;=25) ＞ 83 ＞ 失敗</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「もっかい！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」頭が痛くなってきたが、まぁ良い。とっ捕まえる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>真正面から捕獲の構えですか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>後ろからだな。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>扉回そうとしている二匹の背中に近づいていく。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあまず隠匿系技能で気付かれずに近寄れるか判定どうぞ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>隠れる　忍び歩き　隠すでもいい</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=22 隠れる　ねえが？ (1D100&lt;=22) ＞ 87 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>相手は２匹。<br>一匹ずつ狙いを定めるならDex*5、二匹まとめてならDex*2で</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=16*5 DEX×5 (1D100&lt;=80) ＞ 27 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>一匹ずつ仕留める。ちっけぇの目掛けて、腕を伸ばした。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「おじさん！」<br>「おじさん！」<br>わあい！って顔でぴょんっと跳んだ一匹を、あなたはすかさず捕まえる。<br>むんず。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「あーーーーー」　じたじたじたじた</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「！！！」　気付いた一匹は　ぴゅっ　と　逃げました。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>追いかけられるか？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「いちがやさん！どこー！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>CCB&lt;=90 隠れる (1D100&lt;=90) ＞ 31 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>見失いました。</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>玲子隠れるこんなにあったんか？？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「あのね、てすと、がんばった」<br>ぶらーん　捕まえられたままごきげん</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>ミニ補正です</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>なおSIZはいま１</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>1</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>１。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ほめて」　にぱぱぱ〜〜〜</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そーかよえれーな」棒読み</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わーい！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「いちがやさんにも　ほめて！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そーかそーか。伝えとくな。」（棒</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わーい！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なあ、次、テメェが向かうとしたらどこへ行きてぇんだ？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>もう一匹を探しだす気だ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「…………？」　くびかしげ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「いちがやさん、あいたい」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ここには居ねえな。」事実だ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>しゅん</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「くるま！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>玲子の家いくときは、糞若は家に帰した後だしなあ。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>いちがやさんのおうち　しらない</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>しゅん</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「のりたい！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「車か。」とりあえずもう一匹を探しながら、車には戻る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>背負ったリュックの中からちーーーーさな声で<br>「ごめんなさい……」って聞こえました。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わーい！」　ぶら〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>では、あなたは駐車したBMWに戻る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>するとですね、<br>どういうわけか助手席でぽいんぽいんしている物体がいます。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>糞かよどうやって入った…………………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「キャキャ！」<br>「いーなー！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>とっ捕まえる。首根っこ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>Dex*5どうぞ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=16*5 DEX×5 (1D100&lt;=80) ＞ 93 ＞ 失敗</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「やーっ」　運転席にぴょーん！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>クリチケ使うか？？？ここで？？？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>いいぞｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] 🎫 : 1 → 0</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=16*5 DEX×5 (1D100&lt;=80) ＞ 56 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>運転席に向かって逃げようとしている首根っこを……！<br>間一髪のところで掴めました。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「あーん！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>両手に玲子　背中にも玲子</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>じたじたじた</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おいチビ共、他に行きてぇところはあるか？」<br>苛々しながらも聞く。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「！」<br>「！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>背中？　いや？リュックは背負ってねえな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>背負ってないならどうしてんだ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>片手に持っていたな。捕まえるときは床に置く。今は車に置いてる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあ玲子の蚊の鳴くような声はきこえなかったかもしれない</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>片手に玲子、後部座席にリュック置く　助手席の扉あける、二匹目捕まえる<br>こうだな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>そういう感じだな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>両手にぶら下がった玲子はあなたの声に顔を見合わせ<br>めっちゃ嬉しそうな顔をしてこう言います。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「「かたなほしい！」」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………刀なら、家にあるじゃねえか。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「「いちがやさんち！」」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「おもい」<br>「つかえなかった」<br>「なんでだろ」<br>「なんでだろね」<br>「ね」<br>「ね」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「「いちがやさん！あいたい！」」　げんき</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「かじはらさんち！」<br>「いきたい！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>きゃっきゃ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>アイデアをふってもいい</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 34 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺の家、は　まあ知っているよなあコイツラは。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ショーウインドウに日本刀が見えてる古物商の店が……あったな……<br>柳さんってひとのところなんですけど……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>……………………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おれんちも……知ってるな……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ヤブんとこも玲子は知ってたはずだな……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>色々おもいつきます。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>先生らに見られる前にとっ捕まえてえな……。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>藪に見つかったら、アイツはもしかすると実験に使うかもなあ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>つかいそう　嬉々として捕まえておいてはくれそうだが</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>優先度が高ぇのは、先生んとこだな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ねえこれ玲子ちゃんだろう？　何がどうなっているんだい？<br>ってキラキラするヤブちゃを幻視しました。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>でっかでっかねこちゃんの頭によじ登っているみに玲子も幻視しました</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>はぁ……っ…</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>先生んとこ行くわ。はぁ〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>オリビアさんなら頭に登るくらいゆるしてくれるのでは</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>溜息が！でっかい！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>許してくれるだろうな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くん幸運ふろう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 幸運 (1D100&lt;=90) ＞ 17 ＞ スペシャル</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>よかった</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ちょっとまって</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>では、二匹は大人しくあなたに捕まったままです。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>泣き声が</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ふええ！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>というより、変な音が。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>緊急対応！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>これは、ベッドの下に降りたような……音……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>こっちに向かってきたら急な離席になるが、……また落ちたまま寝るかも知れない。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>嫌すぎるなその幸運。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ゴミ袋に入れる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>一足先に後部座席に入れられていた玲子は<br>ゴミ袋１枚をやっとこさ引っ張り出していたところでした。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>落ちたままｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>二匹をゴミ袋にぶち込む。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「にゃー！」<br>「わー！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「なんだここ！」<br>「しろい！」<br>「しろい！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がしゃがしゃ　中であばれています。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おくちをきゅっと縛れば出てはこられなさそうだ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うちの一歳児、袋に入れられても遊びだと思ってキャッキャするし、すぐに飽きて出ようとして出れなくてムキーーーーってする　その姿を思い出した。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>それです</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>きつく結ぶ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぎゅっ…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がしゃがしゃ　きゃっきゃ　声が聞こえます。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………ごめんなさい…………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………………………。」<br>とりあえず玲子の頭には、イチガヤサンと刀と俺の家、しかねえのか？<br>本人は学校やらバイト先やら言ってたが。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>先生んところへ車を出した。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ぶろろ〜〜〜ん</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>れーこinゴミ袋も、後部座席？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>先生の店ついたタイミングで、トランクにぶち込む予定だ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>そしたらね、到着して、柁原さんがゴミ袋掴んだところで<br>「わたし、これ見張ってるから、るすばんする」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>と、玲子は言い出します。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」信用できんのかよ………。つーか、逃げられても捕まえられねえだろ。コイツ、他の奴らと違ってトロいみたいだしな。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そんじゃあトランクの中で見張ってろよ。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>酷いことをいう。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………わかった…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ふくろ、わたしもいれて」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「だめなこと、だめだよって、説明してみるから……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>袋に入れる気はなかったが………、まあ入るってぇなら、入れる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは玲子をつまんでゴミ袋の中にぽいっといれた</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>トランクへ　IN！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>玲子ちゃん、一歳児に説明なんて　タコに説明するよりも難しいことだよ……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>まだ犬の方が聞くよ………。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>犬は５歳児くらいあるらしいからな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ぽいっと放り投げて、先生んところへ向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>れーこは　まっくら……！　ということに閉められてから気付きました。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>では幸運どぞー</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>けど、年齢が上がってくると、人間知恵が働くようになって、１歳よりも手懐け難易度が上がる、という話しも聞きます……………。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 幸運 (1D100&lt;=90) ＞ 28 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>よかったね　れーこ？　はねこちゃんの頭の上に乗って登場はしなかった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ショーウインドウにはりついている一匹をみつけました。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>おう……………</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>背後から近づいていく。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>隠れるどぞ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>刀見てんだろうなあ……。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=22 隠れる (1D100&lt;=22) ＞ 99 ＞ 致命的失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>くさ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>おい……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「！！！」　完全に気付かれました</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>しかも、しゅるっと店の中に入っていってしまう。　ふぁんぶる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>………はぁ。店の中、入れるのか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>夜だからなあ、しまってるよね。<br>柁原が中に入ろうとするなら、<br>インタホン鳴らしてみたり、電話とかしてみないとだめかもしれない</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>だよな。インターホン鳴らす。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>こんなこともあろうかと柳さんの立ち絵もらってたはずなんだけどなあ</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>ありましたよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>あった！！！！！！！！！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「よお先生。夜分にすまん。」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「はい」　と、普段通りの穏やかな声で出る。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「おや、その声は柁原さんですか」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「すぐそちらへ参りますよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>暫くすると、ぱっと店の電気がつき、奥から出てきてくれます。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ばったん！！！ってでっかい音が聞こえてくる寝室　まじでホラー　怖い　やめてほしい</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「どうしました、こんな時間に」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>これで寝てるのまじで毎回怖い。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「玲子を探してんだが……。小人みてぇなサイズの。店の中に入っていったのは見えたんだが、居ねえか？」</dd></dl>
+<dl style="color: #94d197" class="zatsudan"><dt>柳</dt><dd>お元気で何よりです</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>寝てる時くらいは大人しくしててくれねえかな……</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「…………？　玲子というと、あの、玲子ちゃんですか」<br>「小人……とは」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………見てねえか。刀が欲しいらしくてなあ。」<br>刀有る所を見てえ。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「私は見かけておりませんが、捜し物でしたらどうぞ」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「刀でしたら……」　こちらです　と、店の奥へと柁原を案内する。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「すまねえ。先生を巻き込みたくはなかったんだがなあ。」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>表立っては古美術商、刀剣も扱ってはいるが表にあるのはあくまで美術品だ。<br>「いいえ。　それにしても小人サイズとは……<br>　彼女、不思議の国のアリスにでも？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………そんなところだ」<br>不思議の国の話しはよく知らねえが。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>刀をしまってある施錠した扉を開くと……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>いるか？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>CCB&lt;=80 頭突き (1D100&lt;=80) ＞ 32 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くんは回避ができる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=99 回避 (1D100&lt;=99) ＞ 78 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぴょーん！！！！と　飛び出して首の横を通っていった。<br>よけなかったら額にクリーンヒットしていたことだろう。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「……？！　今、何かが……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>とっ捕まえられるか？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>CCB&lt;=88 目星 (1D100&lt;=88) ＞ 7 ＞ スペシャル</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>れーこがしゅたたたた〜〜〜！と店の商品棚へ走っていったのは見えた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>なにが目当てがあるような走り方だ、と思える。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>追いかけてとっ捕まえてえ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ずんずん！</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「…………？」　なんだなんだと興味津々で柁原さんをゆっくりと追いかける。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>するとそこには、小さなペーパーナイフを両手で持って</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「やーっ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しているもちもちがいました。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「おやまあ随分と可愛らしい」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「やーーーーっ！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「これください！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>クソOFクソだが　構えはあなたが教えた通りの構えをしている。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「おやおや」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「…………だそうですが。<br>　お得意様ですから深夜対応料金は結構ですよ」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぶんっ　ぶんっ　ぶんっ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………相手にしなくていいぜ　先生。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>とっ捕まえる</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>くすくす。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>Dex*5でいいよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=16*5 DEX×5 (1D100&lt;=80) ＞ 36 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>首根っこ掴んで持ち上げる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「これください…………」　ぶらーん。　でもまだ握ってる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「金も持ってねえクソチビが何言ってんだ。返しやがれ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「…………これください…………」　ボリュームは下がった</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「そうですねえ。うちも商売ですから、タダではお譲りできませんな」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「……これは、本当にあの彼女なのですか」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ぅ…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぴえええええええ　　泣いた。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「知能が低下したアイツだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ナイフを手から奪って、先生に返す。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「なんともまあ。それは困りましたねえ」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>はい。受け取りました。</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「お小遣いを持って、またおいでなさい」<br>「割引はしてあげますから」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぴええええ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぐすっ。　ぐすっ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「迷惑かけてすまねえな。<br>迷惑料は玲子にでも請求してやってくれ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おいうるせえ、とっとと帰るぞクソチビ！」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「迷惑なタイミングではありませんでしたから、お気になさらず」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>「面白いものが見られたと自慢ができそうだ」</dd></dl>
+<dl style="color: #94d197" class="main"><dt>柳</dt><dd>おみおくり</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>迷惑なタイミング＝いちゃいちゃタイミング</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「かたなーーー」　ええん！</dd></dl>
+<dl style="color: #94d197" class="zatsudan"><dt>柳</dt><dd>＾＾</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>先生に礼言って、車に戻る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ロチューのまま、静かなもんです。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>トランクをあける。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>トランクをあけると、玲子がこんこんと説教をしていたのが中断されました。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>袋の中に泣いている一匹をブチ込みたい。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「おかえりなさい！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「わっ」　ふってきた</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>さっさと袋を閉じる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「先生のところでナイフ振り回してやがった。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>玲子に向かって説明した。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「えっ…………」　　「怪我とか……しなかった？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「してねぇが、ナイフくれくれ泣いて煩えんで、落ち着かせとけ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>袋を上からのぞくと、<br>最初に捕まえた２匹はそれなりにおとなしくなったようすだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「よかった…………うん。わかった。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「かたなーーー」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>次は、藪んとこだなぁ……　面倒でしかねぇが、さっさと行って捕まえる方がマシだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>トランク閉めて、向かう</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あっ、柁原さん！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なんだ？」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「懐中電灯……あったらつけてほしいな……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………。」トランクに乗せてるやつ１本、スイッチいれる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ありがと」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>まあ夜だし真っ暗だよな。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ちょっとまっくらこわかった」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………」<br>今度こそトランク閉めて、向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぶろろろろ〜〜〜ん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あと３匹もいる。たいへんだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>半分は捕まえられたな……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>診療所で車止めて、チビを探す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>聞き耳</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=58 聞き耳 (1D100&lt;=58) ＞ 36 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらいな〜〜〜　ガサガサ、ガサガサ、って音が聞こえる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>おう……いるか？音の方見る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>見に行くと、どうやら庭につながる縁側のようになっている場所があります。<br>ヤブちゃんがスイカたべてたとこだな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>で、その部屋の中。<br>駄菓子が山のようにつめこまれたカゴが、ぐらぐら揺れています。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>うなぎパイとかささってる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>カゴの中……近づいていく。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>天狗のビーフジャーキーもある</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ゴソゴソ。がさごそ。　カゴのなかに居そうだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>捕まえてえ。DEXか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>カゴのお菓子の山の中からもちもちれーこだけを捕まえようとするなら<br>まず見つける目星にしようかな　1/2</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79/2 目星 (1D100&lt;=39) ＞ 67 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>カゴのどっかにいる。が、わからない。<br>カゴごと確保してしまうか、いくらかお菓子をどける必要がありそうだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>車に戻って、ゴミ袋一枚とってきて、カゴごと袋にブチ込みたい。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>どしゃーーーーー　それなら自動成功です。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>菓子ごと、流し込む。きつく結んだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「じしん！？　つなみ！？」　袋の中から声がする</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぎゅっ……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「菓子でも食って黙ってろ糞が。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「かじはらさん！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「カルパスおいしいね」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>中から声がしている</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>カルパスって何だ？知れねえよ。<br>車まで戻ってトランクにぶち込む。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わーーー！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>はぁ…………………………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「……かたな……」　めしょ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「元に戻ったら自分のが使えるから」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そんなトランクの中だ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>頭が痛くなるんで聞きたくねえと言わんばかりに　しめる。バタン</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ばたん！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かわいそう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>家に向かうか……………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>まんをじして</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原さんチ　前景なんかないんですか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ないな？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ねえのか……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ない。使ったことねえ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあいいや　宮脇狼さんとこのアジトの客室で</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>休めもしねえ家に帰るなんざ、糞かよ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>煙草吸いながら走らせて、駐車場に入れる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あまりにクソ。　そして　絶対に居る　という嫌な確信。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ガレージにはいなかった。居てくれればよかったのに。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>……はぁ。玄関へ向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>マンションのロビーにも、そしてどれだけそこにいてくれと願っても<br>玄関の前にすらいなかった。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ぁ”？せめて玄関にいろ糞が。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>家ん中に入る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がちゃ。　あなたは鍵をあけ、中へ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しん…………と静まり返った自室がむしろ不気味だ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>静かなのか。絶対どっかにいるだろ。探す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>どこさがす？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>自室ってどこのことだろ。とりあえず寝室へ行くが。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>自室はとりあえずじぶんチ全部みたいな感覚で言ってた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>寝室。やはり静かだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>めぼし</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79 目星 (1D100&lt;=79) ＞ 26 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらいな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたが起きたままの状態のベッドの上で</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>すよ…………　すよ…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>寝ている。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>寝てやがる……………　何でだよ何してんだ………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それはもうおだやか〜〜〜〜に　気持ちよさそ〜〜〜〜に　寝ている。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>（いいな！！！！！！！！！！！！！！！！！）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>こいつは放っておいても寝てるだろう。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>もう一匹を先に探すか……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ねえねえぽかちゃあん　もういっぴき　どこにいるとおもう？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>え。わからん。どこだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>柁原んち何があるんだっけ……　懸垂する器具とかあんの？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>器具はないけど、筋トレとか出来るスペースのある空いた部屋が１つある。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>筋トレぐっつないの</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>腕立てロールとか</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ないな……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>グッツつかわずに腕立てとかやってるタイプ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>うーん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>物ほとんどなくて、ちらほら私物が床に散らばってる程度。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>あとは台所と飯くうスペースが繋がってるところがある。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>だいどこか〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おっけ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>芋虫やったときに、こういう間取りが必要で　そんな感じになった。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>トイレと洗面所はある。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあ次はどこにいくかい</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>風呂トイレ別ですか</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>別だな。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>台所やら洗面台やら行く気だった。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>まあ何もねえが、台所へ行く。ビールやらツマミくらいはある。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>洗面所はしーんとしていた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>台所へ行くと、カップ麺を両手でうんしょうんしょとしているのがいる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「かじはらさん！」　うれしそう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ごはん」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>筋トレグッズないのは、物持ちたくないっていうのと、そんなもん無くても身体動かせるだろっていう。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ごはんね、つくるの」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………そうかよ。」帰れ………</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>負荷かけるのたのしくないんですか！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>帰れｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぺりぺり。ビニールをいっしょうけんめいとる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>グッズなくてもかけられるんでな……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>刀の方がよっぽど重いしって柁原がいうてる。振ってりゃいいだろ、って。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ふたあけてーーー</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>おゆ……おゆどこ……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>なべ？　電気ケトル？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>小鍋がある。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>小鍋ならいけそう！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺はゴミ箱から、数日前に食った空のカップ麺の容器を取り出して、こいつに被せたい。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>きっとガス台のわきにおきっぱなし</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ラ王かな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>夜店の焼きそばかな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ラ王はうめえからな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあラ王</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>小鍋をよいしょよいしょしていたので</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぱこっ！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「わ！？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>背後から近寄って、容器を被せる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ラーメン！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>においがする</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「おなかすいた」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ラーメン…………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>発泡スチロールのどんぶりの中からせつない声がしている</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>さっきから扉がガザガザいうてて……<br>扉のせいでそれ以上寝返りができなくて、ガサガサいうてて………</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>ｗｗｗｗ</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>ローリングぽこ</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>大移動</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>それで、寝苦しくて泣きだすという。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>寝返りできませんって泣き出す。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>泣き出しました。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>はい………</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>はい……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>その容器の上に袋を被せて、とじこめたい。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>はぁ……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「らーーめんーーーー！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ずっと匂いでもかいでろ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>コンビニ袋いっぱいあるののおおきめなのに、ずるっ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ママァー言うてる。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>もうだめそうです………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「やだー！おなかすいたあーーー」</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>ｗｗｗ</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>いってら……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あと一匹も、コンビニのビニール袋を被せて確保だな。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>また次回、でいいかな。こんな時間だしな。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>そっちは、うとうと……ぽわ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>いってくるね………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>されるがままです。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ありがとう……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>扉あけられそうです。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ラーメン奴と同じ袋にいれてもいいし<br>そのままつまんで持ち出してもなんの抵抗もしない。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこズ</dt><dd>おけ〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おやすみありがとう！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おやすーまた！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたはさいごの２匹を連れて再び車に戻るのであった…………！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>よいしょ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ノ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おつかれおつかれ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ほなはじめるか　つづきを　豪速で</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>豪速で</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>車に戻って、２匹を入れた袋をトランクにぶち込む。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>するとですね、めっっっっっっっっっちゃ雨ふってます</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ぁ”？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ざあああああああああああ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そういえば天気予報で深夜から豪雨って言ってたな……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>言ってたのか……。まあいい。運転席に戻る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>まあ車なので（とりあえずは）関係あんまねーな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>車にビニ傘くらいあんだろ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あんな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>車ころがす先は玲子の家かい？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>おう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぶろろ〜〜〜〜　ひとりの車内だ。<br>トランクにあるものを忘れることさえできればいつもの夜だ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子を住まわせているアパートの前に車をとめ、<br>あなたは再びトランクをあける。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すると、玲子の声がしない。<br>ゴミ袋の中であのもちもちよりも大きな何かが蠢いている？……ような？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>後から入れた袋には穴があいており、<br>どうやら最初の袋に全てが集まっているようだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>まあ、集まってんならいい。<br>袋持って玲子の自宅まで先に戻る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がさっ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>部屋戻ってからだな。袋の中身を確認する。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>電気をつけ、あなたは袋の口をひらいた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>うごめいていたのは、もちもちとした複数の影だろうものたち</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しかし突然、その影の１つがぶくり、と膨張する。<br>それに続いてほかの影５つもぶくり、ぶくり、と<br>風船のように膨張してゆき……<br><br>影は互いに絡み合い、ぐねうねとその身をくねらせ<br>何かに巻き付いているようだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>異形ともいえるそれらにのみこまれ<br>まるで溺れたようにぐったりとしている個体がひとつ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ぐったりしている奴をひとまず取り出す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>つまむ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>玲子（頭脳）か。つまみ出す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>てろん…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたが手を入れれば、<br>その影はスルスルと縮んでいき６つのちいさな影にもどった。<br>★SANC(0/1d3)</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=77 正気度ロール (1D100&lt;=77) ＞ 6 ＞ 成功</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「「「「「わ！」」」」」」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>わ　じゃねーよ。何してんだよこいつら。人が見てねえと思って。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「あはは！」　「かじはらさん！」　「おなかすいた」　<br>「ごはん！」　「ねむぃ……」　「かたな！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>自由</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ぐったりしている奴を見る。「おい」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「………………けほっ、」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ぅ、ぅうううぅ、…………」　顔をごしごし</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「………………かじ、はらさん……？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何があった。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………その、そっちのわたしが突然ぶわって大きくなって……<br>　色も黒くなって、ぐわって……」　ぐわっ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「包まれたっていうか、食べられたっていえばいいのか、<br>　よくわからないんだけど……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「息ができなくなって、気絶したとおもう」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「コイツら、お前から分裂したやつなのかよ。バケモンに見えたが。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……わかんない……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「取り敢えずミンチにすっか？」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>取り敢えずミンチってなんだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「とりあえずミンチってなに……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どっちにしろ肉にして丸めるんなら、同じだろ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「と、とりあえずなら！<br>　なんか黒くてすーーーごい大きいのに襲われた場所、思い出したから、<br>　つれてって……ほしいです…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「行ったらもうちょっと何か思い出せるかもしれないし」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ミンチにしたら、もとにもどる？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ぁ”？……………そーかよ。」袋をまた閉じる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>目をはなしていたすきに当然脱走している。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>は？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんでだよ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「バケモンなら殺しちまうかと思っただけだ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>とうぜんだろ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>眠いっていってた子だけ中で寝てる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんでだよ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ねむいからだよ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……そう、なの、かなぁ……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>見張ってるに決まってんだろなんで脱走してんた。糞かよ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>部屋にいんのか？流石に外でてねえよな？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>おそとにはでてない　いいこ！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>食パンむしゃついてたり、日本刀に乗ってごきげんだったり</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「でもその子たちがわたしじゃないって確信も、ないし……」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「戻れなくなったら……」　しょもも<br>「叔父さんも、こまると、おもうし……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「取り敢えず襲われた場所行きゃあいいんだな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>脱走したやつらとっ捕まえる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……うん。なにか手がかりあるかもしれないし、<br>　襲われたときのこと、思い出せるかも」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぷよぷよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がっさがっさと袋に戻す。一匹はしんでも食パン袋をはなさない</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>ぎゅうううう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>パン袋ごと放り込む。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「きゃっきゃ」　ころん！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……やっぱりわたしみたいだ……」　食い意地……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「今度はリュック入る」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>よじっ……　すぽっ……　顔を出している。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう」窒息死されても困るからな。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>ちっそくししたら　こまってくれる（じわあ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>袋の方は二重に重ねてぐるぐる巻にする。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこズ</dt><dd>「ぱん！」「じゃむ！」「ないなーい」「きゃははは！」「おいしい！」<br>中でげんきです</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>めちゃくちゃ雨ふってるけどしゃあなしやわ……と、あなたは<br>二枚重ねのゴミ袋に入れた6匹と、リュックに入った玲子を持って<br>再び家を出発した。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子が　あっち！　と言ったのは、車が入れないような裏路地だ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>はぁ〜〜〜〜〜〜〜面倒くせぇが仕方ねえ。路地裏までさっさと向かった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>深夜だし青虫も出ないやろ……と、そこらへんに路駐をして向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かつ、クソ継続のあなたは<br>ゴミ袋を車に置いていくとなんとなく二度手間になりそうな気がしたので<br>リュックとゴミ袋とを持って、かつ傘もさして……のありさまだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ゴミ袋持ち歩いて傘さしてる柁原ちょうかわいいな……（ほっこり）</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>……………。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>豪雨の路面はすっかり水浸しとなっていた。<br>道の脇にはちょっとした水流が出来ている。<br></dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「えっとね、襲われたときのことだけど」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そう言って、道中ぽつぽつと玲子は思い出したことをあなたへ話した。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>・どんなものに襲われたかはよく思い出せないが、自分よりもデカかった。<br>・襲われたより&quot;食われかけた&quot;というような感覚が適切な気がする、痛かった<br>・意識が途切れる前、何かに撃たれたような感覚があった<br></dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「それがちょうど……このあたりで、　　　　　　あっ、　」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>３行まとめありがてぇやつだ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あ　の方を見る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>リュックから身を乗り出した玲子が、うっかりコロンと落ちてしまった。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あっ　　　やっ　　　わ　　」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ころころ〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そして、そのまま側溝の水流に流され<br>ついには排水溝のドブの中へ消えた。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>かんけつ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>何してんだあいつ糞かよ。仕事増やすんじゃねえ。帰りてえ。<br>………はぁ、溝の中を覗く。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたがのぞきこんだその時だ。　　側溝から</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「ハァイ、ジョージィ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>と声が響く。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>奥からピエロの顔がヌっと現れる。<br>★SANC0/1d3</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>草</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=77 正気度ロール (1D100&lt;=77) ＞ 32 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>強いだろ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>シナリオが</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>強いな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>分かりやすく強いな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「Oh……ジョージィ、挨拶してくれないのかい…？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「こっちにおいでよ、ぼうや。風船、欲しいだろう…？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>とどこから持ち出したのか膨らんだ黄色い風船を見せて笑いかけてくる。<br>めちゃくちゃ怪しい。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>柁原相手に負けない強さがあるんよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>撃ち殺してえ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>コイツはつえぇよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「それとも他に欲しいものでもあるのかな……？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「今、そこにチビが落ちただろ。拾えるなら拾ってくれ………。」<br>虚無顔で会話する。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「あっ。このモチモチの子かぁ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんで俺は溝の中のピエロと普通に会話してんだと。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「これ、キミの？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………知人だ。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>知人。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「アーハン。　ねえねえつかぬことを聞くんだけど、<br>　このもちもちの子、&quot;ここで襲われた”とか”撃たれた”的なこと言ってた？」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ペ◯ーワイズ</dt><dd>チヂン</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「言ってたな。知ってんのか？」<br>つーかテメェが襲ったんじゃねえのか？明らかに怪しいんだが。テメェ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「あ、やっぱり？　もしかして分裂してたりしない？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「してんな。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>「やっぱか〜〜〜！」と態度と声のトーンを一変させ<br>顔に手をかける。<br>メリッという音ともにピエロの顔面は剥がれ、普通の男の顔が出現した。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>？？？</dt><dd>「こんな夜の土砂降りのなか側溝のぞく子なんて<br>　ぜーーーったいペニーワイズごっこがしたいに違いない！<br>　……と思って用意したんだけど」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>？？？</dt><dd>「覗き込んでくれたボクが黄色なのはイメージどおりなんだが<br>　予想外におっきかったな。アッハハハハハ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>？？？</dt><dd>「僕は折野星矢！折れた野っ原の星の弓矢って書いて”おれのせいや”ね！」<br>と、ドブの中から名刺を差し出してくる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そこには確かに<br>『魔術研究所　所長　折野星矢(おれの せいや)』と書いてあった。<br>不思議と名刺には水滴すらついていない。<br></dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」<br>俺は今端からみりゃ、ゴミ袋持ったまま溝をすげぇ虚無顔で覗いてる奴に見えんだよなぁ……帰りてえ………。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>名刺受け取った。虚無で。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>かわいいじゃないか！きっとプロ級のヤンキー座りだね！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あの子があんな状態になっちゃった原因は僕なのでえ〜」<br>「元に戻してあげようと思って探してたところなんだ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「分裂しちゃった残りも僕にくれない？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」ゴミ袋を溝に突っ込んだ。力強く投げ捨てるかのように。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おまえのせいか</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>シナリオが強ぇんだなあああ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたはその僅かな隙間にゴミ袋を　ぎゅっ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すると、それはガサガサと中へと引き込まれていく。<br>そして……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたも、足首を捕まれ<br>ずるりとドブの中へひきずりこまれたのだった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>目を開いたあなたは、眼前の景色に目を疑うかもしれない。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>かわいいもちもちからの　これ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ドブかと思ったその場所は、<br>不思議な器具や道具がところせましと並べられた広い空間だった。<br>家具や雑貨類はアンティークのように年季の入った物品が多く、<br>いかにも怪しげだ。　コレは一体どうなっているんだ？<br> 空間の歪みを目の当たりにした探索者は<br>★SANC0/1d2<br></dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=77 正気度ロール (1D100&lt;=77) ＞ 95 ＞ 失敗</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1d2 (1D2) ＞ 1</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ハァィジョージィ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 77 → 76</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>貴方があっけにとられていると背後から声がかかる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「いらっしゃ〜い！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>さきほど、ドブの中からあなたを見ていた折野が<br>両手にマグカップを持ってパタパタと現れる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あの子を連れてたってことは、知り合いなんでしょ？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……おう」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「いや〜〜〜〜たすかるな〜〜〜どうしようかと思ってたところだったから」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「僕はあの子を元に戻す準備をしくるから〜、ちょっと待っていて。<br>　あの子を戻すのには君の手が必要なんだ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「それまであの子と寛いでて〜」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>折野はテーブルにマグカップを置くと、奥にひっこんでしまう。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>れーこズはテーブルに山のように積まれたクッキーをもりもりと食べているし、<br>玲子は目の前に置かれたマグカップと対峙している。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>で、でかい……まぐかっぷ……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ここは何だ。勝手に探索して良い場所か？本棚とか調べられるのか？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>探索者の鏡</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>呆れながら周囲を見回すと、半地下状の小さな窓がある。<br>そこからは見覚えのある地面が見えた。<br>おそらくあそこがあの側溝と繋がっているのだろう。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おう　勝手に調べられる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=88 目星 (1D100&lt;=88) ＞ 73 ＞ 成功</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79 目星 (1D100&lt;=79) ＞ 87 ＞ 失敗</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>まぐかっぷと格闘している</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原くんは一体何に目星したんだい</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>部屋全体。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……クリームソーダ……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子の方角から　しゅわしゅわ〜　って音が聞こえました。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>部屋全体なあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>作業机、本棚が調べられそうだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………」玲子は何してんだ。視線をおくる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ほんとにでてきた……！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なにが」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたがあの子に目をむければ、まぐかっぷからハミ出たバニラアイスと<br>その上に赤いさくらんぼが見えるでしょう。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ぽこが起きたかもしれない……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あのね、このコップ、裏に模様と文字があってね」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「『飲みたいものを何でも言ってごらん』　って書いてあったから……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「言ってみたら、ほんとに出てきたの」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>めっちゃ泣いとる　起きたかなぁ…………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>アイスをほんのちょっと指でさわって　ぺろ。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>あらぁ〜</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>いってら！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そうかよ……」魔術師的なやつか。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>いってくる　だめそうだ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【作業机】は＜目星＞<br>【本棚】は＜目星＞と＜図書館＞だ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おう！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おかえり</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79 目星　作業机 (1D100&lt;=79) ＞ 79 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=79 目星　本棚 (1D100&lt;=79) ＞ 54 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=83 図書館 (1D100&lt;=83) ＞ 85 ＞ 失敗</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ｸｿｯｯｯｯｯ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＾＾</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【作業机】<br>＜目星＞<br>→【「神話銃」仕様書　最新版】と【付喪神とその供物についての考察】という資料を見つける<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【「神話銃」仕様書　最新版】<br>妙な形の銃の使い方や機能が詳しく書かれている。<br>横を見れば同じ見た目の実物らしきものが無造作に置いてあった。<br>どうやら銃身の脇についているつまみを調整することで、<br>光線の効果が変わるらしい。<br>光線を受けた対象の肉体が神話に対応した変化を起こすようだ。<br><br>実装されている光線の種類は下記の３つ<br>　・■■■■■■■■(ヒエログリフが書いてある。)<br>　・(何か記号のような文字列)<br>　・一寸法師<br><br>＜アイデア＞と&lt;知識/2&gt;と&lt;知識&gt;</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 アイデア (1D100&lt;=90) ＞ 13 ＞ スペシャル</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=65/2 知識 (1D100&lt;=32) ＞ 87 ＞ 失敗</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=65 知識 (1D100&lt;=65) ＞ 38 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＜アイデア＞<br>ヒエログリフを見たあなたは、玲子の部屋にあった知らない雑誌で<br>同じ形状を見た事を思い出す。<br>おそらく「オシリスとイシス」と書いてあるのだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＜知識＞<br>一寸法師とは、生まれながらにして身長が一寸<br>(現代のメートル法で3cm)しかない男の子が、<br>冒険の後に大きな鬼を倒す日本のおとぎ話だ。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【本棚】<br>＜目星＞<br>【付喪神とその供物についての考察】<br> 付喪神とは、物品に霊や神仏が宿った物の事を言う。<br>私も予てより付喪神には興味があり、神話学を研究する人間として自分の所持品に付喪神を降臨させてみたいと思っている。<br>付喪神は大事に長年使い込んでいる物品に降臨しやすいらしい。<br>なら、刃物や壺や食器や鏡など硬質で丈夫な物が良いのではないのだろうか。<br>幸い自分は物持ちが良いタイプなので候補になりそうな物品は複数ある。供物などを捧げて祈るとより効果的だったりするのだろうか？<br> <br>供物と言えば、神前に供える飲食物は一般的には日本酒と米や果物などを連想するが、地域や神によっては地域の名産品や市販の菓子や舶来品が供えられるケースもある。<br>結局は供物のチョイスも時代によってその地域の人間が「供物に相応しい」と思った物であって、実際に神が供物に直接注文をつけたケースは稀だ。しかしそれで大抵の神事は問題なく務まっているから、神は満足しているのだろう。<br> <br>要するに、祈り手がこれは「良いものだ」と思うものであれば、神に寄っては何でも供物として成立するのではないのだろうか？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>（アイスクリームおいしおいし）</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>なんでぼくでた？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>なぞのスクリーンぱねる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>読み終わったらおしえてな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>さらっとよんだ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>うむ　たいして理解するひつようはない</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……」なんだこれ。銃を見ている。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「お〜〜〜またせ！用意できたよ！　じゃあ〜〜早速はじめよっか！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……何をはじめるんだ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>折野はいまだにクッキーをもりもり食っているもちもちの玲子のようなものをむんずと掴んで金属製のボウルに入れはじめる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「なにを〜って、分裂しちゃった子を元に戻すんだよぉ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>よいしょ、はいはいクッキーはおしまいだよ〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>６匹は抵抗なくボウルの中でコロンコロンしており、<br>きゃっきゃと笑うもの、とろとろ眠そうにしているもの<br>「かじはらさん！」と嬉しそうにしているもの、<br>さまざまだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……わたしも入るの……？」　すごく嫌だが</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「君は最後だからちょっとまっててね！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「粘土や水は、切り分けられても混ぜれば１つに戻れる。<br>　だけど、生き物はそれができない　　……普通ならば、ね！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「でもこのボウルには特別な魔術回路が編み込まれていてね、<br>　すごいんだよ！見てごらん！　見て見て見てみて〜〜〜」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>6匹を入れたボウルの中身をみてみてする</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>やっぱり魔術師かこいつ……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>みる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたがボウルを見下ろすと、そこには<br>輪郭がじんわり溶けている６匹のもちもちのれいこがいた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>顔や服や頭髪全部が溶けかかったアイスクリームのように<br>曖昧になって、目玉がでろりと溶け落ちそうになっている個体もいる。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しかしボウルの中のソレは苦痛を感じていないらしく<br>「んわ〜〜〜」とか言いながらちょっとはしゃいでる様にすら見える。<br>その様子がより狂気的に見えた。<br>★SANC(1/1d4)<br></dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=76 正気度ロール (1D100&lt;=76) ＞ 75 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 76 → 75</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「君に&quot;手&quot;を貸して欲しいって言ったよね！」<br>「お願いしたいことは、<br>　君の素手で彼らをこね回してひと塊にしてほしいんだ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「材料と、君の魔力を介して君の記憶が手から注がれることで、<br>　だんだんひとつにまとまってくからさ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ひと塊になったタネさえできちゃえば、あとは僕に任せて！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「元のその子のことを思い浮かべながら練ってね！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「こね方は、これ読んでもらえればオッケーだから！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>と言って渡された冊子には「ハンバーグの作り方」と書いてあった。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………………」ハンバーグか</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「はんばーぐ…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ほんとにだいじょうぶなの……？」こんなので……？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>取り敢えずこねりゃいいんだな、と手を突っ込んでグチャグチャとまぜる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「だーーいじょうぶ！僕にまーかせて！」　胸どーん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>wwwwwwwwwwwwwwwwwwwwwwwwwww</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【KPCをこね回そう！！】<br>KPCが１塊になるまで全部で３工程ある。<br>・１工程ごとにMPを1消費し、POW*5を振る。<br>　失敗した場合は、あなたにこねられながら笑う何かの<br>　あまりの気色悪さにSANC(0/1d5+1)が発生する。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>１. 氷水を入れたボールの上に、材料を入れたボールを重ねて載せ、<br>　(清めの)塩を加えしっかりと混ぜます。<br> <br>MPｰ1、＜POW*5＞<br></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>つよかろ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] MP : 18 → 17</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 72 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がしっとボウルの中に手を突っ込む。<br>貴方の手は触れた先から沈んでいき、<br>生暖かい肉の感触が貴方の手を包むだろう。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ボウルから玲子の声でくすぐったそうな声が上がる。<br>貴方が玲子の一匹に向かって手を押し付けると、<br>にわかに輪郭を保っていたそれはぶちゅりと呆気なく崩れた。<br></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ゆかいだなあ〜〜〜〜〜〜〜〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>形を保っていた小さな目玉がコロリと貴方の手の甲を転げ、<br>それでも尚痛がるわけでもなく、<br>形を残している口から「キャッキャ」とじゃれているような声が聞こえた。<br>なかなか味わったことのないグロテスクな光景だ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>最初こそにわかに骨や頭髪の感触も残っていたが、手のひらを押し付けても臓物や血が溢れるわけではなく、もちもちの玲子たちは粘土細工のように引き伸ばされ順調に混ざりあっていく。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>だろう</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>合法的に柁原にクッキングもしてもらえる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>わあーすごいしなりおだなあー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>2. 1にコショウ(魔法粉末)とつなぎ(魔法薬)を押し込むように混ぜ入れます。<br>さらにしっかりと肉をつぶし、ボールに押し付けるように練っていきます。<br>この工程では、肉の温度が上がりやすいので、<br>途中でタネに氷水を加えながら混ぜていきます。<br> <br>MPｰ1、＜POW*5＞</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>く　っきんぐ　？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] MP : 17 → 16</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>くっきんぐ！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 36 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ボウルの中にいた玲子たちはすっかり輪郭を失い、<br>なんとなく女の肌の色をした混合物になっていた。<br>とはいえまだまだ混ざりが甘い。よく見たらまだダマ(目玉)が残っている。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>指定の魔法薬をボウルの中に振りかけ、<br>貴方は教本を参考にしながらボウルの中に手のひらを押し付ける。<br>貴方の手の平の中で目玉であろう丸い物体が潰れていく感覚がする。<br>しかしそれも「ぷちゅっ」という水っぽい嫌な感触ではなく、何も知らなければ丸く小さな粘土塊が潰れるような感覚と思えただろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>教本通りに肉塊全体の温度が上がってきたので氷水を回しかけてやると、<br>肉塊の隙間から「きゃー！」という子ども用プールに飛び込んだ時のようなはしゃぎ声が２，３箇所からあがった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>3.ある程度まとまってきた段階で空気を抜く為に複数の塊に分け<br>両手のひらでキャッチボールするように何回かリズミカルに叩きつけます。<br>再び１塊のキレイな円形状にまとめ、中央にくぼみをつくります。<br> <br>MPｰ1、＜POW*5＞</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] MP : 16 → 15</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ほら　くっきんぐです</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=18*5 POW×5 (1D100&lt;=90) ＞ 52 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらいね〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>くっきんぐ…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>６匹だった塊は、すっかりダマもなくなり<br>材料もよく混ざった１つの塊になっていた。<br>空気を抜くために手のひらサイズに肉塊をすくい上げると、<br>うにょうにょと手の中で動いたような気がする。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>教本に習ってペチペチと両手のひらに肉塊を叩きつけていく。<br>こころなしか手のひらの間を移動する時<br>肉塊自らがジャンプしているような気がする。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そっと取り分けた肉塊をボウルにもどすと、<br>「わ〜」という声を上げながら大きな肉塊に勝手に戻っていった。<br>ラッキー、ひとかたまりに戻す手間が省けたぞ！<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>仕上げに丸く整形し、中心にくぼみをつくってやる。<br>おめでとう、これで完成だ！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ミニオンズたちがたのしそう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>やったね☆</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>指定の工程をある程度終えた時、すぐそばで何かが震えているのに気づく。<br>この塊に最後に加わると聞いていた玲子だ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「良いかんじだね！君、料理向いてるんじゃない？<br>　最後にそこの子を”練り込んで”、<br>　整形したらタネが完成なんだけど…」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ほんとにこれに入ったらもとに戻るの……？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ほんとほんと！そこのおニイさんのおかげで<br>　６匹はいーかんじに一体化してくれたから！<br>　あとは君が加わったら完璧！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……ぅ〜〜〜、」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子がそろり……とボウルに足をかけた時のことだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>突如ボウルの中身から笑い声があがる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>視線をボウルの中へ落としてみると<br>肉塊と”目”があった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そう、&quot;目が有った&quot;のだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>肉塊のくぼみがあったはずの場所に、<br>いつの間にかギョロリとした大きな目玉が出現している。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それに気づいた途端、ボウルの中身は突如何倍にも肥大化し<br>笑い声はどんどんと歪んでゆき、<br>ついには<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>「てけりり」という鳴き声に変わっていった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「え！？君は……！！！<br>　逃げ出したうちの原ショゴス君じゃないか！！！！」<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あれえ？？？なんで？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ぁ”？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>今、あなたの目の前には原ショゴスがいる。<br>★SANC(1/1d10)<br></dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何ミスってんだよ糞が……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=75 正気度ロール (1D100&lt;=75) ＞ 41 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 75 → 74</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ええええ？！？？！！？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>目の前の原ショゴスと呼ばれた肌色の肉塊は、<br>収縮と膨張を繰り返し、人の形をとろうとする。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それは玲子の背格好とよく似ていたが、<br>輪郭だけを真似ようとしたおぞましい肌色の肉塊に変わりはなかった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>折野から儀式の”仕上げ”をされる前にボウルから抜け出したせいか、<br>仲間と一体化こそできているが<br>肉体の形成が不完全であることが伺える。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぬぅるり、　と、　　”それ”　の手元から、長い切っ先が伸びた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>というわけで、<br>KPCを模倣しようとしている原ショゴスくんとの戦闘だ！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>にゅる！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>CCB&lt;=95/2 日本刀 (1D100&lt;=47) ＞ 7 ＞ スペシャル</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=99 回避 (1D100&lt;=99) ＞ 12 ＞ スペシャル</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>対象は俺でいいのか？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>武器………　俺は今何もってんだ？　何もねえ？　ここにある銃を使えばいいか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>きみだけだ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おう。さっき見かけたアレを使うのであれば、1Rで取りに行ける。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>取りに行く………　糞　刀もってくりゃよかった</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ゴミ袋と玲子と傘とじゃ無理よ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>では、あなたは咄嗟にさっきたいへん無造作に置かれていた<br>なぞの神話銃を思い出し、それを握った。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>2R</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>CCB&lt;=95/2 日本刀 (1D100&lt;=47) ＞ 47 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>だすじゃん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=99 回避 (1D100&lt;=99) ＞ 97 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>……　おう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>さすが　柁原さんの仕込みがいいな　あーあー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>あーーーあーーーーー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>えーっと</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>僕見てるつもりだったけど仕事をしてみるかなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>CCB&lt;=60  どうだっっっっ (1D100&lt;=60) ＞ 30 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>えらいじゃん！！！！！！！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>えらいなああ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ジョーーージィ！　危なぁっァァアァい！！！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>CCB&lt;=80  回避すげえあるんだよ僕 (1D100&lt;=80) ＞ 74 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんだだよすげえな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ゲッティング……KOTONAKI……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あぶないところだったね」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「誰がジョージだ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「だって名前おしえてくれてないからぁ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………柁原だ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「柁原クゥン！　オッケー！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ほんと柁原どうして回避でFするんだ？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>どうしてなんだ？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>どうしてかなあ？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>変な借りができてしまった</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>では　柁原くん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「で、こりゃどれ使えばいいんだよ。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>いちばん死にそうで賞、譲ったほうがいいかもな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>銃を撃つが、どうすっかねえ。全然わからねえが。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>どれも楽しそう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「オッ！？　なるほどね？！？！？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「柁原くん！頭いいねきみ！！！！！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>若様より先に死ぬという使命は達成できそう（できてる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「その銃をモード３！一寸法師モードにあわせるんだッッッッ！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>一寸法師……ガチャガチャ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>折野</dt><dd>こんなシナリオで死んだらまじ　玄関石にもしてもらえないよ？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>銃撃つのは次R　今回撃てるのか？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ほんまやで</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ちっちゃくしちゃえば良いんだ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>撃てる！拳銃どぞー</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 拳銃 (1D100&lt;=90) ＞ 91 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>草だなあ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>イチ足りねえなあ！？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>1D6+1D10　なおだめーじだいすはこれでした (1D6+1D10) ＞ 6[6]+5[5] ＞ 11</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あーあー　ぴるるるる！変な方向に光線がとんでいって</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>つええなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あぁああぁああぁ！僕の大事な天体模型が！」　　めちゃくちゃ小さくなった</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>3cmになっちゃった</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>折野</dt><dd>まぁ　ショゴスだとおもえば優しいほう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ちょっとおおぉお！どこ狙ってんのぉ！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>それはそう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>うね　うね</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「いつも使ってる銃と狙い方が違ぇんだよ。なんだこの銃よぉ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「んもう！次失敗したら僕がかわるからね！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>らうんどがまわる　うねっ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>CCB&lt;=95/2 日本刀 (1D100&lt;=47) ＞ 24 ＞ 成功</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=99 回避 (1D100&lt;=99) ＞ 44 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>しょごちゅ</dt><dd>外さない　さすが玲子（偽）</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>しょごちゅ　だからねえ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>がんばって柁原</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 拳銃 (1D100&lt;=90) ＞ 18 ＞ スペシャル</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ふう</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ふぅ………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>目の前のおぞましい肉塊にむかって光線が放たれる。　びびびびび！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>青白い光が一瞬原ショゴスに当たった瞬間、原ショゴスの全身は光に包まれる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そして原ショゴスはみるみるうちに縮んでいき、<br>あっという間に3cmほどの小さな肉塊になった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そこにすかさず折野がコップをかぶせる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「げーーーーーーーっっっっっっっっと！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「よし！これでもう悪さはできないぞ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「これで安心だ。ありがとう！助かったよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「いやぁ〜僕の発明がこんなふうに役に立つなんて……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そういって折野はニコニコしながら<br>原ショゴスをガラス瓶に閉じ込めしまい込む。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………他は撃ったらどうなってたんだよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ほか？　えっとねえ、そのモード１が『オシリスとイシスビーム』っていって<br>　まあ雑にいうと生き物を小さく分裂させるモードだね」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「こないだこのコがここから逃げ出しちゃってさ……<br>　その時にやっば！っておもって、それ撃ったんだよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「それが間違ってあの子に当たっちゃったんだろうと思ったんだけど……<br>　違ったみたいだな」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あれ？　どこいった？　おーい」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………違ったんなら、アイツは何で縮んでんだ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>（本の隙間でちいさくなってる）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「それなんだけどねえ〜〜〜」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「これは仮説ではあるが、筋は通る仮説だ。いいかい。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「その銃のモード２。それ、コロポックルモードなんだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………なんだそりゃ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「知ってる？　北海道に伝わるアイヌの伝説でね、……そう。<br>　あの子くらいの小さな妖精の神様なんだ」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>（いやなよかん）</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ここから逃げ出したショゴスはあの子を襲った。<br>　逃げたことに慌てて、僕、無我夢中でその銃を撃ったんだよ。<br>　その時、実は１発ではなく、２発出ていたのかもしれない」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「一発目はコロポックルモードで彼女に当たる。<br>　二発目がオシリスとイシスモードでショゴスに当たる」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「そうなると、この状況が説明できてしまうんだ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「で、問題はここからなんだけど…………」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「けど」　じっ……<br>「けど、なに」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「困ったな〜〜〜<br>　コロボックルを人間にする装置はまだ開発できてないんだよ」<br>「そのうち作ろうとは思ってたんだけどぉ〜〜〜」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……！」　がぁん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「じゃ、開発するまで、チビのまんまか」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「うーん、そうなっちゃうなぁ〜〜〜」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「がっこうも……バイトも……あるのに……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ん〜まあ〜〜〜3日くらいあれば作れるとおもうんだけどぉ」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>うぅ、うううう…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>本の上でまるくなった玲子は、ふたたび、ころん。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ころん。　　ころころ〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ころがって、本の際からテーブルに落ち……！　と思ったが<br>そこにはなんと</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>なんと！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「玲子はコイツに損害賠償請求すりゃあい………ぁ”？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>アイスクリームが溶けたメロンソーダがたっぷりはいったままの<br>まぐかっぷがあったのだ！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そこに、もちもちの玲子はボチャン！と音を立てて落下してしまった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あっ」　落ちた</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>草　しゅわわわ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しゅわわわ〜〜〜　と、炭酸の音がした　と思ったその瞬間！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>次の瞬間、マグカップから強い光が溢れ出す!!!</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>シナリオの　強さ　あじわってってほしい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>マグカップから放たれる光の中、落下したもちもちが<br>ゆっくり回転しながら美少女戦士の変身シーンのように<br>全身をピンク色に輝かせ浮上する。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>浮上に伴い、玲子の体は発光しながらむくむく…と大きくなっていく。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ご愉快すぎる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>その玲子の形をした光の塊に光のリボンが巻き付き<br>巻き付いたリボンたちは手足の先で<br>きゅるりん！ポン！ポン！とファンシーな音を立てて消え、<br>元の、身長180cm近い見覚えのある彼女の輪郭を形作っていったのだ＿＿！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>だろ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>虚無顔で変身シーンを見ている。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>柁原に変身シーンという概念があるのかはさておき</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>光が収まると、<br>テーブルの上には元の人間サイズに戻っている玲子が呆然と座っていた。<br> <br>色々情報量の多い現象を目撃したため<br>★SANC(0/1d3)<br></dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=74 正気度ロール (1D100&lt;=74) ＞ 19 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>色々情報量の多い現象を目撃したためのSANCは初めてなきがする。</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>すごいよね</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「？？？？？？？？？？？？？？？？？？？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「すごい…！きっと今のはこのマグカップの付喪神のご利益だよ…！<br>　付喪神は本当にいたんだ…！」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「つくもがみ……？」　ぐー、ぱー。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>何言ってんだコイツという表情。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>こんなにいらないのにな、って足も元の長さに見える。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「これ、僕が子供の頃からずっと大事に使ってたやつでね！」<br>「大事にしてるものには神様が宿るとは聞いてたけど…本当だったんだ…！」<br>きらきらのかお</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「なんだか良くわかんないけど、これ、戻ったってこと？<br>　いきなりまたあのちいさいのになったりしない？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「神様のご利益だよ！大丈夫にきまってるじゃない！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「わ〜〜〜　よかったよかった。<br>　僕のペットも戻ってきたし、不幸な被害者も元にもどった。うんうん」<br>まんぞくげ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>根拠はねえが、戻ったんだからいいよな……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………また変になったらあのドブのぞくから。<br>　その時はちゃんとなおしてよね」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「心配性だなあ〜〜〜」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「3日ありゃあ作れるんなら、作っとけよ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ン〜〜〜でもほら、必要性がないのに作るのは楽しくないじゃない」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「僕は楽しい研究がしたいんだ！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あ〜　でも、そっかぁ、君にちいさくされた僕の天体模型……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ウウウン」　悩んでる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「まァそれより今は片付けが先かな……」<br>ショゴスのせいでごちゃごちゃだ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>銃を玲子に渡す。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「えっ？　えっ？」　なんでわたされた</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>好きなだけここにあるモン小さくしていいぜ。という顔をしている。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=85 心理学 (1D100&lt;=85) ＞ 15 ＞ スペシャル</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ﾊｱﾝ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「あの、ここにあるもので一番のお気に入りってなんなんですかあ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「お気に入り？？？　えーーーーーーっっ　どれも大好きだけど<br>　えっとあそこの植木、ドリームランドってところから取ってきた特別な」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>びびびび。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「えぇええぇえぇええぇえええ？！？！！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「ちょっと！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>とりあげた</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ほら。開発の必要性ができたみたいだよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「んもーーーーーーーーーーーーー」<br>「まあ、君にはぁ？めいわくを？かけましたからあ？」<br>「………………怒らないでおいてあげるけどお」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「はいはいわかりました。作る作る」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>やれやれ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「あっちの玄関から帰れるよ、ドブ通るのは嫌でしょ？<br>　いやぁ今回はほんと色々ありがとねぇ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。もういいだろ、帰るぜ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「……うん。　柁原さんも、助けてくれてありがとうございます」　ぺこ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ほんとにどうしようかと思ってたんだ……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あのチビ共捕まえたの無駄手間だったな……糞が。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>なお　かんこもアレがブラフだと知らぬまま前半を回していた模様</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「はんばーぐにされなくてよかった……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>やっぱりバケモンなら、あそこでぶっ殺しといても良かったなあなどと思うが。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ほらよ、さっさと帰るぜ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「うん」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………ねえ、柁原さん」<br>「ま、　松屋のはんばーぐ、食べに行こう？」　勇気をだしましたという顔</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「おなかすいた……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………今のアレみてハンバーグ食いたくなるかよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「食べて克服」　フンッ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ラーメンでもいい」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そーかよ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そんじゃあラーメンにしとけ。」ハンバーグの気分じゃねえ……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「やったー！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>折野はあなたがたを見送る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>君たちが玄関から外に出ようとしたその時。<br>不意に背後から「あっ」という折野の声が聞こえた。<br> <br>柁原、＜回避/3＞</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=99/3 回避 (1D100&lt;=33) ＞ 91 ＞ 失敗</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>…………糞か？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>貴方の背中に一瞬電撃が走る<br>バチッと視界が明滅した後、突然視界が低くなった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>衝撃で、自分は転倒したようだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは立ち上がるが、どういうわけか全く視界が高くならない。<br>というか家具とかあらゆるものが大きく見える。<br>見上げてみると、ものすごく慌てた顔の玲子と折野が自分を見下ろしていた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>嫌な予感と共に己の手足を見下ろせば</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そう、今度は自分がもちもちの小人になってしまったのだ！！！<br><br>★SANC(1/1d4)</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>コイツ、ぶっ殺していいか？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1D100&lt;=74 正気度ロール (1D100&lt;=74) ＞ 70 ＞ 成功</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「か、柁原さん！！！！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 74 → 73</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いまあなたは　無力なもちもちです</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「うわーー！！！ごめぇん！<br>　神話銃のトリガーがゆるくなってたみたい！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「わざとじゃない！わざとじゃないんだって！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>殺していいか？（二度目</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>はわ……えっと……どうしよ……とりあえず……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは玲子の手のひらにのせられ、折野にガンを飛ばす。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>が、やたらとかわいい。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そりゃもうもちもちのプニプニだからだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「折野さん！！！！！！！！」　おこった</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「はヒっ」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「さっき言ってた機械！いますぐつくって！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>「わかったわかったぁ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そうして折野は研究室にこもる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>もちもちの手乗り柁原と、クソデカ普通サイズの玲子が残った。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>煙草を取り出し、吸う。<br>煙草もミニサイズだろうが、吸えりゃなんでもいい。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………」ふよふよ……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「…………あしたもお仕事、ある、よね……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>無言で煙草を吸ってる。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「ごめんなさい……」　ちゅん</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「バイトは休んであの人見張るからっ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「テメェはクソ野郎に巻き込まれただけだろ、謝んな。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「そう、だけど……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「先帰ってもいいぜ。ガキはさっさと飯食って寝ろ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「やだ、こんな人のとこに叔父さん置いていきたくない」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>もちもちの叔父さん……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>自分の入ってたリュックをぱかっとひらく。<br>「吸い終わったら入って」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>煙草吸い続けたままだ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>待つもん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>入らねえよ。なんの為に入るんだよ糞が。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>柁原すげえ不機嫌です！！！！！！</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>ご機嫌になったらこわいよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>後々コイツぶっ潰しにこううって思っています。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>カチコミです</dd></dl>
+<dl style="color: #71e5f4" class="zatsudan"><dt>れいこ</dt><dd>草</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>つれてかえります</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>１人で帰れ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>やっ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺は出来上がるまで待つんでな。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「3日って言ってたもの、徹夜したって1日じゃできあがらないよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>小せえまま帰っても存在が無駄でしかねえしな。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「関係ねえよ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「そのサイズになったらほんっっとに何もできないんだから」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そんなら、銃ドタマに突き付けて１日で作らせろ。」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「日本刀、抜き身で持って後ろに立ってるならできるよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それでいい。１時間で作らせてこい」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「じゃあ一度家に帰るから」</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>「叔父さんもいっしょ！」　むぎゅ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「いかねえよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>もちもちはなすすべなくリュックに詰められる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はたして、機械ができあがるのはいつになるのか。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それを決めるのは君のダイスだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ED２「肩に乗せて帰ろう」<br><br>生還報酬　SAN1d10+6<br>後遺症：1d6日間のところを特別サービス！1d3だ！もちもち小人状態になる。<br>その間KPCに世話をしてもらうことになる。<br>存分にもちもちライフを謳歌してほしい。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1d3 (1D3) ＞ 1</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらじゃん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>24時間後には完成のみこみ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>SANは固定値だけで上限だな？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1d10+6 (1D10+6) ＞ 9[9]+6 ＞ 15</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>そうだなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>くさ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>久々に人間の血を吸った柁原のSAN回復</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>たすけてもらったのに……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>人間の血？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>これから殺すっていってたから</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あいつ人間じゃねえだろ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そうだっけな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>しらねえけど、魔術師だと思ってるんで。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あとは、数ヶ月間は玲子の家に金持っていっても、新聞受けに入れて帰ることになる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かわいそう！</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>無理やり連れて帰るから………。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>何かあったらどうするの</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>知らないなあ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>何かあったらあったときじゃないか？</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>さっきのショゴスまた瓶から出てくるかもしれないし</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>あんな変なのが他にもいないなんて保証ないし</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>やです！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>神話生物に巻き込まれて白い部屋に入れられたら仕方ないけど、自主的には会わなくなるな！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>数カ月は封筒ぽい　ですね………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>新聞受けに　がこん　ってゆったらダッシュでおいかけよ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>学校の話なら聞いてくれるって約束</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺がやめろと言う事を聞かねえで、約束も糞もねえ。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>なんのはなし？ってなるな</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>もちもち大福、ドアノブすらあけられないんだから！<br>何かあったら食べられちゃうでしょ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>役にもたたねえ、足手まといの状態で連れて出たことを、柁原めためた怒ってるね！！！<br>それならそれで、喰われて死んだほうがましだ、っていうてるね！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>いみがわからん！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>おまえは1d3日間世話をされる　あきらめな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>不可抗力で世話はされた。不可抗力で。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>多分普通に「俺に触るな　手ぇ出したら今後会ってやらねえ」とは言うはず。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>えぇええぇえぇええぇえええ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>そ、そう言われたら　かんがえるなあ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ならあたしだって　って言って　<br>お腹すいたってなにしたってそこに居る</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>がっこう　はじめてさぼる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>連れて帰るときも、「連れて帰るなら　テメェ会ってやらねえぞ」的な事を言おうとしていたところで、ト書きはいって連行だったから、黙った（（（（（</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>はははは</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>なら入れろよ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>刀もとりにいかずに　耐久24h</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>まんじりともせず</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>でも玲子は途中で居眠りをするだろうな　おこさまだから</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>リュック入れらてしまったらもうどうしようもない……　ミニサイズ………。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>定期的にノックしにいって　「まだ？？？？？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>居眠りする玲子ちゃんかわいいねえ〜〜〜</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ってする係する</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>そういう大事なはなしはト書きを蹴れよ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>GMはわかってやっていないのだし</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>そこまで言われたら玲子も考える</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ええ〜〜〜〜〜〜〜〜〜〜〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>なんか帰らないと駄目なのかなぁ（シナリオ的に　って思ったぽかもいる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ダイスだっていわれたし……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>お世話はされないとだめです（</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>24hはもちもちです</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>あの場所に居続けるつもりだった柁原……</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>減らしてやったろ……はんぶんに……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>そうだね………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>だからそれでいいよ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>叔父さんもうごかない　ならあたしも動かない</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>こんなに助けてもらってほっとけるわけないでしょ！！！！！！！！！！！</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>がんばるけど居眠りはする</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>居眠りはする……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>眠いもんね寝ようね〜〜〜</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>CCB&lt;=11*5/2 CON×5 (1D100&lt;=27) ＞ 15 ＞ 成功</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>ごめん　しなかったや</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>しなかった………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>がんばった………</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>だって　だいすが（つよい）</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>かんこは　がんばるもんって言いながら居眠りしちゃう玲子かわいいねって思ってたけど</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>だいすが……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>玲子が無理やり柁原を連れて帰らないのなら、普通に金持っていく時は会うルートへ戻る………。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>*2でも通ってる　こわ</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>もどしといて</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>24h耐久だし　玲子は居眠りもしない</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>もどす！まきまき。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>柁原にとって役に立たない（どころか、足手まといでしかない）自分は存在価値が無いからな〜〜〜。</dd></dl>
+<dl style="color: #71e5f4" class="main"><dt>れいこ</dt><dd>こんなにかわいいもちもちなのに！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>24h　不眠不休でつくった！あいつ！えらい！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>ははは（怖い人がうしろにいて）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>僕、思ってたより天才かもしれない！（ポジテヴ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>そして、殺される……（殺せるのかこの人</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>別に魔術師とはかいてないし、HPは11だし</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ただの魔術が好きな変人？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>ああ、でも、回避80で拳銃90だから</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>そう　ただの変人</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>つよい変人</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>わんちゃんかえりうちがあるよ　きをつけてね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>柁原が回避Fしたらだめだ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>そのへっぽこ回避だと　まんがいちがあるよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>あるなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>こわいね　5%しかないのに</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>刀は折らないのに、回避はこけるの。<br>自分の肉体＜＜＜＜＜＜＜刀　なんだろうな。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>身体あんまり大事にしてないのは確か。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>自分を肉壁だと思ってるんで……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>（今日は刀もなかったのにそれは）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>刀……持っていけばよかった……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>でもショゴスくんダメージ1/2だからまともにやると結構時間がかかるよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>今日のが正攻法</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>銃つかう前提のシナリオだとは思った</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>まさか拳銃はずすとは思ってなかったけどさ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>えらいPLだね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>拳銃　久しぶりに撃った。柁原。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>新鮮！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>なんかサングラスの出目よわおじさんが<br>出目よわナンバーワンを君に譲るとか言ってるよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>どっちもどっちだよね＾＾＾＾＾＾＾</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>宮脇さんは出目よわっていうより、拳銃ぶっ壊しおじだんだから……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>ローション拳銃おじさん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ローション以外は出目悪くなくない？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>柁原は全体的に一番あかんところでコケる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>最近はまあわりとそうだね　致命的な致命的失敗は久しく出してないよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>1D6+1D10 (1D6+1D10) ＞ 4[4]+3[3] ＞ 7</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>まあ、うーん　怖いよね……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>うん…</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>おかしいな……3Rしか戦ってないのに……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>おかしいねえ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>というか今日全部終わったのえらい！！豪速！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>えらい！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>終わるとおもってなかったえらい！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>がんばりしGM</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>今北産業とかえらかった！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>折野</dt><dd>どぅわーーーーーーーー（ざくざくと描写をはるおと）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>でもこれはハズせなくて……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>そこは…大事………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>一番の見せ場だから………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>わざわざトレーラーからキャプチャまで取りに行って……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かんこピエロ苦手なのに……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>ほんとだよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>そこ　がんばったんだなぁ・・　って</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>みてたよ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>一番ダメなタイプのピエロだよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>ほとんど黒かったからいける</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>これ明るいところだったらやらなかったですね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>くらくてよかった……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>ありがとう排水溝</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>薄暗い……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ペ◯ーワイズ</dt><dd>ほとんどみえない　いけます</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>シナリオが強すぎるんだけど、とても愉快だった！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>これ、柁原以外ですれば本当に普通にもちもち可愛がれるし楽しめる！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ムーンプリズムパワーさせられる玲子の身にもなってほしい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>（柁原以外なら………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>玲子はかわいいからいいじゃん！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いやあ？？？？？？？？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>さすがにねーーーーーーーーーよ　って言いながら</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>仕込みました</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいよ………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>JKだし。一応。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>JKだけど　もうハタチだよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>おばさんとかおじさんがやるよりずっといい。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>まあ……そうだね……　柁原のムーンプリズムパワー……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>十二星座のみんな　もちもちになってほしい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>こんなの愉快に変身できる子、うちには神代くんくらいしかいないよ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>神代は優秀だなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>優秀だよねえ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じいじだっていけるだろ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ウィンクしてくれ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>じいじは　まあ　ネタとしていける　ノリで</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いける</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>もちもちとても楽しいので、いつかKPできるといいねえ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>………四郎連れて行ったら虚無顔されるかな。されるね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぱぴるんにつづいて</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>またぐちゃみそになる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいそう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>神代くん、ぐちゃみそになる運命なの？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいから……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かわいいからなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいは正義だもんね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>これ、ポトラシナリオでな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>性癖「もちもちな小人化」×「ぐちゃぐちゃ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>性癖………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>なんで　そこ　混ぜた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ほんまそれ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ピエロは性癖じゃないのか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>びっくりでしょ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>愉快犯すぎる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>さらにはあの変身シーンに　ミルモでポンのノリです　とまで書かれているし</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あの1/3の回避にはわざわざ<br>※如何なるハウスルールを以てしても振り直し不可<br>とまで書いてある</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>こわい　強火　こわい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>これ本当に、柁原でいったばっかりに、かわいいの摂取が通常の1/5000000くらいになってるんだけど　どうして。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かんこ「ワ！こんな展開だなんて知らなかった！<br>　　　　まあ……1d3日くらいならいいだろ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>くさ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かんこはいっぱい柁原のかわいいを吸いました</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいの摂取……………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>カレーよりましだったろ　カレーより</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>柁原ずっと虚無と怒りしかなかったが？？？？？？？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>カレーの方がましだったよ？？？？？？？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あれえ？！？！？！？！？！？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おかしいな……………………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>カレーの方がましですね……　うん…………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おかしいな……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>なんで？？？？？？？？感はカレーの方がなんで？？？？？なんですけど</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>向き不向きでいうと、こっちのほうが向いてない……柁原……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ベルトコンベアにのせられているほうがマシ……そんなばかな……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>キレながらゴミ袋にちびをぶちこむ柁原　かわいいよ？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ベルトコンベアは虚無顔で流されるしか無いけど</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>こっちはとばっちり糞残業………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しかも集めたのはショゴでした</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かわいそう……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>全部燃やす。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>やっぱり玲子の家でぶっころすべきだったんだよ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ショゴスだなんて……KPもしらなかったや……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>わあ察しの良い探索者！　って思ったもんね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>柁原の感はいつもあっててわらう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子もまぜてこねるとロストだからきをつけるんだゾ☆</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>れーこのおうちでまぜまぜしたら、おうちでしょごちゅになってた？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>まほうのボウルじゃあないから　ぐちゃぐちゃになるだけだな……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あと、お料理レシピでも色々入れたろ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>グチャグチャになってしぬ？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ショゴスだし死なないんじゃあないかなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>その程度……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>グチャグチャになるだけ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>たぶん　ぽん！　ってもとどおりになる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ぽんっ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>もちもちをお風呂にいれようとすると、服きえる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ただの擬態だから……あれ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子はそういうのできないけど　もちもちはできる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>便利だね……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>玲子のDNAとりこんで、玲子（笑）に擬態ができるもちもちなショゴス</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>加賀さんあたりの脳チン勢にまわしたら、しょごちゅ相手にもいかがわしいことしだすかもしれない。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いやあ　前回やってるときは知らなかったや</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>？？？？？？？？？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>二頭身相手にすけべをかんがえるな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>いっぱいえっちなこがいるわーいって。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>どうでもいいけどあのキービジュアルのもちもちKPC<br>柁原にてるよね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>………にてる？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいよ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>頭ぼっさぼさなところとか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>目はもっと死んでるとおもうけど</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>え、けどこのKPC男の子前提で作者想定してんなら、変身シーンまじ　なんでいれた　かわいそう　ってなる　わらう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そうなんだよな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>女の子前提じゃないのか。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>わりと男前提でかいてあったとおもう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>作者の　強さ　を感じます</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいそうなことするやんけ！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>たぶんかわいそうって思ってない気がする</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいい　って思ってるんだろうか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>変身シーンから悪意をかんじない</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>善意…？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>変身できるという優しさ…？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>わからん……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ピュアな気持ち……？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それっぽい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>いや　ピュアな気持ちでこの変身シーンいれるのはやばいてｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ピュアな気持ちは感じました</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>付喪神のむりくりな解決と　どうして変身シーン組み合わせようとおもった？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>いっそ悪意有る方が救いが有る</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そうなんだよな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はんばーぐこねこねも</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>嫌がるPLには　安心してください！ノーコネコネルートがあります！っていって</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ミキサーだすから</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おい？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>作者さんの脳みそがパラダイスなんだなぁ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ノーコネコネルート。ああ、なるほど。尾崎さんあたりを誘ってたら、ノーコネコネルート必要だね。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ノーコネるーとでご用意するのがミキサーって、おい？<br>とかんこはおもいました</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>くさ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>尾崎……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>必要だね　とかじゃねーよなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>尾崎……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>尾崎………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>7匹のまま愛でそうでこわい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>まるごと……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>どんな姿になっても大事な妹だから……（（（</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>かわいいのターンを一生やってそう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>そして、後半になってどん底になる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>この程度でどん底っておまえさあ　と　かんこはおもいます</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>妹に弱くてかわいい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>すぐしぬ（こころが）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>（神代くんが一緒に死んだ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ええやんけ、お前には妹いるだけで幸せやろがい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>牧は死なない　えらいね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>っていうてる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>まきくんはつよくなった</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>神代もがんばれ（まきより）</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>うん……………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>あんどはんど………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あんどはんどは……つよくはなれないとおもう　ナ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>なんか、ぜんぜんこんなの予定してなかった！！！！！！あんどはんどきっつい！！！！みたいな卓感想をみました。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＾＾＾＾＾＾＾＾＾＾＾＾＾＾ｿﾝﾅｺﾄﾅｲﾖ＾＾＾＾＾＾＾＾＾＾＾＾＾＾</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>神代くん……がんばれ………</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>かんこは石蕗でいきましたし<br>ミルねえと獅子でいきましたし<br>魚介とアニウィシもいっています</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ほら　あんしん！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>あんどはんどたのしみだな！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ねよう〜〜〜明日も早起きだった〜〜〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はーーーい！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おわった　えらい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>またね！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>つぎはあんどはんど</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>もちもち　！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>もち！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ありがとうもちもち！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>もちもちの柁原</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ﾌﾌｯ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>ゲロよりよっぽど酷いことされました！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ﾌﾌﾌｯ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>ぽか</dt><dd>おやすみ！！！！！！！！！！！！！！！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おやす！！！！！！！！！！！！！！！！</dd></dl>
+</div>
+<script>
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

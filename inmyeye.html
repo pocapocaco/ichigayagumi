@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+<title>イン・マイ・アイ</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #131212;position: relative;}
+a{color: #9ecbff;}
+a:hover{color: #ff8a8a;}
+h1{font-size: 21px;color: #cacaca;margin: 0px;padding: 0px;border-bottom: 1px solid #444444;}
+h2{font-size: 16px;color: #cacaca;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #444444;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #333333;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 80px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#232323;border-left:1px solid #555555;}
+.other{background-color:#2a241c;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #777777;}
+.group{background:#202020;border-left:1px solid #555555;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label></div>
+<h1>イン・マイ・アイ</h1>
+<img src="img/inmyeye.png" width="80%">
+<h2 id="day1">イン・マイ・アイ</h2>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「おい。誰の頭ンなかだ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………　頭ン中か？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「よくわからねえが、そちらさんの視界がちったあ見えるらしい。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「そっちの声は聞こえねえのか？………めんどくせえな。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>柁原 侑司</dt><dd>「ぁ”？糞若……おい、テメェどこにいる。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あ゛？　……柁原か。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「見たことねえ部屋だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺の視界が妙なことになってやがるんだが、……これはテメェの視界か。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「こっちも見たことねぇ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………手前きょろつきやがったな。なるほど。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「きったねー壁があるな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「廃墟みてぇなとこだ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「廃墟？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あー……　確かに、言われてみりゃ廃墟だわ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「壁が血だかで汚れてやがる。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ぁ”ー、一瞬俺の視界に戻ったとき、壁が汚れてやがったな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「同じ廃墟内にはいるのかねえ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「はは。なるほど。………目はふたつっきりしかねえしな……」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「俺の目か手前の目を使うしかねえな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺が今見てる場所に、実際はテメェがいるってことか。……面倒だが、仕方ねぇな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「とりあえずァ、手前さんが目ェ閉じろ。俺が目になる。――――ってことでイイんだよな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「効率わりー…」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おうよ。試してみる価値はありそうだ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「んー　がらくたしか見えねえけど…」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「真ん中（中央）にツボみてえなのねえか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……ツボ？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「こりゃ、籠か？小せぇな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あん？これツボじゃねえのか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「細長い何かと、ちいせー四角いモンが入ってるみてぇだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ちと確認してくれ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……………？蝋燭と、マッチ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「マッチは残り1本しかねえな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「当たり前だがよ。持ち出せると思うぞう。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「持ち出すか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「火は必要だろ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>２つをポケットに突っ込んだ。</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あとはそうだな……」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「足元（右下）に紙が散らばってねえか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「紙だな。厚紙か？何か書いてねーか見てくれ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「地図。おそらくぁ施設内の地図だ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「劣化してんなー……　全然読めねえ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ここぁ施設か？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>持っておくか。</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「だな。広いぞう。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ポケットに突っ込んだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「他は何かあるか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あとぁ………　右側……（右のまんなか）」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……なんだ？花瓶か？取っ手があるな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あー……　置物だ。鶏だなア。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「陶器みてえだし、割ればナイフがわりにでもなんじゃねえのか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「鶏の形の置き物か？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「おう。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「割ってみっか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「良いんじゃねえか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ガシャン</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>おー景気が良いねい</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>破片を数個拾ってポケットに突っ込んだ。</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>なんでもポケットにいれるなこいつ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「他あっか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「他に気になるもんは、ねえな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「んじゃ頼むわ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……何もねーんだが。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「真ん中にあんのは、ドアか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あ゛？んなわけねえだろ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………ドア？壁じゃねえのか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「やっぱり開きそうだな。液晶画面がある。認証キーか何かが分かれば開きそうだ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「は？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………　なんか開いたな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「で？これどうすんだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「左の真ん中あたりにあんのが、液晶画面か？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「なんもねえぞ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……ちげえとこ触ったな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ンだよ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「左の真ん中だ。何かあっか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「プラスチックの……　なんだ？なんかある。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「文字やら記号が書かれてるぜ。書かれている文字を順番に言うぜ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「覚えろと？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そうだが？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「P　　B　　S<br>　U　　L　　N<br>　⦿　Cob　　●」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……………」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「機械の近くにマークがある。停止ボタンみてーなマークだ。丸の中に縦線２本」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「現状この文字の意味も何もさっぱり分からねーが、覚えといてくれ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「…………　くそが。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「手前も覚えとけ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「覚える気はなくはねーよ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「右の真ん中に血が付着してそうだが、これは特に意味ねぇか。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「なら良いけどよ。現状はよくわかんねえな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「右側か…」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「なんもねえ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「テメェのいる場所は広くて、駐車場みてーな場所だ。<br>窓は一切ねーな。地下にいるかもしんねぇ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「地下ねえ……　まア、なにもねえのは事実だわな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「一旦俺がそっちに向かってみる。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「そもそも手前出られんのかよ…」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「さーな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「とりあえず例の館内地図出せや。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「地下っぽいもん探すからよ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺がいる場所は……<br>扉が一つ。手ぇ伸ばす限り、スゲェ横長な部屋だな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「なるほど。ここか。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「わあった。誘導はできる。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「とりあえず前（上）に進め。扉があるはずだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「右に曲がれ、四歩だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何もねぇ」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「だろうな。前（上）に真っすぐ一歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……！」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「どうした？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>飛び退る。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何かいやがる。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「すぐ出ろ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どこへだよ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「！」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………クソがっ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] SAN : 60 → 59</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………怪我は。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>[</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「頭に１発」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それだけだ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「…………そうか。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 14 → 13</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「一旦部屋からは出た。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「わあった。とりあえず、右に一歩、前に一歩。間違えなければただの行き止まりのはずだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。特に何もねぇ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「わあった。掴めた。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「一歩下がれ（下）ンでそのまま左に五歩だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「左2歩で壁に打つかったぜ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 13 → 12</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……前（上）一歩。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「そんで、左に二歩…歩けるか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「前には進めた、左には行けねー」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 12 → 11</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「右に一歩、前に一歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「壁だ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 11 → 10</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………　前にもう一歩進めるか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「壁だ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 10 → 9</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「後ろ（下）一歩、左に二歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>左で壁だ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 9 → 8</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「もう一歩さがってくれ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「壁に打つかったぜ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 柁原 侑司 ] HP : 8 → 7</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………右に。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「壁だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ーーーーーーーーーーーーーーーーーーーーーーーーーー</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>戻し</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ーーーーーーーーーーーーーーーーーーーーーーーーーーー</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>現在位置：扉が一つで、手を伸ばす限り、非常に横長な部屋</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「前（上）に５歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。動いたぜ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「前（上）に６歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「前に５歩行ったところだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 4-10」へ移動してくれ</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……ドアだが、鍵かかってんな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どうする？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「鍵みつけてねえよな……探すしかねえか。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「後ろ（下）に５歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「左に二歩、後ろに二歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 4-70」へ移動してくれ</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ん………本棚くせーのがあんな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>探索場所<br>・「/scene A」<br>・「/scene B」<br>・「/scene C」<br>・「/scene D」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「四角いものがあんな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 四角いもの」へ移動して</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……救急箱。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「持ち出せ持ち出せ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ボールか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 丸いもの」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「オモチャだな。無視しろ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「硬ぇな。四角い何かだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 三角のもの」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「積み木。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「オモチャしかねえーのか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ガムテープの塊だ。破片で切り裂けそうだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>切り裂く場合は「/scene ガムテープの塊」へ移動する</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「さっきの使えんじゃねえ？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ベリベリ</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「多分だが。鎮痛剤の類だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ポケットに突っ込む</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「2錠残ってっからよ、怪我したら使え。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「上に二歩、右に二歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>相棒に「/scene 4-70」へ移動するように伝えよう。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>[</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「行ったぜ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「上に二歩、右に四歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「行ったぜ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「後ろに一歩、右に一歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 4-37」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あん？ここも本棚か。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「適当に選んで良いぞう。読むわ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 本」へ移動してくれ</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……　読んだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「情報はあったか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「くっっっだらねえ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「神か？新興宗教か？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「真のショゴスだの原ショゴスだの生命融合だの。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>予想の範囲内すぎて何もいえねーーなーーー</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>くっだらねえ。口にして読み聞かせる気もうせた</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>次の本読むわ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>相棒に「/scene 事典」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ふうん？辞典だな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「気になる言語がありゃあ調べられそうだが…」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ちょっとまってろ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「さっきの本にゃそういう話アねえな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「とりあえずもっといてくれや。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 紙束2」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「N、S、U、L………」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「なんかのパスワードか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「さっきの扉か？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ありゃ鍵だったろ？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「テメェのいる部屋の鍵だろ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ふうん？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「第3段階適応試験における変異の兆候ねえ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「くだらねぇ……」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あん？そういやドルトン原子記号とかなんとかあったな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「辞典だしてくれ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「これだな。口で説明するが理解しろよ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………おう」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「さっきの話。これだな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>紙束を見ろ見ろ</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あー………　メモがある。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「B-11の知能指数評価について再検討。予想より高い適応能力を示す。制御プロトコルを強化すべきか？念のため、出入口の暗証番号を変更。N、S、U、L」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「暗証番号をメモに残すんじゃねえ～～～～～」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 4-37」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あー……　あと妙な部屋はいっこだな。他の部屋はあぶねえ。勘だが。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「鍵をなんとかしねーとだなぁ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「はあ～～～～～～～～～」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「左に二歩、上に一歩、左に一歩、上に二歩。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 4-12」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「研究室……か？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「パソコンがあるぜ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene パソコン」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………最新の移植成功率。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「70%だそうだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そうか……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それだけか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ちょっと待て。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なんだ？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「電源が変、…だな？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「妙な記号が書いてやがる。メモもあるな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「B-11が理解しないよう、機械のスイッチは医学記号に変更する。めんどくさすぎ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……だそうだ。それだけだが。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「…………おう」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ガラス瓶か？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 瓶」へ移動</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「空の瓶だな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「鍵はねーか。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 市ヶ谷 遊 ] SAN : 63 → 56</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ねえな。瓶にゃ罅が入ってるが…」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「何かが漏れたか出てったこたあ間違いねえ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「でけーな。顕微鏡か？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「/scene 顕微鏡」へ移動</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何も見えねーな」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「玉虫色……　なんだこりゃ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「分からねーか？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>【/scene 逃げない】</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「眼が妙だ。頭もだな、動かしずれぇ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「わかんねえ。もうちょっと見てくれ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「ッ！？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何だ？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「手前、ほんとになんもねえのか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「何が起きた？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……………」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「…………もう、大丈夫だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なんともなくはねーだろ。頭と目に違和感だ。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……動けるのか？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「…………さ、」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「頭が動かしずれーが。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「刺された、たあ、思う。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どこをだ？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………　目。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「あ”？そこまでの痛みはなかったが……」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「………刺されて、治った。意味がわからねえとおもうが、……」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「……手前さん。身体いじられてねえか。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ぁ”ー？さぁ、分かんねーな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「適合率がどうだっつーあれだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ああ。書いてあったらしいな。」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「あれは多分柁原のことだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「へぇ。何て書いてあったんだ？」</dd></dl>
+<dl style="color: #a78bda" class="main"><dt>市ヶ谷 遊</dt><dd>「最新の移植成功率、70％」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それだけか？」</dd></dl>
+</div>
+<script>
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+<title>ReBirthTown</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #131212;position: relative;}
+a{color: #9ecbff;}
+a:hover{color: #ff8a8a;}
+h1{font-size: 21px;color: #cacaca;margin: 0px;padding: 0px;border-bottom: 1px solid #444444;}
+h2{font-size: 16px;color: #cacaca;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #444444;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #333333;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 80px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#232323;border-left:1px solid #555555;}
+.other{background-color:#2a241c;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #777777;}
+.group{background:#202020;border-left:1px solid #555555;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="tab_0" checked onchange="ToggleTab()">[情報]</label></div>
+<h1>ReBirthTown</h1>
+<h2 id="day1">ReBirthTown</h2>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>こんばんわ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>おっすおっす</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>かんこが既に登録されていて　？？？　となりました</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>若様のときにちょろっとのぞいたのかな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>いたっけ……？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>わからない　なにもおぼえていない</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おぼえていない。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>でもこのコマ登録してないのにキャラクター一覧におったんや</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>なぞ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>なぞいな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>そういえばゲロ若様読んでないな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>よめる！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>読める！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ヤッターーーーー！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>かわいいよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>わかちゃま〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>宮脇も、いっぱいはいていってね</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>音楽いまなんもかかってなくって合ってる？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>うん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>始まったら流れる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>おじさんは、　なんだろう　疑いのまなざしでこちらを見ています</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ぬるっと始めようか。準備大丈夫？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>おｋよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ふふ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>「吐きますか？　我慢しますか？」<br><br>クトゥルフ神話TRPG<br>「ReBirthTown」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>■導入</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>気分はDTF？に連れ込まれるわかさま</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あふれてしまう。<br>ゆっくりと、あるいは急激に、嵩がふえていく。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あふれる。あふれる。どこで？　ここで。<br>どこにおさめておこう？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>そんな感じ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>かわいそうに　おじさん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>でも、<br>やがて、<br>こぼれる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は1d10/1d100の正気度喪失を……、</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>まぁ……若様よりは……マーライオン経験が豊富だし……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>『……？』</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は耐え難い不快感に目を覚ます。<br>朝日が降り注ぐいつもの布団の上で、体をくの字に曲げる。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>もうすでに胡乱なんだよな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>シーツに汗ばんだ額を擦り付け、はあはあと荒く息を吐く。<br>胃の中がざわざわとして、今にもひっくり返りそうで、生唾を何度も飲み込む。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>嘔吐感はだんだんと強さを増し、あなたはとっさに布団の中から這い出した。<br>じっとりと汗に濡れた衣服が不快感を助長させる。<br><br>このまま吐きますか？　我慢しますか？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>…………</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>胡乱</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>吐きますか？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺がつい最近、怪異性の不眠で１ヶ月近く絞りに絞られたのから<br>よ〜〜〜〜〜〜〜〜〜〜〜〜〜〜うやく解放されたとこに</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>てめェはまァたこういうもんを入れやがって</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>という苦情を受けました</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ふふ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……………………」　額に滲んだ脂汗。<br>つい最近解消したばかりのソレとどっちがマシかと言えば<br>僅差で今のほうがマシではある、が。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>僅差で今のほうがマシ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>大丈夫よ　これはSAN回復しなりお　死なない　安心</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　なんだってんだコレはと悪態をつけば<br>そのまま口から出そうなモンを胃の中に抑え込もうとしながら<br>せめて便所は目指す。目指す気持ちはある。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は首を上げ、必死にこみ上げるものを飲み込んだ。<br>胃から食道へ逆流し、今にも咥内から滑り落ち落ちそうになる。<br>生理的な汗と涙が滲む。<br>トイレまで我慢できるか。<br>CON×1　どうぞ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>自宅ン中に不審者が入ってきて、金縛りで動けない俺のまわりでアレソレしているリアリティあふれる悪夢とか嘔吐より嫌だ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=15*1 うける (1D100&lt;=15) ＞ 31 ＞ 失敗</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おしい（？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>だいぶトイレ手前までは頑張れたのではないだろうか。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しかし……目的地へとたどり着くより前、<br>頭を下げ、こみ上げるものをそのまま吐き出した。<br>胃から食道へ逆流し、咥内から滑り落ちる「それ」<br>人肌より少し熱い「それ」は、音をたてて床にぶちまけられた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>扉の前までは来れた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>びちゃびちゃ。中身はなんだい、枝豆と再会が果たせてるか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>▶探索キーワード[吐しゃ物/自身の状態/部屋全体]</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>▶探索キーワード[吐しゃ物/自身の状態/部屋全体]</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>吐瀉物。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>◎吐しゃ物<br>床にぶちまけられた「それ」は、ひどくうつくしい見た目をしていた。<br>澄んだ空のような青に、小さな星々が散っているような、「それ」<br>輝くシャンデリア、シャンパンタワーのような綺羅びやかな、「それ」<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しかし「それ」をじっと見ていると、奇妙な抵抗感がわいてくる。<br>＜アイデア＞</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ﾊｧ？？？？？？？？？？？？？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=65 アイデア (1D100&lt;=65) ＞ 5 ＞ 決定的成功/スペシャル</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>調子いいわね。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>背中まるめたまんまで床を見つめて、口が　ハァ？　の形になったが</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おい。枝豆どこいった。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>目頭を揉む。二度見。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まず青いモンなんか食ってねェんだよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>枝豆……？<br>これが吐しゃ物であることは間違いない。<br>しかしなぜだか、これを観察し続けてはいけない、と思う。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>青色は概念ですが、とても、綺麗に見える。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>クリチケ　いります？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 宮脇一路 ] 🌰 : 2 → 3</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>それとも、クリティカル祝いとして、枝豆一粒をゲロにまぜます？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なんの祝いだボケ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………クソ、が」　出ちまったんなら、と、存分に悪態をこぼす。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>クリチケが最初から２枚あるの、何で？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>誰かと違ってスポーツで致命的なFをしてねえせいだな</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>壁によりかかりながら洗面台へ行って口を洗おう。<br>ぶくぶく。ぺっ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>シナリオ変わるので０からカウントしてもろてｗｗｗ<br>このシナリオ多分クリチケ使い道ないから持っていてもいいが……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ぺっ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 宮脇一路 ] 🌰 : 3 → 1</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>PLはなんだよ宇宙でも吐いたかよとか思ってるが、<br>俺はどっちかっつったら自分の目のほうを疑ってる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>げっそりした顔で鏡を覗き込みながら次にいくか。自分の状態。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>頭から水かぶろう。ｼﾞｬｰ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>キンキンに冷えたビールの泡みたいに美しい吐瀉物です。<br>はい、鏡を見る。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なに？　見え方変わんのか？？？＜吐瀉物</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>同じですね。貴方がいる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>鏡を見ながら、断続的な嘔吐感の正体を探ることができる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>昨晩酒は飲んだが、飲みすぎたわけではない。<br>牡蠣にあたったわけでもなさそうだ。<br>糞な事象はあったが、体調自体は良好だった。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>さっきは青いだの星だのシャンデリアだのと言って<br>今はビールの泡だっつうから、吐瀉物の見た目が変化したのか？と聞いたんだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>クソな事象が多すぎて、良好なのはいつの話だよ感あふるる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>変わっていない。<br>ような、「それ」であって、例え。<br>つまりは、そのように美しいものに見えるということ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>現在の体調については、＜医学＞＜応急手当＞など振ることも出来る。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まるでゲロに見えねえって意味であって、<br>俺の客観的な視点において変化があるわけではねえんだな</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=42 応急手当 (1D100&lt;=42) ＞ 12 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はい。吐瀉物なのに、大変に美しくみえる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>えれえな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>顔色や脈を見ても、病気の傾向はみて取れない。<br>それなのに強い嘔吐感だけがあることに違和感を感じる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>応急は伸ばすと魔女が拗ねるから伸ばしてねえんだよ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>寝る前はなんともなかったんだよな？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はい。なかった。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……何だ……？」　妙だな。バカが作った薬でも飲んだわけでなし。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>すねる……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>どうして…？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>がらがらぺっぺ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>寝起きじゃ俺パンイチだな　パンイチのままふらふら。<br>まだ気分は悪いんだろうからキッチンに向かう。ビニール袋探しに。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ビニール袋はある。持ってこれる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>治療はこっちの仕事って言いたいらしい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>家にあるものは特になにも変わらない。好きにRPして大丈夫。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>なるほど魔女ちゃんの領分を奪われたら淋しいってなるのね。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>こんな有様になる心当たりが無い、が、何だ……？<br>と、数日前に持って帰って来たおみやが入ってた袋を片手に<br>そうだなァ……<br>ベッドまわりから、なにか知らねえもんが落ちてたり増えてたりしねえか探す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探す。しかし、気になるものは何も無い。<br>部屋全体を探索するってことでいいかな？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>前線、50はあって良いだろと思うんだがな</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おう</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ほんとになァ、ここんとこなァ、部屋を荒らされすぎなんだよ俺は💢</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>可哀想な経験からくる行動だった……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は部屋を見渡し、やがてスマホやテレビに視線を移す。誰かに連絡をとろうとしたか、あるいは気を紛らわせようとしたか。<br>液晶画面を見ると、操作もしていないのにパッと映像が映る。<br>どうやらリアルタイムの中継映像のようだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あ゛ァ？」　勝手に点くなよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「あ、はじまった？中継されてる？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>少女は前髪を触っていた手を下ろし、ぱっと笑顔を向ける。<br>少女の背後に、いくつかのカラフルな造形物が見える。遊園地のようだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>野郎ばりの首の太さだな、オカマか？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「みなさん、ちゃんと吐いてますか？我慢してませんか？　吐くときは吐しゃ物が器官に入らないように頭を下げて、下を向くといいですよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「嘔吐を無理に我慢するとパニック状態になっちゃう可能性もあるんですって」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>少女は頭上を見上げる。カメラが視線を追うと、そこには巨大な観覧車、そして霞がかった巨大なナニかがある。<br>カメラが少女に戻る。どこか要領の得ない説明を続ける。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「まずはごめんなさい！　私失敗しちゃって、町が大変なことになっちゃいました。悪い神様が召喚されちゃったんです」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「でも大丈夫！　どうにかなりました！　みなさんはたくさん吐いて、吐いて、すっきりするまで吐いてください！それとぉ…」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>少女は手元に視線を移す。手帳を捲ろうとして落としてしまい、しゃがむ。少女が視界から消える。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>たとえるならば、二日酔いで目すら開けていたくない朝の顔で<br>画面の女（？）をまっ平らな目で見ている。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「あ、やば。下向いたら気持ち悪くなってきた…」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「もしかしたらこの中継を見てるひとの中で、私みたいになかなかすっきりしないひとがいたら、色々試してみてください。例えば、あ、うう～…」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>短い水音と、少女の浅い呼吸の音がする。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>少女</dt><dd>「ああ～だめ。気持ちわる……まだ出る…カメラとめて……」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しばらくして、大観覧車の方へ向かう少女の背中が映る。そして中継は途切れた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>少女</dt><dd>ここの少女、若様のときは巴ちゃん使わせてもらったんだよ。かんこが使っていいって言ってくれたから。覚えてないかもだけどｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>うける</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>むかつく〜〜〜〜〜〜〜☆　いいぞ　巴のそういう使い方　正しいです</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　　今あいつ、なんつった。　　「…………ﾊｧｱｱｧｱｧｱｱｧｱｧｧ……」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>巴ちゃんなら、うっかり悪い神様が召喚しそうだなっておもって。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>インセインの子は強し</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>勝手について、勝手に消えた60インチテレビ。<br>その前に置いたソファへどっかりと座り込んで天井を見上げる。<br></dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あいつは、やる</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>同意できるのは、　　いま下を向いたらああなる　　の一点のみで<br>その他はまるごと聞かなかった事にしたい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>でろんでろんのまま、<br>ベッドサイドに置いたままのスマートフォンに手を伸ばす。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>choice 取れた　落とした (choice 取れた 落とした) ＞ 取れた</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>えれえな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらい！</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>柁に電話する</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>電話できる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>てるるる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>Choice　出る　出ない (choice 出る 出ない) ＞ 出る</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>でるじゃん……‥‥</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なお、俺の格好は片足は床、片足はソファ、斜めに座って<br>肘置きにしなだれかかって虚無の顔だ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>呼び出し音が途切れれば、具合の悪さを隠さねえ声で　「……よう」<br>「そっちは変わりねェか」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>すげえ柁原が俺を巻き込むんじゃねえってキレてるｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>知るかよ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>前日てめェと飲んでンだよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>柁原 侑司</dt><dd>「………ァ”？」低っっくい声</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>お前はどうだよって気分にもなるだろうが</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>文字色</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「朝っぱらから吐いたか？」<br>クソ機嫌の悪そうな声が聞こえて、こっちはいくらか声が上がった。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>1d100 (1D100) ＞ 15</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>つええｗｗｗ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>いち足りねえ。CON1＝14　ちょびっと吐いた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あと一歩間に合わなかった</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>便座が汚れた位じゃねえの</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ちぃっとだけな。……テメェ吐いたのか？なんだ、昨日の飯が悪かったか？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「おうよ、久方ぶりのマーライオンだ。<br>　……その言い方だと、そっちはテレビが勝手に点いたりしてねえな？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「妙な女が映り込みやがって、神を喚んだだとかなんだとか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ァ”………ァ”？神？……糞か？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「クソだ」　　　「ゲロの神だと」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………糞か」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「食中毒のがナンボもマシだ」<br>「何があるかはわかりゃしねえがよ、ゲロに吸い込まれねえようにな」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そろそろ糞若んとこ行かねえと、って時間なんで。さっさと迎えに行っとくか……。」糞面倒くせぇ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「若様の御前で出すなよォ」　っは、嗤って切った。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>若様は　ゆうえんちに　ゆかれたんですか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……出すかよ」　切れた。糞でか溜息</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ふふっ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>かわいいでしょ　これに巻き込まれる若様</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ゆうえんち！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺はさすがに哀れになってきた</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……ハァ」　スマホ　ぽいっ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ぼんやり天井を眺めている。<br>大丈夫っつうのは何がどう大丈夫なんだ、どうにかって本当なのかよ<br>あの女の持ってた手帳にゃ何が書いてあって、<br>観覧車の上には。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>大丈夫　とは　ってなるよね分かるぅぅぅぅぅ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>つい最近見た玉虫色の空を思い出す。<br>空から宇宙そのものが落ちてきたような景色も、未だ覚えている。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ァ゛〜〜〜〜〜〜〜〜〜〜〜」　<br>温泉に浸かったときとは雲泥の差。呻き声が口から溢れた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>choice 行く　行かねえ (choice 行く 行かねえ) ＞ 行かねえ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>でろぉん……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>行きたくない宮脇さん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは自室にとどまり嘔吐感が収まるまで耐えることもできるし、なにか理由があれば外へ出てみることもできる。<br>探索者が外の様子を確認するか、外へ向かうとシナリオが進行する。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>窓から外くらいは見てやるよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>抜けるほどの晴天だった。雲一つない空に、心地よい風。<br>しかし、どこかおかしい。日常とは言いがたい。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>向ける視線の先には、不定形に歪む記号のようなものがちらちらと明滅を繰り返している。舞う綿埃が光に当たり白く輝く、そんな光景にも似ているだろうか。<br>また、街並みもどこかおかしい。風景を切って継いだような違和感がある。都合の良いものがすべてそこにあるような。<br>とにもかくにも、家の外にあなたを害するものは何もなかった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>道端で嘔吐するひとびとの呻き声と水音。<br>遠くに見える、あなたの町にあるはずのない大観覧車。<br>そして天にそびえる、あまりにも巨大なナニか。<br>それ以外は、とくには。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>▶探索キーワード[町の様子/大観覧車/巨大なナニか]</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>▶探索キーワード[町の様子/大観覧車/巨大なナニか]</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>観覧車の上にあるもんの規模と方角によっちゃあベランダからでも見えるだろう<br>と、腰を持ち上げるまでにかかった時間はどれほどのものか。<br>普段ならば間違いなく手が伸びているだろう煙草も放ったままでは<br>時間の感覚を測る術がない。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>カラカラと音を立てて滑る大きなサッシだけが軽快でご機嫌だ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「一体何が、大丈夫だっつうんだよ」<br>体は斜め、立っているのも億劫で<br>上裸のまま変わり果てた景色と空を見上げ、半開きのままの口から文句を吐く。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>こんな中あいつは若様を迎えに？　と思ったら腹が揺れた。<br>嗤うくらいの余裕はまだあるらしい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>巨大なナニカはなんなんだい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>宮脇さんにKPから質問なんですけど、町に立つ巨大なナニか、と言われて、何かを思い浮かべたり、「これだったらいいな～」みたいなのはある？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>巨大なナニかの理想像。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>理想なんてもんは　なにもねえ普通の景色がそこにあることだが<br>天に聳える巨大ななにかと言われて俺が思い浮かべたンは、あれだ。<br>空から漏斗みてえに、落ちてきてるのか昇ってんのかわからねえ形の何か。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>色は、どうだろうな。気分的にはハライソタワーが重なってる。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>空から漏斗みてえに、落ちてきてるのか昇ってんのかわからねえ形の何か？　ってなんだろう？何だ？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>記号のようなものがちらちらと明滅を繰り返しているっつうのは何だ<br>デジタルワールドを想起させるようなってイメージか？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>漏斗あるだろ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>上がひろくて、下がすぼまってる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>うん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>おちゃをペットボトルにいれるやつ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>すぼまってる下に観覧車</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>形は理解した……　なんだ。漏斗が浮かんでいるのを想像…した？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>浮かんでるっつうか、上側はグラデーションだな、開始地点や境界が見えない</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>けど、すぼまって、集まって、視認できる色に凝縮したものが<br>観覧車に落ちている</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>そういう概念的なものを思い浮かべた　ってことかな！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>アレだよ、ストッキングはいて、指でつまんで思いっきり引っ張ったときの形</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そうそう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>じゃあ巨大なナニカは、でっかい漏斗みたいな、宮脇が思い浮かべたものに見えてくる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>観覧車から空へ向かって聳えるなにか　って言われて俺が想像したのはそんなの</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>境目はグラデーションがかっていてきれい</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺の認識にあわせて形状変わるのやめてほしい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>やめてほしいと言われましてもwwww</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ｳﾞｧｰ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>言われましても……　たとえば巨大なちんこと言われれば、ソレに見えてくるだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>記号のようなものがちらちらと明滅を繰り返している　については、町の様子を見れば出てきます。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>キラキラのラメのストッキングを<br>指でつまんで空から引っ張ったのかと言いたくなるような何か。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>美女がはいている、ラメストッキングを引っ張ったような巨大なナニカ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>手に持ったままのビニール袋でサッシをペシペシしていたが<br>頭が痛くなってきて眉間を揉む。<br>具合の悪い俺が見ている夢なら良いのに、なまじ柁に連絡取ったせいで<br>その可能性はなくなっちまった。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>そんじゃあまちのようすな</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>デジタルワールド、地味に、知らねえって訳でもねえんだわ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>◎町の様子<br>おかしなものがとても多い。<br>・光を観察する<br>・町並みを確認する<br>・通行人に話をきく、などといったことができるだろう。<br>が、話しを聞くなら外に出る必要がある。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>光に相当すんのかね、俺が気にしてる幾何学模様は</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>はい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>〇のような△のような、もっと複雑な記号のような、小さな薄い光が漂っている。<br>それは視界に常にあり、触ることはできない。目の中に入ったゴミかとも思うかもしれないが、目をこすってもそれは消えない。<br>＜医学＞or＜精神分析＞がふれる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=86 精神分析　なん？？？？？？？ (1D100&lt;=86) ＞ 71 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらい！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>単純幻視という幻視の種類を思い浮かべる。幻視とは視覚対象のない認知である。単純幻視とは光、きらめき、線などの単純な視覚像を知覚する。<br>また、複雑幻視は、人、動物、物体などの意味を有した特定の形態を持つ視覚像を知覚する。<br>しかし、当然探索者自身には幻視を生じさせる病態の心当たりはない。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………………………」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>これは単純幻視の類だって事だよな？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ヤクのがマシなんじゃねえかと思う事があるとはな</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>集団トリップでもさせられてんのかクソ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>町並み</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>大部分は記憶通りだが、覚えのない建物が建っていたりする。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>例えば、家の前にコンビニが欲しいと常々思っているのなら、コンビニが建っているだろう。トイレがほしければ公衆便所もある。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>急な下痢も安心。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>どこがだよ💢</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なら俺の家の目の前に観覧車があって謎のナニカが突然聳えても良くねえか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＾＾</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺ァそうだったら良いなと心から思ってんぞ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>残念ながら巨大な漏斗は見えている。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ああ、観覧車まだだったな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>大きな観覧車。遠くにあるが、歩いていけない距離ではない。ゆっくりとだが回っているように見える。稼動しているようだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>行けと</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>家の中で出来ることはここまで　ってこと★</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>choice 行く　いかねえ (choice 行く いかねえ) ＞ 行く</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらあい</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>えらいじゃん</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まだパンイチだけどな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>服着よ！</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まあ、そこらじゅうで誰彼構わずゲロ吐いてンなら、<br>俺はそこまで気は使わねえな……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>はあーーーーーーーーーーー</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>気力がねえんでアホほど珍しくスーツを着ない俺になる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>プライベートバージョン</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ハーパン　Tシャツ　ポケットに一応ビニール袋2つくらいとスマホと鍵。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>銃。銃なあ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>考えてる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>〜審議中〜</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ダルい持ちたかねえ　vs　グロッグ43くらいは持っていけ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>しぶしぶボディバッグに入れた</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>手ぶらでいきたかった</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>はあ。。。。。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>吐き気と戦いながら入れた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>吐きっぱなしほっぽったまま</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>家出る前に便所で一発吐いていこう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>げろろろろろ　美しい吐瀉物を吐き出した。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ｼﾞｬｰ（流</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>絵の具溶かしたようなキラッキラの便器</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>きらっきら　心に優しいビジュアル</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>結局ボディバッグ持ってくなら替えのTシャツ1枚増やした　ぎゅ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>服が汚れても安心</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>choice ビーサンがある　ない (choice ビーサンがある ない) ＞ ビーサンがある</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あった</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ビーサンです。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あった　ラフに履ける。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ふさふさすね毛でビーサンはいて行くわ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>夏ですね</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>せっかくのビーサンですし、海もあってもいいよ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>海もあっていいよ　って　TRPGやっててなかなか言われる事ねえよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>希望とあれば海もサービスします。とひょっこり海の音が聞こえ始める。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>いらんわ💢</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>スコスコと海が帰っていく……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>モルディブのバカンスなら考えても良い</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>モルディブのような美しい海があらわれる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺のコピーが恙無く仕事をしててくれて何の問題も起きねえなら行きたい<br>女は現地調達する</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>はあ……（疲</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>残念ながらコピーロボットは……来ないかな……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ビーサンの裏をすりながら、ぽっけに両手つっこんで行ってやんよ<br>何かが聳え立ってる観覧車に……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>町に向かう。流石に閑散としているが、病院にでも向かおうとしているのか、出歩いているものも少なくない。<br><br>道に膝をついて吐いているものもいれば、顔色こそわるいがしっかりと歩いているものもいる。どうやら嘔吐感や嘔吐頻度には個人差があるようだ。<br>キラキラとした水たまりが、道のあちこちに放置されている。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>全部キラキラ草</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>美しいなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたが町を歩いていると、どこからともなく声がかけられる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「やあやあ！　そこの貴方！　そう、グラサンの！　不躾で失礼！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>いままで宮脇限界カジュアル衣装でシナリオで動かしたことないんだなあ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>パリッとしたスーツを着た元気そうな男性が、足早に近寄ってくる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「本題だが、貴方のゲロを、僕に売ってくれないだろうか！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　首だけぐるんとそっちを向く。　てめえさんはお元気そうで何よりだ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>その足取りは嘔吐感に苛まれているようにはとうてい思えない。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「他を当たれ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>スルー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「いやいや。貴方が良い。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「貴方がとくにイキの良いゲロを吐いてくれそうだから！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>スルー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ここで　CON1どうぞ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>草</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「変態に付き合ってやる心の余裕がねえんだよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>吐き気がこみ上げてくる　胸糞悪い</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=15*1 (1D100&lt;=15) ＞ 46 ＞ 失敗</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>道端に吐いてやろう</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>げえ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「……！！！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………ァ゛ーーー…………」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ぺっぺ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「ああ、道端に…‥！！！勿体ない！！貴方のゲロが素晴らしい。貴方のゲロなら、客はいくらでも金を出すだろう！！！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>自販機ねえかな……水……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「君たちは知らないかもしれないが、今吐いているものは胃液や食べ物といった普通の吐しゃ物じゃないんだよ！！ああ、ぜひとも、この袋に……っ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>自販機　あります。都合よく。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>Suica　ぴっ。　　がこん。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ひんやりとしたお水が出てくる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>変態の変態ムーブを完全に無視したまま、水で口洗ってそれも道端に吐く。ぺっ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「ぜひ！！この袋に！！！もう一度、　さあ！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「知るか」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>スルー</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「いくらだったら売って貰えるんだい！！」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ついてくるならそれはそれ。逃げることもしないかわりに話も聞かない。<br>てくてくとクソ怠い足を一定の速度で動かして観覧車へ向かう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>「……うーん。お金では売れないってことか。残念だ。まあ性癖の押しつけはよくないよね」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>お兄さんはあっさり手を引き、その場を去っていく。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>性癖なのかよ……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>性癖……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>性癖って聞こえて、諦めたな……って所でようやく<br>呆れた顔を向けた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>お兄さん</dt><dd>残念　残念……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>はっ。<br>何事も起きていず、ただのゲロ好きなら店を紹介してやったんだがな。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>やや猫背で観覧車へてくてく</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>しばらくすると、唐突に大きなゲートが現れた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>カラフルな色合い、ポップな造形、軽快なメロディー。<br>どうやらここは遊園地のようだ。<br></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>若様のゲロか……（おさいふをみつめる</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>遊具がいくつかあり、さきほどから見えていた巨大な観覧車も敷地内にある。<br>探索者が自室で見た中継映像は、このゲートの前で取られたのだと分かる。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>お兄さん</dt><dd>若様のゲロには価値がある。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>若様のゲロというショウに対してなら……（おさいふをひらく</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＜目星＞</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=90 目星 (1D100&lt;=90) ＞ 11 ＞ スペシャル</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらい！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>門の前に、吐しゃ物まみれになった手帳が落ちているのを発見する。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おーおー</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>これは探してたからな。おうおうあったあったと拾いに行く。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>オーロラ色のぬるべちゃな手帳？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>美しいべちゃべちゃ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まあ大して気にもせず開く。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>【吐しゃ物まみれの手帳】<br>-------------<br>まさかまさか、こんなことになるなんて！<br>神様だとか信者だとか呪文だとか招来だとか、とにかくやるべきことをやって、目指す場所に行ってを繰り返して。<br>でも失敗してしまったみたい。大きな神様が町に降り立ってしまった。<br>正気な人間が一人残らず消えてしまうような■■。<br>けれど、■■■■が人々を守ってくれた■たい。ありがとう■■ッシュ！<br>そして町は■■に包まれた。<br>この吐き気は罰？代償？■とも、贈り物？<br>わけがわからないけど、これ以上悪く■りようがな■し、我慢■るのは■■ないよね。<br>あ■■もそう思う？<br>■■■■■い、■■■……<br><br>以下、判読不可能<br>-------------</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>マジのゲロまみれの客の介抱してた頃を懐かしむ趣味はねえが<br>慣れちゃァいる。　　「もうちっと内容のある事を書けよ……」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「パトラッシュじゃああるめえし」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>お前のやるべき事は生命保険をかけてから死ぬ事だって<br>誰か教えてやってくれ。　という気持ちだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ぺい。捨てた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>べちゃ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>便所を探して手を洗おう。ジャバジャバ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>遊園地の入口前に便所がある</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>よくある</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>見上げりゃあ　The　降臨　って感じのほぼ足元なんだよなァ？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>The　漏斗です</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あのクソ女を探す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者が門をくぐると、2体のきぐるみがキュートなアニメ声で話しかけてくる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「こんにちは。わたしはきぐるみさん」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>若様ｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「吐けていますか？　すべて吐けましたか？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>ゆらゆらと左右に揺れながら、探索者の顔を覗き込んでくる。答えないと解放してくれなさそうだ。<br></dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　顔を押しのけて、だらだらと歩く。女はどこだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>ゆらゆら。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>この立ち絵たいへんかわいい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>とおさない。ゆらゆら。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ほしいです</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ゲロシについてくるんですか？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>これは確か、フリーです！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>かわいいでしょ！</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「邪魔だ」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>えっっっっっどこに！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ちょうかわいい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「吐けていますか？」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>これはねえ　ほしいです</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「全て、吐きましたか？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ぼちぼちな」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>どこだっけなあ。ずっと前にダウンロードしたやつ。覚えていないけどググったらでてきそう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「ぼちぼち！」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>画像検索にかけるか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>きぐるみさんが左右に揺れながら、大げさに驚いたポーズをとる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「それはいけません。すべて、すべて吐いてください。<br>遊園地の中に救護室がありますよ、ぜひ向かってください」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「その前に、おてつだいをしましょう」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>まるい手がそっと探索者の腹に添えられる。わずかに力が籠められ、押された肺からふぅと吐息が漏れる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「おてつだい！」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>次の瞬間、まるで胃を直接押し上げられるような感覚を覚える。奥に引っかかっていた何かがドッとあふれ出そうとしていている。あなたは膝を折り、きぐるみさんの足元に激しく嘔吐した。<br>つぶらな二つの目が、じっと静かに見下ろしている。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……げほっ、ごほっ　」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>「もっともっと吐きなさい。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「すべて吐くまで健全にはなれませんよ」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>雑談だぞ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「もっともっと吐きなさい。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>えんえん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>水色</dt><dd>ぴょこぴょこ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　何だ、健全て。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>つぶらなひとみ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「さあ、救護室へ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>水を一口。　ぶくぶく　ぺっ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「首にチョーカー巻いた女知らねえか」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>CCB&lt;=90 キック (1D100&lt;=90) ＞ 56 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>「チョーカー？見てませんね」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>「うん。分からないですね」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そうかい。あんがとよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>桃色</dt><dd>ばいばい。見送る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>水色</dt><dd>ばいばい　ばいばい</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>救護室、覗くくらいはしよう。女が居るかもしれねえし。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あいつらに連れられて行く気にはならんが</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>遊園地内は、きぐるみさんがふらふら歩き回っている以外は、他に客はいないようだ。それなのに、ときおりゴーというやかましい音と共に、コースターが敷地内を縫うように駆け抜けていく。<br>ひときわ大きな観覧車がゆっくりと回っているのが見える。その根元に広場があり、周囲のカラフルな空気とは少し不釣り合いな、銀の石像が佇んでいる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>▶探索キーワード[救護室/石像/観覧車]</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>▶探索キーワード[救護室/石像/観覧車]</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>救護室</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>クーラーが効いた清潔な救護室だ。<br>うす桃色のミニスカナース服を着た女性がいた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>女性は酒瓶を煽りながら、優し気に微笑む。鋭く尖った八重歯が覗く。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「あら、気持ち悪いのぉ？ちょっと休んでく？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>▶探索キーワード[女性/棚]</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>▶探索キーワード[女性/棚]</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お嬢さん、勤務場所を間違えてンぞ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>女</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>女よぉ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「間違えてないけどぉ？」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「貴方、ずいぶんと疲れているのね。何回も吐いたのでしょう？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「出るモンは出しといた方が良いんだよ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「そうね。応急手当の知識はあるの？　ただやみくもに吐いても体に毒よ。棚に雑誌があるから読んでいくといいわよぉ？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ちみっとはな。具体的には42くらい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>棚、と言われれば素直に棚を見る俺。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>女の言うことのほうが素直に聞く俺。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>素直で驚いた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>医療系の書籍や雑誌などはほとんどない。棚の上には缶や瓶の酒が乱雑に置かれている。<br>辛うじて、応急処置の簡易的なガイドブックがある。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「つい今しがた、着ぐるみに胃袋ひっくり返されたところだ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>やっぱここキャバかイメクラじゃねえか　酒瓶つまんだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「あらぁ。それは大変だったわねぇ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なんだ、ガイドブック</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>じょうずな嘔吐☆　とか書いてあんのか</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>じょうずな嘔吐　は面白いので　私が欲しい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「首に黒いチョーカー巻いた女、来なかったか」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ガイドブック、読める。読む？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おう</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「来なかったわねぇ。」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>-------------<br>【応急処置のガイドブック】<br><br>吐き気は反射であるため、本人の意思では制御できない。<br>嘔吐行為を強制的に停止させると、パニック状態に陥る場合もあるため、吐けるだけ吐くのがいい。<br><br>吐き気・嘔吐は急性胃炎や食中毒で胃が刺激されることで起こる。また、食べ過ぎや飲み過ぎでも吐き気が起こる。神経性の嘔吐もある。<br>過度の運動/乗り物酔い/高温閉所/貰いゲロ/悪臭<br>不快な映像や音声といった精神性ストレス　などといった原因でも起こる<br><br>吐いたあとは水分および塩分を補給すべきである<br>-------------</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>ナース服の女性はふらふらと探索者にしな垂れてくる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>塩分なぁ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「ねえ、ちゃんと水分補給してる？　吐きっぱなしはよくないわよぉ。吐いたら吐いたぶんだけ、体に入れないと」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>空のグラスに酒を注ぐ。とぽぽぽ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>酒は夜空を溶かしたような濃紺色をしている。粒子のような細かな星々が瞬き、それは心を直接捕まれ、揺さぶられるほど美しい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「だァから店が違ェっつってんだよ」<br>しなだれてきた女の頬から顎を撫ぜる。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「水分補給でしょぉ？　さあどうぞ♡」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>透ける濃紺のグラスを差し出す。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「折角の美女のお誘いだがなァ、<br>　悪いが、このコンディションで酒を入れる気にはなれねえよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あとな、女に奢られる酒に良い思い出がねェんで」<br>半分本当で、半分嘘だ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「えぇ〜　つまんない男ねぇ」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>差し出したグラスを、自ら飲み干す。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>ごくんっ♡</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「本当にいらないのぉ？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>choice キスしたる　いらねえ (choice キスしたる いらねえ) ＞ いらねえ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ああ。いつかの夜にまた会えたら、その時に」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>「そう　楽しみにしているわ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>本、特になんにも情報ねえのかよｗｗｗ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>さっきの塩と水取れ　以上　だけか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>え？そうだけど？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>へいへい</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>（しれっ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>エッチな女医さんにばいばあいして、素直なのでスポドリ探して飲むよ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>塩分……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>女医</dt><dd>ばいば〜い</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>自販機がある。ガコン。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>入れてもまた出る気がしつつ、まあ、喉は普通に渇くわなこんだけ吐いてりゃ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>次はなんだ……銀色の像か</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>巨大なアトラクションの間に埋もれるように立っている。頭上に月桂冠を頂く、銀色の石像だ。ローブを身にまとい、穏やかな瞳はどこか遠くを見つめている。<br>＜クトゥルフ神話技能＞がふれる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=32 クトゥルフ神話　はあ？ (1D100&lt;=32) ＞ 55 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>おしいねえ〜〜</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おしかねえよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>像だなあって思った。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なんか周囲から浮いてる像だな……　以上の感想を持ちたかねえよむしろ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>像だなぁ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>お察しの通りでしょうが、観覧車にのればクライマックスです。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>コンコン。　ふーん。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>今日やりきってもいいし、次回にまわしても良い。そんなタイミング。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>まあすぐだから。やってもいいと思う。0時には終わる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>観覧車、女が乗ってねえかを一周くるっと回るまでは下で待って確認して</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>いねえ………………　ってなったら乗る</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>直径100メートルはありそうな、巨大な観覧車だ。一周15分といったところ。<br>40数個のカラフルなゴンドラとともに、ゆっくりと円形の鉄の塊は回っている。<br>乗り込み場は無人で、係員もいないが、探索者がゴンドラに近づけば扉が音もなく開く。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>女はいなかった。乗る。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>気持ち悪……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は誘われるように、足を進める。<br>狭いゴンドラに乗り込むと閉塞感を強く感じる。<br>どこか暑苦しく、むしむしとしている。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>▶探索キーワード[外/中]</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>▶探索キーワード[外/中]</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>中</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>鉄製のゴンドラだ。足元がガラスになっていて、高所が苦手な探索者であれば、見ているとくらりとしてくるだろう。<br>＜目星＞</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=90 目星 (1D100&lt;=90) ＞ 97 ＞ 致命的失敗</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>草</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 宮脇一路 ] 🌰 : 1 → 0</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まあ、あるし、使うか……</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>いいよっっっ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=90 目星　よいしょ (1D100&lt;=90) ＞ 36 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>残念　高所で気持ち悪くなって吐く宮脇は消えた</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ゴンドラの隙間に、メモが一枚挟まっていることに気が付く。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>別に吐くくれぇ良いけどよ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>なんだ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あ、じゃあ吐きます？　吐きます？　吐きます？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>「クイズ　はいてもなくならないものはなーんだ」<br>と書いてある。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>対面の椅子にビーサンの足を乗せてメモを見てる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「靴もゲロも無くならねえよクソが」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=15*1 (1D100&lt;=15) ＞ 70 ＞ 失敗</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ちゃんと答えてくれる宮脇さんえらいｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ｹﾞﾛﾛﾛﾛ……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>訓練された探索者故</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>熟練の探索芸</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>窓際にｵｴｴｴｴｴ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>美しい吐瀉物が足元に広がる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ぺっぺ。　水。ぶくぶくぺっ。　慣れたもんだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……ァ゛〜〜　」　　外。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>外を見れば、町を一望できる。<br>どこか違和感が付きまとうが、おおむね探索者が知っている通りの町並みだ。<br>ふと反対側の窓を見ると、そこからあの巨大な「ナニか」の足(？)が見えた。<br>このまま頂上に達すれば、「ナニか」の顔周りまで近づくのではないか。今さら降りることなどできないが。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>足ィ？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ガコン　ガコン　<br>ゴンドラはどんどんと上り、太陽が近づくほど内部は奇妙な熱気を帯びていく。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まァもう良いよ、好きにしやがれ。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>閉塞感に息が詰まり、ドクドクと鼓動が高鳴る。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>不思議なことに、苦しくはあるが、辛くはなかった。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ゴンドラが頂点へ達する。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者は外を……<br><br>見る？　見ない？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>このテのは付き合い切るしかねえんだと、いい加減に学んだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>見る。　歴戦故。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>さすが！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>変わらない嘔吐感に丸くなる背を正し、ガラス窓の向こうを見た。<br>目が合った。<br>と、探索者は感じるだろう。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>d100生き抜いてんだよ、こちとら</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>壁にさえぎられ、守られたはずの狭い空間で、探索者は否応なしにその正体に思い至るだろう。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>人類を破滅に追いやる、悪夢の根源。<br><br>吹きすさぶビル風でも消し去れない、悪意の名残り。<br>もしかしたら「それ」とあなたは、どこかで出会ったことがあったかもしれない。<br><br>胸が詰まる。食道が焼ける。胃に流れ込む。消化が始まる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>効果があるかないかなんて知ったこっちゃねえ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ボディバッグからグレッグを抜いて、ゴンドラの薄汚れた窓を壊す。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>先にRP待ってから続きだすねえ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>残った部分を足で蹴りながら、ビーサンで来た事を後悔した。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>お、大丈夫かな。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>着席。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「何が来てンのか知らねえが、迷惑なんだよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>椅子の上に立ち、開けた大穴から半身を乗り出しソレを見上げる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おまたせ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>銃弾が窓ガラスに貫通する。罅割れをビーサンで蹴る。<br>ソレを見上げた探索者は今度こそ、<br>　　　<br>　　　1d10/1d100の正気度喪失を……、<br><br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>1D100&lt;=67 正気度ロール (1D100&lt;=67) ＞ 85 ＞ 失敗</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>1d100 (1D100) ＞ 57</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd><br>「大丈夫」<br></dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>生きた</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>気が付くと、探索者の横には誰かが座っていた。外は見えない。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>えらいねえ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>彼はあなたの背中を大きく擦る。<br>熱気がこもるその空間の中で、彼の手だけが清涼だった。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「んあ？　　誰だてめえ　」</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>彼は魔女だ。魔女？いや、こんな場所に居るわけがない。<br>だが、魔女に似ていた。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたは喜ぶだろうか、憤慨するだろうか。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>嫌な顔はする。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>あなたはわかっている、それはあなたが生み出した幻覚で、しかし、ならば偽物とは言い難い。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>冷たい指先が唇を割り開き、ぬるりと咥内に侵入する。<br>とっさに引っ込む舌を掴み、押さえつけ、さらに喉奥へ指は侵入する。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>「全部吐かないとね。」<br>彼の声が聞こえる。<br><br>上半身を折って、靴の先を見る。<br>舌の根元をとらえた指に力がこもり、<br>そして、<br><br>あなたは思い切り吐いた。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>彼の手が吐しゃ物にまみれる。今までのそれよりずっとずっと濃く綺麗なものが、胃を、食道を、口を通り、あふれ出した。宝石か星々か虹か、それよりももっと、涙が出そうなほど美しく見える。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>＜幸運＞を振ってね</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=85 幸運 (1D100&lt;=85) ＞ 28 ＞ 成功</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>えらいねえ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>魔女ちゃん演出の許可はもらったよぉ〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>町並がタイルのように剥がされて、次から次へと宙に浮いていく。まるで世界から古い塗装を剥がすようだ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺がこれを魔女だと思うかどうかがわからん</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そしてそれらはじわじわと融けていく。あなたのいるゴンドラも、同じく融けていく。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>うん。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>幻覚だとは分かっているしね。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>変わらず佇んでいた巨大なナニかがパチンと弾け、虹色の濁流となってすべてを上へ上へと押し流す。<br>あなたはたまらず目を閉じた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>自分をほうって全てが勝手に動いていくような心地だ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>幻覚なら幻覚らしく、もっと良いものを見せやがれ。<br>抗議の代わりに指を噛んでやろうとした顎に力が入らなかったのは<br>逆流してくるモノでそれどころではなかったか、<br>万が一の可能性が過った躊躇か。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>いずれにせよ、このナメた口のきき方は<br>あいつでは……ない。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>といれいってくるねえ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おう</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺が此処まで来た意味は果たしてあったのか<br>原因らしい女はどこに行って、この先は。<br>問うても与えられない答えばかりだ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ただいま！</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>クソがよ。　　銃を持ったままの手で口の端を拭い、頭を覆った。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ほいよ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>――目を覚ますと、あなたはいつものベッドで丸くなっていた。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>起きがけの咥内が、少しだけ苦く、少しだけ酸っぱい。<br>あなたは起き上がり、水を飲もうと蛇口をひねる。透明で、清らかで、すこし生ぬるい水が勢いよくあふれ出し、コップを満たした。<br>咥内を濡らし、喉を滑り落ち、胃に収まる。<br>あなたは息をつき、味のしない濡れた唇をひとつ舐めた。<br></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>そして、今日も、探索者は、<br><br>クトゥルフ神話TRPG「ReBirthTown」<br>探索者生還でシナリオクリア</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd></dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>探索者の古い恐怖はすべて押し流された。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>また夢オチか？！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>夢ではないけどねえ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>回復に関してなんだけども</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>古い恐怖は良いから、クソらをぶちのめしてなぜか増えた神話を押し流してくれ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>本来は、探索者のSAN値を、キャラクターシート作成時の初期値に再設定する。（神話は−5%）なんだけど。<br><br>※減少後の値について。<br>クトゥルフ神話に関連した狂気に最初に陥ったときに獲得した5％より下回ることはない(基本ルルブP88を参照)<br>※これらのクトゥルフ神話技能の減少値はPCに合わせ調整しても構わない。<br><br>ということで。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あァ、それで初期SAN聞かれたんだな？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>うん。SAN値もとに戻すかもお好きにしてもらっていいかなぁと思うが。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>とりあえず、10以下にする気はねェんだわ</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>神話技能は、5％より下回らない範囲で解釈にあうようにどうぞ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>ふうん</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>退路で増えたのが16だっけか</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>うん！</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>ログみにいったら16って。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>お手数おかけした</dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>■シナリオ背景<br><br>とある探索者(NPC)が、とある神の招喚を止めることができなかった。神の悍ましい威光に町の人々は発狂した。はずだった。<br>神が現れ立ち去るまでの、コンマ数秒の嵐が過ぎたあと、そこにはいつもの生活を営む人々が穏やかに笑っていた。<br><br>悍ましい神が現れたまさにその同時刻、大いなるもの・幻術の達人、「タマッシュ」により、脅威はすべて幻覚に覆われた。<br>神が顕現し、人々の正気度喪失が行われた事実が消えたわけではない。しかし、すべての悪意あるものはタマッシュの幻覚に包まれた。正気度喪失を行わせるような恐怖をすべて、美しいものに見えるようにしたのだ。<br>さらに、幻覚に包まれた空間でタマッシュは、人々の正気を押し流した膨大な恐怖を「吐しゃ物」という形で具現化した。吐き出すものは、現実の胃液や食事内容でつくられたそれではない。端的に言えば、精神の容量を超えてあふれ出した「恐怖」そのものである。<br>一般人であれば、今回の正気度喪失の恐怖。継続探索者であれば、今回の出来事に加え、今まで失った正気度喪失の総計、獲得したクトゥルフ神話の技能値が、吐しゃ物に反映される恐怖だ。<br>そのため、一般人よりも継続探索者の吐しゃ物の方が、より美しい見た目をしている。<br><br>体の内に貯め込まれた恐怖が、タマシュの力を借りて具現化している今、人々はそれを吐き戻すことで健全な精神を取り戻すことができるのだ。<br></dd></dl>
+<dl style="color: #b2b2b2" class="other tab_0"><dt>KP</dt><dd>■性癖について<br><br>本シナリオは「嘔吐」をテーマに作成されていますが、探索者への加虐を目的として作成されてはいません。作者は「幸福の新陳代謝」としての「前向きな嘔吐」「生産性のある嘔吐」が好きです。話すと長いので割愛します。<br>KPはPCに、PCはKPに、嘔吐への温度感を共有しておくことを推奨します。<br>また、作者は「嘔吐」以外に「嘔吐介助」「ゲロキス」が好きなため、その要素を含む描写があります。しかし必ずしも描写しなけれればいけないようには作成していないため、卓の雰囲気に合わせ省いてください。<br></dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>「幸福の新陳代謝」としての「前向きな嘔吐」「生産性のある嘔吐」　は私はよくわからないです。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>10+2d6　でどうだろう (10+2D6) ＞ 10+8[3,5] ＞ 18</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あぁまァ丁度良いくらいだな</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>悪くない数字！</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>32-18 えーと</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>14か</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>「嘔吐介助」「ゲロキス」は好きです！！！！！！！！！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>（かわいそうなものを見る目）</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>神話が14にまで減って</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 宮脇一路 ] SAN : 67 → 79</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>とっといたSANを戻して</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>14ってことは最大値85か</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>最後の幸運失敗してたらゲロキスになりました。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>はあ？？？？？？？？？？？？</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>KP</dt><dd>85くらいだと、ちょうどいいねえ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>誰と</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>そうなんだよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>魔女（概念）と。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>CCB&lt;=17*5 POW×5 (1D100&lt;=85) ＞ 49 ＞ 成功</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>んな、俺の現在のPOWだと85</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>女医にしろ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そこはほんとうにせめて女医にしろ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>最後、誰を出すか悩んで、誰も出さないならタマッシュがそのまま嘔吐介助するんだけど。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>1d6　まあ確定で最大値まで回復もおもろねえしな (1D6) ＞ 3</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>女を出すかなぁ〜とも考えたんだけどね。しらなっちゃんに相談したら、魔女は医学だっけ？あるし、嘔吐介助とか全然するよ〜って感じだったので。</dd></dl>
+<dl style="color: #b2b2b2" class="main"><dt>system</dt><dd>[ 宮脇一路 ] SAN : 79 → 82</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>これでヨシとしましょう</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>んまあな、するだろうはするだろうが</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>タマッシュそのままはちょっとなんか、違うなぁ〜〜って思って。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>それなら魔女ちゃん出すね〜〜〜ってなった。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>（しぶいかお）</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>しぶい宮脇</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>最後のゲロキスは幸運成功すればいいだけだから〜〜〜〜</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>全部吐いて　だったら魔女かもなあとおもうが<br>吐かないとね　は、あの状況であいつは言わねえなあ　と思った俺だった</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ゲロキスなあ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>なんつうの、幻覚なら幻覚らしく俺の好みの女を出せ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>そのへんのニュアンスは私はわからんので……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>女はねえ〜〜〜〜〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>魔女ちゃんの許可える前まではそうする気だった。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>好みのこの立ち絵、ディスコに上がってたやつってフリーですか？？って聞くか迷ってた。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>幻覚で魔女を見て、（ここまではまあ良い）<br>キスまでする俺はややどうなんだ感ある</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>フリーですよ！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あ、キスに関しては、相手からするので大丈夫。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あいつはあいつですんげええええええええええ嫌だが</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>中身男なんだよな、あのナイスケツ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あのねえ幸運失敗すると、ゲロが喉を塞いじゃうんだよね。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あー　じょうずにはけませんでした</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>そう、で。<br>・・・・・・・<br>吐瀉物が喉を塞いだのだと、あなたは直ぐに理解する。さっと全身から血の気が引き、パニックに陥る。<br>涙に滲む視界。彼の顔が近づく。唇が触れると、胃の中で暴れ、細い管の中で詰まるそれが、ふっと融けていく。<br>冷たく長い舌が咥内を舐め尽くし、それを、恐怖を、あなたの代わりに飲み込んだ。<br>・・・・・・・</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>となるので、応急的ゲロキスが発生する。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>うわァ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>応急的ｗｗｗｗｗｗゲロキスｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>実際はタマッシュがやっているので。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あの酒のんだらなんかあった？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あれはねえ。飲まなくてえらかった！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>えらかったのか</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>⇒呑む<br>・・・・・・・<br>あなたは吸い寄せられるようにグラスに口をつけた。<br>途端に、波のようにそれが口内に押し寄せ、宇宙より冷たい温度が食道を滑り落ちた。<br>胃がひっくり返る嘔吐感。体の内側で這いずり回り、べっとりとまとわりつく。<br>喘ぐその口から唾液だけが床に零れ落ちた。<br>▶CON×5(or DEX×5)<br>成功で、酒を吐き出すことができる。肩で息をしながら見上げると、そこには誰もいなくなっていた。<br>失敗で、それが体に染み込んでいってしまう。即座にクトゥルフ神話技能を1d5％取得する。肩で息をしながら見上げると、そこには誰もいなくなっていた。<br>新しくできた水たまりは、やはり美しい濃紺をしていた。<br>・・・・・・・</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>女性は人間ではなく、探索者に非常に悪意的な「ナニか」である。好意的に見せかけて、この理不尽な状況に巻き込まれた探索者を眺めて面白がっている。<br></dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>女とのディープキスで味見くらいならしても良い　とは思った</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>女相手だと緩くなる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>だいぶ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ゲロ買いますの無視っぷりと雲泥の差</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あのナイスケツ　って言われてるの魔女ちゃんか。ナイスケツ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ナイスケツは魔女じゃあねえな　NPCだから中身はシマエナガだが</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>ああ！あの美女か！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>やたらと礼儀正しい吸血鬼（男）だぞ、ナイスケツ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>男なの！？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>好みの美女が男</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>姿変えられるんだよ、吸血鬼だからな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>なるほどな。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あ、めそめそ聞こえ始めたので、そろそろ夜泣きが始まるかも知れない。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺の頭ン中のぞきやがって、最高に俺好みの女で出てきやがった</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おうおう</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>なるほど？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>中身男でもわんちゃん抱いても良いかもしれんと血迷いかけたくらいには好みだ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>そういえば嘔吐シナリオのログを、市ヶ谷組のサイトにアップしていなかったと今気づいたので、時間あるときあげる……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>まってる！！！！！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>血迷わなかったか。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>あ、泣き出したごめん！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>いかないとだめそうだ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>いてらー！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>また</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>KP</dt><dd>またねーーー！！</dd></dl>
+</div>
+<script>
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

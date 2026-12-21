@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+<title>人生退路アフター（ただの話し）</title>
+<style>
+*{margin:0;padding: 0;font-size: 14px;font-family : 'メイリオ',Meiryo,Osaka,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック','MS PGothic',sans-serif;}
+body{width: 100%;margin: 0;padding: 0;background-color: #131212;position: relative;}
+a{color: #9ecbff;}
+a:hover{color: #ff8a8a;}
+h1{font-size: 21px;color: #cacaca;margin: 0px;padding: 0px;border-bottom: 1px solid #444444;}
+h2{font-size: 16px;color: #cacaca;margin: 5px;padding: 50px 0 0 0;border-bottom: 1px dotted #444444;}
+label{transition: all 0.2s;}
+#toggle{display: none;}
+#label_toggle{display: block;width: 100px;text-align: center;padding: 0;border: 2px solid #CD0000;background-color: #FFFFFF;color: #CD0000;border-radius: 15px;position: fixed;top: 10px;right: 10px;z-index: 1005;}
+#label_toggle:hover{background-color:#CD0000;color:#FFFFFF;}
+header{display: block;width: 0px;height: 100%;position: fixed;background-color: #FFFFFF;border-left: 1px solid #CCCCCC;z-index: 2;top: 0;right: 0;overflow-y: auto;overflow-x: hidden;transition: all 0.2s;padding: 50px 0 0 0;box-sizing: border-box;}
+#toggle:checked + header{width: 200px;}
+header label{display: block;width: 180px;margin:0 5px;padding: 5px;border-bottom: 1px dotted #EFEFEF;}
+header label input[type="checkbox"]{margin-right: 5px;}
+label:hover{cursor:pointer;background-color: #333333;}
+.wrapper{display: block;width: calc(100% - 30px);max-width: 1100px;padding: 80px 15px 100px 15px;margin: 0 AUTO;overflow: hidden;position: relative;background-color: #1a1919;color: #cacaca;}
+/* ログ部分 */
+dl{display: block;margin: 0;padding: 3px;box-sizing: border-box;}
+dl::after{display: block;content: "";clear: both;}
+dt{display: block;font-size: 0.8em;font-weight: bold;float: left;width: 100px;margin: 0;padding: 5px 5px;text-align: right;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+dd{display: block;width: calc(100% - 120px);margin: 0;padding: 2px;float: right;line-height: 1.8em;}
+.zatsudan{width: 95%;margin: 0 0 0 AUTO;background:#232323;border-left:1px solid #555555;}
+.other{background-color:#2a241c;}
+.secret{width: 98%;margin: 0 0 0 AUTO;border-left:3px solid #777777;}
+.group{background:#202020;border-left:1px solid #555555;}
+@media (max-width:480px){
+  dt{display: inline-block;float: none;width: calc(100% - 6px);margin: 0;padding: 3px 0 0 3px;text-align: left;}
+  dd{display: inline-block;width: calc(100% - 6px);padding: 3px;float: none;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="tab-checkboxes" style="position:fixed;top:0;left:0;right:0;z-index:10000;background-color:#080808;color:#cacaca;padding:6px 12px;border-bottom:1px solid #444444;line-height:2;"><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="main" checked onchange="ToggleTab()">[メイン]</label><label style="margin-right:1em;white-space:nowrap;"><input type="checkbox" class="tab-toggle" value="zatsudan" checked onchange="ToggleTab()">[雑談]</label></div>
+<h1>人生退路アフター（ただの話し）</h1>
+<h2 id="day1">人生退路アフター（ただの話し）</h2>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>掃除した！リロードよろ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ありがと！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>酒のんで、牡蠣を食おうの会。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>よっこいせ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>SAN上限減ると回復しにいくの面倒くせえな……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>って顔をいましてる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだねえええええ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>面倒くさいねえｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ちなみに牡蠣にあたったらCONは振ってもらうけど、トイレはある大丈夫。が、私は二日酔い？？って嫌な顔する宮脇がみたいので、そっちが良い！！！！両方でも困らないが。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>うるっせえなわかったよ　俺が今更二日酔い？？？って顔が良いんだろ！？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うん！！！！！！脱糞の心配をしておられたので。トイレには走ってもらいます。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>クソが　やっすい日本酒で腹を壊す</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>牡蠣に当たるかどうかもダイスふらされる予感を察知</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>wwwwwwwwwwww</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>柁原もふるはめになるじゃねえか</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>さっき酒で具合が悪くなりゃァそれで良いって話にまとまってなかったか？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うん！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>嘔吐シナリオ、PCのいやがる顔を楽しむシナリオだと思ってるところがある……。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>目ぇ怪我したんで。生々しい傷跡があるな。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>シレッと上乗せしてんじゃあねえよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>Choice 右目　左目 (choice 右目 左目) ＞ 右目</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ははは〜〜〜〜〜（ご愉快シナリオのテンション</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>こうやって毎回嫌がらせされてる若様、本当にかわいそう。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そういやお前不定決めてねえだろ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>はあ……目の傷は不覚すぎるな。あの時はテンションブチ上がってたから気にしなかったが、屈辱的でもある。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>あっ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>内容は別に自由に決めたら良い</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺は1d6ヶ月、右目の幻痛持っていこうかと</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>1d6　ってわけで (1D6) ＞ 3</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>戦闘狂しかなくねえか……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>何言ってンだ、お前のソレはパッシブだろうよ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>回避に-10ついてもいいんか</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>嫌すぎる。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺、SAN回復めんどうくせえから　差分のSAN12ちょっと脇にとっとくわ</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>おう！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>んで、吐いた後、戻せるぶんだけ戻すわ……</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>ちなみに宮脇のSANって初期値いくつだっけ？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>初期値？　いつの　PC作成時？</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>そう</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そんときゃPOWも低かったからな、たしか75だぞ</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>そんなら今のほうが増えてるんか？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おう</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>今の初期値は？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>今の初期値とは　さっきのシナリオ開始する前なら82だ</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>了解。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>いまのPOWは見てのとおり17</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>増えてるんだよなあ〜〜</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>なんだかんだ2のびた</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>不定どうするかは飲みつつ考えるわ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺も俺で、戻ってから仕事を続ける気がそげちまったんで<br>柁に「お疲れさん」とメールを打った。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>眼帯やらはつけねえので、まだ生々しい傷口が見えている。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おうよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>時間を決めて、いつもの店で落ち合う。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>明るいと右目が馬鹿みてえに痛い。<br>「散々だな」　と、ある種いつものツラを迎えた。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「糞若がいねぇだけマシだったがな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>店の中でもサングラス必須だな……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そりゃちげえねえ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「暴れて血の気は抜けたかよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「流石に今回はマジで死ぬかと思ったぜ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「とっくに抜けた。目ぇ覚めた瞬間にな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………そいつァ良かった」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「アルコール消毒でもすっか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>店員が来ればビールと枝豆、豆腐と肉じゃが、あとは生牡蠣を頼む。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>刺し身も追加だ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……柁も、あれからも変な事ばっか起きてやがんのか」<br>オーダーをする怪我人を、カウンターに頬杖を付きながらぼんやり見ている。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>お前と最後にシナリオいったの、Schadenfreude Euphoriaか？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>「指足るは神足る」か</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そこだな！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>OK</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「 ここんところ落ち着いてたと思ったが、……また最近始まったな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺もってことぁ、テメェもだな？」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>「指足るは神足る」は22年4月だって。あれから２年だ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……………………」　溜息と無言の肯定。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「安全祈願を神頼みする気にもならねェ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「神頼みなんて碌でもねえ事になるだけだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>やめとけやめとけ、と手を振る。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>柁とあんまこっちの話はしねえもんな</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>酒がくりゃあ軽くかかげ、空きっ腹に流し込む。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>しないなあ。玲子との方がしているよね……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺はいって1/3だな……　もう40も半ばなんで</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>枝豆ぷちぷち食ってる<br>「なんか変なモンに目でも付けられてンのかね」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………」いやぁな顔になった。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>むしろなんか　避けるよな　こっちの会話</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「神に目ぇつけられるような事したつもりはねえんだがな」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>酒が不味くなるから……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」自分で言っておいて嫌になる。心当たり、完全にあるんだよな俺は……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>それな……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「黙るんじゃねえよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ッハーーーー…………」　　「こればっかりはどうしようもねえ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺ぁ別に、糞若さえ生かしてりゃいつ死んだって良い、と思ってたんだがなぁ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そうも言ってられねえって状況だな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「若様おひとりどうこうなって姿が見えねェとか、あるのか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ある。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>あるんだよなぁ………………</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ｯﾊｰｰｰｰｰ」　呆れと脱力と諦めといろんなもんが混ざった顔で煙草出した</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「糞ド田舎まで車走らせて糞若回収する羽目になった。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「へェ。　こっちまで何も聞こえてこねえって事ァ、大事はねえんだろうが」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「当たりメェだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺の目が黒ぇ内は、どうこうさせる訳にいかねとは思ってんだが。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あたりめェっつうけどなァ、<br>　……そうも言い切れねえだろ、この調子じゃあよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「目がいっくら黒くたって目の前に居なきゃどうしようもねえ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どうにか出来りゃ、とっくにやってる」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」だからか。<br>　……だから、　と、彼の行動の理由が今迄以上に腑に落ちる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前が胃に穴あけるタイプじゃなくて良かったわ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「死んでなきゃあ」死にかけていようが、「連れ戻すってんだ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「アイツは、自分が先に死ぬことも考えてるみてぇだがな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……させっかよ。なあ？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「成程」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>泣きそうな気配です！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>本格泣きのほうの予感がしてきました。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「正直、……死んでこれが止むとも思えん」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おっ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ああ、時間だし切るか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そう思う。それならそれで、良いじゃねえか。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>次回飲みの続きしてから、嘔吐行こう。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ハナから極楽浄土に行く気はねえがよ、<br>　…………このテの地獄は予想外だ」　けけ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>日程結構あるし、久しぶりにゆっくり話そうぜ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだな！！！！あと何日だっけ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>2日？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>5日ある</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>5日！！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>2024/06/05(水)<br>2024/06/06(木)<br>2024/06/11(火)<br>2024/06/12(水)<br>2024/06/14(金)</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そんなに　嘔吐いっぱいできるね！　ってェ顔をするんじゃねえよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>wwwwwwwwwww</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>嘔吐そんな時間かからないよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>さくっと終わると思ってるから。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>2日あれば終わるはず。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>少なくとも5-6はずっと喋ってても良い</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだね！！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺はこのあと熱燗でハラを壊す予定があります（</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>嘔吐をねっとりしてもいいが、ねっとりするタイミングそんなにない。ソロシだから。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ふふふ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ねっとりしたくねえよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだねｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>牡蠣ダイス………</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>やめろ💢</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>CCB&lt;=85 幸運 (1D100&lt;=85) ＞ 28 ＞ 成功</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ｾｰﾌ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>よかったね……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>15%であたる牡蠣　やばすぎんか</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>食品衛生基準大丈夫か</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>牡蠣、あたる可能性あるのに食べるよなあ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>かんこは生は好きじゃないからぐっと確率は下がりますね</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだったの！？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>うん</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>焼きが好き</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>生じゃなければほぼ当たらないな〜</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>焼き牡蠣はすき</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おいしい！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>フライもまぁ　でもカキフライって牡蠣よりタルタル食ってる</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>タルタルがうめえ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>タルタル……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>鍋の牡蠣はそんなに魅力ない　あいつは出汁</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>出汁はおいしいな？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>うめえ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>生牡蠣食うヤクザ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>かわいいな………</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>食うだろ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>食うな。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>嘔吐する宮脇さんを早くみたいです。私は。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>あ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>泣いてます</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>お前、生傷あんのにひょうひょうと牡蠣食ってんなよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>いってらー</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ほななー</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おやすみ！！！！！！！！！生きててよかった………</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>夜勤がんば</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>生きてる！！！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>えらいじゃん！！！！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>生きてる偉い！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ありがとう！！！！！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>右目ぶちとんでんのは生きてるにはいるのか？！？！？！？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>命がある……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>まあ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>命あってえらい！！！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>どんどん下がるハードルｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>うなぎはマジえらくないので反省してほしい</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>Fしても生きててえらい！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>回避でFしなかった偉い！！！！！！！！！！！（宮脇さんだけ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>拳銃何丁壊したのかはきになります</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>かぞえておきます</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うんｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>面白すぎたわ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>エナガに　「また！？！？！？」　って言われてきます</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>めっちゃ笑った。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>これ二度目なんですよ……こわいね……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ダイス３回もふると、ファンブル、でる……でるよ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>読む？？？　うなぎのログ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>え。すでにいってんの？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>すでに？？？とは？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>え、人生退路が２回目という意味ではなく？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ちがうちがう</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うなぎが２回目ってことか。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>4本前の　梟はなんちゃらってシナリオでもうなぎしてんの</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>そうそう</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>最高新記録更新したんでは。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>あっちでも3回か4回落としてるはず</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>今回、4回以上してるきがしますね……。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>毎回毎回、上手に壊して……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>今回たぶん新記録ですよ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>毎R拳銃こわすおぉかみ　嫌だ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>いつも拳銃１０丁くらい持っとけって言われそう。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>寝ようおやすみｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>まあ、リアルに２丁　キャラシにはある</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>おやすｗｗｗｗ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>どっこいせ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あん？　と口を斜めにして<br>「お前の言う、そんならそれでっつうのは……なんだ、<br>　神だの魔術だの寄って来るモンはしゃあねえ、いなして生きろって意味か」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………ちげぇな。 しゃーねーとは思ってねえよ。糞が。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どうせ地獄だのあの世との狭間だので目覚めちまうだろ、……と思っちまってるもんでな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>まさしく死んでも止まねえ、なんだが。そういう意味じゃなかったらしい。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「…………」　胡乱な目で横を見た。<br>「死んでもどうせ地獄だの狭間だので目覚めるし、<br>　ソコでさっきみてェなのに追いかけ回されたとしても<br>　それならそれで良いって？」<br>何が良いのかサッパリわかりゃしねえ。<br>灰が伸びはじめた煙草の先を上向け、ジッと先を焦がす。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「俺に人間語を話せつったのはどこのどいつだ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>煙草を口元から煤けた灰皿へ、白い先端を落としながら息と煙を吐く。<br>「お前もだいぶ変わったな」　<br>先端から薄すらと立ち昇る細い紫煙を見ながら呟く。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「&quot;アイツが自分が先に死ぬことも考えてる&quot;、からだ。」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おつかれさん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「させるかよ、って事だ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「死ぬならもっとマシな死に方しやがれ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あん人が、自分が欠けた時のための準備をしてンのは知ってるがね」<br>なんならその棒の片方を握っちゃいるが、口にはしない。<br>「お前のその言いっぷりを聞いてると、<br>　死にたがりでもしてんのかって聞こえて来る」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「刀の稽古でもつけてやったらどうだ？」　これは冗談。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「はっ」鼻で嗤う。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「しかし、あれでも随分上手くなったな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「修羅場くぐれば嫌でも強くなるわな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「おっかしいなァ、<br>　若様がお出になられるカチコミなんて最近起きてねェはずだが」<br>アーアー　嫌だ。考えたくねえな。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「最近？……いやあ、そういや最近は刀抜いてる姿みねえな。」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>そういや廃家以来みてねえな？？？？？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前の嫌いな三雲を連れてキャバクラ乗り込んでった時は薙刀だったろ。<br>　そンで今お前が刀がうまくなったっつうから<br>　俺ァてっきりアレからここまでにお上手になられたんかと理解したんだが？」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>いつだったか、と思い出すように緩慢な仕草で煙草に火を付ける。<br>煙を吸って、天井へと吐き出した。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「組の方は安定してる。黒水は相変わらずうざってェが<br>　頭が出るような正面切っての大喧嘩はねェ。<br>　……あん人が刀を握るようなタイミングなんて、」　　ハァ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そりゃぁマトモじゃあねえご用事なんだろうなァと思ってよ」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ぽかが産休してたからな？？？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「刀は数年前よりは上手くなった、ってこったな。<br>まともじゃねえ用は最近またちらほらだ。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>それな…………</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「さよかい」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「別に組に関係ねぇ出来事なんざ聞きたかねえんだろ？ もう終わったことだしな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「聞きたかねェし聞いてもなんにもならねェだろう。<br>　……と、掛け値なしで言いてえ所ではあるが」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「全部が全部そうでもねえよ。知ってりゃ打てる手がある」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「最初のヤツに鉛玉は無意味、とかな」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……全く同じ事象に出会うかもしれねえ、って事かよ。」糞か？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「事実2回目だったろ、アレ」　クソだが？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ただ、俺はお前と”そういう話”は避けてきたし、<br>　これからも極力そのつもりだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「アレってどれだよ。」どれだ？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「　　　」　アァ？？？（変顔</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「なげー槍持ったピンクのデブだよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……ぁ”ー、見たことある敵の話か。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「寧ろなんの話だと思ったんだよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そういやあ斬りづれえなあって奴はいた事もあるが……いちいち覚えてねえよ面倒臭え。斬れるもんは斬る。それだけだ。だいたいテメェはチャカだろ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「斬った奴の顔、斬り捨てた先から忘れてくクチか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「興味ねえ奴覚えてても仕方ねえだろ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そういう所はクソガキの頃から変わってねェな」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>ァ”ン？　眉を歪めた。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「おーおー　怖え怖え」　こわくねえ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「参考にしてやれねえで、すまんかったな」悪びれもなく。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「真っ二つになっても困らねえ奴だけ柁原の前に置けってな」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「全部ぶった斬って終わるんあら、それが一番楽だろ。」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>俺が言えるのは、……例えば「今日も地獄だった」と毎日日記を書くような現象が起きた場合……とかそんくれぇなもんだ。が、それこそ何の参考にもならねえだろうから、言う事もねえ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>うそだろ　もうちょっとなんかあるだろ</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>ねえが？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「それで終わるンならあな」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>お前が覚えてねェだけであるだろ……</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「流石に今回のは糞だったがな。」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>参考として言って意味ありそうなもんがねえよ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「まぁた柁原サンにハクがついちまわァなあ」<br>その傷、残りそうだよなってハナシ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd></dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>（人間の記憶読んでその姿形を真似る生き物がいるぞとかあるだろ）</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>あん？　これ直後じゃねえのか　後日？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>終わって即か？ 翌日とかじゃなくて。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>それならまだ見てねえな。消すか。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺ァ即だと思ってたが。どっちでも良いぜ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>消す。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>自宅でやる気のねェ手当を自分でしてきた柁原　っておもってた</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「失明しねえで済んだだけマシだな。」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>顔は洗った………</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>さすがにな……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>つうほうされちゃう</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>おう…………</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「俺から見てりゃァ、血ィ抜いてからが本番って顔してたが」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……………」そうか？そうか。そうかよ。</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>廃家以降のリストを見ていたわけだが。<br><br>2022.11　祓え一閃　　　　←斬った<br>2022.11　回答者Xの報酬　←知らねえ<br>2022.12　花歌こぼし、骨に口づけ←参考にならねえ<br>2023.08　紅刺　←知らねえ<br>2023.10　酔闇 / 宮脇Ver　←斬った<br>2024.03　死生騒に夏（同人誌）　←知らねえ<br>2024.04　久遠の呼び声 / 蛇の恋（後日談）　←（黙っとけ）<br></dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ご公務でもねえのに片目なくしたとあっちゃァ、流石にコトだな」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>役に立たねえもんばっかだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「どこの誰がつって変な噂が立つと面倒だぞ」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>酔闇 / 若様Ver　では？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>嫌ぁな顔した。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>知らねえ知らねえ黙っとけのコンボ草だな</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>「酔闇」の方が若様Ver　で宮脇Verが隣にある。ということ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「腕の良〜い医者にでもかかってキレーにして貰って来いよ」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>柁原、星の精とは会った事ないか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「見た目なんざどうだって構わねえよ。」俺はな。</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>星の精……どうだったかなあ。無いか？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「てめえのハナシはハナからしてねえんだよ」　わらった</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>無い気がするなあ。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>わりとでるのになあいつ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……必要あっかよ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「若様の側近がでっけェ傷こさえてきた　なあんて<br>　暇な奴らにゃ面白い話でしかねえだろう」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>ここ２年で、柁原が巻き込まれたのは４件だけって考えると、マジで落ち着いてたな最近。「祓え一閃　花歌こぼし　酔闇　久遠の呼び声」しかも軽いのが多いから。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>産休だからな！！！！！！！！！！</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>そしてまた、復帰する神話体験。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「暇な奴らに付き合ってられっかよ。」糞が。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「世の中全員お前くらいのバカなら良いんだがな」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「なんとでも好きに言やあいい。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「糞若が無傷なら、それで十分だろ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そうでもねえんだよ、組織がデカくなるとな」<br>「お前だって立派なウチの体面の一角だ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「気色悪いな……」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「著名人でもねえのに、物好きが多くてよぉ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「折衝やってる俺の目にゃあ、お前の傷ひとつで立つ波が見えンだよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「目立たねえなら目立たねえほど　……俺はラクだ」肩をすくめる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……へえ。そんなら、迷惑かけるな。」しれっと言って嗤う。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「若様のご機嫌がナナメにならにゃァ良いが」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おやっさん　なんかおすすめ持ってきてくれー（ちりーん<br>（そしてやってくるどこのか知らねえ日本酒</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「生きて帰りゃ文句もねえさ。」</dd></dl>
+<dl style="color: #8e99d7" class="zatsudan"><dt>柁原 侑司</dt><dd>そう思っていた頃もありました。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>牡蠣くおうな。俺も幸運振るか。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90【幸運】</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>CCB&lt;=90 【幸運】 (1D100&lt;=90) ＞ 4 ＞ 決定的成功/スペシャル</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>くさ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>くそわろ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>無駄</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>まァ、特別うめえ生牡蠣だったってことで</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>うめえなあ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「随分と欲がねえな」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「いちいち文句言うのも面倒になっちまったってか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そうかもしれねえな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ただのカチコミで出来た傷じゃねえ事くれえ、すぐに分かるしよ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「なら、俺の方がまだ健康だな」<br>「こんなに牡蠣がうめえのに、全く気が晴れねェ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「巻き込まれるたんびにクソクソ言ってるぞ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「糞でしかねえよな。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「牡蠣で気が晴れねえなら、飲むしかねえだろ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「飲んで気が晴れンのは30までだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺も日本酒追加するかね。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ジジィかよ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「四捨五入50だぞ、ジジイだろうが」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「へえ、あっちの具合もジジィになっちまったか？」<br>女ならどうだ、って意味な。嗤った。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>おん？　となって指折り数える。　もうこの歳になると正確に覚えちゃいねえ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そっちまで萎えたら退職願でも書くかね」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>レモン絞ってちゅるーん。生牡蠣うめえうめえ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「牡蠣はイイらしいぞ」　ナニに</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「指失いたくねえなら、一生おっ勃ててろ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>もうひとつ、牡蠣を啜る。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺ぁアッチが萎えようが気にしねえがな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ッハ、　お元気ですねおじいちゃま　ってな」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……………………」　訝しげな顔で時が止まった　「冗談だが？」じょうだんだが？</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>俺ぁ&quot;俺のモン&quot;が萎えようが、って意味だったが……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>それはわかってるよ</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>俺のジョークにてめーがマジレスしてきたから困惑してんだよ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>なんでんな顔すんだ……。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ナニが萎えようと、お前ら二人がどっかにフッ飛ぼうと<br>　俺は死ぬまで居座る。　　知ってんだろ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「……なに当たりめぇの事言ってんだ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ならなんで俺はてめーのナニに対するスタンスを聞かされたんだよ」<br>こころからわからん</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それこそ冗談だが？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前のソレ、マジレスだったろ？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「冗談ならもうちょい笑えるヤツを頼む」　マジレス</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「最近、女見繕うのすら面倒臭えっつー風に思う時はあるな。」とは言え、普通に使ってるわけだが。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「それこそジジイじゃねえか」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「テメェほど好色じゃねえってだけだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺ぁ昔っから刀振って発散できんなら、それで十分だしな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「グリップより札束より俺ァ女のケツを握りてえよ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そいつぁ結構。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「訂正するわ、てめェはジジイじゃなく青少年だ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「………………ぁ”？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「高校野球のインタビュー受けるマルコメのコメントと同じだろそれ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「マルコメは、まだ女知らねえだけだろ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>出てきた温燗を手酌で傾けながら<br>「なら、知ってンのにコメント同じなお前がもっと重症って事になるが？」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ド田舎の甲子園出場選手なんざ、濡れ手に粟だろ。<br>　俺ァむしろ相当ヤってっと思うけどねェ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「肉斬って血ぃ浴びてる方が滾るがねえ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「アー　俺は健康的だナー」　棒</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前のそこが変わっちまってねえのは良いハナシだ。ちったあ安心した」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「しかし今回みてぇのは、あんま滾らねえんだよなあ」残念だなあ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「どうせなら人間がいいよなあ。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前が好きなのは。対等な、人間同士の、殺し合いだろ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あんなクソの掃除に、楽しさを求めンなよ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ありゃァやりたくてヤってんじゃあねえ。<br>　やらされてんだ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「あんなのまで楽しくなっちまったら、お前、いよいよやべえと思うぞ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そりゃそうだ。んなら、俺もまだ立派に健全ってことだな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「女のケツと殺しを並べて健全扱いたァ恐れ入るが」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>嘔吐多分２回ありゃ終わると思うけどどうする？念の為、次回から嘔吐する？</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「……健全でありてえな、互いに。」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>おう</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>万一のびるとめんどうくせえんで</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おけおけ。そんなら〆の方へ向かう感じにしよう。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>（カレンダーがまっくろなため</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「ヤクザに健全ったぁとは思うが、アッチ方面が不健全だと思うのは同意だ。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うんうん！夜泣きとか挟まる可能性もあるし、余裕をもってやろ！</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>うむ。日程はいつだって余る方が良い</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>そうだね！！！安心！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うにゃうにゃ背後から声聞こえつつあるから、いい感じに収束させていく。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ヤクザでも人だ。人間の理の中で生きて死ぬ」<br>「アッチと比べりゃあ段違いにマトモだろ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前も俺も、人の範疇の中で死にてえもんだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「俺らからみて、マトモじゃねえ世界があるたぁ驚きだよなあ。」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「こっち側で死にてえよ。マジでな。」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>同意を示す小さな猪口を持ち上げ、隣へ寄せる。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>そしてまた、神に殺される事を視野に入れ始めてるアイツを思い出す。<br>させっかよ、とまた思う。<br>猪口を隣へと掲げる。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>鳴らす必要は無い。酒が溢れて汚れるだけだ。<br>軽く首を傾げ、ひとおもいに干す。<br>相変わらず不味いままなのはきっと、話題のせいだ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ヤメだヤメ。この手の話は終いにしようぜ」<br>「ストーカーの話も半分以上アッチの話なんでナシだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>覚悟ごと、腹の奥へと流し込んだ。<br>じんわりと染みていく。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>若様なにそんな突然ヒロインなんすか</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「おう。辛気臭ぇのは似合わねえよ」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>柁原めっちゃ嫌がってる。<br>若様はなんでむしろ考えねーんだ？って思ってるらしいが。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>なんでそんな…………？？？</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>クミチョーさんだからじゃねえっすかね？<br>そういう時の事も考えなきゃ的な。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>＞＞＞そういうシナリオにいかなきゃいいんだよ＜＜＜＜</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>そりゃ俺は考えてますけど</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「ここが俺の店なら、<br>　いっちょ景気付けにお前の傷口ビールでジャブジャブ洗ってやったのになァ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>んあー　大口あけて牡蠣もうひとつ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「それこそ、ヤる事が野球じゃねえかよ。」祝いのビールかけ。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「お前に歩み寄った結果だ」悪びれない</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「互いに、まだまだ若ぇってことったな。」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>俺はもう若様がトんだ後どうしようかってのは考えているし仕込みをしている</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「俺が歩み寄ってるっつってんだろ、年長者を労えよ側近。」</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>いちゃいちゃ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>何かあった時、柁原がなんとかしてやる、って思ったのはでけー変化だと思う。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>若様になんかあったらなんとかすんのはお前の仕事では</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>死んだ時にあの世まで追いかけてまで、とは思ってなかったぞ柁原は。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>（神のちからを使ってでも）なんとかしてやる　は</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>正直気持ち悪い　俺はね</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>神のちから、っていうよりも、追いかけていって連れ戻す　という意識。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>武力行使……</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あのな、地獄なんぞから連れ戻す力は人間のちからじゃあねえよ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>それこそ人の理から外れたなにかだ</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「少なくとも、アッチの方は俺より若えみてえだがね。」</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>わたしは柁原のために、武力行使で連れ戻せるシナリオがないかも探しとこうねwwwwwwwwww</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「そこはお前と俺の方向性が違ェだけだろうが。<br>　俺は高校球児じゃあねえ。　言うて、俺も最近4Pとかはしなくなったぞ」</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>いつもの、くだらない話7割真面目な情報交換3割。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ﾜｶﾁｬﾏを武力でロスト救済できるシ</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>あんのか？？？？？？？？？？？？？？？？？</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>3Pはまだします</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>「そんならまた、4Pでもセッティングして、何発持つか試してみるか？<br>別に俺だって嫌いじゃねえよ。作業だけの為に毎回呼ぶのが面倒ってだけでな。」ニンマリ嗤ってる。ジョークだが。</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>「やめろやめろ、そういうアホ丸出しのはもう懲り懲りだ」</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>嗤いながら、空になった猪口に酒を注いだ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>0時だ。〆よう。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>しめよう</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>ほんとにダベっただけでおもろだな</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>いままで忘れてたんだけど、思い出したらとたんに玲子が　ズルい　って</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ぱそこんの画面かじってる</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>酒が入ったからか、傷口の痛みもちったぁマシになってくる。<br>風呂に入るのすら憂鬱だったが、なんとかなりそうだ。</dd></dl>
+<dl style="color: #8e99d7" class="main"><dt>柁原 侑司</dt><dd>１人で飲むよりも気が紛れるんで、宮脇を誘ったのも相乗効果か。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>玲子ちゃん！！！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>玲子ちゃんはまだ、お酒……お酒のめないからねえ………</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>高校生のままでいて……</dd></dl>
+<dl style="color: #a5b7c0" class="main"><dt>宮脇一路</dt><dd>美味い牡蠣とそこそこの料理と特筆するもんでもない酒。<br>普段なら悪くはないはずだが、隣の強面に貼り付いたやる気のねェ応急処置と<br>抉られた感覚がまだ残る右目の痛みが、どうしたって酒を不味くする。<br><br>「……ァ゛ーー……　クソ　」<br><br>日本酒は何合目だったか、そうボヤいて天井を見上げた俺は<br>明日にもっとクソな状況になっているとは想像だにしていなかった。</dd></dl>
+<dl style="color: #a5b7c0" class="zatsudan"><dt>宮脇一路</dt><dd>しめた</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ありがとう！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>こうこうにねんせいの修学旅行が　おわった</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>もうすぐハタチにはなるな！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>明日にもっとクソな状況wwwwwwwwww</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ふふ。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>なるんだろ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>なる。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>かわいそうに</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>ハタチでも高校生ならセーフ（）だ……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>柁原のリリースフラグがセーフ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>セーフ！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>そつぎょうしたら</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>次回、たのしみにしているね……！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>卒業したあとのことはその時考えよう……</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗｗ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>PLがかんがえるのをやめている</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>うん！！（元気よく</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>寝よう寝よう。最近毎日５時起きなのぽこちゃん。まじやめて欲しい。</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>わあ</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ほなまた、火曜日な</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>ぽか</dt><dd>おやすみ！！！！</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>らいしゅー</dd></dl>
+<dl style="color: #b2b2b2" class="zatsudan"><dt>かんこ</dt><dd>ﾉﾉ</dd></dl>
+</div>
+<script>
+function ToggleTab() {
+  var boxes = document.querySelectorAll('.tab-toggle');
+  var show = {};
+  boxes.forEach(function(b) { show[b.value] = b.checked; });
+  document.querySelectorAll('dl').forEach(function(el) {
+    var tokens = el.className.split(' ');
+    var tab = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (/^tab_\d+$/.test(tokens[i])) { tab = tokens[i]; break; }
+    }
+    if (!tab) tab = tokens[0];
+    if (tab in show) el.style.display = show[tab] ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
